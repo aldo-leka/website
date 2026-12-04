@@ -1,0 +1,64 @@
+"use client";
+import { useState } from "react";
+import { flag, type CountryRow, type DownloadDay } from "@/lib/armrest-stats";
+import { formatCount, formatDate } from "@/lib/site-stats";
+
+const downloads = (count: number) => `${formatCount(count)} ${count === 1 ? "download" : "downloads"}`;
+
+// The last 30 days as bars. Pointing at a day (or tapping it) shows that day's count above it.
+export function DailyBars({ days }: { days: DownloadDay[] }) {
+  const [active, setActive] = useState<number | null>(null);
+  const width = 600, height = 120, gap = 4;
+  const max = Math.max(1, ...days.map(d => d.count));
+  const bar = (width - gap * (days.length - 1)) / days.length;
+  const step = bar + gap;
+  const day = active === null ? null : days[active];
+  const center = active === null ? 0 : (active * step + bar / 2) / width * 100;
+  return <>
+    <div className="downloads-bars-wrap" onPointerLeave={() => setActive(null)}>
+      {day && <p className="downloads-tip" role="status" style={{ left: `clamp(70px, ${center}%, calc(100% - 70px))` }}>
+        <strong>{downloads(day.count)}</strong><span>{formatDate(day.date, true)}</span>
+      </p>}
+      <svg className="downloads-bars" viewBox={`0 0 ${width} ${height}`} role="img"
+        aria-label={`Daily first-time downloads from ${formatDate(days[0].date, true)} to ${formatDate(days[days.length - 1].date, true)}, up to ${formatCount(max)} a day`}>
+        {days.map((d, i) => {
+          const h = d.count ? Math.max(3, d.count / max * (height - 4)) : 1.5;
+          const on = active === i;
+          return <g key={d.date} onPointerEnter={() => setActive(i)} onPointerDown={() => setActive(i)}>
+            <rect x={i * step - gap / 2} y={0} width={step} height={height} fill="transparent" />
+            <rect x={i * step} y={height - h} width={bar} height={h} rx={Math.min(3, bar / 3)}
+              fill={on ? "#f7665d" : i === days.length - 1 ? "#b93931" : "#efb39b"} />
+          </g>;
+        })}
+      </svg>
+    </div>
+    <div className="chart-dates"><span>{formatDate(days[0].date, true)}</span><span className="chart-mid">Daily downloads</span><span>{formatDate(days[days.length - 1].date, true)}</span></div>
+  </>;
+}
+
+function Row({ row, widest }: { row: CountryRow; widest: number }) {
+  return <>
+    <div><span>{row.code && row.code !== "ZZ" ? <span className="downloads-flag" aria-hidden="true">{flag(row.code)}</span> : null}{row.label}</span>
+      <strong>{formatCount(row.count)}</strong></div>
+    <span className="stats-bar" aria-hidden="true"><span style={{ width: `${Math.max(1, row.share / widest * 100)}%` }} /></span>
+  </>;
+}
+
+// The top countries, then one "N more countries" row that opens and closes the rest of the list.
+export function CountryRanking({ top, rest, more }: { top: CountryRow[]; rest: CountryRow[]; more: CountryRow | null }) {
+  const [open, setOpen] = useState(false);
+  const widest = Math.max(0, ...top.map(row => row.share), more && !open ? more.share : 0);
+  return <ol className="stats-ranking downloads-ranking">
+    {top.map(row => <li key={row.label}><Row row={row} widest={widest} /></li>)}
+    {more && <li className="downloads-more">
+      <button type="button" aria-expanded={open} aria-controls="downloads-rest" onClick={() => setOpen(!open)}>
+        <span>{more.label}<span className={`downloads-chevron${open ? " open" : ""}`} aria-hidden="true">▾</span></span>
+        <strong>{formatCount(more.count)}</strong>
+      </button>
+      {!open && <span className="stats-bar" aria-hidden="true"><span style={{ width: `${Math.max(1, more.share / widest * 100)}%` }} /></span>}
+    </li>}
+    {more && open && <li id="downloads-rest" className="downloads-rest"><ol className="stats-ranking downloads-ranking">
+      {rest.map(row => <li key={row.label}><Row row={row} widest={widest} /></li>)}
+    </ol></li>}
+  </ol>;
+}

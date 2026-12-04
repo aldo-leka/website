@@ -5,7 +5,6 @@ export const metadata = pageMetadata("contact");
 export default function ContactPage() {
   return (
     <div className="reading-page wrap contact-page">
-      <p className="eyebrow">Ideas, questions, or just a hello</p>
       <h1>
         Let’s <span className="underlined">talk.</span>
       </h1>

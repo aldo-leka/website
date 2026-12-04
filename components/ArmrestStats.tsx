@@ -1,4 +1,5 @@
-import { countryRows, flag, type ArmrestStats, type DownloadDay } from "@/lib/armrest-stats";
+import { countryRows, type ArmrestStats } from "@/lib/armrest-stats";
+import { CountryRanking, DailyBars } from "@/components/ArmrestInteractive";
 import { formatCount, formatDate } from "@/lib/site-stats";
 import { countryDots, worldMap } from "@/lib/world-dots";
 
@@ -31,28 +32,12 @@ function WorldMap({ countries }: { countries: { code: string; count: number }[] 
   </div>;
 }
 
-function DailyBars({ days }: { days: DownloadDay[] }) {
-  const width = 600, height = 120, gap = 4;
-  const max = Math.max(1, ...days.map(d => d.count));
-  const bar = (width - gap * (days.length - 1)) / days.length;
-  return <>
-    <svg className="downloads-bars" viewBox={`0 0 ${width} ${height}`} role="img"
-      aria-label={`Daily first-time downloads from ${formatDate(days[0].date, true)} to ${formatDate(days[days.length - 1].date, true)}, up to ${formatCount(max)} a day`}>
-      {days.map((d, i) => {
-        const h = d.count ? Math.max(3, d.count / max * (height - 4)) : 1.5;
-        return <rect key={d.date} x={i * (bar + gap)} y={height - h} width={bar} height={h} rx={Math.min(3, bar / 3)}
-          fill={i === days.length - 1 ? "#b93931" : "#efb39b"}>
-          <title>{`${formatDate(d.date, true)}: ${formatCount(d.count)} ${d.count === 1 ? "download" : "downloads"}`}</title>
-        </rect>;
-      })}
-    </svg>
-    <div className="chart-dates"><span>{formatDate(days[0].date, true)}</span><span>Daily downloads</span><span>{formatDate(days[days.length - 1].date, true)}</span></div>
-  </>;
-}
-
 export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
-  const rows = stats.status === "ready" ? countryRows(stats.appStore.countries) : [];
-  const widest = Math.max(0, ...rows.map(row => row.share));
+  const TOP = 7;
+  const countries = stats.status === "ready" ? stats.appStore.countries : [];
+  const folded = countryRows(countries, TOP);
+  const all = countryRows(countries, countries.length);
+  const more = countries.length > TOP ? folded[folded.length - 1] : null;
   return <section className="downloads-section" id="downloads" aria-labelledby="downloads-title">
     <div className="downloads-heading">
       <div>
@@ -80,11 +65,7 @@ export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
         <h2 id="downloads-countries">Where it’s downloaded</h2>
         <div className="downloads-world-grid">
           <WorldMap countries={stats.appStore.countries} />
-          <ol className="stats-ranking downloads-ranking">{rows.map(row => <li key={row.label}>
-            <div><span>{row.code && row.code !== "ZZ" ? <span className="downloads-flag" aria-hidden="true">{flag(row.code)}</span> : null}{row.label}</span>
-              <strong>{formatCount(row.count)}</strong></div>
-            <span className="stats-bar" aria-hidden="true"><span style={{ width: `${Math.max(1, row.share / widest * 100)}%` }} /></span>
-          </li>)}</ol>
+          <CountryRanking top={all.slice(0, TOP)} rest={all.slice(TOP)} more={more} />
         </div>
       </section>
       <div className="downloads-row">

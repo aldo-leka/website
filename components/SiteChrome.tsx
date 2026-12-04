@@ -2,10 +2,7 @@ import Link from "next/link";
 import { VisitCounter } from "./SiteStats";
 export function SiteHeader() {
   return (
-    <header className="site-header wrap">
-      <Link className="wordmark" href="/" aria-label="Aldo Leka home">
-        Aldo Leka<span className="brand-dot">.</span>
-      </Link>
+    <header className="site-header no-wordmark wrap">
       <nav aria-label="Main navigation">
         <Link href="/#apps">Apps</Link>
         <Link href="/about">About</Link>

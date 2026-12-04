@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/site-pages";
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, Asterisk, LekasoftIcon, Squiggle } from "@/components/Marks";
+import { Arrow, Asterisk, Squiggle } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { apps } from "@/lib/apps";
 import { StructuredData } from "@/components/StructuredData";
@@ -12,6 +12,14 @@ export const metadata = pageMetadata("home");
 
 // The Armrest card shows the download count from the daily numbers file, which only exists at run time.
 export const dynamic = "force-dynamic";
+
+const others = [
+  { name: apps.countMyShift.name, subtitle: apps.countMyShift.subtitle, href: apps.countMyShift.path },
+  { name: apps.steadyRounds.name, subtitle: apps.steadyRounds.subtitle, href: apps.steadyRounds.path },
+  { name: apps.jobAlbum.name, subtitle: apps.jobAlbum.subtitle, href: apps.jobAlbum.path },
+  { name: apps.lekasoft.name, subtitle: "Printables & tools", href: apps.lekasoft.websiteUrl },
+  { name: apps.nightShow.name, subtitle: apps.nightShow.subtitle, href: apps.nightShow.path },
+];
 
 export default async function HomePage() {
   const armrestStats = await getArmrestStats();
@@ -33,15 +41,8 @@ export default async function HomePage() {
             Useful apps, thoughtful software,
             <br className="desktop-break" /> and a little curiosity.
           </p>
-          <a className="button" href="#apps">
-            Explore my apps <Arrow />
-          </a>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <span className="handwritten hero-note">
-            Small apps.
-            <br />A brighter everyday.
-          </span>
           <Image
             src="/art/amsterdam.webp"
             alt=""
@@ -179,146 +180,28 @@ export default async function HomePage() {
                 </div>
               </div>
             </article>
-            <article className="app-card peach">
-              <Link
-                className="card-art shift-art"
-                href="/count-my-shift"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <Phone compact />
-                <Image
-                  className="card-app-icon"
-                  src="/apps/count-my-shift/icon.png"
-                  width={88}
-                  height={88}
-                  alt=""
-                  sizes="88px"
-                />
-              </Link>
+            <article className="app-card others-card butter">
               <div className="card-copy">
-                <h3>
-                  <Link href="/count-my-shift">Count My Shift</Link>
-                </h3>
-                <p className="app-subtitle">Tip Tracker</p>
-                <p className="app-description">
-                  Your hours, tips and earnings in one place.
-                </p>
-                <div className="card-bottom">
-                  {!apps.countMyShift.storeUrl && (
-                    <span className="badge">In beta</span>
-                  )}
-                  {apps.countMyShift.storeUrl ? (
-                    <a className="text-link" href={apps.countMyShift.storeUrl}>
-                      App Store <Arrow diagonal />
-                    </a>
-                  ) : (
-                    <Link className="text-link" href="/count-my-shift">
-                      Explore app <Arrow diagonal />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </article>
-            <article className="app-card butter">
-              <Link
-                className="card-art"
-                href="/steady-rounds"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <Image
-                  className="tile-illustration"
-                  src="/art/rounds.webp"
-                  alt=""
-                  width={650}
-                  height={650}
-                  sizes="(max-width: 760px) 90vw, 32vw"
-                />
-              </Link>
-              <div className="card-copy">
-                <h3>
-                  <Link href="/steady-rounds">Steady Rounds</Link>
-                </h3>
-                <p className="app-subtitle">Boxing Timer</p>
-                <p className="app-description">
-                  A timer for your boxing rounds.
-                </p>
-                <div className="card-bottom">
-                  {apps.steadyRounds.storeUrl ? (
-                    <a className="text-link" href={apps.steadyRounds.storeUrl}>
-                      App Store <Arrow diagonal />
-                    </a>
-                  ) : (
-                    <Link className="text-link" href="/steady-rounds">
-                      Explore app <Arrow diagonal />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </article>
-            <article className="app-card sage">
-              <Link
-                className="card-art icon-card-art"
-                href="/jobalbum"
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <Image
-                  src="/apps/jobalbum/icon.png"
-                  alt=""
-                  width={250}
-                  height={250}
-                  sizes="220px"
-                />
-              </Link>
-              <div className="card-copy">
-                <h3>
-                  <Link href="/jobalbum">JobAlbum</Link>
-                </h3>
-                <p className="app-subtitle">Timestamp Camera</p>
-                <p className="app-description">
-                  Work photos, notes and reports. A clear record of every job.
-                </p>
-                <div className="card-bottom">
-                  {!apps.jobAlbum.storeUrl && (
-                    <span className="badge">In beta</span>
-                  )}
-                  {apps.jobAlbum.storeUrl ? (
-                    <a className="text-link" href={apps.jobAlbum.storeUrl}>
-                      App Store <Arrow diagonal />
-                    </a>
-                  ) : (
-                    <Link className="text-link" href="/jobalbum">
-                      Explore app <Arrow diagonal />
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </article>
-            <article className="app-card closing-card butter">
-              <a
-                className="card-art icon-card-art"
-                href={apps.lekasoft.websiteUrl}
-                tabIndex={-1}
-                aria-hidden="true"
-              >
-                <LekasoftIcon />
-              </a>
-              <div className="card-copy">
-                <h3>
-                  <a href={apps.lekasoft.websiteUrl}>Lekasoft</a>
-                </h3>
-                <p className="app-subtitle">Printables &amp; tools</p>
-                <p className="app-description">
-                  Gift draws, Sinterklaas poems and printable templates, in
-                  Dutch.
-                </p>
-                <div className="card-bottom">
-                  <a className="text-link" href={apps.lekasoft.websiteUrl}>
-                    Visit Lekasoft <Arrow diagonal />
-                  </a>
-                </div>
+                <h3>Others</h3>
+                <ul className="others-list">
+                  {others.map((item) => (
+                    <li key={item.name}>
+                      {item.href.startsWith("/") ? (
+                        <Link href={item.href}>
+                          <span className="others-name">{item.name}</span>
+                          <span className="others-subtitle">{item.subtitle}</span>
+                          <Arrow diagonal />
+                        </Link>
+                      ) : (
+                        <a href={item.href}>
+                          <span className="others-name">{item.name}</span>
+                          <span className="others-subtitle">{item.subtitle}</span>
+                          <Arrow diagonal />
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </article>
           </div>
@@ -349,11 +232,6 @@ export default async function HomePage() {
         </div>
         <div className="about-signoff" aria-hidden="true">
           <Squiggle />
-          <span className="handwritten">
-            Same curiosity.
-            <br />
-            Tomorrow.
-          </span>
         </div>
       </section>
     </>
