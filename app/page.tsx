@@ -37,10 +37,6 @@ export default async function HomePage() {
             <br />
             <span className="underlined">I’m building.</span>
           </h1>
-          <p className="hero-description">
-            Useful apps, thoughtful software,
-            <br className="desktop-break" /> and a little curiosity.
-          </p>
         </div>
         <div className="hero-art" aria-hidden="true">
           <Image
@@ -122,7 +118,7 @@ export default async function HomePage() {
                 <p className="app-description">
                   Researcher, verifier, re-evaluator, writer and trader agents
                   that work like a real investor. Started on OpenClaw in March
-                  2026, now runs on Grok bots.
+                  2026, now runs via Claude agents.
                 </p>
                 <div className="card-bottom">
                   <a

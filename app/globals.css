@@ -80,7 +80,9 @@
 .downloads-world-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px; align-items: center; }
 .downloads-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
 .downloads-map { margin: 22px 0 6px; align-self: start; position: sticky; top: 24px; }
-.downloads-map svg { display: block; width: 100%; height: auto; }
+.downloads-map svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.downloads-hit { pointer-events: stroke; cursor: pointer; }
+.downloads-tip.map { transform: translate(-50%, calc(-100% - 12px)); }
 .downloads-ring { transform-box: fill-box; transform-origin: center; animation: downloads-ring 2.4s ease-out infinite; animation-delay: inherit; }
 @keyframes downloads-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(4); opacity: 0; } }
 .downloads-ranking { margin-top: 22px; }
@@ -107,7 +109,7 @@
 .downloads-note { margin-top: 22px; }
 @media (max-width: 900px) {
   .downloads-world-grid, .downloads-row { grid-template-columns: 1fr; gap: 24px; }
-  .downloads-map { position: static; }
+  .downloads-map { position: relative; top: 0; }
 }
 @media (max-width: 760px) {
   .downloads-heading { flex-direction: column; align-items: flex-start; gap: 12px; }

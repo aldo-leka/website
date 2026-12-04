@@ -37,10 +37,6 @@ export default function NightShowPage() {
             </p>
           </div>
           <StoreLink url={apps.nightShow.storeUrl} />
-          <a className="text-link" href="#features">
-            See how it works <span aria-hidden="true">↓</span>
-          </a>
-          <p className="byline">Built by Aldo Leka · In English and Albanian</p>
         </div>
         <div className="product-visual night-show-product-visual butter">
           <Image
