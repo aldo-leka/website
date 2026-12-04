@@ -60,33 +60,45 @@ export default async function HomePage() {
           </p>
           <div className="app-shelf">
             <article className="app-card sage">
-              <a
-                className="card-art"
-                href={apps.dineMio.websiteUrl}
+              <Link
+                className="card-art shift-art"
+                href="/armrest"
                 tabIndex={-1}
                 aria-hidden="true"
               >
+                <Phone compact app="armrest" />
                 <Image
-                  className="tile-illustration"
-                  src="/art/dining.webp"
+                  className="card-app-icon"
+                  src="/apps/armrest/icon.png"
+                  width={88}
+                  height={88}
                   alt=""
-                  width={650}
-                  height={650}
-                  sizes="(max-width: 760px) 90vw, 36vw"
+                  sizes="88px"
                 />
-              </a>
+              </Link>
               <div className="card-copy">
                 <h3>
-                  <a href={apps.dineMio.websiteUrl}>DineMio</a>
+                  <Link href="/armrest">Armrest</Link>
                 </h3>
-                <p className="app-subtitle">Restaurant reservations</p>
                 <p className="app-description">
-                  Reservations and table management for restaurants.
+                  One remote for any TV on your Wi-Fi. Free, no ads.
                 </p>
                 <div className="card-bottom">
-                  <a className="text-link" href={apps.dineMio.websiteUrl}>
-                    Visit DineMio <Arrow diagonal />
-                  </a>
+                  {apps.armrest.storeUrl ? (
+                    <a className="text-link" href={apps.armrest.storeUrl}>
+                      App Store <Arrow diagonal />
+                    </a>
+                  ) : (
+                    <Link className="text-link" href="/armrest">
+                      Explore app <Arrow diagonal />
+                    </Link>
+                  )}
+                  {armrestDownloads ? (
+                    <Link className="app-count" href="/armrest#downloads">
+                      <strong>{armrestDownloads.toLocaleString("en-US")}</strong>{" "}
+                      downloads
+                    </Link>
+                  ) : null}
                 </div>
               </div>
             </article>
@@ -111,7 +123,6 @@ export default async function HomePage() {
                     Rogers Deep Value
                   </a>
                 </h3>
-                <p className="app-subtitle">Multi-agent investor</p>
                 <p className="app-description">
                   Researcher, verifier, re-evaluator, writer and trader agents
                   that work like a real investor. Started on OpenClaw in March
@@ -128,48 +139,32 @@ export default async function HomePage() {
               </div>
             </article>
             <article className="app-card sage">
-              <Link
-                className="card-art shift-art"
-                href="/armrest"
+              <a
+                className="card-art"
+                href={apps.dineMio.websiteUrl}
                 tabIndex={-1}
                 aria-hidden="true"
               >
-                <Phone compact app="armrest" />
                 <Image
-                  className="card-app-icon"
-                  src="/apps/armrest/icon.png"
-                  width={88}
-                  height={88}
+                  className="tile-illustration"
+                  src="/art/dining.webp"
                   alt=""
-                  sizes="88px"
+                  width={650}
+                  height={650}
+                  sizes="(max-width: 760px) 90vw, 36vw"
                 />
-              </Link>
+              </a>
               <div className="card-copy">
                 <h3>
-                  <Link href="/armrest">Armrest</Link>
+                  <a href={apps.dineMio.websiteUrl}>DineMio</a>
                 </h3>
-                <p className="app-subtitle">TV Remote</p>
                 <p className="app-description">
-                  One remote for any TV on your Wi-Fi. Free, no ads.
+                  Reservations and table management for restaurants.
                 </p>
-                {armrestDownloads ? (
-                  <p className="app-count">
-                    <Link href="/armrest#downloads">
-                      <span className="app-count-dot" aria-hidden="true" />
-                      {armrestDownloads.toLocaleString("en-US")} downloads
-                    </Link>
-                  </p>
-                ) : null}
                 <div className="card-bottom">
-                  {apps.armrest.storeUrl ? (
-                    <a className="text-link" href={apps.armrest.storeUrl}>
-                      App Store <Arrow diagonal />
-                    </a>
-                  ) : (
-                    <Link className="text-link" href="/armrest">
-                      Explore app <Arrow diagonal />
-                    </Link>
-                  )}
+                  <a className="text-link" href={apps.dineMio.websiteUrl}>
+                    Visit DineMio <Arrow diagonal />
+                  </a>
                 </div>
               </div>
             </article>
