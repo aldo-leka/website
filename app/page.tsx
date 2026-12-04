@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/site-pages";
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, Asterisk, Squiggle } from "@/components/Marks";
+import { Arrow, Asterisk, LekasoftIcon, Squiggle } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { apps } from "@/lib/apps";
 import { StructuredData } from "@/components/StructuredData";
@@ -14,11 +14,11 @@ export const metadata = pageMetadata("home");
 export const dynamic = "force-dynamic";
 
 const others = [
-  { name: apps.countMyShift.name, subtitle: apps.countMyShift.subtitle, href: apps.countMyShift.path },
-  { name: apps.steadyRounds.name, subtitle: apps.steadyRounds.subtitle, href: apps.steadyRounds.path },
-  { name: apps.jobAlbum.name, subtitle: apps.jobAlbum.subtitle, href: apps.jobAlbum.path },
-  { name: apps.lekasoft.name, subtitle: "Printables & tools", href: apps.lekasoft.websiteUrl },
-  { name: apps.nightShow.name, subtitle: apps.nightShow.subtitle, href: apps.nightShow.path },
+  { key: "shift", name: apps.countMyShift.name, subtitle: apps.countMyShift.subtitle, href: apps.countMyShift.path, icon: "/apps/count-my-shift/icon.png" },
+  { key: "rounds", name: apps.steadyRounds.name, subtitle: apps.steadyRounds.subtitle, href: apps.steadyRounds.path, icon: "/apps/steady-rounds/icon.png" },
+  { key: "album", name: apps.jobAlbum.name, subtitle: apps.jobAlbum.subtitle, href: apps.jobAlbum.path, icon: "/apps/jobalbum/icon.png" },
+  { key: "lekasoft", name: apps.lekasoft.name, subtitle: "Printables & tools", href: apps.lekasoft.websiteUrl, icon: null },
+  { key: "show", name: apps.nightShow.name, subtitle: apps.nightShow.subtitle, href: apps.nightShow.path, icon: "/apps/night-show/icon.png" },
 ];
 
 export default async function HomePage() {
@@ -58,41 +58,41 @@ export default async function HomePage() {
           <h2 id="apps-heading">Selected projects</h2>
         </div>
         <div className="app-grid">
-          <article className="app-card lead-card sage">
-            <a
-              className="card-art"
-              href={apps.dineMio.websiteUrl}
-              tabIndex={-1}
-              aria-hidden="true"
-            >
-              <Image
-                className="tile-illustration"
-                src="/art/dining.webp"
-                alt=""
-                width={650}
-                height={650}
-                sizes="(max-width: 760px) 90vw, 36vw"
-              />
-            </a>
-            <div className="card-copy">
-              <h3>
-                <a href={apps.dineMio.websiteUrl}>DineMio</a>
-              </h3>
-              <p className="app-subtitle">Restaurant reservations</p>
-              <p className="app-description">
-                Reservations and table management for restaurants.
-              </p>
-              <div className="card-bottom">
-                <a className="text-link" href={apps.dineMio.websiteUrl}>
-                  Visit DineMio <Arrow diagonal />
-                </a>
-              </div>
-            </div>
-          </article>
           <p className="handwritten shelf-hint" aria-hidden="true">
             Swipe for more <Arrow />
           </p>
           <div className="app-shelf">
+            <article className="app-card sage">
+              <a
+                className="card-art"
+                href={apps.dineMio.websiteUrl}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <Image
+                  className="tile-illustration"
+                  src="/art/dining.webp"
+                  alt=""
+                  width={650}
+                  height={650}
+                  sizes="(max-width: 760px) 90vw, 36vw"
+                />
+              </a>
+              <div className="card-copy">
+                <h3>
+                  <a href={apps.dineMio.websiteUrl}>DineMio</a>
+                </h3>
+                <p className="app-subtitle">Restaurant reservations</p>
+                <p className="app-description">
+                  Reservations and table management for restaurants.
+                </p>
+                <div className="card-bottom">
+                  <a className="text-link" href={apps.dineMio.websiteUrl}>
+                    Visit DineMio <Arrow diagonal />
+                  </a>
+                </div>
+              </div>
+            </article>
             <article className="app-card butter">
               <a
                 className="card-art icon-card-art"
@@ -176,25 +176,34 @@ export default async function HomePage() {
                 </div>
               </div>
             </article>
-            <article className="app-card others-card butter">
+            <article className="app-card more-card peach">
+              <div className="card-art more-art">
+                {others.map((item) => (
+                  <a
+                    key={item.name}
+                    className={`more-tile more-${item.key}`}
+                    href={item.href}
+                    title={item.name}
+                    tabIndex={-1}
+                    aria-hidden="true"
+                  >
+                    {item.icon ? (
+                      <Image src={item.icon} alt="" width={160} height={160} sizes="120px" />
+                    ) : (
+                      <LekasoftIcon />
+                    )}
+                  </a>
+                ))}
+              </div>
               <div className="card-copy">
-                <h3>Others</h3>
-                <ul className="others-list">
+                <h3>More</h3>
+                <ul className="more-list">
                   {others.map((item) => (
                     <li key={item.name}>
-                      {item.href.startsWith("/") ? (
-                        <Link href={item.href}>
-                          <span className="others-name">{item.name}</span>
-                          <span className="others-subtitle">{item.subtitle}</span>
-                          <Arrow diagonal />
-                        </Link>
-                      ) : (
-                        <a href={item.href}>
-                          <span className="others-name">{item.name}</span>
-                          <span className="others-subtitle">{item.subtitle}</span>
-                          <Arrow diagonal />
-                        </a>
-                      )}
+                      <a href={item.href}>
+                        <span className="more-name">{item.name}</span>
+                        <span className="more-subtitle">{item.subtitle}</span>
+                      </a>
                     </li>
                   ))}
                 </ul>
