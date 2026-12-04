@@ -8,15 +8,15 @@ export const metadata = pageMetadata("armrest-support");
 const questions = [
   {
     title: "Which TVs does Armrest work with?",
-    body: "Smart TVs and streaming boxes that can be controlled over Wi-Fi: LG (webOS), Samsung (2016 and newer), Android TV and Google TV (including Sony, Philips, TCL, Hisense, Xiaomi, Sharp and Chromecast), Roku, Fire TV, Philips TVs without Android, Sony Bravia with IP control on, Vizio SmartCast and Panasonic Viera sets made before 2019. Apple TV, Hisense VIDAA and newer Panasonic sets don’t let other apps control them yet. TVs without Wi-Fi only listen to infrared, which iPhones don’t have.",
+    body: "Smart TVs and streaming boxes that can be controlled over Wi-Fi: LG (webOS), Samsung (2016 and newer), Android TV and Google TV (including Sony, Philips, TCL, Hisense, Xiaomi, Sharp and Chromecast), Roku, Fire TV, Philips TVs without Android, Sony Bravia with IP control on, Vizio SmartCast, Panasonic Viera, Grundig and Beko, and Vestel-made TVs on Vestel’s own system (such as Toshiba, Telefunken, JVC and Hitachi). Apple TV and Hisense VIDAA don’t let other apps control them yet. TVs without Wi-Fi only listen to infrared, which Armrest can’t send.",
   },
   {
     title: "Armrest doesn’t find my TV",
-    body: "Turn the TV on and make sure your phone is on the same Wi-Fi as the TV, with any VPN off. Check that Armrest may use the local network in iOS Settings › Privacy & Security › Local Network. Some hotel, guest and office networks keep devices from seeing each other; on those no phone app can reach the TV. You can also add the TV by its IP address, which the TV shows in its network settings.",
+    body: "Turn the TV on and make sure your phone is on the same Wi-Fi as the TV, with any VPN off. Check that Armrest may use the local network: in iOS Settings › Privacy & Security › Local Network, or on Android in Settings › Apps › Armrest › Permissions › Nearby devices. Some hotel, guest and office networks keep devices from seeing each other; on those no phone app can reach the TV. You can also add the TV by its IP address, which the TV shows in its network settings.",
   },
   {
     title: "How do I pair?",
-    body: "Tap Connect next to your TV. LG and Samsung TVs ask you to accept Armrest on screen. Android TV and Google TV show a 6-character code; Fire TV, Philips, Sony and Vizio show a PIN. Type it in Armrest. Roku and older Philips and Panasonic sets need no pairing. Armrest remembers each TV, so you pair once.",
+    body: "Tap Connect next to your TV. LG and Samsung TVs ask you to accept Armrest on screen. Android TV and Google TV show a 6-character code; Fire TV, Philips, Sony and Vizio show a PIN, and Panasonic sets from 2019 on a 4-digit PIN. Type it in Armrest. Roku, Grundig, Beko, Vestel-made TVs and older Philips and Panasonic sets need no pairing. Armrest remembers each TV, so you pair once.",
   },
   {
     title: "My Sony or Roku doesn’t respond",
@@ -24,7 +24,7 @@ const questions = [
   },
   {
     title: "Can Armrest turn the TV on?",
-    body: "Turning off always works while Armrest is connected. Turning on depends on the TV: it has to keep its network on in standby. On LG, turn on Settings › General › Devices › External devices › TV On With Mobile; on Samsung, Settings › General › Network › Expert settings › Power On with Mobile. Because iOS limits how apps send the wake-up signal, it’s most reliable shortly after the TV was turned off.",
+    body: "Turning off always works while Armrest is connected. Turning on depends on the TV: it has to keep its network on in standby. On LG, turn on Settings › General › Devices › External devices › TV On With Mobile; on Samsung, Settings › General › Network › Expert settings › Power On with Mobile. It’s most reliable shortly after the TV was turned off, especially on iPhone and iPad, where iOS limits how apps send the wake-up signal.",
   },
   {
     title: "Typing doesn’t show up on the TV",
@@ -36,7 +36,7 @@ const questions = [
   },
   {
     title: "How do I use Control Center, the Lock Screen and Siri?",
-    body: "Open Control Center, tap +, then Add a Control and search for Armrest to add TV power, volume, mute or play/pause. The same controls fit the Lock Screen. Or ask Siri: “Turn off the TV with Armrest”. They work with the TV you used last in Armrest.",
+    body: "On iPhone and iPad, open Control Center, tap +, then Add a Control and search for Armrest to add TV power, volume, mute or play/pause. The same controls fit the Lock Screen. Or ask Siri: “Turn off the TV with Armrest”. They work with the TV you used last in Armrest. Armrest for Android has no widgets or shortcuts yet.",
   },
   {
     title: "Can I use Armrest on a TV I don’t own, like in a rental?",
@@ -44,7 +44,7 @@ const questions = [
   },
   {
     title: "Which language is Armrest in?",
-    body: "Armrest follows your iPhone or iPad’s language. To choose another one just for Armrest, go to iOS Settings › Apps › Armrest › Language.",
+    body: "Armrest follows your device’s language. On iPhone and iPad you can choose another one just for Armrest in iOS Settings › Apps › Armrest › Language.",
   },
   {
     title: "How do I send an idea or report a problem?",

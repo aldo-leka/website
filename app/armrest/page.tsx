@@ -39,7 +39,10 @@ export default function ArmrestPage() {
           <a className="text-link" href="#features">
             See what it does <span aria-hidden="true">↓</span>
           </a>
-          <p className="byline">Built by Aldo Leka · In 51 languages</p>
+          <p className="byline">
+            Built by Aldo Leka · In 51 languages · Android coming to Google
+            Play
+          </p>
         </div>
         <div className="product-visual armrest-product-visual peach">
           <Image
@@ -65,7 +68,8 @@ export default function ArmrestPage() {
               <h3>Finds the TV for you</h3>
               <p>
                 Armrest looks for LG, Samsung, Sony, Philips, Roku, Fire TV,
-                Android and Google TV, Vizio and Panasonic TVs on your Wi-Fi.
+                Android and Google TV, Vizio, Panasonic, Grundig, Beko and
+                Toshiba TVs on your Wi-Fi.
                 Pair once: accept on the TV, or type the code it shows.
               </p>
             </div>
