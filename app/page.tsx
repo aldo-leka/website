@@ -6,10 +6,19 @@ import { Phone } from "@/components/Phone";
 import { apps } from "@/lib/apps";
 import { StructuredData } from "@/components/StructuredData";
 import { websiteIdentity } from "@/lib/site-identity";
+import { getArmrestStats } from "@/lib/armrest-stats-server";
 
 export const metadata = pageMetadata("home");
 
-export default function HomePage() {
+// The Armrest card shows the download count from the daily numbers file, which only exists at run time.
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const armrestStats = await getArmrestStats();
+  const armrestDownloads =
+    armrestStats.status === "ready"
+      ? armrestStats.appStore.total + (armrestStats.googlePlay?.total ?? 0)
+      : null;
   return (
     <>
       <StructuredData data={websiteIdentity} />
@@ -149,6 +158,14 @@ export default function HomePage() {
                 <p className="app-description">
                   One remote for any TV on your Wi-Fi. Free, no ads.
                 </p>
+                {armrestDownloads ? (
+                  <p className="app-count">
+                    <Link href="/armrest#downloads">
+                      <span className="app-count-dot" aria-hidden="true" />
+                      {armrestDownloads.toLocaleString("en-US")} downloads
+                    </Link>
+                  </p>
+                ) : null}
                 <div className="card-bottom">
                   {apps.armrest.storeUrl ? (
                     <a className="text-link" href={apps.armrest.storeUrl}>
