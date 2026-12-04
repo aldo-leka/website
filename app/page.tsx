@@ -52,11 +52,8 @@ export default async function HomePage() {
       <section
         className="apps-section wrap"
         id="apps"
-        aria-labelledby="apps-heading"
+        aria-label="Projects"
       >
-        <div className="section-heading">
-          <h2 id="apps-heading">Selected projects</h2>
-        </div>
         <div className="app-grid">
           <p className="handwritten shelf-hint" aria-hidden="true">
             Swipe for more <Arrow />
