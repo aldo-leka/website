@@ -24,8 +24,11 @@ const pages = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => {
   return url.pathname;
 });
 assert(pages.length > 0, "Sitemap must contain pages");
+// Night Show is hidden from the home page and the sitemap, but its pages stay up for its store listing.
+const hiddenPages = ["/night-show", "/night-show/privacy", "/night-show/support"];
+for (const path of hiddenPages) assert(!pages.includes(path), `${path}: not in the sitemap`);
 
-for (const path of pages) {
+for (const path of [...pages, ...hiddenPages]) {
   const html = await (await get(path)).text();
   const head = html.split("</head>")[0];
   const tags = [...head.matchAll(/<(?:meta|link)\b[^>]*>/g)].map((match) => {
@@ -147,6 +150,12 @@ for (const path of [
 ]) {
   await get(path, 404);
 }
+const home = await (await get("/")).text();
+assert(!home.includes('href="/night-show'), "Home page does not link to Night Show");
+assert(home.includes('href="/armrest"'), "Home page links to Armrest");
+const armrest = await (await get("/armrest")).text();
+assert(armrest.includes('id="downloads"'), "Armrest page has its downloads block");
+assert(!/proceeds|revenue|€|US\$/i.test(armrest), "Armrest stats show no money");
 const robots = await (await get("/robots.txt")).text();
 assert(robots.includes(`${canonicalOrigin}/sitemap.xml`), "Robots sitemap");
 console.log(

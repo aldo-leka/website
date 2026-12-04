@@ -10,6 +10,9 @@ services:
       UMAMI_STATS_DATABASE_URL: ${UMAMI_STATS_DATABASE_URL:-}
       WEBSITE_ANALYTICS_START_DATE: ${WEBSITE_ANALYTICS_START_DATE:-}
       WEBSITE_ANALYTICS_ENABLED: ${WEBSITE_ANALYTICS_ENABLED:-false}
+    volumes:
+      # Armrest's public download numbers, written daily by ops/armrest-downloads.py (see docs/armrest-stats.md).
+      - ./data/armrest:/app/data/armrest:ro
     expose:
       - "3000"
     networks:

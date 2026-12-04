@@ -17,6 +17,7 @@ Before publishing:
 npm run lint
 npm run build
 npm run typecheck
+npm run test:armrest-stats
 npm run start -- --hostname 127.0.0.1 --port 4173
 # In another terminal:
 npm run test:smoke -- http://127.0.0.1:4173
@@ -26,7 +27,7 @@ The smoke check requests every sitemap page, validates canonical and social meta
 
 ## Content and links
 
-- `/`: DineMio as the wide lead project, then Rogers Deep Value, Count My Shift, Steady Rounds, JobAlbum and Lekasoft, with a short introduction. Desktop is a three-column grid with DineMio spanning two columns, tablet is two columns with DineMio full width, and phones show DineMio first with the other projects in a horizontal swipe row. Lekasoft, the last card (`closing-card`), spans the full row on desktop and tablet so the grid has no trailing gap; recheck that when adding a project.
+- `/`: DineMio as the wide lead project, then Rogers Deep Value, Armrest, Count My Shift, Steady Rounds, JobAlbum and Lekasoft, with a short introduction. Desktop is a three-column grid with DineMio spanning two columns, tablet is two columns with DineMio full width, and phones show DineMio first with the other projects in a horizontal swipe row. Lekasoft, the last card (`closing-card`), spans the full row on desktop and tablet so the grid has no trailing gap; recheck that when adding a project.
 - `/about` and `/contact`: professional biography and general contact.
 - `/count-my-shift`: app overview, with its own Privacy and Support navigation.
 - `/count-my-shift/privacy`: published privacy policy.
@@ -37,7 +38,10 @@ The smoke check requests every sitemap page, validates canonical and social meta
 - `/jobalbum`: timestamp-camera overview, free/Pro features and app navigation.
 - `/jobalbum/privacy`: local photos, optional GPS, sharing, purchases and opt-in analytics.
 - `/jobalbum/support`: capture, job albums, GPS, reports, storage and Pro restoration help.
-- `/night-show`: party-games overview (TV screen + phones, Country City, The Buzzer, free to play) and app navigation.
+- `/armrest`: TV-remote overview with live download stats (total, last 30 days, countries on a dotted world map), updated daily from Apple's reports; see [Armrest download stats](docs/armrest-stats.md).
+- `/armrest/privacy`: local-network use, what stays on the device, iOS and Android differences, no analytics.
+- `/armrest/support`: supported TVs, finding and pairing, turning on, typing, Control Center and Siri.
+- `/night-show`: party-games overview (TV screen + phones, Country City, The Buzzer, free to play) and app navigation. Hidden: not on the home page or in the sitemap, because the app never launched; its three pages stay up (the smoke check still requests them).
 - `/night-show/privacy`: random player ID, server-side game statistics, AI judging without names, retention, no purchases.
 - `/night-show/support`: TV screen, joining, both games, custom topics, cost (free), languages and removing players.
 
@@ -73,7 +77,7 @@ The published **two-year event retention** matches Mixpanel’s default for proj
 
 ## Assets
 
-`public/art/` contains original AI-generated Amsterdam, stopwatch and restaurant illustrations made for this design, optimized to WebP. The latter two are decorative artwork, not official app logos or product screenshots. `public/apps/count-my-shift/` contains the app’s own icon and an actual screenshot with example records. `public/apps/steady-rounds/` contains its actual boxing-bell icon and a real timer screenshot, optimized from the app repository. `public/apps/rogers-deep-value/` contains the Substack publication’s own avatar, resized to WebP. DM Sans and Caveat are self-hosted through their Fontsource packages; their font licenses are also distributed in `public/licenses/`. Do not add the CV, credentials, private app data or raw research documents to the repository.
+`public/art/` contains original AI-generated Amsterdam, stopwatch and restaurant illustrations made for this design, optimized to WebP. The latter two are decorative artwork, not official app logos or product screenshots. `public/apps/count-my-shift/` contains the app’s own icon and an actual screenshot with example records. `public/apps/steady-rounds/` contains its actual boxing-bell icon and a real timer screenshot, optimized from the app repository. `public/apps/rogers-deep-value/` contains the Substack publication’s own avatar, resized to WebP. `public/apps/armrest/` contains its icon, a remote screen cropped from its own App Store screenshot, and a dotted world map generated from Natural Earth (public domain) by `scripts/world-map.mjs`. DM Sans and Caveat are self-hosted through their Fontsource packages; their font licenses are also distributed in `public/licenses/`. Do not add the CV, credentials, private app data or raw research documents to the repository.
 
 ## Deployment
 

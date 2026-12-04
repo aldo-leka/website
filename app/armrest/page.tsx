@@ -1,13 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow, FeatureIcon, Asterisk } from "@/components/Marks";
+import { ArmrestStats } from "@/components/ArmrestStats";
 import { StoreLink } from "@/components/StoreLink";
+import { getArmrestStats } from "@/lib/armrest-stats-server";
 import { apps } from "@/lib/apps";
 import { pageMetadata } from "@/lib/site-pages";
 
 export const metadata = pageMetadata("armrest");
+// The download numbers are read on the server from the daily stats file (cached for ten minutes).
+export const dynamic = "force-dynamic";
 
-export default function ArmrestPage() {
+export default async function ArmrestPage() {
+  const stats = await getArmrestStats();
   return (
     <div className="wrap product-page">
       <section className="product-hero">
@@ -122,6 +127,7 @@ export default function ArmrestPage() {
           without Wi-Fi aren’t supported.
         </p>
       </section>
+      <ArmrestStats stats={stats} />
       <section className="plus-section butter">
         <div>
           <p className="eyebrow">Free</p>
