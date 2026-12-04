@@ -217,8 +217,6 @@ export default async function HomePage() {
           <h2 id="about-heading">Hi, I’m Aldo.</h2>
           <p>
             A technical co-founder based in the Amsterdam area.
-            <br className="desktop-break" /> I build products and automate the
-            work around them.
           </p>
           <div className="link-row">
             <Link className="text-link" href="/about">
