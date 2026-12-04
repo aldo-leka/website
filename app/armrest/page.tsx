@@ -41,13 +41,6 @@ export default async function ArmrestPage() {
             </p>
           </div>
           <StoreLink url={apps.armrest.storeUrl} />
-          <a className="text-link" href="#features">
-            See what it does <span aria-hidden="true">↓</span>
-          </a>
-          <p className="byline">
-            Built by Aldo Leka · In 51 languages · Android coming to Google
-            Play
-          </p>
         </div>
         <div className="product-visual armrest-product-visual peach">
           <Image

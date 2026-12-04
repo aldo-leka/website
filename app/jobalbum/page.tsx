@@ -37,10 +37,6 @@ export default function JobAlbumPage() {
             </p>
           </div>
           <StoreLink url={apps.jobAlbum.storeUrl} />
-          <a className="text-link" href="#features">
-            See how it works <span aria-hidden="true">↓</span>
-          </a>
-          <p className="byline">Built by Aldo Leka · iOS 17 or later</p>
         </div>
         <div className="product-visual jobalbum-product-visual sage">
           <Image

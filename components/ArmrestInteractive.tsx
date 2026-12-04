@@ -62,3 +62,21 @@ export function CountryRanking({ top, rest, more }: { top: CountryRow[]; rest: C
     </ol></li>}
   </ol>;
 }
+
+// The world map. Pointing at (or tapping) a country with downloads shows its name and count beside the pointer.
+export function MapTip({ children }: { children: React.ReactNode }) {
+  const [tip, setTip] = useState<{ name: string; count: number; x: number; y: number; width: number } | null>(null);
+  const show = (event: React.PointerEvent<HTMLDivElement>) => {
+    const hit = (event.target as Element).closest?.("[data-name]") as SVGElement | null;
+    if (!hit) return setTip(null);
+    const box = event.currentTarget.getBoundingClientRect();
+    setTip({ name: hit.dataset.name || "", count: Number(hit.dataset.count), x: event.clientX - box.left, y: event.clientY - box.top, width: box.width });
+  };
+  return <div className="downloads-map" onPointerMove={show} onPointerDown={show} onPointerLeave={() => setTip(null)}>
+    {children}
+    {tip && <p className="downloads-tip map" role="status"
+      style={{ left: Math.min(Math.max(tip.x, 75), tip.width - 75), top: tip.y }}>
+      <strong>{tip.name}</strong><span>{downloads(tip.count)}</span>
+    </p>}
+  </div>;
+}

@@ -1,5 +1,5 @@
 import { countryRows, type ArmrestStats } from "@/lib/armrest-stats";
-import { CountryRanking, DailyBars } from "@/components/ArmrestInteractive";
+import { CountryRanking, DailyBars, MapTip } from "@/components/ArmrestInteractive";
 import { formatCount, formatDate } from "@/lib/site-stats";
 import { countryDots, worldMap } from "@/lib/world-dots";
 
@@ -13,14 +13,14 @@ function WorldMap({ countries }: { countries: { code: string; count: number }[] 
   const max = Math.max(1, ...countries.map(c => c.count));
   const shown = countries.filter(c => countryDots[c.code]);
   const leaders = shown.slice(0, 3);
-  return <div className="downloads-map">
+  const regions = new Intl.DisplayNames(["en"], { type: "region" });
+  const name = (code: string) => { try { return regions.of(code) || code; } catch { return code; } };
+  return <MapTip>
     <svg viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} role="img"
       aria-label={`World map with ${countries.length} countries where Armrest was downloaded`}>
       <image href="/apps/armrest/world-dots.svg" width={worldMap.width} height={worldMap.height} />
       {shown.map(c => <path key={c.code} d={countryDots[c.code]} stroke="#f7665d" strokeWidth={worldMap.dot}
-        strokeLinecap="round" strokeOpacity={(0.35 + 0.65 * Math.sqrt(c.count / max)).toFixed(2)}>
-        <title>{`${c.code}: ${formatCount(c.count)}`}</title>
-      </path>)}
+        strokeLinecap="round" strokeOpacity={(0.35 + 0.65 * Math.sqrt(c.count / max)).toFixed(2)} />)}
       {leaders.map((c, i) => {
         const { x, y } = dotCenter(countryDots[c.code]);
         return <g key={c.code} className="downloads-pulse" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true">
@@ -28,8 +28,11 @@ function WorldMap({ countries }: { countries: { code: string; count: number }[] 
           <circle cx={x} cy={y} r="3.2" fill="none" stroke="#b93931" strokeWidth="1.2" className="downloads-ring" />
         </g>;
       })}
+      {/* Invisible wider copies on top: they close the gaps between the dots, so pointing anywhere in a country counts. */}
+      {shown.map(c => <path key={c.code} className="downloads-hit" d={countryDots[c.code]} stroke="transparent" strokeWidth="4.6"
+        strokeLinecap="square" data-name={name(c.code)} data-count={c.count} />)}
     </svg>
-  </div>;
+  </MapTip>;
 }
 
 export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
@@ -41,12 +44,10 @@ export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
   return <section className="downloads-section" id="downloads" aria-labelledby="downloads-title">
     <div className="downloads-heading">
       <div>
-        <p className="eyebrow">Live numbers</p>
         <h2 id="downloads-title">Couches all over the world.</h2>
       </div>
-      {stats.status === "ready" && <p className="downloads-updated">
-        <span aria-hidden="true" className={`status-dot${stats.fresh ? " live" : ""}`} />
-        {stats.fresh ? "Updated daily · " : ""}App Store numbers through {formatDate(stats.appStore.dataThrough, true)}
+      {stats.status === "ready" && stats.fresh && <p className="downloads-updated">
+        <span aria-hidden="true" className="status-dot live" />Updated daily
       </p>}
     </div>
     {stats.status !== "ready" ? <div className="stats-notice" role="status">

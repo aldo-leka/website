@@ -36,10 +36,6 @@ export default function ShiftPage() {
             </p>
           </div>
           <StoreLink url={apps.countMyShift.storeUrl} />
-          <a className="text-link" href="#features">
-            See how it works <span aria-hidden="true">↓</span>
-          </a>
-          <p className="byline">Built by Aldo Leka</p>
         </div>
         <div className="product-visual peach">
           <Phone />
