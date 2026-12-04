@@ -151,7 +151,10 @@ for (const path of [
   await get(path, 404);
 }
 const home = await (await get("/")).text();
-assert(!home.includes('href="/night-show'), "Home page does not link to Night Show");
+// Since 4 Dec 2026 the smaller projects, Night Show included, sit in the home page's Others card.
+for (const path of ["/count-my-shift", "/steady-rounds", "/jobalbum", "/night-show"])
+  assert(home.includes(`href="${path}"`), `Home page's Others card links to ${path}`);
+assert(!home.includes("Explore my apps") && !home.includes("Same curiosity"), "Home page hero and sign-off stay trimmed");
 assert(home.includes('href="/armrest"'), "Home page links to Armrest");
 const armrest = await (await get("/armrest")).text();
 assert(armrest.includes('id="downloads"'), "Armrest page has its downloads block");

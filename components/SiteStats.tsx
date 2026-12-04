@@ -102,7 +102,7 @@ function Trend({ days }: { days: DayCount[] }) {
     </svg></div>
     {days.length === 1
       ? <div className="chart-dates single"><span>{formatDate(days[0].date, true)}</span></div>
-      : <div className="chart-dates"><span>{formatDate(days[0].date, true)}</span><span>{monthly ? "Monthly totals" : "Daily totals"}</span><span>{formatDate(days[days.length - 1].date, true)}</span></div>}
+      : <div className="chart-dates"><span>{formatDate(days[0].date, true)}</span>{monthly ? <span className="chart-mid">Monthly totals</span> : null}<span>{formatDate(days[days.length - 1].date, true)}</span></div>}
   </>;
 }
 
