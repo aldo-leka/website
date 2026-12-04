@@ -27,7 +27,7 @@ export const apps = {
     name: "Armrest",
     subtitle: "TV Remote",
     path: "/armrest",
-    storeUrl: null,
+    storeUrl: "https://apps.apple.com/app/id6827177752",
   },
   dineMio: { name: "DineMio", websiteUrl: "https://dinemio.com" },
   lekasoft: { name: "Lekasoft", websiteUrl: "https://lekasoft.nl" },

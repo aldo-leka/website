@@ -126,37 +126,36 @@ export default function HomePage() {
             </article>
             <article className="app-card sage">
               <Link
-                className="card-art icon-card-art"
-                href="/night-show"
+                className="card-art shift-art"
+                href="/armrest"
                 tabIndex={-1}
                 aria-hidden="true"
               >
+                <Phone compact app="armrest" />
                 <Image
-                  src="/apps/night-show/icon.png"
+                  className="card-app-icon"
+                  src="/apps/armrest/icon.png"
+                  width={88}
+                  height={88}
                   alt=""
-                  width={250}
-                  height={250}
-                  sizes="220px"
+                  sizes="88px"
                 />
               </Link>
               <div className="card-copy">
                 <h3>
-                  <Link href="/night-show">Night Show</Link>
+                  <Link href="/armrest">Armrest</Link>
                 </h3>
-                <p className="app-subtitle">Party Games</p>
+                <p className="app-subtitle">TV Remote</p>
                 <p className="app-description">
-                  Game night on the TV, played from everyone’s phones.
+                  One remote for any TV on your Wi-Fi. Free, no ads.
                 </p>
                 <div className="card-bottom">
-                  {!apps.nightShow.storeUrl && (
-                    <span className="badge">Coming soon</span>
-                  )}
-                  {apps.nightShow.storeUrl ? (
-                    <a className="text-link" href={apps.nightShow.storeUrl}>
+                  {apps.armrest.storeUrl ? (
+                    <a className="text-link" href={apps.armrest.storeUrl}>
                       App Store <Arrow diagonal />
                     </a>
                   ) : (
-                    <Link className="text-link" href="/night-show">
+                    <Link className="text-link" href="/armrest">
                       Explore app <Arrow diagonal />
                     </Link>
                   )}
