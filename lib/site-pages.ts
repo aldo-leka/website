@@ -10,7 +10,7 @@ export const sitePages = {
   },
   home: {
     path: "/",
-    title: "Aldo Leka — Apps, software & a little curiosity",
+    title: "Aldo’s Site",
     headline: "A few things\nI’m building.",
     description:
       "Independent apps and software by Aldo Leka. Explore DineMio, Rogers Deep Value, Armrest, Count My Shift, Steady Rounds, JobAlbum and Lekasoft, and meet the developer behind them.",
