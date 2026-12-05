@@ -15,6 +15,21 @@ const screens = {
     // This screenshot has a status bar, so the island sits in its middle like on a real iPhone.
     island: "phone-island centered",
   },
+  edgarReader: {
+    src: "/apps/edgar-reader/reading.webp",
+    alt: "Edgar Reader showing a page of 908 Devices’ 2025 annual report on Form 10-K, set as a book page with the section name and page 13 of 428 at the bottom.",
+    island: "phone-island centered",
+  },
+  edgarReaderPrices: {
+    src: "/apps/edgar-reader/prices-hidden.webp",
+    alt: "The cover of a 10-K in Edgar Reader with the aggregate market value covered by a blur, so the price stays hidden.",
+    island: "phone-island centered",
+  },
+  edgarReaderTable: {
+    src: "/apps/edgar-reader/table.webp",
+    alt: "A consolidated balance sheet opened full screen in Edgar Reader, with every figure on one line.",
+    island: "phone-island centered",
+  },
 };
 
 export function Phone({

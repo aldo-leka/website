@@ -29,6 +29,12 @@ export const apps = {
     path: "/armrest",
     storeUrl: "https://apps.apple.com/app/id6827177752",
   },
+  edgarReader: {
+    name: "Edgar Reader",
+    subtitle: "SEC 10-K Filings",
+    path: "/edgar-reader",
+    storeUrl: null,
+  },
   dineMio: { name: "DineMio", websiteUrl: "https://dinemio.com" },
   lekasoft: { name: "Lekasoft", websiteUrl: "https://lekasoft.nl" },
   rogersDeepValue: {

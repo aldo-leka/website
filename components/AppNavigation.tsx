@@ -6,7 +6,13 @@ import { apps } from "@/lib/apps";
 export function AppNavigation({
   app = "countMyShift",
 }: {
-  app?: "countMyShift" | "steadyRounds" | "jobAlbum" | "nightShow" | "armrest";
+  app?:
+    | "countMyShift"
+    | "steadyRounds"
+    | "jobAlbum"
+    | "nightShow"
+    | "armrest"
+    | "edgarReader";
 }) {
   const pathname = usePathname();
   const { name, path } = apps[app];

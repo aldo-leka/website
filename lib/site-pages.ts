@@ -168,6 +168,33 @@ export const sitePages = {
     eyebrow: "Armrest · Support",
     color: "#fff0bd",
   },
+  "edgar-reader": {
+    path: "/edgar-reader",
+    title: "Edgar Reader: SEC 10-K Filings",
+    headline: "Annual reports,\nlike a book.",
+    description:
+      "Read SEC filings on iPhone and iPad as paged books: 10-K, 10-Q, 20-F, 40-F and 8-K, with contents, bookmarks, search and prices hidden until you choose.",
+    eyebrow: "Edgar Reader · SEC 10-K Filings",
+    color: "#fff0bd",
+  },
+  "edgar-reader-privacy": {
+    path: "/edgar-reader/privacy",
+    title: "Edgar Reader Privacy Policy",
+    headline: "Nothing collected.\nNothing to tell.",
+    description:
+      "Edgar Reader collects no data. It talks only to sec.gov, and the filings you open stay on your device.",
+    eyebrow: "Edgar Reader · Privacy",
+    color: "#dfe7d5",
+  },
+  "edgar-reader-support": {
+    path: "/edgar-reader/support",
+    title: "Edgar Reader Support",
+    headline: "A hand with\nyour reading.",
+    description:
+      "Help with finding companies, turning pages, contents, bookmarks, search, hidden prices and offline reading.",
+    eyebrow: "Edgar Reader · Support",
+    color: "#ffe4d9",
+  },
 } as const;
 export type PageKey = keyof typeof sitePages;
 
