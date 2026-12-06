@@ -12,18 +12,21 @@ export default function PrivacyPage() {
         <br />
         <span className="underlined">Nothing to tell.</span>
       </h1>
-      <p className="effective-date">Effective 5 December 2026</p>
+      <p className="effective-date">Effective 6 December 2026</p>
       <div className="policy-intro prose">
         <p>
           Edgar Reader collects no data. There is no account, no analytics, no
           ads and no tracking, and the app has no server of its own. It talks
           only to the SEC’s public EDGAR website, and the filings you open stay
-          on your iPhone or iPad.
+          on your iPhone or iPad. The Chrome extension works only on
+          www.sec.gov and keeps everything in your browser.
         </p>
       </div>
       <nav className="policy-toc" aria-label="Privacy policy sections">
         <a href="#sec">Talking to sec.gov</a>
         <a href="#device">On your device</a>
+        <a href="#icloud">iCloud sync</a>
+        <a href="#chrome">Chrome extension</a>
         <a href="#links">Links, mail and ratings</a>
         <a href="#choices">Your choices</a>
         <a href="#contact">Contact</a>
@@ -31,7 +34,8 @@ export default function PrivacyPage() {
       <div className="prose">
         <p>
           This policy applies to the Edgar Reader: SEC 10-K Filings app for
-          iPhone and iPad, provided by Aldo Leka, based in the Netherlands.
+          iPhone and iPad and to the Edgar Reader extension for Chrome, provided
+          by Aldo Leka (Lekasoft), based in the Netherlands.
           Contact: <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.
           Edgar Reader is not affiliated with the U.S. Securities and Exchange
           Commission.
@@ -57,8 +61,9 @@ export default function PrivacyPage() {
         <p>
           Edgar Reader keeps the SEC’s company list, your favourite and recent
           companies, the filings you have opened (so they read offline), your
-          place and bookmarks in each, and your reading settings such as text
-          size, theme and whether prices are hidden. It also counts the
+          place and bookmarks in each, the highlights, notes and drawings you
+          make in them, and your reading settings such as text size, theme
+          and whether prices are hidden. It also counts the
           filings you open and the day you first used it, only to decide when
           to ask once for an App Store rating.
         </p>
@@ -66,6 +71,31 @@ export default function PrivacyPage() {
           This stays in the app’s storage on your device and is never sent to
           us. Your device’s own backups may include it, depending on your
           Apple settings. Deleting the app deletes it.
+        </p>
+        <h2 id="icloud">iCloud sync</h2>
+        <p>
+          If iCloud is on for Edgar Reader, the app keeps your highlights,
+          notes, drawings, bookmarks, reading places, favourites and the list
+          of filings in your library in your own iCloud account, so your
+          iPhone and iPad show the same. Apple stores this for you under its
+          own{" "}
+          <a href="https://www.apple.com/legal/privacy/">privacy policy</a>; we
+          have no access to it and no copy of it. The filings themselves are
+          not synced. You can switch this off in the app under Settings, Notes,
+          or in your device’s iCloud settings; everything then stays on the
+          device.
+        </p>
+        <h2 id="chrome">The Chrome extension</h2>
+        <p>
+          The extension runs only on www.sec.gov. It lays filings out as
+          pages, covers share-price figures inside them, and looks a ticker up
+          in the SEC’s own public ticker list on the same site. Your settings,
+          reading places, bookmarks, highlights, notes and drawings are kept
+          in the browser’s local extension storage on your computer. Nothing
+          is sent to us or to anyone else, the extension loads no remote code,
+          and it has no account. Notes leave the browser only when you export
+          them to a file yourself. Removing the extension removes what it
+          keeps.
         </p>
         <h2 id="links">Links, mail and ratings</h2>
         <p>
@@ -82,7 +112,10 @@ export default function PrivacyPage() {
             in Settings.
           </li>
           <li>Clear your recent companies on the Companies screen.</li>
-          <li>Delete the app to remove everything it keeps.</li>
+          <li>
+            Delete a highlight, note or drawing in the Notes list of a filing.
+          </li>
+          <li>Delete the app to remove everything it keeps on the device.</li>
         </ul>
         <p>
           If you write to us, we use your email address and message only to
