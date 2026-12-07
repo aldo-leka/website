@@ -35,6 +35,7 @@ const labels: Record<PageKey, [string, string]> = {
   "armrest-support": ["Support", "Armrest"],
   "edgar-reader": ["Edgar Reader", "SEC 10-K Filings · For iPhone and iPad"],
   "edgar-reader-privacy": ["Privacy", "Edgar Reader"],
+  "edgar-reader-terms": ["Terms of sale", "Edgar Reader Sync"],
   "edgar-reader-support": ["Support", "Edgar Reader"],
 };
 
