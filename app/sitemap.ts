@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/armrest/support",
     "/edgar-reader",
     "/edgar-reader/privacy",
+    "/edgar-reader/terms",
     "/edgar-reader/support",
   ].map((path) => ({
     url: `https://aldoleka.com${path}`,

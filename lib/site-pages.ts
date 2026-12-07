@@ -180,11 +180,20 @@ export const sitePages = {
   "edgar-reader-privacy": {
     path: "/edgar-reader/privacy",
     title: "Edgar Reader Privacy Policy",
-    headline: "Nothing collected.\nNothing to tell.",
+    headline: "Nothing collected,\nunless you sync.",
     description:
-      "Edgar Reader collects no data. It talks only to sec.gov, and the filings you open stay on your device.",
+      "Edgar Reader collects no data. It talks only to sec.gov, and the filings you open stay on your device. Optional Sync stores your notes on our server.",
     eyebrow: "Edgar Reader · Privacy",
     color: "#dfe7d5",
+  },
+  "edgar-reader-terms": {
+    path: "/edgar-reader/terms",
+    title: "Edgar Reader Sync Terms of Sale",
+    headline: "Sync, plainly.\nCancel any time.",
+    description:
+      "Edgar Reader Sync: €10 a month or €100 a year incl. VAT, sold by Lekasoft. Renewal, cancelling, the 14-day withdrawal right and refunds.",
+    eyebrow: "Edgar Reader · Terms of sale",
+    color: "#ffe4d9",
   },
   "edgar-reader-support": {
     path: "/edgar-reader/support",
