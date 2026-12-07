@@ -37,6 +37,8 @@ export const apps = {
     storeUrl: null,
     chromeUrl:
       "https://chromewebstore.google.com/detail/obbkeiaeaboofjobngdeahebgiacpfgo",
+    playUrl:
+      "https://play.google.com/store/apps/details?id=com.aldoleka.edgarreader",
   },
   dineMio: { name: "DineMio", websiteUrl: "https://dinemio.com" },
   lekasoft: { name: "Lekasoft", websiteUrl: "https://lekasoft.nl" },

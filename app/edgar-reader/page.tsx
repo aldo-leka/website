@@ -9,12 +9,12 @@ import { pageMetadata } from "@/lib/site-pages";
 export const metadata = pageMetadata("edgar-reader");
 
 export default function EdgarReaderPage() {
-  const { storeUrl, chromeUrl } = apps.edgarReader;
+  const { storeUrl, chromeUrl, playUrl } = apps.edgarReader;
   return (
     <div className="wrap product-page">
       <section className="product-hero">
         <div>
-          <p className="eyebrow">For Chrome, iPhone and iPad</p>
+          <p className="eyebrow">For Chrome, Android, iPhone and iPad</p>
           <h1>
             Annual reports,
             <br />
@@ -40,6 +40,9 @@ export default function EdgarReaderPage() {
           <div className="store-links">
             <a className="button store-link" href={chromeUrl}>
               Add to Chrome <Arrow diagonal />
+            </a>
+            <a className="button store-link" href={playUrl}>
+              Get it on Google Play <Arrow diagonal />
             </a>
             {storeUrl && <StoreLink url={storeUrl} />}
           </div>
