@@ -35,6 +35,8 @@ export const apps = {
     subtitle: "SEC 10-K Filings",
     path: "/edgar-reader",
     storeUrl: null,
+    chromeUrl:
+      "https://chromewebstore.google.com/detail/obbkeiaeaboofjobngdeahebgiacpfgo",
   },
   dineMio: { name: "DineMio", websiteUrl: "https://dinemio.com" },
   lekasoft: { name: "Lekasoft", websiteUrl: "https://lekasoft.nl" },
