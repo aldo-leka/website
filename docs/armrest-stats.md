@@ -36,7 +36,7 @@ and the page never shows money.
 - 5 to 14 days old: the numbers with their date, without "Updated daily".
 - Older than 14 days: "on their way" again.
 
-Google Play has a "Coming soon" place. When the Android app is live and its numbers are collected, add a
+Google Play has a "Not counted yet" place (the Android app is live since 7 Dec 2026). When its numbers are collected, add a
 `stores.googlePlay` object of the same shape; the parser already accepts it.
 
 ## Map

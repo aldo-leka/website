@@ -80,7 +80,7 @@ export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
             <li><span>App Store</span><strong>{formatCount(stats.appStore.total)}</strong></li>
             <li><span>Google Play</span>{stats.googlePlay
               ? <strong>{formatCount(stats.googlePlay.total)}</strong>
-              : <em>Coming soon</em>}</li>
+              : <em>Not counted yet</em>}</li>
           </ul>
         </section>
       </div>

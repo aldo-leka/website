@@ -28,6 +28,7 @@ export const apps = {
     subtitle: "TV Remote",
     path: "/armrest",
     storeUrl: "https://apps.apple.com/app/id6827177752",
+    playUrl: "https://play.google.com/store/apps/details?id=com.aldoleka.armrest",
   },
   edgarReader: {
     name: "Edgar Reader",
@@ -44,5 +45,6 @@ export const apps = {
 };
 // Set storeUrl to the PUBLIC apps.apple.com listing when each app is available.
 // A TestFlight invitation or a private App Store Connect record is not a store URL.
+// playUrl (Armrest only, for now) is the PUBLIC Google Play listing of the Android app.
 export const contactEmail = "hello@aldoleka.com";
 export const supportEmail = "help@aldoleka.com";

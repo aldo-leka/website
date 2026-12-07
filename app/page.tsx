@@ -85,9 +85,16 @@ export default async function HomePage() {
                 </p>
                 <div className="card-bottom">
                   {apps.armrest.storeUrl ? (
-                    <a className="text-link" href={apps.armrest.storeUrl}>
-                      App Store <Arrow diagonal />
-                    </a>
+                    <span className="card-stores">
+                      <a className="text-link" href={apps.armrest.storeUrl}>
+                        App Store <Arrow diagonal />
+                      </a>
+                      {apps.armrest.playUrl ? (
+                        <a className="text-link" href={apps.armrest.playUrl}>
+                          Google Play <Arrow diagonal />
+                        </a>
+                      ) : null}
+                    </span>
                   ) : (
                     <Link className="text-link" href="/armrest">
                       Explore app <Arrow diagonal />

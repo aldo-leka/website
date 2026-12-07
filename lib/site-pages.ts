@@ -146,7 +146,7 @@ export const sitePages = {
     title: "Armrest: TV Remote",
     headline: "Any TV.\nRight from your couch.",
     description:
-      "A friendly TV remote for iPhone and iPad. Armrest finds the TV on your Wi-Fi and pairs in a tap: LG, Samsung, Sony, Philips, Roku, Fire TV, Google TV and more.",
+      "A friendly TV remote for iPhone, iPad and Android. Armrest finds the TV on your Wi-Fi and pairs in a tap: LG, Samsung, Sony, Philips, Roku, Fire TV, Google TV and more.",
     eyebrow: "Armrest · TV Remote",
     color: "#ffe4d9",
   },

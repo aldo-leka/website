@@ -18,7 +18,7 @@ export default async function ArmrestPage() {
       <section className="product-hero">
         <div>
           <p className="eyebrow">
-            For iPhone and iPad{!apps.armrest.storeUrl && " · Coming soon"}
+            For iPhone, iPad and Android{!apps.armrest.storeUrl && " · Coming soon"}
           </p>
           <h1>
             Any TV.
@@ -26,7 +26,7 @@ export default async function ArmrestPage() {
             <span className="underlined">Right from your couch.</span>
           </h1>
           <p className="hero-description">
-            A friendly TV remote for iPhone and iPad. Armrest finds the TV on
+            A friendly TV remote for iPhone, iPad and Android. Armrest finds the TV on
             your Wi-Fi and pairs in a tap, at home or in a holiday rental.
           </p>
           <div className="product-name">
@@ -40,7 +40,10 @@ export default async function ArmrestPage() {
               <strong>{apps.armrest.name}:</strong> {apps.armrest.subtitle}
             </p>
           </div>
-          <StoreLink url={apps.armrest.storeUrl} />
+          <StoreLink
+            url={apps.armrest.storeUrl}
+            playUrl={apps.armrest.playUrl}
+          />
         </div>
         <div className="product-visual armrest-product-visual peach">
           <Image
@@ -109,8 +112,8 @@ export default async function ArmrestPage() {
             <div>
               <h3>Control Center and Siri</h3>
               <p>
-                Add TV power, volume and mute to Control Center or the Lock
-                Screen, or ask Siri to turn the TV off.
+                On iPhone and iPad, add TV power, volume and mute to Control
+                Center or the Lock Screen, or ask Siri to turn the TV off.
               </p>
             </div>
           </div>

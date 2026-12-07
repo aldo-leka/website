@@ -868,6 +868,26 @@ svg {
 .store-link {
   margin: 0 0 18px;
 }
+/* Armrest: App Store and Google Play side by side, stacked on narrow screens */
+.store-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+.store-links .store-link {
+  margin: 0;
+  min-width: 272px; /* both buttons the same width, side by side or stacked */
+}
+@media (max-width: 520px) {
+  .store-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .store-links .store-link {
+    min-width: 0;
+  }
+}
 .product-hero .text-link {
   display: flex;
   width: fit-content;
@@ -1694,7 +1714,13 @@ svg {
   }
 }
 
-/* Home: download count on the Armrest card, as quiet text beside the store link */
+/* Home: download count on the Armrest card, as quiet text beside the store links */
+.card-stores {
+  display: inline-flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 4px;
+}
 .app-count {
   margin-left: auto;
   font-size: 14px;
