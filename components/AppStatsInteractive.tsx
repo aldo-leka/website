@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { flag, type CountryRow, type DownloadDay } from "@/lib/armrest-stats";
+import { flag, type CountryRow, type DownloadDay } from "@/lib/app-stats";
 import { formatCount, formatDate } from "@/lib/site-stats";
 
 const downloads = (count: number) => `${formatCount(count)} ${count === 1 ? "download" : "downloads"}`;

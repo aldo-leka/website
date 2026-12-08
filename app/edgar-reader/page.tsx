@@ -4,11 +4,17 @@ import { Arrow, FeatureIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { StoreLink } from "@/components/StoreLink";
 import { apps } from "@/lib/apps";
+import { AppStats } from "@/components/AppStats";
+import { getAppStats } from "@/lib/app-stats-server";
 import { pageMetadata } from "@/lib/site-pages";
 
 export const metadata = pageMetadata("edgar-reader");
 
-export default function EdgarReaderPage() {
+// The download numbers are read on the server from the daily stats file (cached for ten minutes).
+export const dynamic = "force-dynamic";
+
+export default async function EdgarReaderPage() {
+  const stats = await getAppStats("edgar-reader");
   const { storeUrl, chromeUrl, playUrl } = apps.edgarReader;
   return (
     <div className="wrap product-page">
@@ -102,6 +108,7 @@ export default function EdgarReaderPage() {
           Commission.
         </p>
       </section>
+      <AppStats stats={stats} app={{ name: "Edgar Reader", heading: "Readers all over the world.", stores: ["appStore", "googlePlay", "chrome"], appStoreLive: !!apps.edgarReader.storeUrl }} />
       <section className="support-strip">
         <h2>Here when you need a hand.</h2>
         <div className="link-row">

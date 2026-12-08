@@ -11,7 +11,7 @@
     "test:smoke": "node scripts/smoke.mjs",
     "test:stats": "node --experimental-strip-types --test scripts/site-stats.test.mjs",
     "test:stats-api": "node --test scripts/site-stats-api.test.mjs",
-    "test:armrest-stats": "node --experimental-strip-types --test scripts/armrest-stats.test.mjs"
+    "test:app-stats": "node --experimental-strip-types --test scripts/app-stats.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",

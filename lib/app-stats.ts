@@ -1,7 +1,7 @@
-// Armrest's public download numbers. The JSON comes from ops/armrest-downloads.py (Apple's daily Sales reports,
-// first-time downloads only) plus ops/armrest-stats-extra.py (Google Play's bulk reports and both stores' active
-// devices) and holds no revenue. Everything here is pure so scripts/armrest-stats.test.mjs can
-// check it without a server.
+// The apps' public download numbers (Armrest, Edgar Reader, Count My Shift, Steady Rounds, JobAlbum). Each app's JSON
+// comes from ops/app-downloads.py (Apple's daily Sales reports, first-time downloads only) plus ops/app-stats-extra.py
+// (Google Play's bulk reports, the Chrome Web Store and the stores' active devices) and holds no revenue. Everything
+// here is pure so scripts/app-stats.test.mjs can check it without a server.
 export type DownloadDay = { date: string; count: number };
 export type CountryDownloads = { code: string; count: number };
 export type StoreDownloads = {
@@ -12,19 +12,24 @@ export type StoreDownloads = {
   days: DownloadDay[];
   countries: CountryDownloads[];
 };
-// Apple: devices that opened Armrest in one month (or week), only from people who share analytics with developers.
+// Apple: devices that opened the app in one month (or week), only from people who share analytics with developers.
 export type AppleActive = { count: number; period: "month" | "week"; start: string; end: string };
-// Google: devices with Armrest installed that were online in the 30 days before `date` (Google's own figure).
+// Google: devices with the app installed that were online in the 30 days before `date` (Google's own figure).
 export type PlayActive = { count: number; date: string };
 export type ActiveDevices = { appStore: AppleActive | null; googlePlay: PlayActive | null };
-export type ArmrestDownloads = {
+// Chrome Web Store: weekly users (the API's 7-day active users, or the rounded "N users" on the public store page) and,
+// when the API can be read, installs. Chrome installs are not first-time downloads, so they never join the total.
+export type ChromeUsers = { count: number; date: string; rounded: boolean; source: "api" | "page" };
+export type ChromeStore = { installs: StoreDownloads | null; users: ChromeUsers | null };
+export type AppDownloads = {
   generatedAt: string;
   appStore: StoreDownloads;
   googlePlay: StoreDownloads | null;
+  chrome: ChromeStore | null;
   activeDevices: ActiveDevices;
 };
-export type ArmrestStats =
-  | ({ status: "ready"; fresh: boolean } & ArmrestDownloads)
+export type AppStats =
+  | ({ status: "ready"; fresh: boolean } & AppDownloads)
   | { status: "missing" };
 
 // Apple publishes a day's report the next day or the one after; more than four days behind means the daily job
@@ -60,7 +65,7 @@ function store(raw: unknown): StoreDownloads | null {
   return { firstDay: s.firstDay as string | null, dataThrough: s.dataThrough, total: s.total, last30: s.last30, days, countries };
 }
 
-export function parseDownloads(raw: unknown): ArmrestDownloads | null {
+export function parseDownloads(raw: unknown): AppDownloads | null {
   if (!raw || typeof raw !== "object") return null;
   const doc = raw as Record<string, unknown>;
   if (doc.version !== 1 || typeof doc.generatedAt !== "string" || !Number.isFinite(Date.parse(doc.generatedAt))) return null;
@@ -70,7 +75,20 @@ export function parseDownloads(raw: unknown): ArmrestDownloads | null {
   // Google Play stays empty until its first bulk report can be read; a broken Google part never hides Apple's.
   const googlePlay = stores.googlePlay === undefined || stores.googlePlay === null ? null : store(stores.googlePlay);
   const active = (doc.activeDevices ?? {}) as Record<string, unknown>;
-  return { generatedAt: doc.generatedAt, appStore, googlePlay, activeDevices: { appStore: appleActive(active.appStore), googlePlay: playActive(active.googlePlay) } };
+  return {
+    generatedAt: doc.generatedAt, appStore, googlePlay, chrome: chromeStore(stores.chromeWebStore),
+    activeDevices: { appStore: appleActive(active.appStore), googlePlay: playActive(active.googlePlay) },
+  };
+}
+
+function chromeStore(raw: unknown): ChromeStore | null {
+  if (!raw || typeof raw !== "object") return null;
+  const c = raw as Record<string, unknown>;
+  const installs = c.installs === undefined || c.installs === null ? null : store(c.installs);
+  const u = (c.users ?? null) as Record<string, unknown> | null;
+  const users = u && isCount(u.count) && isDay(u.date) && typeof u.rounded === "boolean" && (u.source === "api" || u.source === "page")
+    ? { count: u.count, date: u.date, rounded: u.rounded, source: u.source as "api" | "page" } : null;
+  return installs || users ? { installs, users } : null;
 }
 
 function appleActive(raw: unknown): AppleActive | null {
@@ -94,15 +112,18 @@ export function daysBehind(dataThrough: string, now = new Date()) {
 // Apple's monthly figure arrives about five days after the month ends, so it can be ~40 days old and still current.
 export const ACTIVE_STALE_DAYS = 45;
 
-export function toStats(data: ArmrestDownloads | null, now = new Date()): ArmrestStats {
+export function toStats(data: AppDownloads | null, now = new Date()): AppStats {
   if (!data) return { status: "missing" };
   const behind = daysBehind(data.appStore.dataThrough, now);
   if (behind > STALE_DAYS) return { status: "missing" };
   // Each store's part goes quiet on its own when its job stops: "on their way" rather than old numbers.
   const googlePlay = data.googlePlay && daysBehind(data.googlePlay.dataThrough, now) <= STALE_DAYS ? data.googlePlay : null;
   const { appStore: apple, googlePlay: play } = data.activeDevices;
+  const installs = data.chrome?.installs && daysBehind(data.chrome.installs.dataThrough, now) <= STALE_DAYS ? data.chrome.installs : null;
+  const users = data.chrome?.users && daysBehind(data.chrome.users.date, now) <= STALE_DAYS ? data.chrome.users : null;
   return {
     status: "ready", fresh: behind <= FRESH_DAYS, ...data, googlePlay,
+    chrome: installs || users ? { installs, users } : null,
     activeDevices: {
       appStore: apple && daysBehind(apple.end, now) <= ACTIVE_STALE_DAYS ? apple : null,
       googlePlay: play && daysBehind(play.date, now) <= STALE_DAYS ? play : null,

@@ -11,8 +11,9 @@ services:
       WEBSITE_ANALYTICS_START_DATE: ${WEBSITE_ANALYTICS_START_DATE:-}
       WEBSITE_ANALYTICS_ENABLED: ${WEBSITE_ANALYTICS_ENABLED:-false}
     volumes:
-      # Armrest's public download numbers, written daily by ops/armrest-downloads.py (see docs/armrest-stats.md).
+      # The apps' public download numbers, written daily by ops/app-stats-sync.sh (see docs/app-stats.md).
       - ./data/armrest:/app/data/armrest:ro
+      - ./data/apps:/app/data/apps:ro
     expose:
       - "3000"
     networks:

@@ -5,10 +5,16 @@ import { Arrow, FeatureIcon, Asterisk } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { StoreLink } from "@/components/StoreLink";
 import { apps } from "@/lib/apps";
+import { AppStats } from "@/components/AppStats";
+import { getAppStats } from "@/lib/app-stats-server";
 
 export const metadata = pageMetadata("steady-rounds");
 
-export default function RoundsPage() {
+// The download numbers are read on the server from the daily stats file (cached for ten minutes).
+export const dynamic = "force-dynamic";
+
+export default async function RoundsPage() {
+  const stats = await getAppStats("steady-rounds");
   return (
     <div className="wrap product-page">
       <section className="product-hero">
@@ -85,6 +91,7 @@ export default function RoundsPage() {
           No account. No ads. Your timer and bundled sounds work offline.
         </p>
       </section>
+      <AppStats stats={stats} app={{ name: "Steady Rounds", heading: "Rounds timed all over the world.", stores: ["appStore"], appStoreLive: true }} />
       <section className="plus-section sage">
         <div>
           <p className="eyebrow">Steady Rounds Pro</p>

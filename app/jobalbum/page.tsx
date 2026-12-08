@@ -3,11 +3,17 @@ import Link from "next/link";
 import { Arrow, FeatureIcon, Asterisk } from "@/components/Marks";
 import { StoreLink } from "@/components/StoreLink";
 import { apps } from "@/lib/apps";
+import { AppStats } from "@/components/AppStats";
+import { getAppStats } from "@/lib/app-stats-server";
 import { pageMetadata } from "@/lib/site-pages";
 
 export const metadata = pageMetadata("jobalbum");
 
-export default function JobAlbumPage() {
+// The download numbers are read on the server from the daily stats file (cached for ten minutes).
+export const dynamic = "force-dynamic";
+
+export default async function JobAlbumPage() {
+  const stats = await getAppStats("jobalbum");
   return (
     <div className="wrap product-page">
       <section className="product-hero">
@@ -91,6 +97,7 @@ export default function JobAlbumPage() {
           iPhone, even offline.
         </p>
       </section>
+      <AppStats stats={stats} app={{ name: "JobAlbum", heading: "Jobs photographed all over the world.", stores: ["appStore"], appStoreLive: true }} />
       <section className="plus-section butter">
         <div>
           <p className="eyebrow">JobAlbum Pro</p>

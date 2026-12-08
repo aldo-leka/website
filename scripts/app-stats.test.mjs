@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { combined, countryRows, daysBehind, flag, parseDownloads, toStats } from '../lib/armrest-stats.ts';
+import { combined, countryRows, daysBehind, flag, parseDownloads, toStats } from '../lib/app-stats.ts';
 import { countryDots } from '../lib/world-dots.ts';
 
 const sample = JSON.parse(readFileSync(new URL('./fixtures/armrest-downloads.sample.json', import.meta.url), 'utf8'));
@@ -66,7 +66,7 @@ test('the exporter counts only first-time downloads of Armrest and never publish
   writeFileSync(join(dir, '2026-12-02.tsv'), [header.join('\t'), row('1F', 2, 'DE'), row('1F', 50, 'US', '6814605499'), row('IA1', 5, 'NL')].join('\n'));
   writeFileSync(join(dir, '2026-12-03.tsv'), '');
   writeFileSync(join(dir, 'notes.txt'), 'ignored');
-  const out = execFileSync('python3', ['-I', new URL('../ops/armrest-downloads.py', import.meta.url).pathname, '--sales-dir', dir], { encoding: 'utf8' });
+  const out = execFileSync('python3', ['-I', new URL('../ops/app-downloads.py', import.meta.url).pathname, '--sales-dir', dir], { encoding: 'utf8' });
   assert.doesNotMatch(out, /proceeds|0\.99|EUR/i);
   const data = parseDownloads(JSON.parse(out));
   assert.ok(data, 'the website accepts what the exporter writes');
@@ -78,7 +78,7 @@ test('the exporter counts only first-time downloads of Armrest and never publish
 });
 
 const both = JSON.parse(readFileSync(new URL('./fixtures/armrest-downloads.both.sample.json', import.meta.url), 'utf8'));
-const extra = new URL('../ops/armrest-stats-extra.py', import.meta.url).pathname;
+const extra = new URL('../ops/app-stats-extra.py', import.meta.url).pathname;
 
 test('Google Play and active devices parse; both stores add up on the page', () => {
   const data = parseDownloads(both);
@@ -152,4 +152,63 @@ print(json.dumps({"store": store, "active": active, "month": m.apple_active(open
   doc.stores.googlePlay = out.store;
   doc.activeDevices = { appStore: out.month, googlePlay: out.active };
   assert.ok(parseDownloads(doc).googlePlay, 'the website accepts what the extra exporter writes');
+});
+
+const edgar = JSON.parse(readFileSync(new URL('./fixtures/app-downloads.edgar.sample.json', import.meta.url), 'utf8'));
+const edgarEarly = JSON.parse(readFileSync(new URL('./fixtures/app-downloads.edgar-early.sample.json', import.meta.url), 'utf8'));
+
+test('Chrome Web Store numbers parse, stay apart from downloads, and go quiet on their own', () => {
+  const data = parseDownloads(edgar);
+  assert.equal(data.chrome.installs.total, 12);
+  assert.deepEqual(data.chrome.users, { count: 9, date: '2026-12-02', rounded: false, source: 'api' });
+  // The headline total is App Store + Google Play first-time downloads only: Chrome installs and users never join it.
+  assert.equal(combined(data.appStore, data.googlePlay).total, 12);
+  const early = parseDownloads(edgarEarly);
+  assert.equal(early.chrome.installs, null);
+  assert.equal(early.chrome.users.source, 'page');
+  assert.equal(early.googlePlay, null);
+  const bad = structuredClone(edgarEarly);
+  bad.stores.chromeWebStore.users.source = 'guess';
+  assert.equal(parseDownloads(bad).chrome, null, 'an unlabelled users figure is not shown');
+  assert.ok(parseDownloads(bad).appStore, 'and it never hides the App Store part');
+  assert.equal(toStats(early, new Date('2026-12-10T12:00:00Z')).chrome.users.count, 1);
+  assert.equal(toStats(early, new Date('2026-12-17T12:00:00Z')).status, 'missing');
+  const appleLater = structuredClone(edgarEarly);
+  appleLater.stores.appStore.dataThrough = '2026-12-20';
+  appleLater.stores.appStore.days = appleLater.stores.appStore.days.map((d, i) => ({ ...d, date: new Date(Date.parse('2026-11-21') + i * 86_400_000).toISOString().slice(0, 10) }));
+  assert.equal(toStats(parseDownloads(appleLater), new Date('2026-12-21T12:00:00Z')).chrome, null, 'a 19-day-old Chrome figure is hidden');
+});
+
+test('the extra exporter reads Chrome API rows and the public page count', () => {
+  const py = `
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("x", ${JSON.stringify(extra)}); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+d = lambda day: {"year": 2026, "month": 12, "day": day}
+rows = [{"date": d(7), "metricValues": [{"metric": "installs", "value": "3"}, {"metric": "users-7d", "value": "2"}]},
+        {"date": d(8), "metricValues": [{"metric": "installs", "value": "1"}, {"metric": "users-7d", "value": "4"}]}]
+by_country = [{"date": d(7), "dimensionValues": ["NL"], "metricValues": [{"metric": "installs", "value": "2"}]},
+              {"date": d(8), "dimensionValues": ["US"], "metricValues": [{"metric": "installs", "value": "1"}]}]
+store, users = m.chrome_store(rows, by_country)
+page = '<h1 class="a">Edgar Reader</h1><div><span class="MH16jb">1,000+</span><span class="OPaHCf">users</span></div>'
+print(json.dumps({"store": store, "users": users, "page": m.chrome_page_users(page), "one": m.chrome_page_users('<span>1</span><span x="y">user</span>'), "none": m.chrome_page_users("<p>no count</p>")}))`;
+  const out = JSON.parse(execFileSync('python3', ['-I', '-c', py], { encoding: 'utf8' }));
+  assert.equal(out.store.total, 4);
+  assert.deepEqual(out.store.countries, [{ code: 'NL', count: 2 }, { code: 'US', count: 1 }, { code: 'ZZ', count: 1 }]);
+  assert.deepEqual(out.users, { count: 4, date: '2026-12-08' });
+  assert.deepEqual(out.page, [1000, true]);
+  assert.deepEqual(out.one, [1, false]);
+  assert.equal(out.none, null);
+  const doc = structuredClone(edgarEarly);
+  doc.stores.chromeWebStore = { installs: out.store, users: { ...out.users, rounded: false, source: 'api' } };
+  assert.equal(parseDownloads(doc).chrome.installs.total, 4, 'the website accepts what the exporter writes');
+});
+
+test('the downloads exporter names the app it counts', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'app-sales-'));
+  const head = ['Provider', 'SKU', 'Product Type Identifier', 'Units', 'Developer Proceeds', 'Country Code', 'Currency of Proceeds', 'Apple Identifier'].join('\t');
+  writeFileSync(join(dir, '2026-12-06.tsv'), [head, ['APPLE', 'rounds', '1', '2', '0', 'NL', 'EUR', '6814609737'].join('\t'), ['APPLE', 'armrest', '1', '5', '0', 'US', 'USD', '6827177752'].join('\t')].join('\n'));
+  const out = JSON.parse(execFileSync('python3', ['-I', new URL('../ops/app-downloads.py', import.meta.url).pathname, '--sales-dir', dir, '--app-id', '6814609737', '--name', 'Steady Rounds'], { encoding: 'utf8' }));
+  assert.equal(out.app, 'Steady Rounds');
+  assert.equal(out.stores.appStore.total, 2);
+  assert.deepEqual(out.stores.appStore.countries, [{ code: 'NL', count: 2 }]);
 });
