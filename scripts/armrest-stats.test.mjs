@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { countryRows, daysBehind, flag, parseDownloads, toStats } from '../lib/armrest-stats.ts';
+import { combined, countryRows, daysBehind, flag, parseDownloads, toStats } from '../lib/armrest-stats.ts';
 import { countryDots } from '../lib/world-dots.ts';
 
 const sample = JSON.parse(readFileSync(new URL('./fixtures/armrest-downloads.sample.json', import.meta.url), 'utf8'));
@@ -75,4 +75,81 @@ test('the exporter counts only first-time downloads of Armrest and never publish
   assert.equal(data.appStore.dataThrough, '2026-12-03');
   assert.deepEqual(data.appStore.countries, [{ code: 'NL', count: 3 }, { code: 'DE', count: 2 }, { code: 'US', count: 1 }]);
   assert.deepEqual(data.appStore.days.slice(-3).map(d => d.count), [4, 2, 0]);
+});
+
+const both = JSON.parse(readFileSync(new URL('./fixtures/armrest-downloads.both.sample.json', import.meta.url), 'utf8'));
+const extra = new URL('../ops/armrest-stats-extra.py', import.meta.url).pathname;
+
+test('Google Play and active devices parse; both stores add up on the page', () => {
+  const data = parseDownloads(both);
+  assert.ok(data);
+  assert.equal(data.googlePlay.total, 12);
+  assert.deepEqual(data.activeDevices.appStore, { count: 31, period: 'month', start: '2026-11-01', end: '2026-11-30' });
+  assert.deepEqual(data.activeDevices.googlePlay, { count: 10, date: '2026-11-30' });
+  const all = combined(data.appStore, data.googlePlay);
+  assert.equal(all.total, 72);
+  assert.equal(all.countries.reduce((sum, c) => sum + c.count, 0), 72);
+  assert.equal(all.days.length, 30);
+  assert.equal(all.dataThrough, '2026-12-02');
+  assert.equal(all.days.reduce((sum, d) => sum + d.count, 0), all.last30);
+  assert.equal(all.last30, data.appStore.last30 + 12);
+  assert.equal(all.firstDay, '2026-11-01');
+  assert.equal(combined(data.appStore, null), data.appStore);
+  // An App Store-only file still works and shows "on their way" for the rest.
+  assert.deepEqual(parseDownloads(sample).activeDevices, { appStore: null, googlePlay: null });
+});
+test('a broken Google part or active figure is dropped, never shown, and never hides the App Store', () => {
+  const broken = structuredClone(both);
+  broken.stores.googlePlay.total = 13;
+  broken.activeDevices.appStore.period = 'year';
+  broken.activeDevices.googlePlay.count = -1;
+  const data = parseDownloads(broken);
+  assert.equal(data.appStore.total, 60);
+  assert.equal(data.googlePlay, null);
+  assert.deepEqual(data.activeDevices, { appStore: null, googlePlay: null });
+});
+test('each part goes quiet on its own when its job stops', () => {
+  const data = parseDownloads(both);
+  const at = day => toStats(data, new Date(`${day}T12:00:00Z`));
+  assert.ok(at('2026-12-10').googlePlay && at('2026-12-10').activeDevices.appStore);
+  const late = at('2026-12-16');                       // App Store 14 days behind: still shown; Google 15: hidden
+  assert.equal(late.status, 'ready');
+  assert.equal(late.googlePlay, null);
+  assert.equal(late.activeDevices.googlePlay, null);
+  assert.ok(late.activeDevices.appStore);              // Apple's monthly figure lives ~45 days
+  const doc = structuredClone(both);
+  doc.stores.appStore.dataThrough = '2027-01-20';
+  doc.stores.appStore.days = doc.stores.appStore.days.map((d, i) => ({ ...d, date: new Date(Date.parse('2026-12-22') + i * 86_400_000).toISOString().slice(0, 10) }));
+  assert.equal(toStats(parseDownloads(doc), new Date('2027-01-21T12:00:00Z')).activeDevices.appStore, null);
+});
+test('the extra exporter counts Google Play first-time installs from UTF-16 reports and sums Apple unique devices', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'armrest-play-'));
+  const utf16 = text => Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(text, 'utf16le')]);
+  const cHead = 'Date,Package Name,Country,Daily Device Installs,Daily Device Uninstalls,Daily Device Upgrades,Total User Installs,Daily User Installs,Daily User Uninstalls,Active Device Installs,Install events,Update events,Uninstall events';
+  const cRow = (d, c, users, devices = 9) => `${d},com.aldoleka.armrest,${c},${devices},0,7,0,${users},0,5,1,1,0`;
+  writeFileSync(join(dir, 'c1.csv'), utf16([cHead, cRow('2026-12-07', 'NL', 2), cRow('2026-12-07', 'AL', 1), cRow('2026-12-08', 'NL', 1), cRow('2026-12-08', '', 1), cRow('2026-12-08', 'XX9', 0)].join('\n')));
+  const oHead = 'Date,Package Name,Daily Device Installs,Daily Device Uninstalls,Daily Device Upgrades,Total User Installs,Daily User Installs,Daily User Uninstalls,Active Device Installs,Install events,Update events,Uninstall events';
+  writeFileSync(join(dir, 'o1.csv'), utf16([oHead, '2026-12-07,com.aldoleka.armrest,9,0,0,0,3,0,3,1,0,0', '2026-12-08,com.aldoleka.armrest,9,0,0,0,2,0,7,1,0,0'].join('\n')));
+  const tsv = ['Date\tApp Name\tApp Apple Identifier\tApp Version\tDevice\tSessions\tUnique Devices',
+    '2026-11-01\tArmrest\t6827177752\t1.0.8\tiPhone\t40\t12', '2026-11-01\tArmrest\t6827177752\t1.0.8\tiPad\t9\t3', '2026-11-01\tOther\t6814605499\t1.0\tiPhone\t9\t50'].join('\n');
+  writeFileSync(join(dir, 's.tsv'), tsv);
+  const py = `
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("x", ${JSON.stringify(extra)}); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+d = sys.argv[1]
+store, active = m.play_store([open(d + "/c1.csv", "rb").read()], [open(d + "/o1.csv", "rb").read()])
+print(json.dumps({"store": store, "active": active, "month": m.apple_active(open(d + "/s.tsv").read(), "MONTHLY"), "week": m.apple_active(open(d + "/s.tsv").read(), "WEEKLY"), "none": m.apple_active("Date\\tApp Apple Identifier\\tUnique Devices\\n", "MONTHLY")}))`;
+  const out = JSON.parse(execFileSync('python3', ['-I', '-c', py, dir], { encoding: 'utf8' }));
+  assert.equal(out.store.total, 5);
+  assert.deepEqual(out.store.countries, [{ code: 'NL', count: 3 }, { code: 'AL', count: 1 }, { code: 'ZZ', count: 1 }]);
+  assert.equal(out.store.dataThrough, '2026-12-08');
+  assert.equal(out.store.firstDay, '2026-12-07');
+  assert.deepEqual(out.active, { count: 7, date: '2026-12-08' });
+  assert.deepEqual(out.month, { count: 15, period: 'month', start: '2026-11-01', end: '2026-11-30' });
+  assert.deepEqual(out.week, { count: 15, period: 'week', start: '2026-11-01', end: '2026-11-07' });
+  assert.equal(out.none, null);
+  const doc = structuredClone(sample);
+  doc.stores.googlePlay = out.store;
+  doc.activeDevices = { appStore: out.month, googlePlay: out.active };
+  assert.ok(parseDownloads(doc).googlePlay, 'the website accepts what the extra exporter writes');
 });
