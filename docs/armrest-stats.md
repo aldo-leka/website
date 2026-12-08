@@ -58,6 +58,9 @@ Installs (counts every device, including a user's second one), Install events, T
 
 ## Active devices
 
+Shown since 8 Dec 2026 (Aldo's layout) as the "Active" column of the "By store" table next to "Total", with one small-print line under the table that says why it is not 100% accurate. There is no separate Active devices card. A missing number shows "Soon".
+
+
 - **Google Play**: the newest `Active Device Installs` value in `..._overview.csv`: devices with Armrest installed
   that checked in with Google in the 30 days before that date. Google's own figure, a few days behind. Page: "Android
   devices with Armrest that were on in the 30 days to <date>".

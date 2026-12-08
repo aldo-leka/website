@@ -1,4 +1,4 @@
-import { combined, countryRows, type ActiveDevices, type ArmrestStats } from "@/lib/armrest-stats";
+import { combined, countryRows, type ArmrestStats } from "@/lib/armrest-stats";
 import { CountryRanking, DailyBars, MapTip } from "@/components/ArmrestInteractive";
 import { formatCount, formatDate } from "@/lib/site-stats";
 import { countryDots, worldMap } from "@/lib/world-dots";
@@ -33,37 +33,6 @@ function WorldMap({ countries }: { countries: { code: string; count: number }[] 
         strokeLinecap="square" data-name={name(c.code)} data-count={c.count} />)}
     </svg>
   </MapTip>;
-}
-
-function monthName(day: string) {
-  return new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T00:00:00Z`));
-}
-
-function ActiveDevicesPanel({ active }: { active: ActiveDevices }) {
-  const apple = active.appStore, play = active.googlePlay;
-  return <section className="stats-panel downloads-active" aria-labelledby="downloads-active">
-    <h2 id="downloads-active">Active devices</h2>
-    <div className="downloads-active-grid">
-      <div>
-        <p className="downloads-active-store">App Store</p>
-        {apple ? <>
-          <strong>{formatCount(apple.count)}</strong>
-          <p>iPhones and iPads that opened Armrest {apple.period === "month"
-            ? `in ${monthName(apple.start)}`
-            : `in the week of ${formatDate(apple.start)}`}</p>
-        </> : <><em>On their way</em><p>Apple’s first report comes a few days after it starts counting.</p></>}
-        <p className="downloads-active-note">Not 100% accurate, because Apple only counts people who share analytics with app developers.</p>
-      </div>
-      <div>
-        <p className="downloads-active-store">Google Play</p>
-        {play ? <>
-          <strong>{formatCount(play.count)}</strong>
-          <p>Android devices with Armrest that were on in the 30 days to {formatDate(play.date)}</p>
-        </> : <><em>On their way</em><p>Google’s first report is still being made.</p></>}
-        <p className="downloads-active-note">Not 100% accurate, because it’s Google’s own estimate of devices that were on in the last 30 days, a few days behind.</p>
-      </div>
-    </div>
-  </section>;
 }
 
 export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
@@ -108,15 +77,21 @@ export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
         </section>
         <section className="stats-panel downloads-stores" aria-labelledby="downloads-stores">
           <h2 id="downloads-stores">By store</h2>
-          <ul>
-            <li><span>App Store</span><strong>{formatCount(stats.appStore.total)}</strong></li>
-            <li><span>Google Play</span>{stats.googlePlay
-              ? <strong>{formatCount(stats.googlePlay.total)}</strong>
-              : <em>On their way</em>}</li>
-          </ul>
+          <table>
+            <thead><tr><th scope="col" aria-label="Store" /><th scope="col">Total</th><th scope="col">Active</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">App Store</th>
+                <td><strong>{formatCount(stats.appStore.total)}</strong></td>
+                <td>{stats.activeDevices.appStore ? <strong>{formatCount(stats.activeDevices.appStore.count)}</strong> : <em>Soon</em>}</td></tr>
+              <tr><th scope="row">Google Play</th>
+                <td>{stats.googlePlay ? <strong>{formatCount(stats.googlePlay.total)}</strong> : <em>Soon</em>}</td>
+                <td>{stats.activeDevices.googlePlay ? <strong>{formatCount(stats.activeDevices.googlePlay.count)}</strong> : <em>Soon</em>}</td></tr>
+            </tbody>
+          </table>
+          <p className="downloads-stores-note">Total is downloads. Active is devices that used Armrest lately, and it’s not 100% accurate,
+            because Apple only counts people who share analytics and Google’s is its own 30-day estimate.</p>
         </section>
       </div>
-      <ActiveDevicesPanel active={stats.activeDevices} />
     </>}
     <p className="fine-print downloads-note">
       {stats.status === "ready" && stats.googlePlay
