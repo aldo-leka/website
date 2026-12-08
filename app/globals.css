@@ -105,6 +105,20 @@
 .downloads-stores li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0; font-size: 15px; }
 .downloads-stores li + li { border-top: 1px solid var(--line); }
 .downloads-stores strong { font-size: 22px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.downloads-active em { color: var(--muted); font-style: normal; }
+.downloads-active { margin-top: 24px; }
+.downloads-active-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 18px; }
+.downloads-active-grid > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.downloads-active-grid > div + div { border-left: 1px solid var(--line); padding-left: 32px; }
+.downloads-active-store { font-size: 15px; }
+.downloads-active strong { font-size: clamp(32px, 3.6vw, 46px); letter-spacing: -.06em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.downloads-active-grid em { display: block; font-size: 22px; margin: 6px 0; }
+.downloads-active-grid p:not(.downloads-active-store) { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.downloads-active-grid .downloads-active-note { margin-top: auto; padding-top: 8px; font-size: 12.5px; }
+@media (max-width: 760px) {
+  .downloads-active-grid { grid-template-columns: 1fr; gap: 22px; }
+  .downloads-active-grid > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 22px; }
+}
 .downloads-stores em { font-style: normal; color: var(--muted); font-size: 13px; padding: 4px 11px; border-radius: 999px; background: #f0ece4; }
 .downloads-note { margin-top: 22px; }
 @media (max-width: 900px) {
