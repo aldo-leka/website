@@ -38,7 +38,7 @@ The smoke check requests every sitemap page, validates canonical and social meta
 - `/jobalbum`: timestamp-camera overview, free/Pro features and app navigation.
 - `/jobalbum/privacy`: local photos, optional GPS, sharing, purchases and opt-in analytics.
 - `/jobalbum/support`: capture, job albums, GPS, reports, storage and Pro restoration help.
-- `/armrest`: TV-remote overview with live download stats (total, last 30 days, countries on a dotted world map), updated daily from Apple's reports; see [Armrest download stats](docs/armrest-stats.md).
+- `/armrest`: TV-remote overview with live download stats (total, last 30 days, countries on a dotted world map, by store), updated daily from Apple's and Google's reports; Edgar Reader, Count My Shift, Steady Rounds and JobAlbum have the same section; see [App download stats](docs/app-stats.md).
 - `/armrest/privacy`: local-network use, what stays on the device, iOS and Android differences, no analytics.
 - `/armrest/support`: supported TVs, finding and pairing, turning on, typing, Control Center and Siri.
 - `/night-show`: party-games overview (TV screen + phones, Country City, The Buzzer, free to play) and app navigation. Hidden: not on the home page or in the sitemap, because the app never launched; its three pages stay up (the smoke check still requests them).
@@ -47,7 +47,7 @@ The smoke check requests every sitemap page, validates canonical and social meta
 
 Global navigation is Apps, About and Contact. App-specific legal and help links belong within the app pages. The previous blog, older projects and their assets were deliberately removed. Their old URLs return 404; historical content remains in Git history.
 
-Set `storeUrl` in **`lib/apps.ts`** when an iPhone app has a public `https://apps.apple.com/...` listing. Until then its page says “Coming to the App Store”; home cards link to the app overview. Setting the URL enables the store buttons and removes the app’s beta label. DineMio, Lekasoft and Rogers Deep Value use their own website URLs. Never use a private App Store Connect page or TestFlight invitation as a public store URL. Armrest also has `playUrl`, its public Google Play listing: its page then shows both store buttons and its home card both store links.
+Set `storeUrl` in **`lib/apps.ts`** when an iPhone app has a public `https://apps.apple.com/...` listing. Until then its page says “Coming to the App Store”; home cards link to the app overview. Setting the URL enables the store buttons and removes the app’s beta label. DineMio, Lekasoft and Rogers Deep Value use their own website URLs. Never use a private App Store Connect page or TestFlight invitation as a public store URL. Armrest and Edgar Reader also have `playUrl`, their public Google Play listing, shown on their pages; their home cards show only the App Store link (Edgar Reader's card links to its page until `storeUrl` is set).
 
 Page titles, descriptions and preview copy are centralized in `lib/site-pages.ts`. Every public page has its own generated PNG at `/share/<page-key>-v<revision>.png` (currently v2, or v3 for Steady Rounds) and Open Graph/Twitter metadata. The central 630px contains the essential artwork and label so square thumbnails do not cut them off. Keep image filenames versioned when the design changes: social platforms may retain previously fetched images. Previous `/share/<page-key>` URLs remain available. Add new pages to the sitemap and this metadata registry. Unknown preview keys return 404.
 

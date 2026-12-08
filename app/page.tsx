@@ -6,11 +6,12 @@ import { Phone } from "@/components/Phone";
 import { apps } from "@/lib/apps";
 import { StructuredData } from "@/components/StructuredData";
 import { websiteIdentity } from "@/lib/site-identity";
-import { getArmrestStats } from "@/lib/armrest-stats-server";
+import { downloadTotal, getAppStats } from "@/lib/app-stats-server";
+import { CardShelf } from "@/components/CardShelf";
 
 export const metadata = pageMetadata("home");
 
-// The Armrest card shows the download count from the daily numbers file, which only exists at run time.
+// The Armrest and Edgar Reader cards show download counts from the daily numbers file, which only exists at run time.
 export const dynamic = "force-dynamic";
 
 const others = [
@@ -22,11 +23,9 @@ const others = [
 ];
 
 export default async function HomePage() {
-  const armrestStats = await getArmrestStats();
-  const armrestDownloads =
-    armrestStats.status === "ready"
-      ? armrestStats.appStore.total + (armrestStats.googlePlay?.total ?? 0)
-      : null;
+  const [armrestStats, edgarStats] = await Promise.all([getAppStats("armrest"), getAppStats("edgar-reader")]);
+  const armrestDownloads = downloadTotal(armrestStats);
+  const edgarDownloads = downloadTotal(edgarStats);
   return (
     <>
       <StructuredData data={websiteIdentity} />
@@ -58,7 +57,7 @@ export default async function HomePage() {
           <p className="handwritten shelf-hint" aria-hidden="true">
             Swipe for more <Arrow />
           </p>
-          <div className="app-shelf">
+          <CardShelf>
             <article className="app-card sage">
               <Link
                 className="card-art shift-art"
@@ -85,16 +84,9 @@ export default async function HomePage() {
                 </p>
                 <div className="card-bottom">
                   {apps.armrest.storeUrl ? (
-                    <span className="card-stores">
-                      <a className="text-link" href={apps.armrest.storeUrl}>
-                        App Store <Arrow diagonal />
-                      </a>
-                      {apps.armrest.playUrl ? (
-                        <a className="text-link" href={apps.armrest.playUrl}>
-                          Google Play <Arrow diagonal />
-                        </a>
-                      ) : null}
-                    </span>
+                    <a className="text-link" href={apps.armrest.storeUrl}>
+                      App Store <Arrow diagonal />
+                    </a>
                   ) : (
                     <Link className="text-link" href="/armrest">
                       Explore app <Arrow diagonal />
@@ -145,6 +137,51 @@ export default async function HomePage() {
                 </div>
               </div>
             </article>
+            <article className="app-card peach">
+              <Link
+                className="card-art shift-art"
+                href={apps.edgarReader.path}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <Phone compact app="edgarReader" />
+                <Image
+                  className="card-app-icon"
+                  src="/apps/edgar-reader/icon.png"
+                  width={88}
+                  height={88}
+                  alt=""
+                  sizes="88px"
+                />
+              </Link>
+              <div className="card-copy">
+                <h3>
+                  <Link href={apps.edgarReader.path}>Edgar Reader</Link>
+                </h3>
+                <p className="app-description">
+                  Annual reports, like a book. Read a company’s SEC filings
+                  before you see the share price.
+                </p>
+                <div className="card-bottom">
+                  {/* Until the iPhone app is public (storeUrl in lib/apps.ts), the card points to its page. */}
+                  {apps.edgarReader.storeUrl ? (
+                    <a className="text-link" href={apps.edgarReader.storeUrl}>
+                      App Store <Arrow diagonal />
+                    </a>
+                  ) : (
+                    <Link className="text-link" href={apps.edgarReader.path}>
+                      See Edgar Reader <Arrow diagonal />
+                    </Link>
+                  )}
+                  {edgarDownloads ? (
+                    <Link className="app-count" href={`${apps.edgarReader.path}#downloads`}>
+                      <strong>{edgarDownloads.toLocaleString("en-US")}</strong>{" "}
+                      downloads
+                    </Link>
+                  ) : null}
+                </div>
+              </div>
+            </article>
             <article className="app-card sage">
               <a
                 className="card-art"
@@ -171,6 +208,37 @@ export default async function HomePage() {
                 <div className="card-bottom">
                   <a className="text-link" href={apps.dineMio.websiteUrl}>
                     Visit DineMio <Arrow diagonal />
+                  </a>
+                </div>
+              </div>
+            </article>
+            <article className="app-card butter">
+              <a
+                className="card-art"
+                href={apps.ringBrio.websiteUrl}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <Image
+                  className="tile-illustration"
+                  src="/art/ringbrio.svg"
+                  alt=""
+                  width={760}
+                  height={760}
+                  unoptimized
+                />
+              </a>
+              <div className="card-copy">
+                <h3>
+                  <a href={apps.ringBrio.websiteUrl}>RingBrio</a>
+                </h3>
+                <p className="app-description">
+                  Picks up a small business’s phone when nobody can, and sends
+                  a summary of every call.
+                </p>
+                <div className="card-bottom">
+                  <a className="text-link" href={apps.ringBrio.websiteUrl}>
+                    Visit RingBrio <Arrow diagonal />
                   </a>
                 </div>
               </div>
@@ -208,7 +276,7 @@ export default async function HomePage() {
                 </ul>
               </div>
             </article>
-          </div>
+          </CardShelf>
         </div>
       </section>
       <section className="about-strip wrap" aria-labelledby="about-heading">

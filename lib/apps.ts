@@ -41,6 +41,7 @@ export const apps = {
       "https://play.google.com/store/apps/details?id=com.aldoleka.edgarreader",
   },
   dineMio: { name: "DineMio", websiteUrl: "https://dinemio.com" },
+  ringBrio: { name: "RingBrio", websiteUrl: "https://ringbrio.com" },
   lekasoft: { name: "Lekasoft", websiteUrl: "https://lekasoft.nl" },
   rogersDeepValue: {
     name: "Rogers Deep Value",
@@ -49,6 +50,6 @@ export const apps = {
 };
 // Set storeUrl to the PUBLIC apps.apple.com listing when each app is available.
 // A TestFlight invitation or a private App Store Connect record is not a store URL.
-// playUrl (Armrest only, for now) is the PUBLIC Google Play listing of the Android app.
+// playUrl (Armrest and Edgar Reader) is the PUBLIC Google Play listing of the Android app.
 export const contactEmail = "hello@aldoleka.com";
 export const supportEmail = "help@aldoleka.com";

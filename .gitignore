@@ -38,3 +38,4 @@ next-env.d.ts
 
 # stats files written on the VPS (docs/armrest-stats.md)
 /data/
+__pycache__/

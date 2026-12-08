@@ -89,8 +89,9 @@ function FinePrint({ stats, app }: { stats: AppStats; app: StatsAppInfo }) {
       : <>First-time downloads from Apple’s daily App Store reports{ready && <> (through {formatDate(ready.appStore.dataThrough)})</>},
         which arrive a day or two late.{play && " Google Play’s numbers are on their way."}</>}
     {" "}Updates, re-downloads and installs on a second device aren’t counted.
+    {!app.appStoreLive && <> The iPhone and iPad app isn’t in the App Store yet.</>}
     {users && <> Chrome users are Google’s own count of people who used the extension in the past week
-      ({users.source === "page" ? "rounded, from its store page" : "from the Chrome Web Store"}, {formatDate(users.date)}),
+      ({users.rounded ? "rounded, " : ""}{users.source === "page" ? "from its store page" : "from the Chrome Web Store"}, {formatDate(users.date)}),
       kept apart from the downloads.</>}
   </p>;
 }
