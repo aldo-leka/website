@@ -79,6 +79,7 @@
 .downloads-world { margin-top: 24px; }
 .downloads-world-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px; align-items: center; }
 .downloads-row { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; margin-top: 24px; }
+.downloads-row.single { grid-template-columns: minmax(0, 560px); }
 .downloads-map { margin: 22px 0 6px; align-self: start; position: sticky; top: 24px; }
 .downloads-map svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .downloads-hit { pointer-events: stroke; cursor: pointer; }

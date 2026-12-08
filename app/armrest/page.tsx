@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow, FeatureIcon, Asterisk } from "@/components/Marks";
-import { ArmrestStats } from "@/components/ArmrestStats";
+import { AppStats } from "@/components/AppStats";
 import { StoreLink } from "@/components/StoreLink";
-import { getArmrestStats } from "@/lib/armrest-stats-server";
+import { getAppStats } from "@/lib/app-stats-server";
 import { apps } from "@/lib/apps";
 import { pageMetadata } from "@/lib/site-pages";
 
@@ -12,7 +12,7 @@ export const metadata = pageMetadata("armrest");
 export const dynamic = "force-dynamic";
 
 export default async function ArmrestPage() {
-  const stats = await getArmrestStats();
+  const stats = await getAppStats("armrest");
   return (
     <div className="wrap product-page">
       <section className="product-hero">
@@ -123,7 +123,7 @@ export default async function ArmrestPage() {
           without Wi-Fi aren’t supported.
         </p>
       </section>
-      <ArmrestStats stats={stats} />
+      <AppStats stats={stats} app={{ name: "Armrest", heading: "Couches all over the world.", stores: ["appStore", "googlePlay"], appStoreLive: true }} />
       <section className="plus-section butter">
         <div>
           <p className="eyebrow">Free</p>

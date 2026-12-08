@@ -17,7 +17,7 @@ Before publishing:
 npm run lint
 npm run build
 npm run typecheck
-npm run test:armrest-stats
+npm run test:app-stats
 npm run start -- --hostname 127.0.0.1 --port 4173
 # In another terminal:
 npm run test:smoke -- http://127.0.0.1:4173

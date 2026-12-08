@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { combined, countryRows, daysBehind, flag, parseDownloads, toStats } from '../lib/armrest-stats.ts';
+import { combined, countryRows, daysBehind, flag, parseDownloads, toStats } from '../lib/app-stats.ts';
 import { countryDots } from '../lib/world-dots.ts';
 
 const sample = JSON.parse(readFileSync(new URL('./fixtures/armrest-downloads.sample.json', import.meta.url), 'utf8'));
@@ -66,7 +66,7 @@ test('the exporter counts only first-time downloads of Armrest and never publish
   writeFileSync(join(dir, '2026-12-02.tsv'), [header.join('\t'), row('1F', 2, 'DE'), row('1F', 50, 'US', '6814605499'), row('IA1', 5, 'NL')].join('\n'));
   writeFileSync(join(dir, '2026-12-03.tsv'), '');
   writeFileSync(join(dir, 'notes.txt'), 'ignored');
-  const out = execFileSync('python3', ['-I', new URL('../ops/armrest-downloads.py', import.meta.url).pathname, '--sales-dir', dir], { encoding: 'utf8' });
+  const out = execFileSync('python3', ['-I', new URL('../ops/app-downloads.py', import.meta.url).pathname, '--sales-dir', dir], { encoding: 'utf8' });
   assert.doesNotMatch(out, /proceeds|0\.99|EUR/i);
   const data = parseDownloads(JSON.parse(out));
   assert.ok(data, 'the website accepts what the exporter writes');
@@ -78,7 +78,7 @@ test('the exporter counts only first-time downloads of Armrest and never publish
 });
 
 const both = JSON.parse(readFileSync(new URL('./fixtures/armrest-downloads.both.sample.json', import.meta.url), 'utf8'));
-const extra = new URL('../ops/armrest-stats-extra.py', import.meta.url).pathname;
+const extra = new URL('../ops/app-stats-extra.py', import.meta.url).pathname;
 
 test('Google Play and active devices parse; both stores add up on the page', () => {
   const data = parseDownloads(both);
