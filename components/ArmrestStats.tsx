@@ -119,9 +119,12 @@ export function ArmrestStats({ stats }: { stats: ArmrestStats }) {
       <ActiveDevicesPanel active={stats.activeDevices} />
     </>}
     <p className="fine-print downloads-note">
-      First-time downloads from Apple’s daily App Store reports{stats.status === "ready" && <> (through {formatDate(stats.appStore.dataThrough)})</>}
-      {" "}and Google Play’s install reports{stats.status === "ready" && stats.googlePlay && <> (through {formatDate(stats.googlePlay.dataThrough)})</>},
-      which arrive a few days late. Updates, re-downloads and installs on a second device aren’t counted.
+      {stats.status === "ready" && stats.googlePlay
+        ? <>First-time downloads from Apple’s daily App Store reports (through {formatDate(stats.appStore.dataThrough)}) and
+          Google Play’s install reports (through {formatDate(stats.googlePlay.dataThrough)}), which arrive a few days late.</>
+        : <>First-time downloads from Apple’s daily App Store reports{stats.status === "ready" && <> (through {formatDate(stats.appStore.dataThrough)})</>},
+          which arrive a day or two late. Google Play’s numbers are on their way.</>}
+      {" "}Updates, re-downloads and installs on a second device aren’t counted.
     </p>
   </section>;
 }

@@ -105,6 +105,11 @@ export default function PrivacyPage() {
           through Google Play, under Google’s privacy policy. They don’t
           identify you.
         </p>
+        <p>
+          The download and active-device numbers on the Armrest page are
+          totals from Apple’s and Google’s own store reports. Armrest itself
+          sends nothing for them.
+        </p>
         <h2 id="feedback">Feedback</h2>
         <p>
           Settings › Send feedback opens an email draft in your mail app. It
