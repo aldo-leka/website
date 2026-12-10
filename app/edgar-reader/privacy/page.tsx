@@ -173,6 +173,36 @@ export default function PrivacyPage() {
           94041105, Zaandam, the Netherlands. Prices and cancelling are in the{" "}
           <Link href="/edgar-reader/terms">terms of sale</Link>.
         </p>
+        <h2 id="delete-account">Delete your Edgar Reader Sync account</h2>
+        <p>
+          You can delete your Edgar Reader Sync account and everything synced
+          to it yourself, at any time:
+        </p>
+        <ul>
+          <li>
+            In the Android app, or on iPhone and iPad: Settings, Sync across
+            devices, Delete account.
+          </li>
+          <li>
+            In Chrome: click the Edgar Reader button in the toolbar, then
+            Delete account.
+          </li>
+          <li>
+            Without the app: write to{" "}
+            <a href={`mailto:${supportEmail}?subject=Delete%20my%20Edgar%20Reader%20Sync%20account`}>
+              {supportEmail}
+            </a>{" "}
+            from the email address of the account and we delete it for you.
+          </li>
+        </ul>
+        <p>
+          Deleting the account erases your email address and all synced data
+          (notes, highlights, drawings, reading places, your list of filings
+          and your devices) from our server at once; copies in our backups are
+          gone within 14 days. Payment records are kept by Stripe, Apple or
+          Google as the law requires. What is on your own devices stays there
+          until you delete the app.
+        </p>
         <h2 id="links">Links, mail and ratings</h2>
         <p>
           Links in a filing that lead outside the SEC open in Safari (on
@@ -193,8 +223,9 @@ export default function PrivacyPage() {
           </li>
           <li>Delete the app to remove everything it keeps on the device.</li>
           <li>
-            Export or delete your Edgar Reader Sync account from the
-            extension’s button in Chrome.
+            Export or delete your Edgar Reader Sync account in the app
+            (Settings, Sync across devices) or from the extension’s button in
+            Chrome.
           </li>
         </ul>
         <p>
