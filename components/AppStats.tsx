@@ -44,7 +44,6 @@ export type StatsAppInfo = {
   appStoreLive: boolean;
 };
 
-const list = (parts: string[]) => parts.length < 2 ? parts.join("") : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 const soon = <em>Soon</em>;
 const count = (n: number | null | undefined) => n === null || n === undefined ? soon : <strong>{formatCount(n)}</strong>;
 
@@ -52,11 +51,6 @@ function ByStore({ stats, app }: { stats: Extract<AppStats, { status: "ready" }>
   const has = (s: StatsStore) => app.stores.includes(s);
   const chromeInstalls = stats.chrome?.installs ?? null;
   const chromeUsers = stats.chrome?.users ?? null;
-  const reasons = [
-    has("appStore") && "Apple only counts people who share analytics",
-    has("googlePlay") && "Google’s is its own 30-day estimate",
-    has("chrome") && `Chrome’s is Google’s ${chromeUsers?.rounded ? "rounded " : ""}count of weekly users`,
-  ].filter((r): r is string => !!r);
   return <section className="stats-panel downloads-stores" aria-labelledby="downloads-stores">
     <h2 id="downloads-stores">By store</h2>
     <table>
@@ -73,27 +67,12 @@ function ByStore({ stats, app }: { stats: Extract<AppStats, { status: "ready" }>
           <td>{chromeUsers ? <strong>{formatCount(chromeUsers.count)}{chromeUsers.rounded ? "+" : ""}</strong> : soon}</td></tr>}
       </tbody>
     </table>
-    <p className="downloads-stores-note">Total is downloads{has("chrome") ? " (for Chrome, installs)" : ""}. Active is devices
-      that used {app.name} lately, and it’s not 100% accurate, because {list(reasons)}.</p>
+    <p className="downloads-stores-note">Active is devices that used {app.name} lately, and it’s not 100% accurate.</p>
   </section>;
 }
 
-function FinePrint({ stats, app }: { stats: AppStats; app: StatsAppInfo }) {
-  const ready = stats.status === "ready" ? stats : null;
-  const play = app.stores.includes("googlePlay");
-  const users = ready?.chrome?.users;
-  return <p className="fine-print downloads-note">
-    {ready?.googlePlay
-      ? <>First-time downloads from Apple’s daily App Store reports (through {formatDate(ready.appStore.dataThrough)}) and
-        Google Play’s install reports (through {formatDate(ready.googlePlay.dataThrough)}), which arrive a few days late.</>
-      : <>First-time downloads from Apple’s daily App Store reports{ready && <> (through {formatDate(ready.appStore.dataThrough)})</>},
-        which arrive a day or two late.{play && " Google Play’s numbers are on their way."}</>}
-    {" "}Updates, re-downloads and installs on a second device aren’t counted.
-    {!app.appStoreLive && <> The iPhone and iPad app isn’t in the App Store yet.</>}
-    {users && <> Chrome users are Google’s own count of people who used the extension in the past week
-      ({users.rounded ? "rounded, " : ""}{users.source === "page" ? "from its store page" : "from the Chrome Web Store"}, {formatDate(users.date)}),
-      kept apart from the downloads.</>}
-  </p>;
+function FinePrint() {
+  return <p className="fine-print downloads-note">Updates, re-downloads and installs on a second device aren’t counted.</p>;
 }
 
 export function AppStats({ stats, app }: { stats: AppStats; app: StatsAppInfo }) {
@@ -143,6 +122,6 @@ export function AppStats({ stats, app }: { stats: AppStats; app: StatsAppInfo })
         <ByStore stats={stats} app={app} />
       </div>
     </>}
-    <FinePrint stats={stats} app={app} />
+    <FinePrint />
   </section>;
 }

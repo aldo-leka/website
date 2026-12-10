@@ -84,7 +84,7 @@ Installs (counts every device, including a user's second one), Install events, T
 
 ## Active devices
 
-Shown since 8 Dec 2026 (Aldo's layout) as the "Active" column of the "By store" table next to "Total", with one small-print line under the table that says why it is not 100% accurate. There is no separate Active devices card. A missing number shows "Soon".
+Shown since 8 Dec 2026 (Aldo's layout) as the "Active" column of the "By store" table next to "Total", with one small-print line under the table. Since 10 Dec 2026 (Aldo's wording) that line is only "Active is devices that used <app> lately, and it's not 100% accurate.", and the fine print under the section is only "Updates, re-downloads and installs on a second device aren't counted."; the reasons and report dates are not shown on the page. There is no separate Active devices card. A missing number shows "Soon".
 
 
 - **Google Play**: the newest `Active Device Installs` value in `..._overview.csv`: devices with Armrest installed
