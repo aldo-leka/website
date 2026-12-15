@@ -161,8 +161,11 @@ test('Chrome Web Store numbers parse, stay apart from downloads, and go quiet on
   const data = parseDownloads(edgar);
   assert.equal(data.chrome.installs.total, 12);
   assert.deepEqual(data.chrome.users, { count: 9, date: '2026-12-02', rounded: false, source: 'api' });
-  // The headline total is App Store + Google Play first-time downloads only: Chrome installs and users never join it.
+  // Mobile-only combined stays 12; including Chrome from_webstore installs sums all three while keeping countries mobile-only.
   assert.equal(combined(data.appStore, data.googlePlay).total, 12);
+  const withChrome = combined(data.appStore, data.googlePlay, data.chrome.installs);
+  assert.equal(withChrome.total, 24);
+  assert.deepEqual(withChrome.countries, combined(data.appStore, data.googlePlay).countries);
   const early = parseDownloads(edgarEarly);
   assert.equal(early.chrome.installs, null);
   assert.equal(early.chrome.users.source, 'page');

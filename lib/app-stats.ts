@@ -131,24 +131,32 @@ export function toStats(data: AppDownloads | null, now = new Date()): AppStats {
   };
 }
 
-// Both stores together: totals add up, countries merge, and the 30 days end on the newer store's last report day
-// (a day one store has not reported yet counts only the other store).
-export function combined(appStore: StoreDownloads, googlePlay: StoreDownloads | null): StoreDownloads {
-  if (!googlePlay) return appStore;
+// All active stores together: totals and daily bars add up across App Store, Google Play and Chrome Web Store
+// (from_webstore clicks only), while countries stay on App Store + Google Play (Chrome's filtered API lacks country).
+export function combined(
+  appStore: StoreDownloads,
+  googlePlay: StoreDownloads | null,
+  chromeInstalls: StoreDownloads | null = null,
+): StoreDownloads {
+  if (!googlePlay && !chromeInstalls) return appStore;
+  const stores = [appStore, googlePlay, chromeInstalls].filter((s): s is StoreDownloads => !!s);
   const byDay = new Map<string, number>();
-  for (const d of [...appStore.days, ...googlePlay.days]) byDay.set(d.date, (byDay.get(d.date) ?? 0) + d.count);
-  const through = appStore.dataThrough > googlePlay.dataThrough ? appStore.dataThrough : googlePlay.dataThrough;
+  for (const s of stores) for (const d of s.days) byDay.set(d.date, (byDay.get(d.date) ?? 0) + d.count);
+  const through = stores.reduce((best, s) => (s.dataThrough > best ? s.dataThrough : best), appStore.dataThrough);
   const end = Date.parse(`${through}T00:00:00Z`);
   const days = Array.from({ length: 30 }, (_, i) => {
     const date = new Date(end - (29 - i) * 86_400_000).toISOString().slice(0, 10);
     return { date, count: byDay.get(date) ?? 0 };
   });
   const byCountry = new Map<string, number>();
-  for (const c of [...appStore.countries, ...googlePlay.countries]) byCountry.set(c.code, (byCountry.get(c.code) ?? 0) + c.count);
+  for (const c of [...appStore.countries, ...(googlePlay?.countries ?? [])]) {
+    byCountry.set(c.code, (byCountry.get(c.code) ?? 0) + c.count);
+  }
   const countries = [...byCountry].map(([code, count]) => ({ code, count })).sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
-  const firsts = [appStore.firstDay, googlePlay.firstDay].filter((d): d is string => !!d).sort();
+  const firsts = stores.map(s => s.firstDay).filter((d): d is string => !!d).sort();
   return {
-    firstDay: firsts[0] ?? null, dataThrough: through, total: appStore.total + googlePlay.total,
+    firstDay: firsts[0] ?? null, dataThrough: through,
+    total: stores.reduce((sum, s) => sum + s.total, 0),
     last30: days.reduce((sum, d) => sum + d.count, 0), days, countries,
   };
 }

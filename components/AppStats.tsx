@@ -77,7 +77,7 @@ function FinePrint() {
 
 export function AppStats({ stats, app }: { stats: AppStats; app: StatsAppInfo }) {
   const TOP = 7;
-  const both = stats.status === "ready" ? combined(stats.appStore, stats.googlePlay) : null;
+  const both = stats.status === "ready" ? combined(stats.appStore, stats.googlePlay, stats.chrome?.installs ?? null) : null;
   const countries = both ? both.countries : [];
   const folded = countryRows(countries, TOP);
   const all = countryRows(countries, countries.length);
@@ -101,7 +101,7 @@ export function AppStats({ stats, app }: { stats: AppStats; app: StatsAppInfo })
     </> : <>
       <div className="stats-tiles">
         <article className="stats-tile peach"><p>Downloads</p><strong>{formatCount(both!.total)}</strong>
-          <span>{stats.googlePlay ? "App Store and Google Play" : both!.firstDay ? `Since ${formatDate(both!.firstDay, true)}` : "So far"}</span></article>
+          <span>{stats.chrome?.installs ? "All stores" : stats.googlePlay ? "App Store and Google Play" : both!.firstDay ? `Since ${formatDate(both!.firstDay, true)}` : "So far"}</span></article>
         <article className="stats-tile butter"><p>Last 30 days</p><strong>{formatCount(both!.last30)}</strong>
           <span>New downloads</span></article>
         <article className="stats-tile sage"><p>Countries</p><strong>{formatCount(countries.filter(c => c.code !== "ZZ").length)}</strong>

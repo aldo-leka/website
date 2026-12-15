@@ -28,8 +28,8 @@ export async function getAppStats(app: StatsApp): Promise<AppStats> {
   return data;
 }
 
-// First-time downloads from the App Store and Google Play together (Chrome installs are a different count), or null.
+// Downloads across App Store, Google Play and Chrome Web Store (from_webstore clicks only), or null.
 export function downloadTotal(stats: AppStats) {
   if (stats.status !== "ready") return null;
-  return stats.appStore.total + (stats.googlePlay?.total ?? 0) || null;
+  return stats.appStore.total + (stats.googlePlay?.total ?? 0) + (stats.chrome?.installs?.total ?? 0) || null;
 }

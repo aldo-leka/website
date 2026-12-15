@@ -33,7 +33,10 @@ import io
 import json
 import os
 import re
+import socket
 import sys
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)
 import time
 import urllib.error
 import urllib.parse
@@ -261,6 +264,7 @@ def chrome_store(day_rows, country_rows):
         d = metric_date(row)
         if not d:
             continue
+        days.setdefault(d, 0)
         n = metric_value(row, "installs")
         if n is not None:
             days[d] += n
@@ -292,8 +296,29 @@ def chrome_store(day_rows, country_rows):
     }, users
 
 
+def google_oauth_token(client_path, token_path):
+    with open(client_path) as f:
+        cdata = json.load(f)
+    cfg = cdata.get("installed") or cdata.get("web") or cdata
+    with open(token_path) as f:
+        tdata = json.load(f)
+    body = urllib.parse.urlencode({
+        "client_id": cfg["client_id"],
+        "client_secret": cfg["client_secret"],
+        "refresh_token": tdata["refresh_token"],
+        "grant_type": "refresh_token",
+    }).encode()
+    return json.loads(http(cfg.get("token_uri", "https://oauth2.googleapis.com/token"), data=body))["access_token"]
+
+
 def fetch_chrome_api(env, item, publisher=CHROME_PUBLISHER, first="2026-12-01"):
-    tok = google_token(env["PLAY_SA_PATH"], "https://www.googleapis.com/auth/chromewebstore.readonly")
+    base_dir = os.path.dirname(env["PLAY_SA_PATH"])
+    cpath = env.get("CWS_OAUTH_CLIENT_PATH") or os.path.join(base_dir, "cws-oauth-client.json")
+    tpath = env.get("CWS_OAUTH_TOKEN_PATH") or os.path.join(base_dir, "cws-oauth-token.json")
+    if os.path.isfile(cpath) and os.path.isfile(tpath):
+        tok = google_oauth_token(cpath, tpath)
+    else:
+        tok = google_token(env["PLAY_SA_PATH"], "https://www.googleapis.com/auth/chromewebstore.readonly")
     auth = {"Authorization": "Bearer " + tok}
     a, b = date.fromisoformat(first), date.today()
     base = [("timeSpec.firstDate.year", a.year), ("timeSpec.firstDate.month", a.month), ("timeSpec.firstDate.day", a.day),
@@ -315,7 +340,12 @@ def fetch_chrome_api(env, item, publisher=CHROME_PUBLISHER, first="2026-12-01"):
             if not page or len(out) > 20000:
                 return out
 
-    return chrome_store(rows(["installs", "users-7d"]), rows(["installs"], "country"))
+    # Count only real Chrome Web Store clicks ("from_webstore"); unfiltered "installs" includes "other" CRX scraper bots.
+    webstore_rows = [
+        r for r in rows(["installs"], "install-type")
+        if (r.get("dimensionValues") or [""])[0] == "from_webstore"
+    ]
+    return chrome_store(webstore_rows + rows(["users-7d"]), [])
 
 
 def fetch_chrome_page(item, tries=3):
@@ -341,8 +371,8 @@ def fetch_chrome(env, item, cached):
         installs, users = fetch_chrome_api(env, item)
         log("chrome web store api:", installs and installs["total"], "installs through", installs and installs["dataThrough"],
             "| weekly users", users and users["count"])
-        if users:
-            return {"installs": installs, "users": dict(users, rounded=False, source="api")}
+        if installs or users:
+            return {"installs": installs, "users": dict(users, rounded=False, source="api") if users else (cached or {}).get("users")}
     except Exception as e:  # noqa: BLE001
         log("chrome web store api not read (%s: %s); reading the store page" % (type(e).__name__, str(e)[:160]))
     users = fetch_chrome_page(item)
