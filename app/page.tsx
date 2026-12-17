@@ -1,40 +1,59 @@
-import { pageMetadata } from "@/lib/site-pages";
 import Image from "next/image";
 import Link from "next/link";
+import { CardShelf } from "@/components/CardShelf";
 import { Arrow, Asterisk, LekasoftIcon, Squiggle } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
-import { apps } from "@/lib/apps";
+import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
-import { websiteIdentity } from "@/lib/site-identity";
 import { downloadTotal, getAppStats } from "@/lib/app-stats-server";
-import { CardShelf } from "@/components/CardShelf";
+import { apps } from "@/lib/apps";
+import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
+import { websiteIdentity } from "@/lib/site-identity";
+import { formatCount } from "@/lib/site-stats";
 
-export const metadata = pageMetadata("home");
-
-// The Armrest and Edgar Reader cards show download counts from the daily numbers file, which only exists at run time.
+// The Armrest, Quill and Edgar Reader cards show download counts from the daily numbers file, which only exists at run time.
 export const dynamic = "force-dynamic";
 
-const others = [
-  { key: "shift", name: apps.countMyShift.name, subtitle: apps.countMyShift.subtitle, href: apps.countMyShift.path, icon: "/apps/count-my-shift/icon.png" },
-  { key: "rounds", name: apps.steadyRounds.name, subtitle: apps.steadyRounds.subtitle, href: apps.steadyRounds.path, icon: "/apps/steady-rounds/icon.png" },
-  { key: "album", name: apps.jobAlbum.name, subtitle: apps.jobAlbum.subtitle, href: apps.jobAlbum.path, icon: "/apps/jobalbum/icon.png" },
-  { key: "lekasoft", name: apps.lekasoft.name, subtitle: "Printables & tools", href: apps.lekasoft.websiteUrl, icon: null },
-  { key: "show", name: apps.nightShow.name, subtitle: apps.nightShow.subtitle, href: apps.nightShow.path, icon: "/apps/night-show/icon.png" },
-];
+export async function generateMetadata() {
+  return localizedPageMetadata("home");
+}
 
 export default async function HomePage() {
-  const [armrestStats, edgarStats] = await Promise.all([getAppStats("armrest"), getAppStats("edgar-reader")]);
+  const [{ intl, t }, armrestStats, quillStats, edgarStats] = await Promise.all([
+    getI18n(),
+    getAppStats("armrest"),
+    getAppStats("quill"),
+    getAppStats("edgar-reader"),
+  ]);
   const armrestDownloads = downloadTotal(armrestStats);
+  const quillDownloads = downloadTotal(quillStats);
   const edgarDownloads = downloadTotal(edgarStats);
+
+  const others = [
+    { key: "shift", name: apps.countMyShift.name, subtitle: t("apps.countMyShift.subtitle"), href: apps.countMyShift.path, icon: "/apps/count-my-shift/icon.png" },
+    { key: "rounds", name: apps.steadyRounds.name, subtitle: t("apps.steadyRounds.subtitle"), href: apps.steadyRounds.path, icon: "/apps/steady-rounds/icon.png" },
+    { key: "album", name: apps.jobAlbum.name, subtitle: t("apps.jobAlbum.subtitle"), href: apps.jobAlbum.path, icon: "/apps/jobalbum/icon.png" },
+    { key: "lekasoft", name: apps.lekasoft.name, subtitle: t("home.lekasoftSubtitle"), href: apps.lekasoft.websiteUrl, icon: null },
+    { key: "show", name: apps.nightShow.name, subtitle: t("apps.nightShow.subtitle"), href: apps.nightShow.path, icon: "/apps/night-show/icon.png" },
+  ];
+
+  const downloadsLabel = (n: number) =>
+    renderRich(
+      t(n === 1 ? "common.downloadOne" : "common.downloadOther", {
+        count: `<n>${formatCount(n, intl)}</n>`,
+      }),
+      { n: (c) => <strong>{c}</strong> },
+    );
+
   return (
     <>
       <StructuredData data={websiteIdentity} />
       <section className="home-hero wrap" aria-labelledby="intro">
         <div className="hero-copy">
           <h1 id="intro">
-            A few things
-            <br />
-            <span className="underlined">I’m building.</span>
+            {renderRich(t("home.heroTitle"), {
+              u: (c) => <span className="underlined">{c}</span>,
+            })}
           </h1>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -51,13 +70,19 @@ export default async function HomePage() {
       <section
         className="apps-section wrap"
         id="apps"
-        aria-label="Projects"
+        aria-label={t("home.projectsAria")}
       >
         <div className="app-grid">
           <p className="handwritten shelf-hint" aria-hidden="true">
-            Swipe for more <Arrow />
+            {t("home.swipeForMore")} <Arrow />
           </p>
-          <CardShelf>
+          <CardShelf
+            labels={{
+              group: t("common.shelfNavLabel"),
+              prev: t("common.shelfPrev"),
+              next: t("common.shelfNext"),
+            }}
+          >
             <article className="app-card sage">
               <Link
                 className="card-art shift-art"
@@ -79,23 +104,20 @@ export default async function HomePage() {
                 <h3>
                   <Link href="/armrest">Armrest</Link>
                 </h3>
-                <p className="app-description">
-                  One remote for any TV on your Wi-Fi. Free, no ads.
-                </p>
+                <p className="app-description">{t("home.armrestDesc")}</p>
                 <div className="card-bottom">
                   {apps.armrest.storeUrl ? (
                     <a className="text-link" href={apps.armrest.storeUrl}>
-                      App Store <Arrow diagonal />
+                      {t("common.appStore")} <Arrow diagonal />
                     </a>
                   ) : (
                     <Link className="text-link" href="/armrest">
-                      Explore app <Arrow diagonal />
+                      {t("home.exploreApp")} <Arrow diagonal />
                     </Link>
                   )}
                   {armrestDownloads ? (
                     <Link className="app-count" href="/armrest#downloads">
-                      <strong>{armrestDownloads.toLocaleString("en-US")}</strong>{" "}
-                      downloads
+                      {downloadsLabel(armrestDownloads)}
                     </Link>
                   ) : null}
                 </div>
@@ -122,22 +144,58 @@ export default async function HomePage() {
                     Rogers Deep Value
                   </a>
                 </h3>
-                <p className="app-description">
-                  Researcher, verifier, re-evaluator, writer and trader agents
-                  that work like a real investor. Started on OpenClaw in March
-                  2026, now runs via Claude agents.
-                </p>
+                <p className="app-description">{t("home.rdvDesc")}</p>
                 <div className="card-bottom">
                   <a
                     className="text-link"
                     href={apps.rogersDeepValue.websiteUrl}
                   >
-                    Read on Substack <Arrow diagonal />
+                    {t("home.readOnSubstack")} <Arrow diagonal />
                   </a>
                 </div>
               </div>
             </article>
             <article className="app-card peach">
+              <Link
+                className="card-art icon-card-art"
+                href={apps.quill.path}
+                tabIndex={-1}
+                aria-hidden="true"
+              >
+                <Image
+                  src="/apps/quill/icon.png"
+                  alt=""
+                  width={220}
+                  height={220}
+                  sizes="220px"
+                />
+              </Link>
+              <div className="card-copy">
+                <h3>
+                  <Link href={apps.quill.path}>Quill</Link>
+                </h3>
+                <p className="app-description">{t("home.quillDesc")}</p>
+                <div className="card-bottom">
+                  {apps.quill.storeUrl ? (
+                    <a className="text-link" href={apps.quill.storeUrl}>
+                      {t("common.appStore")} <Arrow diagonal />
+                    </a>
+                  ) : (
+                    <Link className="text-link" href={apps.quill.path}>
+                      {t("home.seeQuill")} <Arrow diagonal />
+                    </Link>
+                  )}
+                  {quillDownloads ? (
+                    <Link className="app-count" href={`${apps.quill.path}#downloads`}>
+                      {downloadsLabel(quillDownloads)}
+                    </Link>
+                  ) : !apps.quill.storeUrl ? (
+                    <span className="app-count">{t("common.comingSoon")}</span>
+                  ) : null}
+                </div>
+              </div>
+            </article>
+            <article className="app-card sage">
               <Link
                 className="card-art shift-art"
                 href={apps.edgarReader.path}
@@ -158,31 +216,27 @@ export default async function HomePage() {
                 <h3>
                   <Link href={apps.edgarReader.path}>Edgar Reader</Link>
                 </h3>
-                <p className="app-description">
-                  Annual reports, like a book. Read a company’s SEC filings
-                  before you see the share price.
-                </p>
+                <p className="app-description">{t("home.edgarDesc")}</p>
                 <div className="card-bottom">
                   {/* Until the iPhone app is public (storeUrl in lib/apps.ts), the card points to its page. */}
                   {apps.edgarReader.storeUrl ? (
                     <a className="text-link" href={apps.edgarReader.storeUrl}>
-                      App Store <Arrow diagonal />
+                      {t("common.appStore")} <Arrow diagonal />
                     </a>
                   ) : (
                     <Link className="text-link" href={apps.edgarReader.path}>
-                      See Edgar Reader <Arrow diagonal />
+                      {t("home.seeEdgar")} <Arrow diagonal />
                     </Link>
                   )}
                   {edgarDownloads ? (
                     <Link className="app-count" href={`${apps.edgarReader.path}#downloads`}>
-                      <strong>{edgarDownloads.toLocaleString("en-US")}</strong>{" "}
-                      downloads
+                      {downloadsLabel(edgarDownloads)}
                     </Link>
                   ) : null}
                 </div>
               </div>
             </article>
-            <article className="app-card sage">
+            <article className="app-card butter">
               <a
                 className="card-art"
                 href={apps.dineMio.websiteUrl}
@@ -202,17 +256,15 @@ export default async function HomePage() {
                 <h3>
                   <a href={apps.dineMio.websiteUrl}>DineMio</a>
                 </h3>
-                <p className="app-description">
-                  Reservations and table management for restaurants.
-                </p>
+                <p className="app-description">{t("home.dineMioDesc")}</p>
                 <div className="card-bottom">
                   <a className="text-link" href={apps.dineMio.websiteUrl}>
-                    Visit DineMio <Arrow diagonal />
+                    {t("home.visitDineMio")} <Arrow diagonal />
                   </a>
                 </div>
               </div>
             </article>
-            <article className="app-card butter">
+            <article className="app-card peach">
               <a
                 className="card-art"
                 href={apps.ringBrio.websiteUrl}
@@ -232,18 +284,15 @@ export default async function HomePage() {
                 <h3>
                   <a href={apps.ringBrio.websiteUrl}>RingBrio</a>
                 </h3>
-                <p className="app-description">
-                  Picks up a small business’s phone when nobody can, and sends
-                  a summary of every call.
-                </p>
+                <p className="app-description">{t("home.ringBrioDesc")}</p>
                 <div className="card-bottom">
                   <a className="text-link" href={apps.ringBrio.websiteUrl}>
-                    Visit RingBrio <Arrow diagonal />
+                    {t("home.visitRingBrio")} <Arrow diagonal />
                   </a>
                 </div>
               </div>
             </article>
-            <article className="app-card more-card peach">
+            <article className="app-card more-card sage">
               <div className="card-art more-art">
                 {others.map((item) => (
                   <a
@@ -263,7 +312,7 @@ export default async function HomePage() {
                 ))}
               </div>
               <div className="card-copy">
-                <h3>More</h3>
+                <h3>{t("home.moreTitle")}</h3>
                 <ul className="more-list">
                   {others.map((item) => (
                     <li key={item.name}>
@@ -284,13 +333,11 @@ export default async function HomePage() {
           <Asterisk />
         </div>
         <div>
-          <h2 id="about-heading">Hi, I’m Aldo.</h2>
-          <p>
-            A technical co-founder based in the Amsterdam area.
-          </p>
+          <h2 id="about-heading">{t("home.aboutHeading")}</h2>
+          <p>{t("home.aboutBody")}</p>
           <div className="link-row">
             <Link className="text-link" href="/about">
-              More about me <Arrow diagonal />
+              {t("home.moreAboutMe")} <Arrow diagonal />
             </Link>
             <a
               className="text-link"

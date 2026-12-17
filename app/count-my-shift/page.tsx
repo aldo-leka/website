@@ -1,127 +1,123 @@
-import { pageMetadata } from "@/lib/site-pages";
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, FeatureIcon, Asterisk } from "@/components/Marks";
-import { Phone } from "@/components/Phone";
-import { StoreLink } from "@/components/StoreLink";
-import { apps } from "@/lib/apps";
 import { AppStats } from "@/components/AppStats";
+import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
+import { Phone } from "@/components/Phone";
+import { renderRich } from "@/components/RichText";
+import { StoreLink } from "@/components/StoreLink";
 import { getAppStats } from "@/lib/app-stats-server";
-export const metadata = pageMetadata("count-my-shift");
-// The download numbers are read on the server from the daily stats file (cached for ten minutes).
+import { apps } from "@/lib/apps";
+import { storeLinkLabels } from "@/lib/i18n-helpers";
+import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
+
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata() {
+  return localizedPageMetadata("count-my-shift");
+}
+
 export default async function ShiftPage() {
-  const stats = await getAppStats("count-my-shift");
+  const [{ t }, stats] = await Promise.all([
+    getI18n(),
+    getAppStats("count-my-shift"),
+  ]);
   return (
     <div className="wrap product-page">
       <section className="product-hero">
         <div>
           <p className="eyebrow">
-            For iPhone &amp; iPad{!apps.countMyShift.storeUrl && " · In beta"}
+            {t("apps.countMyShift.eyebrow")}
+            {!apps.countMyShift.storeUrl ? ` · ${t("common.inBeta")}` : ""}
           </p>
           <h1>
-            A little clarity
-            <br />
-            <span className="underlined">after every shift.</span>
+            {renderRich(t("apps.countMyShift.heroTitle"), {
+              u: (c) => <span className="underlined">{c}</span>,
+            })}
           </h1>
-          <p className="hero-description">
-            Keep track of your hours, tips and earnings across multiple
-            currencies. See combined totals in the reporting currency you
-            choose.
-          </p>
+          <p className="hero-description">{t("apps.countMyShift.heroDesc")}</p>
           <div className="product-name">
             <Image
               src="/apps/count-my-shift/icon.png"
-              alt="Count My Shift icon"
+              alt={t("common.iconAlt", { name: apps.countMyShift.name })}
               width={66}
               height={66}
             />
             <p>
-              <strong>Count My Shift:</strong> Tip Tracker
+              <strong>{apps.countMyShift.name}:</strong>{" "}
+              {t("apps.countMyShift.subtitle")}
             </p>
           </div>
-          <StoreLink url={apps.countMyShift.storeUrl} />
+          <StoreLink
+            url={apps.countMyShift.storeUrl}
+            labels={storeLinkLabels(t)}
+          />
         </div>
         <div className="product-visual peach">
-          <Phone />
+          <Phone alt={t("common.phoneAltCountMyShift")} />
           <span className="handwritten product-note" aria-hidden="true">
-            Same shifts.
-            <br />A clearer picture.
+            {renderRich(t("apps.countMyShift.heroNote"))}
           </span>
         </div>
       </section>
       <section className="feature-section" id="features">
-        <h2>Your shift, in perspective.</h2>
+        <h2>{t("apps.countMyShift.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
             <FeatureIcon type="notebook" />
             <div>
-              <h3>Log your shift</h3>
-              <p>Hours, cash and card tips, wages and tip-out.</p>
+              <h3>{t("apps.countMyShift.f1Title")}</h3>
+              <p>{t("apps.countMyShift.f1Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="chart" />
             <div>
-              <h3>See the bigger picture</h3>
-              <p>
-                Combine earnings across currencies in weekly, monthly and yearly
-                summaries.
-              </p>
+              <h3>{t("apps.countMyShift.f2Title")}</h3>
+              <p>{t("apps.countMyShift.f2Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="cloud" />
             <div>
-              <h3>Keep your records close</h3>
-              <p>Private iCloud sync, backups and CSV export.</p>
+              <h3>{t("apps.countMyShift.f3Title")}</h3>
+              <p>{t("apps.countMyShift.f3Body")}</p>
             </div>
           </div>
         </div>
-        <p className="fine-print">
-          Earnings shown before taxes and other deductions. Currency conversions
-          use published historical rates and are estimates; original records
-          stay unchanged.
-        </p>
+        <p className="fine-print">{t("apps.countMyShift.featuresFine")}</p>
       </section>
-      <AppStats stats={stats} app={{ name: "Count My Shift", heading: "Shifts counted all over the world.", stores: ["appStore"], appStoreLive: true }} />
+      <AppStats
+        stats={stats}
+        app={{
+          name: apps.countMyShift.name,
+          heading: t("apps.countMyShift.statsHeading"),
+          stores: ["appStore"],
+          appStoreLive: true,
+        }}
+      />
       <section className="plus-section butter">
         <div>
-          <p className="eyebrow">Count My Shift Plus</p>
-          <h2>A little more with Plus.</h2>
-          <p>
-            Multiple active jobs and job comparisons.
-            <br />
-            One purchase. No subscription.
-          </p>
-          <p className="fine-print">
-            Basic summaries, iCloud sync, backup and CSV export stay free.
-          </p>
+          <p className="eyebrow">{t("apps.countMyShift.plusEyebrow")}</p>
+          <h2>{t("apps.countMyShift.plusHeading")}</h2>
+          <p>{renderRich(t("apps.countMyShift.plusBody"))}</p>
+          <p className="fine-print">{t("apps.countMyShift.plusFine")}</p>
         </div>
         <div className="plus-doodle" aria-hidden="true">
           <Asterisk />
           <span className="handwritten">
-            More insights
-            <br />
-            for your journey.
+            {renderRich(t("apps.countMyShift.plusNote"))}
           </span>
-          <Image
-            src="/apps/count-my-shift/icon.png"
-            alt=""
-            width={110}
-            height={110}
-          />
+          <Image src="/apps/count-my-shift/icon.png" alt="" width={110} height={110} />
         </div>
       </section>
       <section className="support-strip">
-        <h2>Here when you need a hand.</h2>
+        <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/count-my-shift/support">
-            Get support <Arrow diagonal />
+            {t("common.getSupport")} <Arrow diagonal />
           </Link>
           <Link className="text-link" href="/count-my-shift/privacy">
-            Read the privacy policy <Arrow diagonal />
+            {t("common.readPrivacy")} <Arrow diagonal />
           </Link>
         </div>
       </section>

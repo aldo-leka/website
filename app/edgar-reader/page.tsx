@@ -1,100 +1,91 @@
 import Image from "next/image";
 import Link from "next/link";
+import { AppStats } from "@/components/AppStats";
 import { Arrow, FeatureIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
+import { renderRich } from "@/components/RichText";
 import { StoreLink } from "@/components/StoreLink";
-import { apps } from "@/lib/apps";
-import { AppStats } from "@/components/AppStats";
 import { getAppStats } from "@/lib/app-stats-server";
-import { pageMetadata } from "@/lib/site-pages";
+import { apps } from "@/lib/apps";
+import { storeLinkLabels } from "@/lib/i18n-helpers";
+import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 
-export const metadata = pageMetadata("edgar-reader");
-
-// The download numbers are read on the server from the daily stats file (cached for ten minutes).
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata() {
+  return localizedPageMetadata("edgar-reader");
+}
+
 export default async function EdgarReaderPage() {
-  const stats = await getAppStats("edgar-reader");
+  const [{ t }, stats] = await Promise.all([
+    getI18n(),
+    getAppStats("edgar-reader"),
+  ]);
   const { storeUrl, chromeUrl, playUrl } = apps.edgarReader;
   return (
     <div className="wrap product-page">
       <section className="product-hero">
         <div>
-          <p className="eyebrow">For Chrome, Android, iPhone and iPad</p>
+          <p className="eyebrow">{t("apps.edgarReader.eyebrow")}</p>
           <h1>
-            Annual reports,
-            <br />
-            <span className="underlined">like a book.</span>
+            {renderRich(t("apps.edgarReader.heroTitle"), {
+              u: (c) => <span className="underlined">{c}</span>,
+            })}
           </h1>
-          <p className="hero-description">
-            Edgar Reader opens a company’s SEC filings as a paged book: turn
-            the page, jump to any Item or note, and read the numbers before you
-            see the share price.
-          </p>
+          <p className="hero-description">{t("apps.edgarReader.heroDesc")}</p>
           <div className="product-name">
             <Image
               src="/apps/edgar-reader/icon.png"
-              alt="Edgar Reader icon"
+              alt={t("common.iconAlt", { name: apps.edgarReader.name })}
               width={66}
               height={66}
             />
             <p>
               <strong>{apps.edgarReader.name}:</strong>{" "}
-              {apps.edgarReader.subtitle}
+              {t("apps.edgarReader.subtitle")}
             </p>
           </div>
           <div className="store-links">
             <a className="button store-link" href={chromeUrl}>
-              Add to Chrome <Arrow diagonal />
+              {t("common.addToChrome")} <Arrow diagonal />
             </a>
             <a className="button store-link" href={playUrl}>
-              Get it on Google Play <Arrow diagonal />
+              {t("common.getOnGooglePlay")} <Arrow diagonal />
             </a>
-            {storeUrl && <StoreLink url={storeUrl} />}
+            {storeUrl ? (
+              <StoreLink url={storeUrl} labels={storeLinkLabels(t)} />
+            ) : null}
           </div>
         </div>
         <div className="product-visual edgar-product-visual butter">
-          <Phone app="edgarReader" />
+          <Phone app="edgarReader" alt={t("common.phoneAltEdgarReader")} />
           <span className="handwritten product-note" aria-hidden="true">
-            Read it first.
-            <br />
-            Then the price.
+            {renderRich(t("apps.edgarReader.heroNote"))}
           </span>
         </div>
       </section>
       <section className="feature-section" id="features">
-        <h2>The filing, the way you’d read a book.</h2>
+        <h2>{t("apps.edgarReader.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
             <FeatureIcon type="notebook" />
             <div>
-              <h3>Pages, contents and search</h3>
-              <p>
-                10-K, 10-Q, 20-F, 40-F and 8-K filings as pages you swipe.
-                Contents with every Item, statement and note, bookmarks, and
-                search with page numbers.
-              </p>
+              <h3>{t("apps.edgarReader.f1Title")}</h3>
+              <p>{t("apps.edgarReader.f1Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="chart" />
             <div>
-              <h3>Prices stay covered</h3>
-              <p>
-                Share prices and market values are hidden until you choose, so
-                you can value the business first. Tap a table to see it whole.
-              </p>
+              <h3>{t("apps.edgarReader.f2Title")}</h3>
+              <p>{t("apps.edgarReader.f2Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="pencil" />
             <div>
-              <h3>Your place, kept</h3>
-              <p>
-                Every filing you open is saved for offline reading, with your
-                place and bookmarks. Text size, typeface, margins and four
-                themes, two pages side by side on iPad.
-              </p>
+              <h3>{t("apps.edgarReader.f3Title")}</h3>
+              <p>{t("apps.edgarReader.f3Body")}</p>
             </div>
           </div>
         </div>
@@ -102,21 +93,25 @@ export default async function EdgarReaderPage() {
           <Phone app="edgarReaderPrices" compact />
           <Phone app="edgarReaderTable" compact />
         </div>
-        <p className="fine-print">
-          Free. No account, no ads, nothing collected. Filings come from SEC
-          EDGAR. Not affiliated with the U.S. Securities and Exchange
-          Commission.
-        </p>
+        <p className="fine-print">{t("apps.edgarReader.featuresFine")}</p>
       </section>
-      <AppStats stats={stats} app={{ name: "Edgar Reader", heading: "Readers all over the world.", stores: ["appStore", "googlePlay", "chrome"], appStoreLive: !!apps.edgarReader.storeUrl }} />
+      <AppStats
+        stats={stats}
+        app={{
+          name: apps.edgarReader.name,
+          heading: t("apps.edgarReader.statsHeading"),
+          stores: ["appStore", "googlePlay", "chrome"],
+          appStoreLive: !!apps.edgarReader.storeUrl,
+        }}
+      />
       <section className="support-strip">
-        <h2>Here when you need a hand.</h2>
+        <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/edgar-reader/support">
-            Get support <Arrow diagonal />
+            {t("common.getSupport")} <Arrow diagonal />
           </Link>
           <Link className="text-link" href="/edgar-reader/privacy">
-            Read the privacy policy <Arrow diagonal />
+            {t("common.readPrivacy")} <Arrow diagonal />
           </Link>
         </div>
       </section>

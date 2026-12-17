@@ -39,3 +39,5 @@ next-env.d.ts
 # stats files written on the VPS (docs/armrest-stats.md)
 /data/
 __pycache__/
+/verify-shots/
+docker-compose.yml.bak-*

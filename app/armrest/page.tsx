@@ -1,156 +1,132 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arrow, FeatureIcon, Asterisk } from "@/components/Marks";
 import { AppStats } from "@/components/AppStats";
+import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
+import { renderRich } from "@/components/RichText";
 import { StoreLink } from "@/components/StoreLink";
 import { getAppStats } from "@/lib/app-stats-server";
 import { apps } from "@/lib/apps";
-import { pageMetadata } from "@/lib/site-pages";
+import { storeLinkLabels } from "@/lib/i18n-helpers";
+import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 
-export const metadata = pageMetadata("armrest");
-// The download numbers are read on the server from the daily stats file (cached for ten minutes).
 export const dynamic = "force-dynamic";
 
+export async function generateMetadata() {
+  return localizedPageMetadata("armrest");
+}
+
 export default async function ArmrestPage() {
-  const stats = await getAppStats("armrest");
+  const [{ t }, stats] = await Promise.all([getI18n(), getAppStats("armrest")]);
   return (
     <div className="wrap product-page">
       <section className="product-hero">
         <div>
           <p className="eyebrow">
-            For iPhone, iPad and Android{!apps.armrest.storeUrl && " · Coming soon"}
+            {t("apps.armrest.eyebrow")}
+            {!apps.armrest.storeUrl ? ` · ${t("common.comingSoon")}` : ""}
           </p>
           <h1>
-            Any TV.
-            <br />
-            <span className="underlined">Right from your couch.</span>
+            {renderRich(t("apps.armrest.heroTitle"), {
+              u: (c) => <span className="underlined">{c}</span>,
+            })}
           </h1>
-          <p className="hero-description">
-            A friendly TV remote for iPhone, iPad and Android. Armrest finds the TV on
-            your Wi-Fi and pairs in a tap, at home or in a holiday rental.
-          </p>
+          <p className="hero-description">{t("apps.armrest.heroDesc")}</p>
           <div className="product-name">
             <Image
               src="/apps/armrest/icon.png"
-              alt="Armrest icon"
+              alt={t("common.iconAlt", { name: apps.armrest.name })}
               width={66}
               height={66}
             />
             <p>
-              <strong>{apps.armrest.name}:</strong> {apps.armrest.subtitle}
+              <strong>{apps.armrest.name}:</strong> {t("apps.armrest.subtitle")}
             </p>
           </div>
           <StoreLink
             url={apps.armrest.storeUrl}
             playUrl={apps.armrest.playUrl}
+            labels={storeLinkLabels(t)}
           />
         </div>
         <div className="product-visual armrest-product-visual peach">
-          <Image
-            src="/apps/armrest/icon.png"
-            alt=""
-            width={512}
-            height={512}
-            priority
-          />
+          <Image src="/apps/armrest/icon.png" alt="" width={512} height={512} priority />
           <span className="handwritten" aria-hidden="true">
-            Where did the
-            <br />
-            remote go?
+            {renderRich(t("apps.armrest.heroNote"))}
           </span>
         </div>
       </section>
       <section className="feature-section" id="features">
-        <h2>One remote for the TVs you meet.</h2>
+        <h2>{t("apps.armrest.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
             <FeatureIcon type="wifi" />
             <div>
-              <h3>Finds the TV for you</h3>
-              <p>
-                Armrest looks for LG, Samsung, Sony, Philips, Roku, Fire TV,
-                Android and Google TV, Vizio, Panasonic, Grundig, Beko and
-                Toshiba TVs on your Wi-Fi.
-                Pair once: accept on the TV, or type the code it shows.
-              </p>
+              <h3>{t("apps.armrest.f1Title")}</h3>
+              <p>{t("apps.armrest.f1Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="remote" />
             <div>
-              <h3>A remote that feels right</h3>
-              <p>
-                A big d-pad, volume and channel, play and pause, numbers and
-                color buttons. Every press gives a soft tap, and arrows repeat
-                while you hold them.
-              </p>
+              <h3>{t("apps.armrest.f2Title")}</h3>
+              <p>{t("apps.armrest.f2Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="keyboard" />
             <div>
-              <h3>Touchpad and keyboard</h3>
-              <p>
-                Swipe to move and tap to select, or use a pointer on LG and
-                Samsung. Type searches on your phone instead of hunting letters
-                with the arrows.
-              </p>
+              <h3>{t("apps.armrest.f3Title")}</h3>
+              <p>{t("apps.armrest.f3Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="apps" />
             <div>
-              <h3>Your TV’s apps and inputs</h3>
-              <p>
-                Open the TV’s apps and switch HDMI inputs in one tap, on TVs
-                that let other apps do that.
-              </p>
+              <h3>{t("apps.armrest.f4Title")}</h3>
+              <p>{t("apps.armrest.f4Body")}</p>
             </div>
           </div>
           <div>
             <FeatureIcon type="bell" />
             <div>
-              <h3>Control Center and Siri</h3>
-              <p>
-                On iPhone and iPad, add TV power, volume and mute to Control
-                Center or the Lock Screen, or ask Siri to turn the TV off.
-              </p>
+              <h3>{t("apps.armrest.f5Title")}</h3>
+              <p>{t("apps.armrest.f5Body")}</p>
             </div>
           </div>
         </div>
-        <p className="fine-print">
-          Your phone and the TV need to be on the same Wi-Fi. Apple TV and TVs
-          without Wi-Fi aren’t supported.
-        </p>
+        <p className="fine-print">{t("apps.armrest.featuresFine")}</p>
       </section>
-      <AppStats stats={stats} app={{ name: "Armrest", heading: "Couches all over the world.", stores: ["appStore", "googlePlay"], appStoreLive: true }} />
+      <AppStats
+        stats={stats}
+        app={{
+          name: apps.armrest.name,
+          heading: t("apps.armrest.statsHeading"),
+          stores: ["appStore", "googlePlay"],
+          appStoreLive: true,
+        }}
+      />
       <section className="plus-section butter">
         <div>
-          <p className="eyebrow">Free</p>
-          <h2>No account. No ads. No tracking.</h2>
-          <p>
-            Armrest talks only to the TVs on your Wi-Fi. Nothing you press or
-            type goes to us or to anyone else.
-          </p>
+          <p className="eyebrow">{t("apps.armrest.plusEyebrow")}</p>
+          <h2>{t("apps.armrest.plusHeading")}</h2>
+          <p>{t("apps.armrest.plusBody")}</p>
         </div>
         <div className="plus-doodle" aria-hidden="true">
           <Asterisk />
           <span className="handwritten">
-            Found it!
-            <br />
-            It was the phone.
+            {renderRich(t("apps.armrest.plusNote"))}
           </span>
           <Image src="/apps/armrest/icon.png" alt="" width={110} height={110} />
         </div>
       </section>
       <section className="support-strip">
-        <h2>Here when you need a hand.</h2>
+        <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/armrest/support">
-            Get support <Arrow diagonal />
+            {t("common.getSupport")} <Arrow diagonal />
           </Link>
           <Link className="text-link" href="/armrest/privacy">
-            Read the privacy policy <Arrow diagonal />
+            {t("common.readPrivacy")} <Arrow diagonal />
           </Link>
         </div>
       </section>

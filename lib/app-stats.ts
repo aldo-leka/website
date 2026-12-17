@@ -163,20 +163,39 @@ export function combined(
 
 export type CountryRow = { code: string | null; label: string; count: number; share: number };
 
+export type CountryRowLabels = {
+  unknown: string;
+  moreOne: string;
+  moreOther: string;
+};
+
+const defaultCountryLabels: CountryRowLabels = {
+  unknown: "Unknown",
+  moreOne: "{count} more country",
+  moreOther: "{count} more countries",
+};
+
 // The top countries by name, the rest folded into one "other" row.
-export function countryRows(countries: CountryDownloads[], top = 7): CountryRow[] {
+export function countryRows(
+  countries: CountryDownloads[],
+  top = 7,
+  locale = "en",
+  labels: CountryRowLabels = defaultCountryLabels,
+): CountryRow[] {
   const total = countries.reduce((sum, c) => sum + c.count, 0);
   if (!total) return [];
-  const regions = new Intl.DisplayNames(["en"], { type: "region" });
+  const regions = new Intl.DisplayNames([locale], { type: "region" });
   const name = (code: string) => {
-    if (code === "ZZ") return "Unknown";
+    if (code === "ZZ") return labels.unknown;
     try { const label = regions.of(code); return label && label !== code ? label : code; } catch { return code; }
   };
   const rows: CountryRow[] = countries.slice(0, top).map(c => ({ code: c.code, label: name(c.code), count: c.count, share: c.count / total }));
   const rest = countries.slice(top);
   if (rest.length) {
     const count = rest.reduce((sum, c) => sum + c.count, 0);
-    rows.push({ code: null, label: `${rest.length} more ${rest.length === 1 ? "country" : "countries"}`, count, share: count / total });
+    const tpl = rest.length === 1 ? labels.moreOne : labels.moreOther;
+    const formattedRest = new Intl.NumberFormat(locale === "en" ? "en-GB" : locale).format(rest.length);
+    rows.push({ code: null, label: tpl.replace("{count}", formattedRest), count, share: count / total });
   }
   return rows;
 }

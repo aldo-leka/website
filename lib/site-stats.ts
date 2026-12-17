@@ -35,12 +35,27 @@ export function emptyStats(period: StatsPeriod, status: SiteStats["status"], now
     countries: [], sources: [], days: [] };
 }
 
-export function formatCount(value: number | null) {
-  return value === null ? "—" : new Intl.NumberFormat("en-GB").format(value);
+export function formatCount(value: number | null, locale = "en-GB") {
+  if (value === null) return "—";
+  try {
+    return new Intl.NumberFormat(locale).format(value);
+  } catch {
+    return new Intl.NumberFormat("en-GB").format(value);
+  }
 }
 
-export function formatDate(date: string, year = false) {
-  return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", ...(year ? { year: "numeric" } as const : {}), timeZone: "UTC" }).format(new Date(date));
+export function formatDate(date: string, year = false, locale = "en-GB") {
+  const opts: Intl.DateTimeFormatOptions = {
+    day: "numeric",
+    month: "short",
+    ...(year ? ({ year: "numeric" } as const) : {}),
+    timeZone: "UTC",
+  };
+  try {
+    return new Intl.DateTimeFormat(locale, opts).format(new Date(date));
+  } catch {
+    return new Intl.DateTimeFormat("en-GB", opts).format(new Date(date));
+  }
 }
 
 export function count(value: unknown): number {
@@ -93,9 +108,9 @@ export function sourceReferrer(label: unknown): string | undefined {
   return typeof label === "string" && Object.hasOwn(sourceDomains, label) ? `https://${sourceDomains[label]}/` : undefined;
 }
 
-export function ranked(rows: ProviderRow[], kind: "countries" | "sources") {
+export function ranked(rows: ProviderRow[], kind: "countries" | "sources", locale = "en") {
   const totals = new Map<string, number>();
-  const regions = new Intl.DisplayNames(["en"], { type: "region" });
+  const regions = new Intl.DisplayNames([locale], { type: "region" });
   const countryCodes = new Set<string>();
   for (const row of rows) {
     const visits = count(row.count);
@@ -114,7 +129,7 @@ export function ranked(rows: ProviderRow[], kind: "countries" | "sources") {
   }
   const countryCount = countryCodes.size;
   const result: Ranking[] = [...totals].map(([label, visits]) => ({ label, count: visits }));
-  result.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  result.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale));
   return { rows: result, countryCount };
 }
 

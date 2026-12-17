@@ -13,7 +13,7 @@ export const sitePages = {
     title: "Aldo’s Site",
     headline: "A few things\nI’m building.",
     description:
-      "Independent apps and software by Aldo Leka. Explore DineMio, Rogers Deep Value, Armrest, Count My Shift, Steady Rounds, JobAlbum and Lekasoft, and meet the developer behind them.",
+      "Independent apps and software by Aldo Leka. Explore Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio and more, and meet the developer behind them.",
     color: "#ffe4d9",
   },
   about: {
@@ -166,6 +166,42 @@ export const sitePages = {
     description:
       "Help with finding and pairing TVs, turning them on, typing, apps, Control Center and Siri.",
     eyebrow: "Armrest · Support",
+    color: "#fff0bd",
+  },
+  quill: {
+    path: "/quill",
+    title: "Quill: Calorie & Macro Diary",
+    headline: "A quiet diary\nfor what you eat.",
+    description:
+      "A calm paper-diary calorie and macro tracker for iPhone. Log meals in plain words, by voice, with a photo or barcode, or enter numbers yourself.",
+    eyebrow: "Quill · Calorie & Macro Diary",
+    color: "#dfe7d5",
+  },
+  "quill-privacy": {
+    path: "/quill/privacy",
+    title: "Quill Privacy Policy",
+    headline: "Your diary.\nStays yours.",
+    description:
+      "Your food log stays on your iPhone and private iCloud. How optional AI macro lookup, voice logging, barcodes and Apple Health work.",
+    eyebrow: "Quill · Privacy",
+    color: "#dfe7d5",
+  },
+  "quill-terms": {
+    path: "/quill/terms",
+    title: "Quill Terms of Use",
+    headline: "Simple terms.\nCancel any time.",
+    description:
+      "Terms for Quill and the optional Quill Pro subscription: 7-day free trial, renewal, cancelling, refunds, fair use and estimates.",
+    eyebrow: "Quill · Terms of use",
+    color: "#ffe4d9",
+  },
+  "quill-support": {
+    path: "/quill/support",
+    title: "Quill Support",
+    headline: "A hand with\nyour diary.",
+    description:
+      "Help with logging meals, Quill Pro, subscriptions, Apple Health sync, iCloud sync, exporting backups and barcode lookup.",
+    eyebrow: "Quill · Support",
     color: "#fff0bd",
   },
   "edgar-reader": {

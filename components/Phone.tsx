@@ -35,16 +35,18 @@ const screens = {
 export function Phone({
   compact = false,
   app = "countMyShift",
+  alt,
 }: {
   compact?: boolean;
   app?: keyof typeof screens;
+  alt?: string;
 }) {
   const screen: { src: string; alt: string; island?: string } = screens[app];
   return (
     <div className={`phone ${compact ? "phone-compact" : ""}`}>
       <Image
         src={screen.src}
-        alt={compact ? "" : screen.alt}
+        alt={compact ? "" : (alt ?? screen.alt)}
         width={471}
         height={1024}
         sizes={

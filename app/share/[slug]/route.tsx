@@ -33,6 +33,10 @@ const labels: Record<PageKey, [string, string]> = {
   armrest: ["Armrest", "TV Remote · For iPhone and iPad"],
   "armrest-privacy": ["Privacy", "Armrest"],
   "armrest-support": ["Support", "Armrest"],
+  quill: ["Quill", "Calorie & Macro Diary · For iPhone"],
+  "quill-privacy": ["Privacy", "Quill"],
+  "quill-terms": ["Terms of use", "Quill"],
+  "quill-support": ["Support", "Quill"],
   "edgar-reader": ["Edgar Reader", "SEC 10-K Filings · For iPhone and iPad"],
   "edgar-reader-privacy": ["Privacy", "Edgar Reader"],
   "edgar-reader-terms": ["Terms of sale", "Edgar Reader Sync"],
@@ -63,7 +67,9 @@ export async function GET(
             ? "armrest"
             : key.startsWith("edgar-reader")
               ? "edgar-reader"
-              : null;
+              : key.startsWith("quill")
+                ? "quill"
+                : null;
   const appIcon = appFolder
     ? `data:image/png;base64,${(await readFile(join(process.cwd(), `public/apps/${appFolder}/icon.png`))).toString("base64")}`
     : null;

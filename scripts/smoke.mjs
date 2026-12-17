@@ -159,10 +159,15 @@ assert(home.includes('href="/armrest"'), "Home page links to Armrest");
 const armrest = await (await get("/armrest")).text();
 assert(armrest.includes('id="downloads"'), "Armrest page has its downloads block");
 assert(!/proceeds|revenue|€|US\$/i.test(armrest), "Armrest stats show no money");
-// Since 8 Dec 2026: six cards in one row (Armrest, Rogers Deep Value, Edgar Reader, DineMio, RingBrio, More).
-for (const link of ['href="/edgar-reader"', 'href="https://ringbrio.com"', 'id="app-shelf"'])
+// Since 17 Dec 2026: seven cards in one row (Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio, More).
+for (const link of ['href="/quill"', 'href="/edgar-reader"', 'href="https://ringbrio.com"', 'id="app-shelf"'])
   assert(home.includes(link), `Home page has ${link}`);
-for (const path of ["/edgar-reader", "/count-my-shift", "/steady-rounds", "/jobalbum"]) {
+assert(home.indexOf('href="/armrest"') < home.indexOf('href="https://rogersdeepvalue.substack.com"'), "Armrest before RDV");
+assert(home.indexOf('href="https://rogersdeepvalue.substack.com"') < home.indexOf('href="/quill"'), "RDV before Quill");
+assert(home.indexOf('href="/quill"') < home.indexOf('href="/edgar-reader"'), "Quill before Edgar Reader");
+const about = await (await get("/about")).text();
+assert(about.includes('href="/quill"'), "About page links to Quill");
+for (const path of ["/quill", "/edgar-reader", "/count-my-shift", "/steady-rounds", "/jobalbum"]) {
   const page = await (await get(path)).text();
   assert(page.includes('id="downloads"'), `${path} has its downloads block`);
   assert(!/proceeds|revenue|€|US\$/i.test(page.split('id="downloads"')[1]), `${path} stats show no money`);

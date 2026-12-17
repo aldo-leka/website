@@ -2,7 +2,7 @@ import "server-only";
 import { readFile } from "node:fs/promises";
 import { parseDownloads, toStats, type AppStats } from "./app-stats";
 
-export type StatsApp = "armrest" | "edgar-reader" | "count-my-shift" | "steady-rounds" | "jobalbum";
+export type StatsApp = "armrest" | "quill" | "edgar-reader" | "count-my-shift" | "steady-rounds" | "jobalbum";
 
 // The daily job writes these files on the VPS; docker-compose.yml mounts their folders read-only. Armrest keeps the
 // path it had before the other apps joined.

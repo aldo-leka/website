@@ -58,9 +58,9 @@ async function rows(url: string, query: keyof typeof queries, websiteId: string,
   return result.rows as Record<string, unknown>[];
 }
 
-async function load(period: StatsPeriod): Promise<SiteStats> {
+async function load(period: StatsPeriod): Promise<{ data: SiteStats; rawCountries: ProviderRow[] }> {
   const config = analyticsConfig();
-  if (!config) return emptyStats(period, "not-configured");
+  if (!config) return { data: emptyStats(period, "not-configured"), rawCountries: [] };
   const now = new Date();
   // Days before tracking began were not recorded, so no window shows them as zeros.
   const requested = dateRange(period, now, config.since);
@@ -77,29 +77,40 @@ async function load(period: StatsPeriod): Promise<SiteStats> {
     const totalVisits = all ? count(all[0]?.visits) : visits;
     const days = dailyCounts(daily, range.start, range.end);
     if (days.reduce((sum, day) => sum + day.count, 0) !== visits) throw new Error("Inconsistent daily totals");
-    const locations = ranked(countries as ProviderRow[], "countries");
-    return { status: "ready", period, ...range, trackedSince: config.since,
-      updatedAt: new Date().toISOString(), totalVisits, visits,
-      countryCount: locations.countryCount, countries: locations.rows,
-      sources: ranked(sources as ProviderRow[], "sources").rows, days };
+    const rawCountries = countries as ProviderRow[];
+    const locations = ranked(rawCountries, "countries");
+    return {
+      rawCountries,
+      data: { status: "ready", period, ...range, trackedSince: config.since,
+        updatedAt: new Date().toISOString(), totalVisits, visits,
+        countryCount: locations.countryCount, countries: locations.rows,
+        sources: ranked(sources as ProviderRow[], "sources").rows, days },
+    };
   } catch {
     // No zero substitutes, exception details, database errors or credentials in public responses.
-    return { ...emptyStats(period, "unavailable"), ...range, trackedSince: config.since };
+    return { data: { ...emptyStats(period, "unavailable"), ...range, trackedSince: config.since }, rawCountries: [] };
   }
 }
 
-const cache = new Map<StatsPeriod, { data: SiteStats; until: number }>();
-const pending = new Map<StatsPeriod, Promise<SiteStats>>();
+const cache = new Map<StatsPeriod, { data: SiteStats; rawCountries: ProviderRow[]; until: number }>();
+const pending = new Map<StatsPeriod, Promise<{ data: SiteStats; rawCountries: ProviderRow[] }>>();
 
-export async function getSiteStats(period: StatsPeriod): Promise<SiteStats> {
+export async function getSiteStats(period: StatsPeriod, locale = "en"): Promise<SiteStats> {
   const saved = cache.get(period);
-  if (saved && saved.until > Date.now()) return saved.data;
-  const inFlight = pending.get(period);
-  if (inFlight) return inFlight;
-  const task = load(period).then(data => {
-    cache.set(period, { data, until: Date.now() + (data.status === "ready" ? 300_000 : 30_000) });
-    return data;
-  }).finally(() => pending.delete(period));
-  pending.set(period, task);
-  return task;
+  let entry: { data: SiteStats; rawCountries: ProviderRow[] };
+  if (saved && saved.until > Date.now()) {
+    entry = saved;
+  } else {
+    let task = pending.get(period);
+    if (!task) {
+      task = load(period).then(result => {
+        cache.set(period, { ...result, until: Date.now() + (result.data.status === "ready" ? 300_000 : 30_000) });
+        return result;
+      }).finally(() => pending.delete(period));
+      pending.set(period, task);
+    }
+    entry = await task;
+  }
+  if (locale === "en" || entry.data.status !== "ready") return entry.data;
+  return { ...entry.data, countries: ranked(entry.rawCountries, "countries", locale).rows };
 }

@@ -30,6 +30,12 @@ export const apps = {
     storeUrl: "https://apps.apple.com/app/id6827177752",
     playUrl: "https://play.google.com/store/apps/details?id=com.aldoleka.armrest",
   },
+  quill: {
+    name: "Quill",
+    subtitle: "Calorie & Macro Diary",
+    path: "/quill",
+    storeUrl: null,
+  },
   edgarReader: {
     name: "Edgar Reader",
     subtitle: "SEC 10-K Filings",

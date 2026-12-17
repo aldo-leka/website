@@ -1,12 +1,41 @@
 "use client";
 import { useState } from "react";
 import { flag, type CountryRow, type DownloadDay } from "@/lib/app-stats";
-import { formatCount, formatDate } from "@/lib/site-stats";
 
-const downloads = (count: number) => `${formatCount(count)} ${count === 1 ? "download" : "downloads"}`;
+export type FormattedDownloadDay = DownloadDay & {
+  formattedDate: string;
+  formattedCount: string;
+};
+
+export type FormattedCountryRow = CountryRow & {
+  formattedCount: string;
+};
+
+export type DownloadCountLabels = {
+  one: string;
+  other: string;
+};
+
+function formatDownloadLabel(
+  count: number,
+  formatted: string,
+  labels: DownloadCountLabels,
+) {
+  return (count === 1 ? labels.one : labels.other).replace("{count}", formatted);
+}
 
 // The last 30 days as bars. Pointing at a day (or tapping it) shows that day's count above it.
-export function DailyBars({ days }: { days: DownloadDay[] }) {
+export function DailyBars({
+  days,
+  chartAria,
+  dailyLabel,
+  countLabels,
+}: {
+  days: FormattedDownloadDay[];
+  chartAria: string;
+  dailyLabel: string;
+  countLabels: DownloadCountLabels;
+}) {
   const [active, setActive] = useState<number | null>(null);
   const width = 600, height = 120, gap = 4;
   const max = Math.max(1, ...days.map(d => d.count));
@@ -14,13 +43,13 @@ export function DailyBars({ days }: { days: DownloadDay[] }) {
   const step = bar + gap;
   const day = active === null ? null : days[active];
   const center = active === null ? 0 : (active * step + bar / 2) / width * 100;
-  return <>
+  return <div dir="ltr">
     <div className="downloads-bars-wrap" onPointerLeave={() => setActive(null)}>
       {day && <p className="downloads-tip" role="status" style={{ left: `clamp(70px, ${center}%, calc(100% - 70px))` }}>
-        <strong>{downloads(day.count)}</strong><span>{formatDate(day.date, true)}</span>
+        <strong>{formatDownloadLabel(day.count, day.formattedCount, countLabels)}</strong>
+        <span>{day.formattedDate}</span>
       </p>}
-      <svg className="downloads-bars" viewBox={`0 0 ${width} ${height}`} role="img"
-        aria-label={`Daily first-time downloads from ${formatDate(days[0].date, true)} to ${formatDate(days[days.length - 1].date, true)}, up to ${formatCount(max)} a day`}>
+      <svg className="downloads-bars" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={chartAria}>
         {days.map((d, i) => {
           const h = d.count ? Math.max(3, d.count / max * (height - 4)) : 1.5;
           const on = active === i;
@@ -32,51 +61,82 @@ export function DailyBars({ days }: { days: DownloadDay[] }) {
         })}
       </svg>
     </div>
-    <div className="chart-dates"><span>{formatDate(days[0].date, true)}</span><span className="chart-mid">Daily downloads</span><span>{formatDate(days[days.length - 1].date, true)}</span></div>
-  </>;
+    <div className="chart-dates">
+      <span>{days[0].formattedDate}</span>
+      <span className="chart-mid">{dailyLabel}</span>
+      <span>{days[days.length - 1].formattedDate}</span>
+    </div>
+  </div>;
 }
 
-function Row({ row, widest }: { row: CountryRow; widest: number }) {
+function Row({ row, widest }: { row: FormattedCountryRow; widest: number }) {
   return <>
-    <div><span>{row.code && row.code !== "ZZ" ? <span className="downloads-flag" aria-hidden="true">{flag(row.code)}</span> : null}{row.label}</span>
-      <strong>{formatCount(row.count)}</strong></div>
+    <div>
+      <span>
+        {row.code && row.code !== "ZZ" ? <span className="downloads-flag" aria-hidden="true">{flag(row.code)}</span> : null}
+        {row.label}
+      </span>
+      <strong>{row.formattedCount}</strong>
+    </div>
     <span className="stats-bar" aria-hidden="true"><span style={{ width: `${Math.max(1, row.share / widest * 100)}%` }} /></span>
   </>;
 }
 
 // The top countries, then one "N more countries" row that opens and closes the rest of the list.
-export function CountryRanking({ top, rest, more }: { top: CountryRow[]; rest: CountryRow[]; more: CountryRow | null }) {
+export function CountryRanking({
+  top,
+  rest,
+  more,
+}: {
+  top: FormattedCountryRow[];
+  rest: FormattedCountryRow[];
+  more: FormattedCountryRow | null;
+}) {
   const [open, setOpen] = useState(false);
   const widest = Math.max(0, ...top.map(row => row.share), more && !open ? more.share : 0);
   return <ol className="stats-ranking downloads-ranking">
-    {top.map(row => <li key={row.label}><Row row={row} widest={widest} /></li>)}
+    {top.map(row => <li key={row.code ?? row.label}><Row row={row} widest={widest} /></li>)}
     {more && <li className="downloads-more">
       <button type="button" aria-expanded={open} aria-controls="downloads-rest" onClick={() => setOpen(!open)}>
         <span>{more.label}<span className={`downloads-chevron${open ? " open" : ""}`} aria-hidden="true">▾</span></span>
-        <strong>{formatCount(more.count)}</strong>
+        <strong>{more.formattedCount}</strong>
       </button>
       {!open && <span className="stats-bar" aria-hidden="true"><span style={{ width: `${Math.max(1, more.share / widest * 100)}%` }} /></span>}
     </li>}
     {more && open && <li id="downloads-rest" className="downloads-rest"><ol className="stats-ranking downloads-ranking">
-      {rest.map(row => <li key={row.label}><Row row={row} widest={widest} /></li>)}
+      {rest.map(row => <li key={row.code ?? row.label}><Row row={row} widest={widest} /></li>)}
     </ol></li>}
   </ol>;
 }
 
 // The world map. Pointing at (or tapping) a country with downloads shows its name and count beside the pointer.
-export function MapTip({ children }: { children: React.ReactNode }) {
-  const [tip, setTip] = useState<{ name: string; count: number; x: number; y: number; width: number } | null>(null);
+export function MapTip({
+  children,
+  countLabels,
+}: {
+  children: React.ReactNode;
+  countLabels: DownloadCountLabels;
+}) {
+  const [tip, setTip] = useState<{ name: string; count: number; formatted: string; x: number; y: number; width: number } | null>(null);
   const show = (event: React.PointerEvent<HTMLDivElement>) => {
     const hit = (event.target as Element).closest?.("[data-name]") as SVGElement | null;
     if (!hit) return setTip(null);
     const box = event.currentTarget.getBoundingClientRect();
-    setTip({ name: hit.dataset.name || "", count: Number(hit.dataset.count), x: event.clientX - box.left, y: event.clientY - box.top, width: box.width });
+    setTip({
+      name: hit.dataset.name || "",
+      count: Number(hit.dataset.count),
+      formatted: hit.dataset.formatted || hit.dataset.count || "",
+      x: event.clientX - box.left,
+      y: event.clientY - box.top,
+      width: box.width,
+    });
   };
-  return <div className="downloads-map" onPointerMove={show} onPointerDown={show} onPointerLeave={() => setTip(null)}>
+  return <div className="downloads-map" dir="ltr" onPointerMove={show} onPointerDown={show} onPointerLeave={() => setTip(null)}>
     {children}
     {tip && <p className="downloads-tip map" role="status"
       style={{ left: Math.min(Math.max(tip.x, 75), tip.width - 75), top: tip.y }}>
-      <strong>{tip.name}</strong><span>{downloads(tip.count)}</span>
+      <strong>{tip.name}</strong>
+      <span>{formatDownloadLabel(tip.count, tip.formatted, countLabels)}</span>
     </p>}
   </div>;
 }

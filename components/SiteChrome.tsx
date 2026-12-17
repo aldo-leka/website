@@ -1,24 +1,39 @@
 import Link from "next/link";
+import { getI18n } from "@/lib/i18n-server";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { VisitCounter } from "./SiteStats";
-export function SiteHeader() {
+
+export async function SiteHeader() {
+  const { t } = await getI18n();
   return (
     <header className="site-header no-wordmark wrap">
-      <nav aria-label="Main navigation">
-        <Link href="/#apps">Apps</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
+      <nav aria-label={t("common.mainNavLabel")}>
+        <Link href="/#apps">{t("common.navApps")}</Link>
+        <Link href="/about">{t("common.navAbout")}</Link>
+        <Link href="/contact">{t("common.navContact")}</Link>
       </nav>
     </header>
   );
 }
-export function SiteFooter() {
+
+export async function SiteFooter() {
+  const { locale, intl, t } = await getI18n();
   return (
     <footer className="site-footer wrap">
       <div className="footer-top">
-        <VisitCounter />
+        <VisitCounter
+          locale={locale}
+          intl={intl}
+          labels={{
+            emptyAria: t("common.visitCounterLabelEmpty"),
+            ariaTemplate: t("common.visitCounterLabel"),
+            textTemplate: t("common.visitCounterText"),
+          }}
+        />
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Aldo Leka</span>
+        <span dir="ltr">{t("common.copyright", { year: new Date().getFullYear() })}</span>
+        <LanguageSwitcher locale={locale} label={t("common.languageLabel")} />
       </div>
     </footer>
   );

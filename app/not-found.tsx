@@ -1,18 +1,17 @@
 import Link from "next/link";
-export default function NotFound() {
+import { renderRich } from "@/components/RichText";
+import { getI18n } from "@/lib/i18n-server";
+
+export default async function NotFound() {
+  const { t } = await getI18n();
   return (
     <div className="reading-page wrap">
-      <p className="eyebrow">404 · A little off the path</p>
-      <h1>
-        This page
-        <br />
-        isn’t here.
-      </h1>
-      <p className="lead">
-        The site has a new home for my apps. Let’s get you back to it.
-      </p>
+      <p className="eyebrow">{t("notFound.eyebrow")}</p>
+      <h1>{renderRich(t("notFound.title"))}</h1>
+      <p className="lead">{t("notFound.lead")}</p>
       <Link className="button" href="/">
-        Back to the apps <span aria-hidden="true">→</span>
+        {t("notFound.back")}{" "}
+        <span className="arrow-flip" aria-hidden="true">→</span>
       </Link>
     </div>
   );

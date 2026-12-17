@@ -2,6 +2,7 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return (
     <svg
       aria-hidden="true"
+      className="arrow-flip"
       width="20"
       height="20"
       viewBox="0 0 24 24"
@@ -79,7 +80,11 @@ export function FeatureIcon({
     | "remote"
     | "wifi"
     | "keyboard"
-    | "apps";
+    | "apps"
+    | "camera"
+    | "barcode"
+    | "heart"
+    | "calendar";
 }) {
   return (
     <svg
@@ -164,6 +169,27 @@ export function FeatureIcon({
             <>
               <rect x="7" y="5" width="34" height="42" rx="5" />
               <path d="m14 17 3 3 5-6M27 18h7m-20 11 3 3 5-6M27 30h7M14 40h20" />
+            </>
+          )}
+          {type === "camera" && (
+            <>
+              <path d="M6 16h36a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3Z" />
+              <path d="M16 16l3-5h10l3 5" />
+              <circle cx="24" cy="29" r="7" />
+            </>
+          )}
+          {type === "barcode" && (
+            <>
+              <path d="M6 12v28M12 12v28M17 12v28M23 12v28M29 12v28M34 12v28M42 12v28" />
+            </>
+          )}
+          {type === "heart" && (
+            <path d="M24 43S6 32 6 18a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 14-18 25-18 25Z" />
+          )}
+          {type === "calendar" && (
+            <>
+              <rect x="5" y="10" width="38" height="34" rx="5" />
+              <path d="M15 5v9M33 5v9M5 20h38M15 28h.01M24 28h.01M33 28h.01M15 36h.01M24 36h.01" />
             </>
           )}
         </>

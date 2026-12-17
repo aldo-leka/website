@@ -1,116 +1,76 @@
 import Link from "next/link";
+import { LegalTranslationNote, renderRich } from "@/components/RichText";
 import { supportEmail } from "@/lib/apps";
-import { pageMetadata } from "@/lib/site-pages";
+import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 
-export const metadata = pageMetadata("edgar-reader-terms");
+export const dynamic = "force-dynamic";
 
-export default function TermsPage() {
+export async function generateMetadata() {
+  return localizedPageMetadata("edgar-reader-terms");
+}
+
+export default async function TermsPage() {
+  const { locale, t } = await getI18n();
   return (
     <div className="reading-page wrap">
-      <p className="eyebrow">Edgar Reader · Terms of sale</p>
+      <p className="eyebrow">{t("apps.edgarReader.termsEyebrow")}</p>
       <h1>
-        Sync, plainly.
-        <br />
-        <span className="underlined">Cancel any time.</span>
+        {renderRich(t("apps.edgarReader.termsTitle"), {
+          u: (c) => <span className="underlined">{c}</span>,
+        })}
       </h1>
-      <p className="effective-date">Effective 7 December 2026</p>
+      <p className="effective-date">{t("apps.edgarReader.termsEffective")}</p>
+      <LegalTranslationNote locale={locale} text={t("common.legalTranslationNote")} />
       <div className="policy-intro prose">
-        <p>
-          Edgar Reader is free. Edgar Reader Sync is an optional subscription
-          that keeps your highlights, notes, drawings, reading places,
-          bookmarks and reader settings the same in every Chrome browser where
-          you sign in. These terms cover buying it on the web.
-        </p>
+        <p>{t("apps.edgarReader.termsIntro")}</p>
       </div>
-      <nav className="policy-toc" aria-label="Terms of sale sections">
-        <a href="#seller">Who sells it</a>
-        <a href="#price">Price and renewal</a>
-        <a href="#cancel">Cancelling</a>
-        <a href="#withdrawal">14 days to change your mind</a>
-        <a href="#refunds">Refunds</a>
-        <a href="#service">The service</a>
-        <a href="#contact">Contact</a>
+      <nav className="policy-toc" aria-label={t("common.termsTocLabel")}>
+        <a href="#seller">{t("apps.edgarReader.termsTocSeller")}</a>
+        <a href="#price">{t("apps.edgarReader.termsTocPrice")}</a>
+        <a href="#cancel">{t("apps.edgarReader.termsTocCancel")}</a>
+        <a href="#withdrawal">{t("apps.edgarReader.termsTocWithdrawal")}</a>
+        <a href="#refunds">{t("apps.edgarReader.termsTocRefunds")}</a>
+        <a href="#service">{t("apps.edgarReader.termsTocService")}</a>
+        <a href="#contact">{t("apps.edgarReader.termsTocContact")}</a>
       </nav>
       <div className="prose">
-        <h2 id="seller">Who sells it</h2>
+        <h2 id="seller">{t("apps.edgarReader.termsH1")}</h2>
+        <p>{t("apps.edgarReader.termsH1P1")}</p>
+        <h2 id="price">{t("apps.edgarReader.termsH2")}</h2>
+        <p>{t("apps.edgarReader.termsH2P1")}</p>
+        <p>{t("apps.edgarReader.termsH2P2")}</p>
+        <h2 id="cancel">{t("apps.edgarReader.termsH3")}</h2>
+        <p>{t("apps.edgarReader.termsH3P1")}</p>
+        <p>{t("apps.edgarReader.termsH3P2")}</p>
+        <h2 id="withdrawal">{t("apps.edgarReader.termsH4")}</h2>
         <p>
-          Edgar Reader Sync is sold by Lekasoft, a sole proprietorship of Aldo
-          Leka, registered with the Dutch Chamber of Commerce (KvK) under
-          number 94041105, Pinksterbloemweg 9, 1508 BM Zaandam, the
-          Netherlands. Not by Google, Apple or Stripe. Payments are processed
-          by Stripe on its own checkout page; we never see your card details.
+          {renderRich(t("apps.edgarReader.termsH4P1"), {
+            withdrawEmail: (c) => (
+              <a href={`mailto:${supportEmail}?subject=Edgar%20Reader%20Sync%20withdrawal`}>
+                {c}
+              </a>
+            ),
+          })}
         </p>
-        <h2 id="price">Price and renewal</h2>
+        <p>{t("apps.edgarReader.termsH4P2")}</p>
+        <h2 id="refunds">{t("apps.edgarReader.termsH5")}</h2>
+        <p>{t("apps.edgarReader.termsH5P1")}</p>
+        <h2 id="service">{t("apps.edgarReader.termsH6")}</h2>
         <p>
-          Sync costs €10 a month or €100 a year. Both prices include VAT. Your
-          subscription renews automatically at the end of each month or year,
-          and the same card is charged, until you cancel. You can switch
-          between monthly and yearly under “Manage subscription”; Stripe then
-          takes the unused part of your current period into account.
+          {renderRich(t("apps.edgarReader.termsH6P1"), {
+            privacy: (c) => <Link href="/edgar-reader/privacy#sync">{c}</Link>,
+          })}
         </p>
+        <p>{t("apps.edgarReader.termsH6P2")}</p>
+        <h2 id="contact">{t("apps.edgarReader.termsH7")}</h2>
         <p>
-          Signing in is free. Without a subscription, sync is off and your
-          notes stay in your browser.
-        </p>
-        <h2 id="cancel">Cancelling</h2>
-        <p>
-          Cancel any time: open the Edgar Reader button in Chrome and choose
-          “Manage subscription”, or write to us. Sync keeps working until the
-          end of the period you have paid for, and nothing is charged after
-          that. When a subscription ends, your synced notes stay on our server
-          so you can pick them up again later, and they stay in your browser.
-        </p>
-        <p>
-          Deleting your sync account (“Delete account” in the extension)
-          erases your data from our server and stops your subscription at
-          once.
-        </p>
-        <h2 id="withdrawal">14 days to change your mind</h2>
-        <p>
-          If you live in the European Union, you may withdraw from your
-          subscription within 14 days of buying it, without giving a reason.
-          Tell us by email at{" "}
-          <a href={`mailto:${supportEmail}?subject=Edgar%20Reader%20Sync%20withdrawal`}>
-            {supportEmail}
-          </a>{" "}
-          (a clear statement is enough).
-        </p>
-        <p>
-          When you subscribe you ask us to start the service straight away,
-          inside those 14 days. If you then withdraw, we refund what you paid
-          minus the part for the days you already had sync. We refund within
-          14 days of your message, to the card you paid with.
-        </p>
-        <h2 id="refunds">Refunds</h2>
-        <p>
-          After the first 14 days, payments are not refunded: when you cancel,
-          sync stays on until the paid period ends. If you were charged by
-          mistake, charged twice, or sync does not work for you and we cannot
-          fix it, write to us and we will refund you.
-        </p>
-        <h2 id="service">The service</h2>
-        <p>
-          Sync needs an internet connection and works while you are signed in.
-          We do our best to keep it running, but it may sometimes be
-          unavailable, for example during maintenance. Your notes always stay
-          in your browser, with or without sync. You can export all your
-          synced data at any time with “Export my data”. How we handle your
-          data is in the{" "}
-          <Link href="/edgar-reader/privacy#sync">privacy policy</Link>.
-        </p>
-        <p>
-          If we change the price, we tell you by email at least 30 days before
-          it applies to your next renewal, so you can cancel first. Dutch law
-          applies; this does not take away any protection the law of your own
-          country gives you as a consumer.
-        </p>
-        <h2 id="contact">Contact</h2>
-        <p>
-          Questions about your subscription, cancelling or a refund:{" "}
-          <a href={`mailto:${supportEmail}?subject=Edgar%20Reader%20Sync`}>
-            {supportEmail}
-          </a>
-          .
+          {renderRich(t("apps.edgarReader.termsH7P1"), {
+            email: (c) => (
+              <a href={`mailto:${supportEmail}?subject=Edgar%20Reader%20Sync`}>
+                {c}
+              </a>
+            ),
+          })}
         </p>
       </div>
     </div>
