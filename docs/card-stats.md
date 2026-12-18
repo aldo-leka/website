@@ -3,7 +3,7 @@
 Rogers Deep Value's card shows its Substack subscribers, DineMio's and RingBrio's their paying customers (Aldo, 18 Dec
 2026). The app cards' downloads come from `ops/app-stats-sync.sh` (docs/app-stats.md).
 
-`ops/card-stats.py` runs once a day on Jimmy-PC as root (`card-stats.timer`, 08:20 Europe/Amsterdam, after RDV's own
+`ops/card-stats.py` (installed as `/usr/local/lib/card-stats/card-stats.py`, units in `ops/card-stats.service` and `ops/card-stats.timer`) runs once a day on Jimmy-PC as root (`card-stats.timer`, 08:20 Europe/Amsterdam, after RDV's own
 Substack funnel run at 06:40) and writes `/opt/apps/website/data/cards/projects.json`, which `docker-compose.yml` mounts
 read-only at `/app/data/cards`. `lib/project-stats-server.ts` reads it (cached ten minutes).
 

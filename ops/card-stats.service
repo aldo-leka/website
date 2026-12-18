@@ -1,0 +1,12 @@
+# Installed on Jimmy-PC as /etc/systemd/system/card-stats.service (with card-stats.timer); see docs/card-stats.md.
+[Unit]
+Description=Counts on aldoleka.com's project cards: RDV subscribers, DineMio and RingBrio paying customers (aldo-leka/website ops/card-stats.py)
+After=docker.service postgresql.service
+Wants=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/card-stats/card-stats.py
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=300

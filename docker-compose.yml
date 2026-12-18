@@ -14,6 +14,8 @@ services:
       # The apps' public download numbers, written daily by ops/app-stats-sync.sh (see docs/app-stats.md).
       - ./data/armrest:/app/data/armrest:ro
       - ./data/apps:/app/data/apps:ro
+      # The project cards' subscriber and customer counts, written daily by ops/card-stats.py (see docs/card-stats.md).
+      - ./data/cards:/app/data/cards:ro
     expose:
       - "3000"
     networks:

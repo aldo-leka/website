@@ -33,7 +33,7 @@ test('the daily job takes the newest Substack funnel line across the RDV copies 
   const code = `import importlib.util, sys
 spec = importlib.util.spec_from_file_location("card_stats", sys.argv[1]); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 print(m.rdv_subscribers())`;
-  const out = execFileSync('python3', ['-I', '-c', code, script], {
+  const out = execFileSync('python3', ['-I', '-B', '-c', code, script], {
     env: { ...process.env, CARD_STATS_RDV_GLOB: join(dir, 'rdv*', 'data', 'funnel', 'substack.jsonl') } }).toString().trim();
   assert.equal(out, "(63, '2026-12-18')");
 });
