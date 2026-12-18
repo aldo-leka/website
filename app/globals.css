@@ -48,6 +48,12 @@
 .stats-bar > span { display: block; height: 100%; background: #aac196; border-radius: inherit; }
 .sources-panel .stats-bar > span { background: #efb39b; }
 .stats-empty-small { color: var(--muted); font-size: 14px; padding: 36px 0; }
+/* /stats, 18 Dec 2026: "How you found me" names each referring site by its domain, and "Latest visitors" sits under it. */
+.stats-stack { display: grid; gap: 24px; align-content: start; min-width: 0; }
+.stats-panel-note { margin-top: 6px; color: var(--muted); font-size: 14px; }
+.stats-ranking li > div > span { min-width: 0; overflow-wrap: anywhere; }
+.stats-ranking:not(.downloads-ranking) .downloads-more button { margin-bottom: 9px; }
+.latest-panel .stats-bar > span { background: #e8c86a; }
 @media (max-width: 760px) {
   .stats-page { padding-top: 35px; }
   .stats-toolbar { align-items: flex-start; flex-direction: column-reverse; margin-top: 30px; gap: 15px; }
@@ -533,16 +539,33 @@ svg {
 }
 .card-bottom {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 12px;
+  gap: 12px;
   padding-top: 26px;
   margin-top: auto;
   min-height: 58px;
 }
+/* The link and the main stat always share one line (Aldo, 18 Dec 2026). The cards are size containers, so the row's
+   text steps down on narrow cards; a link label that still does not fit ends in "…". The stat never shrinks. */
+.app-card .card-copy {
+  container-type: inline-size;
+}
 .card-bottom .text-link {
   white-space: nowrap;
+  min-width: 0;
+}
+.card-bottom .link-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-bottom: 3px;
+  margin-bottom: -3px;
+}
+.card-bottom .text-link svg,
+.card-bottom .app-count {
+  flex-shrink: 0;
 }
 @media (min-width: 761px) {
   .lead-card {

@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Stampabili e strumenti",
     "aboutHeading": "Ciao, sono Aldo.",
     "aboutBody": "Un co-fondatore tecnico nella zona di Amsterdam.",
-    "moreAboutMe": "Di più su di me"
+    "moreAboutMe": "Di più su di me",
+    "subscriberOne": "{count} iscritto",
+    "subscriberOther": "{count} iscritti",
+    "customerOne": "{count} cliente",
+    "customerOther": "{count} clienti"
   },
   "about": {
     "title": "Ciao! Sono <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "I paesi appariranno man mano che arriveranno le visite.",
     "howYouFound": "Come mi hai trovato",
     "sourcesEmpty": "Le fonti di traffico appariranno qui.",
+    "latestVisitors": "Ultimi visitatori",
+    "latestNote": "Oggi, prima i più recenti",
+    "latestEmpty": "Ancora nessun visitatore oggi.",
     "sourceDirect": "Diretto",
-    "sourceOther": "Altro",
+    "sourceUnknown": "Sito sconosciuto",
     "countryUnknown": "Sconosciuto"
   },
   "notFound": {

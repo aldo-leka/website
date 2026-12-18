@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "ਪ੍ਰਿੰਟ ਕਰਨ ਯੋਗ ਸਮੱਗਰੀ ਅਤੇ ਟੂਲ",
     "aboutHeading": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਂ Aldo ਹਾਂ।",
     "aboutBody": "ਐਮਸਟਰਡੈਮ ਇਲਾਕੇ ਵਿੱਚ ਰਹਿਣ ਵਾਲਾ ਇੱਕ ਤਕਨੀਕੀ ਸਹਿ-ਸੰਸਥਾਪਕ।",
-    "moreAboutMe": "ਮੇਰੇ ਬਾਰੇ ਹੋਰ ਜਾਣਕਾਰੀ"
+    "moreAboutMe": "ਮੇਰੇ ਬਾਰੇ ਹੋਰ ਜਾਣਕਾਰੀ",
+    "subscriberOne": "{count} ਸਬਸਕ੍ਰਾਈਬਰ",
+    "subscriberOther": "{count} ਸਬਸਕ੍ਰਾਈਬਰ",
+    "customerOne": "{count} ਗਾਹਕ",
+    "customerOther": "{count} ਗਾਹਕ"
   },
   "about": {
     "title": "ਹੈਲੋ! ਮੈਂ <u>Aldo</u> ਹਾਂ",
@@ -207,8 +211,11 @@
     "countriesEmpty": "ਜਿਵੇਂ-ਜਿਵੇਂ ਵਿਜ਼ਿਟ ਆਉਣਗੇ, ਦੇਸ਼ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।",
     "howYouFound": "ਤੁਸੀਂ ਮੈਨੂੰ ਕਿਵੇਂ ਲੱਭਿਆ",
     "sourcesEmpty": "ਟ੍ਰੈਫਿਕ ਦੇ ਸਰੋਤ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।",
+    "latestVisitors": "ਤਾਜ਼ਾ ਵਿਜ਼ਿਟਰ",
+    "latestNote": "ਅੱਜ, ਸਭ ਤੋਂ ਨਵੇਂ ਪਹਿਲਾਂ",
+    "latestEmpty": "ਅੱਜ ਹਾਲੇ ਕੋਈ ਵਿਜ਼ਿਟਰ ਨਹੀਂ।",
     "sourceDirect": "ਸਿੱਧਾ",
-    "sourceOther": "ਹੋਰ",
+    "sourceUnknown": "ਅਣਜਾਣ ਸਾਈਟ",
     "countryUnknown": "ਅਣਜਾਣ"
   },
   "notFound": {

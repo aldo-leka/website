@@ -8,7 +8,7 @@ const pages = new Map<string, string>(Object.values(sitePages).map(page => [page
 const origins = new Set(["https://aldoleka.com", "https://www.aldoleka.com"]);
 const done = (status = 204) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
 
-// First-party page-view endpoint. Only a public path, a source label, the screen
+// First-party page-view endpoint. Only a public path, the referring site's domain (or a label), the screen
 // size and the browser language arrive here; Umami derives a monthly-salted
 // session from the forwarded IP and user agent and does not store either.
 export async function POST(request: Request) {

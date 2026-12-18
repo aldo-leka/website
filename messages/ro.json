@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Materiale de tipărit și instrumente",
     "aboutHeading": "Salut, sunt Aldo.",
     "aboutBody": "Cofondator tehnic stabilit în zona Amsterdam.",
-    "moreAboutMe": "Mai multe despre mine"
+    "moreAboutMe": "Mai multe despre mine",
+    "subscriberOne": "{count} abonat",
+    "subscriberOther": "{count} abonați",
+    "customerOne": "{count} client",
+    "customerOther": "{count} clienți"
   },
   "about": {
     "title": "Salut! Sunt <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Țările vor apărea pe măsură ce sosesc vizitele.",
     "howYouFound": "Cum m-ai găsit",
     "sourcesEmpty": "Sursele de trafic vor apărea aici.",
+    "latestVisitors": "Cei mai recenți vizitatori",
+    "latestNote": "Astăzi, cei mai recenți primii",
+    "latestEmpty": "Încă niciun vizitator astăzi.",
     "sourceDirect": "Direct",
-    "sourceOther": "Altele",
+    "sourceUnknown": "Site necunoscut",
     "countryUnknown": "Necunoscut"
   },
   "notFound": {

@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "可打印模板与实用工具",
     "aboutHeading": "你好，我是 Aldo。",
     "aboutBody": "现居阿姆斯特丹地区的技术联合创始人。",
-    "moreAboutMe": "进一步了解我"
+    "moreAboutMe": "进一步了解我",
+    "subscriberOne": "{count} 位订阅者",
+    "subscriberOther": "{count} 位订阅者",
+    "customerOne": "{count} 家客户",
+    "customerOther": "{count} 家客户"
   },
   "about": {
     "title": "嗨！我是 <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "有访问记录后，这里会显示国家与地区。",
     "howYouFound": "你是如何找到这里的",
     "sourcesEmpty": "流量来源将会显示在这里。",
+    "latestVisitors": "最新访客",
+    "latestNote": "今天，最新的在前",
+    "latestEmpty": "今天还没有访客。",
     "sourceDirect": "直接访问",
-    "sourceOther": "其他",
+    "sourceUnknown": "未知网站",
     "countryUnknown": "未知"
   },
   "notFound": {

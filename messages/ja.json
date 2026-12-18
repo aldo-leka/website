@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "印刷素材＆ツール",
     "aboutHeading": "こんにちは、Aldo です。",
     "aboutBody": "アムステルダム周辺を拠点とする技術共同創業者です。",
-    "moreAboutMe": "詳しいプロフィール"
+    "moreAboutMe": "詳しいプロフィール",
+    "subscriberOne": "購読者 {count} 人",
+    "subscriberOther": "購読者 {count} 人",
+    "customerOne": "顧客 {count} 社",
+    "customerOther": "顧客 {count} 社"
   },
   "about": {
     "title": "こんにちは！<u>Aldo</u> です",
@@ -207,8 +211,11 @@
     "countriesEmpty": "訪問があると国・地域が表示されます。",
     "howYouFound": "このサイトを見つけた経路",
     "sourcesEmpty": "流入元がここに表示されます。",
+    "latestVisitors": "最近の訪問者",
+    "latestNote": "今日、新しい順",
+    "latestEmpty": "今日はまだ訪問者がいません。",
     "sourceDirect": "直接アクセス",
-    "sourceOther": "その他",
+    "sourceUnknown": "不明なサイト",
     "countryUnknown": "不明"
   },
   "notFound": {

@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "அச்சிடக்கூடியவை & கருவிகள்",
     "aboutHeading": "வணக்கம், நான் Aldo.",
     "aboutBody": "ஆம்ஸ்டர்டாம் பகுதியில் வசிக்கும் ஒரு தொழில்நுட்ப இணை-நிறுவனர்.",
-    "moreAboutMe": "என்னைப் பற்றி மேலும்"
+    "moreAboutMe": "என்னைப் பற்றி மேலும்",
+    "subscriberOne": "{count} சந்தாதாரர்",
+    "subscriberOther": "{count} சந்தாதாரர்கள்",
+    "customerOne": "{count} வாடிக்கையாளர்",
+    "customerOther": "{count} வாடிக்கையாளர்கள்"
   },
   "about": {
     "title": "வணக்கம்! நான் <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "பார்வைகள் வரத் தொடங்கும்போது நாடுகள் இங்கே தோன்றும்.",
     "howYouFound": "என்னை எவ்வாறு கண்டறிந்தீர்கள்",
     "sourcesEmpty": "போக்குவரத்து ஆதாரங்கள் இங்கே தோன்றும்.",
+    "latestVisitors": "சமீபத்திய பார்வையாளர்கள்",
+    "latestNote": "இன்று, சமீபத்தியவை முதலில்",
+    "latestEmpty": "இன்று இதுவரை பார்வையாளர்கள் இல்லை.",
     "sourceDirect": "நேரடி",
-    "sourceOther": "மற்றவை",
+    "sourceUnknown": "அறியப்படாத தளம்",
     "countryUnknown": "தெரியாதது"
   },
   "notFound": {

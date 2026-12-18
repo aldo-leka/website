@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Imprimibles i eines",
     "aboutHeading": "Hola, soc l'Aldo.",
     "aboutBody": "Un cofundador tècnic establert a la zona d'Amsterdam.",
-    "moreAboutMe": "Més sobre mi"
+    "moreAboutMe": "Més sobre mi",
+    "subscriberOne": "{count} subscriptor",
+    "subscriberOther": "{count} subscriptors",
+    "customerOne": "{count} client",
+    "customerOther": "{count} clients"
   },
   "about": {
     "title": "Hola! Soc l'<u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Els països apareixeran a mesura que arribin visites.",
     "howYouFound": "Com m'heu trobat",
     "sourcesEmpty": "Les fonts de trànsit apareixeran aquí.",
+    "latestVisitors": "Darrers visitants",
+    "latestNote": "Avui, primer els més recents",
+    "latestEmpty": "Encara no hi ha visitants avui.",
     "sourceDirect": "Directe",
-    "sourceOther": "Altres",
+    "sourceUnknown": "Lloc desconegut",
     "countryUnknown": "Desconegut"
   },
   "notFound": {

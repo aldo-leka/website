@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "പ്രിന്റബിളുകളും ടൂളുകളും",
     "aboutHeading": "ഹായ്, ഞാൻ Aldo.",
     "aboutBody": "ആംസ്റ്റർഡാം മേഖലയിലുള്ള ഒരു ടെക്നിക്കൽ സഹസ്ഥാപകൻ.",
-    "moreAboutMe": "എന്നെക്കുറിച്ച് കൂടുതൽ"
+    "moreAboutMe": "എന്നെക്കുറിച്ച് കൂടുതൽ",
+    "subscriberOne": "{count} സബ്സ്ക്രൈബർ",
+    "subscriberOther": "{count} സബ്സ്ക്രൈബർമാർ",
+    "customerOne": "{count} ഉപഭോക്താവ്",
+    "customerOther": "{count} ഉപഭോക്താക്കൾ"
   },
   "about": {
     "title": "ഹേയ്! ഞാൻ <u>Aldo</u> ആണ്",
@@ -207,8 +211,11 @@
     "countriesEmpty": "സന്ദർശനങ്ങൾ എത്തുന്നതിനനുസരിച്ച് രാജ്യങ്ങൾ ഇവിടെ കാണിക്കും.",
     "howYouFound": "നിങ്ങൾ എന്നെ എങ്ങനെ കണ്ടെത്തി",
     "sourcesEmpty": "ട്രാഫിക് ഉറവിടങ്ങൾ ഇവിടെ കാണിക്കും.",
+    "latestVisitors": "ഏറ്റവും പുതിയ സന്ദർശകർ",
+    "latestNote": "ഇന്ന്, ഏറ്റവും പുതിയത് ആദ്യം",
+    "latestEmpty": "ഇന്ന് ഇതുവരെ സന്ദർശകരില്ല.",
     "sourceDirect": "നേരിട്ട്",
-    "sourceOther": "മറ്റുള്ളവ",
+    "sourceUnknown": "അജ്ഞാത സൈറ്റ്",
     "countryUnknown": "അജ്ഞാതം"
   },
   "notFound": {

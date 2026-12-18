@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Materiale për printim dhe mjete",
     "aboutHeading": "Përshëndetje, jam Aldo.",
     "aboutBody": "Bashkëthemelues teknik me bazë në zonën e Amsterdamit.",
-    "moreAboutMe": "Më shumë rreth meje"
+    "moreAboutMe": "Më shumë rreth meje",
+    "subscriberOne": "{count} abonent",
+    "subscriberOther": "{count} abonentë",
+    "customerOne": "{count} klient",
+    "customerOther": "{count} klientë"
   },
   "about": {
     "title": "Përshëndetje! Unë jam <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Vendet do të shfaqen ndërsa vijnë vizitat.",
     "howYouFound": "Si më gjete",
     "sourcesEmpty": "Burimet e trafikut do të shfaqen këtu.",
+    "latestVisitors": "Vizitorët e fundit",
+    "latestNote": "Sot, më të fundit në krye",
+    "latestEmpty": "Ende asnjë vizitor sot.",
     "sourceDirect": "Direkt",
-    "sourceOther": "Tjetër",
+    "sourceUnknown": "Faqe e panjohur",
     "countryUnknown": "I panjohur"
   },
   "notFound": {

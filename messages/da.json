@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Udskrifter og værktøjer",
     "aboutHeading": "Hej, jeg er Aldo.",
     "aboutBody": "Teknisk medstifter bosat i Amsterdam-området.",
-    "moreAboutMe": "Mere om mig"
+    "moreAboutMe": "Mere om mig",
+    "subscriberOne": "{count} abonnent",
+    "subscriberOther": "{count} abonnenter",
+    "customerOne": "{count} kunde",
+    "customerOther": "{count} kunder"
   },
   "about": {
     "title": "Hej med dig! Jeg er <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Lande vises, efterhånden som der kommer besøg.",
     "howYouFound": "Hvordan du fandt mig",
     "sourcesEmpty": "Trafikkilder vil blive vist her.",
+    "latestVisitors": "Seneste besøgende",
+    "latestNote": "I dag, nyeste først",
+    "latestEmpty": "Ingen besøgende i dag endnu.",
     "sourceDirect": "Direkte",
-    "sourceOther": "Andet",
+    "sourceUnknown": "Ukendt side",
     "countryUnknown": "Ukendt"
   },
   "notFound": {

@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "สื่อสำหรับพิมพ์และเครื่องมือต่างๆ",
     "aboutHeading": "สวัสดี ผมชื่อ Aldo",
     "aboutBody": "ผู้ร่วมก่อตั้งสายเทคนิคที่อาศัยอยู่ในแถบอัมสเตอร์ดัม",
-    "moreAboutMe": "รู้จักผมให้มากขึ้น"
+    "moreAboutMe": "รู้จักผมให้มากขึ้น",
+    "subscriberOne": "ผู้ติดตาม {count} คน",
+    "subscriberOther": "ผู้ติดตาม {count} คน",
+    "customerOne": "ลูกค้า {count} ราย",
+    "customerOther": "ลูกค้า {count} ราย"
   },
   "about": {
     "title": "สวัสดีครับ! ผมชื่อ <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "รายชื่อประเทศจะปรากฏขึ้นเมื่อมีการเข้าชม",
     "howYouFound": "คุณเจอผมได้อย่างไร",
     "sourcesEmpty": "แหล่งที่มาของการเข้าชมจะปรากฏที่นี่",
+    "latestVisitors": "ผู้เข้าชมล่าสุด",
+    "latestNote": "วันนี้ ล่าสุดก่อน",
+    "latestEmpty": "วันนี้ยังไม่มีผู้เข้าชม",
     "sourceDirect": "เข้าชมโดยตรง",
-    "sourceOther": "อื่นๆ",
+    "sourceUnknown": "เว็บไซต์ที่ไม่รู้จัก",
     "countryUnknown": "ไม่ทราบ"
   },
   "notFound": {

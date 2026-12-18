@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "הדפסות וכלים",
     "aboutHeading": "היי, אני אלדו.",
     "aboutBody": "מייסד-שותף טכנולוגי באזור אמסטרדם.",
-    "moreAboutMe": "עוד עליי"
+    "moreAboutMe": "עוד עליי",
+    "subscriberOne": "{count} מנוי",
+    "subscriberOther": "{count} מנויים",
+    "customerOne": "{count} לקוח",
+    "customerOther": "{count} לקוחות"
   },
   "about": {
     "title": "שלום! אני <u>אלדו</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "המדינות יופיעו עם הגעת ביקורים.",
     "howYouFound": "איך הגעתם אליי",
     "sourcesEmpty": "מקורות התנועה יופיעו כאן.",
+    "latestVisitors": "מבקרים אחרונים",
+    "latestNote": "היום, האחרונים קודם",
+    "latestEmpty": "עדיין אין מבקרים היום.",
     "sourceDirect": "ישיר",
-    "sourceOther": "אחר",
+    "sourceUnknown": "אתר לא ידוע",
     "countryUnknown": "לא ידוע"
   },
   "notFound": {

@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Tiskoviny a nástroje",
     "aboutHeading": "Ahoj, jsem Aldo.",
     "aboutBody": "Technický spoluzakladatel působící v okolí Amsterdamu.",
-    "moreAboutMe": "Více o mně"
+    "moreAboutMe": "Více o mně",
+    "subscriberOne": "{count} odběratel",
+    "subscriberOther": "Odběratelé: {count}",
+    "customerOne": "{count} zákazník",
+    "customerOther": "Zákazníci: {count}"
   },
   "about": {
     "title": "Ahoj! Jsem <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Země se zobrazí, jakmile začnou přibývat návštěvy.",
     "howYouFound": "Jak jste mě našli",
     "sourcesEmpty": "Zdroje návštěvnosti se zobrazí zde.",
+    "latestVisitors": "Poslední návštěvníci",
+    "latestNote": "Dnes, nejnovější první",
+    "latestEmpty": "Dnes zatím žádní návštěvníci.",
     "sourceDirect": "Přímá",
-    "sourceOther": "Ostatní",
+    "sourceUnknown": "Neznámý web",
     "countryUnknown": "Neznámá"
   },
   "notFound": {

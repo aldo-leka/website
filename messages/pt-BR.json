@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Materiais imprimíveis e ferramentas",
     "aboutHeading": "Oi, eu sou o Aldo.",
     "aboutBody": "Cofundador técnico morando na região de Amsterdã.",
-    "moreAboutMe": "Mais sobre mim"
+    "moreAboutMe": "Mais sobre mim",
+    "subscriberOne": "{count} assinante",
+    "subscriberOther": "{count} assinantes",
+    "customerOne": "{count} cliente",
+    "customerOther": "{count} clientes"
   },
   "about": {
     "title": "Oi! Eu sou o <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Os países aparecerão conforme as visitas chegarem.",
     "howYouFound": "Como você me encontrou",
     "sourcesEmpty": "As origens de tráfego aparecerão aqui.",
+    "latestVisitors": "Visitantes recentes",
+    "latestNote": "Hoje, os mais recentes primeiro",
+    "latestEmpty": "Nenhum visitante hoje ainda.",
     "sourceDirect": "Direto",
-    "sourceOther": "Outro",
+    "sourceUnknown": "Site desconhecido",
     "countryUnknown": "Desconhecido"
   },
   "notFound": {

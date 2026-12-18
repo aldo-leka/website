@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Materiały do druku i narzędzia",
     "aboutHeading": "Cześć, jestem Aldo.",
     "aboutBody": "Techniczny współzałożyciel działający w okolicach Amsterdamu.",
-    "moreAboutMe": "Więcej o mnie"
+    "moreAboutMe": "Więcej o mnie",
+    "subscriberOne": "{count} subskrybent",
+    "subscriberOther": "Subskrybenci: {count}",
+    "customerOne": "{count} klient",
+    "customerOther": "Klienci: {count}"
   },
   "about": {
     "title": "Cześć! Jestem <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Kraje pojawią się wraz z napływem odwiedzin.",
     "howYouFound": "Jak tu trafiłeś",
     "sourcesEmpty": "Źródła ruchu pojawią się tutaj.",
+    "latestVisitors": "Ostatni odwiedzający",
+    "latestNote": "Dzisiaj, najnowsi najpierw",
+    "latestEmpty": "Dziś jeszcze nikt nie odwiedził strony.",
     "sourceDirect": "Bezpośrednie",
-    "sourceOther": "Inne",
+    "sourceUnknown": "Nieznana witryna",
     "countryUnknown": "Nieznany"
   },
   "notFound": {

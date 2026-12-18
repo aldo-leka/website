@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "প্রিন্টযোগ্য সামগ্রী ও টুলস",
     "aboutHeading": "হাই, আমি আলডো।",
     "aboutBody": "আমস্টারডাম এলাকায় বসবাসকারী একজন টেকনিক্যাল সহ-প্রতিষ্ঠাতা।",
-    "moreAboutMe": "আমার সম্পর্কে আরও জানুন"
+    "moreAboutMe": "আমার সম্পর্কে আরও জানুন",
+    "subscriberOne": "{count} জন সাবস্ক্রাইবার",
+    "subscriberOther": "{count} জন সাবস্ক্রাইবার",
+    "customerOne": "{count} জন গ্রাহক",
+    "customerOther": "{count} জন গ্রাহক"
   },
   "about": {
     "title": "হ্যালো! আমি <u>আলডো</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "ভিজিট আসার সাথে সাথে দেশগুলোর তালিকা দেখা যাবে।",
     "howYouFound": "আমাকে কীভাবে খুঁজে পেলেন",
     "sourcesEmpty": "ট্র্যাফিকের উৎসগুলো এখানে দেখা যাবে।",
+    "latestVisitors": "সাম্প্রতিক দর্শক",
+    "latestNote": "আজ, সবচেয়ে সাম্প্রতিক আগে",
+    "latestEmpty": "আজ এখনও কোনো দর্শক নেই।",
     "sourceDirect": "সরাসরি",
-    "sourceOther": "অন্যান্য",
+    "sourceUnknown": "অজানা সাইট",
     "countryUnknown": "অজানা"
   },
   "notFound": {

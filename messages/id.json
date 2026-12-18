@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Materi cetak & alat bantu",
     "aboutHeading": "Halo, saya Aldo.",
     "aboutBody": "Seorang co-founder teknis yang berbasis di sekitar Amsterdam.",
-    "moreAboutMe": "Selengkapnya tentang saya"
+    "moreAboutMe": "Selengkapnya tentang saya",
+    "subscriberOne": "{count} pelanggan",
+    "subscriberOther": "{count} pelanggan",
+    "customerOne": "{count} klien",
+    "customerOther": "{count} klien"
   },
   "about": {
     "title": "Halo! Saya <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Daftar negara akan muncul seiring masuknya kunjungan.",
     "howYouFound": "Bagaimana Anda menemukan situs ini",
     "sourcesEmpty": "Sumber lalu lintas akan muncul di sini.",
+    "latestVisitors": "Pengunjung terbaru",
+    "latestNote": "Hari ini, yang terbaru lebih dulu",
+    "latestEmpty": "Belum ada pengunjung hari ini.",
     "sourceDirect": "Langsung",
-    "sourceOther": "Lainnya",
+    "sourceUnknown": "Situs tidak dikenal",
     "countryUnknown": "Tidak diketahui"
   },
   "notFound": {

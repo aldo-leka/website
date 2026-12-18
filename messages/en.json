@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Printables & tools",
     "aboutHeading": "Hi, I’m Aldo.",
     "aboutBody": "A technical co-founder based in the Amsterdam area.",
-    "moreAboutMe": "More about me"
+    "moreAboutMe": "More about me",
+    "subscriberOne": "{count} subscriber",
+    "subscriberOther": "{count} subscribers",
+    "customerOne": "{count} customer",
+    "customerOther": "{count} customers"
   },
   "about": {
     "title": "Hey there! I am <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Countries will appear as visits come in.",
     "howYouFound": "How you found me",
     "sourcesEmpty": "Traffic sources will appear here.",
+    "latestVisitors": "Latest visitors",
+    "latestNote": "Today, most recent first",
+    "latestEmpty": "No visitors yet today.",
     "sourceDirect": "Direct",
-    "sourceOther": "Other",
+    "sourceUnknown": "Unknown site",
     "countryUnknown": "Unknown"
   },
   "notFound": {

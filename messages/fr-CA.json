@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Documents à imprimer et outils",
     "aboutHeading": "Salut, moi c’est Aldo.",
     "aboutBody": "Cofondateur technique établi dans la région d’Amsterdam.",
-    "moreAboutMe": "En savoir plus sur moi"
+    "moreAboutMe": "En savoir plus sur moi",
+    "subscriberOne": "{count} abonné",
+    "subscriberOther": "{count} abonnés",
+    "customerOne": "{count} client",
+    "customerOther": "{count} clients"
   },
   "about": {
     "title": "Allô! Moi c’est <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Les pays apparaîtront au fil des visites.",
     "howYouFound": "Comment vous m’avez trouvé",
     "sourcesEmpty": "Les sources de trafic apparaîtront ici.",
+    "latestVisitors": "Derniers visiteurs",
+    "latestNote": "Aujourd’hui, les plus récents d’abord",
+    "latestEmpty": "Pas encore de visiteurs aujourd’hui.",
     "sourceDirect": "Direct",
-    "sourceOther": "Autre",
+    "sourceUnknown": "Site inconnu",
     "countryUnknown": "Inconnu"
   },
   "notFound": {

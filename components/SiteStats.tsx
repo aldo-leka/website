@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { Arrow, Asterisk } from "./Marks";
+import { CountryRanking, type FormattedCountryRow } from "./AppStatsInteractive";
 import {
   chartPoints,
   directSource,
+  unknownSource,
   formatCount,
   formatDate,
   statsPeriods,
@@ -55,8 +57,13 @@ export type PublicStatsLabels = {
   howYouFound: string;
   sourcesEmpty: string;
   sourceDirect: string;
-  sourceOther: string;
+  sourceUnknown: string;
   countryUnknown: string;
+  moreCountriesOne: string;
+  moreCountriesOther: string;
+  latestVisitors: string;
+  latestNote: string;
+  latestEmpty: string;
 };
 
 function useStats(period: StatsPeriod, locale: string) {
@@ -207,6 +214,33 @@ function RankingList({
   </li>)}</ol>;
 }
 
+// The first five rows by name, the rest behind the same "N more countries" row as the app pages' download countries.
+const FOLD = 5;
+function Folded({
+  rows,
+  empty,
+  intl,
+  labels,
+  mapLabel,
+}: {
+  rows: Ranking[];
+  empty: string;
+  intl: string;
+  labels: PublicStatsLabels;
+  mapLabel: (label: string) => string;
+}) {
+  if (!rows.length) return <p className="stats-empty-small">{empty}</p>;
+  const total = rows.reduce((sum, row) => sum + row.count, 0) || 1;
+  const all: FormattedCountryRow[] = rows.map(row => ({ code: null, label: mapLabel(row.label), count: row.count,
+    share: row.count / total, formattedCount: formatCount(row.count, intl) }));
+  const rest = all.slice(FOLD);
+  const restCount = rest.reduce((sum, row) => sum + row.count, 0);
+  const more: FormattedCountryRow | null = rest.length ? { code: null,
+    label: (rest.length === 1 ? labels.moreCountriesOne : labels.moreCountriesOther).replace("{count}", formatCount(rest.length, intl)),
+    count: restCount, share: restCount / total, formattedCount: formatCount(restCount, intl) } : null;
+  return <CountryRanking className="stats-ranking" top={all.slice(0, FOLD)} rest={rest} more={more} />;
+}
+
 export function PublicStats({
   locale,
   intl,
@@ -222,11 +256,11 @@ export function PublicStats({
   const unavailable = failed || data?.status === "unavailable";
   const lastDay = ready ? new Date(Date.parse(data.end) - 86_400_000).toISOString().slice(0, 10) : "";
   const mapSource = (label: string) =>
-    label === directSource ? labels.sourceDirect : label === "Other" ? labels.sourceOther : label;
+    label === directSource ? labels.sourceDirect : label === unknownSource ? labels.sourceUnknown : label;
   const mapCountry = (label: string) =>
     label === "Unknown" ? labels.countryUnknown : label;
-  // Direct visits have no referrer, so the tile names the leading external source.
-  const topSource = ready ? data.sources.find(source => source.label !== directSource) ?? null : null;
+  // Direct visits have no referrer, so the tile names the leading external source (a named site, never "Unknown site").
+  const topSource = ready ? data.sources.find(source => source.label !== directSource && source.label !== unknownSource) ?? null : null;
   const formatVisits = (n: number) =>
     (n === 1 ? labels.visitOne : labels.visitOther).replace("{count}", formatCount(n, intl));
   return <>
@@ -249,8 +283,11 @@ export function PublicStats({
       {!ready && <div className="stats-notice" role="status"><strong>{loading ? labels.loadingTitle : unavailable ? labels.unavailableTitle : labels.emptyTitle}</strong><p>{loading ? labels.loadingBody : unavailable ? labels.unavailableBody : labels.emptyBody}</p>{unavailable && !loading && <button type="button" onClick={retry} className="text-link">{labels.tryAgain} <Arrow /></button>}</div>}
       <section className="stats-panel trend-panel" aria-labelledby="trend-title"><div className="stats-panel-heading"><h2 id="trend-title">{labels.visitsOverTime}</h2></div>{ready && data.days.length ? <Trend days={data.days} intl={intl} labels={labels} /> : <div className="stats-chart-empty"><span>{labels.noChartYet}</span></div>}</section>
       <div className="stats-breakdowns">
-        <section className="stats-panel" aria-labelledby="countries-title"><h2 id="countries-title">{labels.whereInWorld}</h2><RankingList rows={ready ? data.countries : []} empty={labels.countriesEmpty} intl={intl} mapLabel={mapCountry} /></section>
-        <section className="stats-panel sources-panel" aria-labelledby="sources-title"><h2 id="sources-title">{labels.howYouFound}</h2><RankingList rows={ready ? data.sources : []} empty={labels.sourcesEmpty} intl={intl} mapLabel={mapSource} /></section>
+        <section className="stats-panel" aria-labelledby="countries-title"><h2 id="countries-title">{labels.whereInWorld}</h2><Folded rows={ready ? data.countries : []} empty={labels.countriesEmpty} intl={intl} labels={labels} mapLabel={mapCountry} /></section>
+        <div className="stats-stack">
+          <section className="stats-panel sources-panel" aria-labelledby="sources-title"><h2 id="sources-title">{labels.howYouFound}</h2><RankingList rows={ready ? data.sources : []} empty={labels.sourcesEmpty} intl={intl} mapLabel={mapSource} /></section>
+          <section className="stats-panel latest-panel" aria-labelledby="latest-title"><h2 id="latest-title">{labels.latestVisitors}</h2><p className="stats-panel-note">{labels.latestNote}</p>{ready && data.latest === null ? <p className="stats-empty-small">{labels.unavailableTitle}</p> : <Folded rows={ready && data.latest ? data.latest : []} empty={labels.latestEmpty} intl={intl} labels={labels} mapLabel={mapCountry} />}</section>
+        </div>
       </div>
     </div>
   </>;

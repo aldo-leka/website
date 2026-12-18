@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { flag, type CountryRow, type DownloadDay } from "@/lib/app-stats";
 
 export type FormattedDownloadDay = DownloadDay & {
@@ -82,28 +82,32 @@ function Row({ row, widest }: { row: FormattedCountryRow; widest: number }) {
   </>;
 }
 
-// The top countries, then one "N more countries" row that opens and closes the rest of the list.
+// The top countries, then one "N more countries" row that opens and closes the rest of the list. The app pages use it
+// for downloads and /stats for visits (with its own list spacing through className).
 export function CountryRanking({
   top,
   rest,
   more,
+  className = "stats-ranking downloads-ranking",
 }: {
   top: FormattedCountryRow[];
   rest: FormattedCountryRow[];
   more: FormattedCountryRow | null;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const restId = `${useId().replace(/:/g, "")}-rest`;
   const widest = Math.max(0, ...top.map(row => row.share), more && !open ? more.share : 0);
-  return <ol className="stats-ranking downloads-ranking">
+  return <ol className={className}>
     {top.map(row => <li key={row.code ?? row.label}><Row row={row} widest={widest} /></li>)}
     {more && <li className="downloads-more">
-      <button type="button" aria-expanded={open} aria-controls="downloads-rest" onClick={() => setOpen(!open)}>
+      <button type="button" aria-expanded={open} aria-controls={restId} onClick={() => setOpen(!open)}>
         <span>{more.label}<span className={`downloads-chevron${open ? " open" : ""}`} aria-hidden="true">▾</span></span>
         <strong>{more.formattedCount}</strong>
       </button>
       {!open && <span className="stats-bar" aria-hidden="true"><span style={{ width: `${Math.max(1, more.share / widest * 100)}%` }} /></span>}
     </li>}
-    {more && open && <li id="downloads-rest" className="downloads-rest"><ol className="stats-ranking downloads-ranking">
+    {more && open && <li id={restId} className="downloads-rest"><ol className={className}>
       {rest.map(row => <li key={row.code ?? row.label}><Row row={row} widest={widest} /></li>)}
     </ol></li>}
   </ol>;

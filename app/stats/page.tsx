@@ -56,8 +56,13 @@ export default async function StatsPage() {
           howYouFound: t("stats.howYouFound"),
           sourcesEmpty: t("stats.sourcesEmpty"),
           sourceDirect: t("stats.sourceDirect"),
-          sourceOther: t("stats.sourceOther"),
+          sourceUnknown: t("stats.sourceUnknown"),
           countryUnknown: t("stats.countryUnknown"),
+          moreCountriesOne: t("common.appStatsMoreCountriesOne"),
+          moreCountriesOther: t("common.appStatsMoreCountriesOther"),
+          latestVisitors: t("stats.latestVisitors"),
+          latestNote: t("stats.latestNote"),
+          latestEmpty: t("stats.latestEmpty"),
         }}
       />
       <noscript>

@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Materijali za ispis i alati",
     "aboutHeading": "Bok, ja sam Aldo.",
     "aboutBody": "Tehnički suosnivač sa sjedištem u okolici Amsterdama.",
-    "moreAboutMe": "Više o meni"
+    "moreAboutMe": "Više o meni",
+    "subscriberOne": "{count} pretplatnik",
+    "subscriberOther": "Pretplatnici: {count}",
+    "customerOne": "{count} klijent",
+    "customerOther": "Klijenti: {count}"
   },
   "about": {
     "title": "Pozdrav! Ja sam <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Države će se prikazivati kako budu pristizali posjeti.",
     "howYouFound": "Kako ste me pronašli",
     "sourcesEmpty": "Izvori prometa prikazat će se ovdje.",
+    "latestVisitors": "Najnoviji posjetitelji",
+    "latestNote": "Danas, najnoviji prvi",
+    "latestEmpty": "Danas još nema posjetitelja.",
     "sourceDirect": "Izravno",
-    "sourceOther": "Ostalo",
+    "sourceUnknown": "Nepoznata stranica",
     "countryUnknown": "Nepoznato"
   },
   "notFound": {

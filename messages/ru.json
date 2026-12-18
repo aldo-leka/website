@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Шаблоны для печати и инструменты",
     "aboutHeading": "Привет, я Альдо.",
     "aboutBody": "Технический сооснователь, живу в окрестностях Амстердама.",
-    "moreAboutMe": "Подробнее обо мне"
+    "moreAboutMe": "Подробнее обо мне",
+    "subscriberOne": "{count} подписчик",
+    "subscriberOther": "Подписчиков: {count}",
+    "customerOne": "{count} клиент",
+    "customerOther": "Клиентов: {count}"
   },
   "about": {
     "title": "Привет! Я <u>Альдо</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Страны появятся по мере поступления посещений.",
     "howYouFound": "Как меня нашли",
     "sourcesEmpty": "Источники трафика появятся здесь.",
+    "latestVisitors": "Последние посетители",
+    "latestNote": "Сегодня, сначала самые новые",
+    "latestEmpty": "Сегодня посетителей ещё не было.",
     "sourceDirect": "Прямые переходы",
-    "sourceOther": "Другие",
+    "sourceUnknown": "Неизвестный сайт",
     "countryUnknown": "Неизвестно"
   },
   "notFound": {

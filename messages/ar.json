@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "مطبوعات وأدوات",
     "aboutHeading": "مرحبًا، أنا Aldo.",
     "aboutBody": "شريك مؤسس تقني مقيم في منطقة أمستردام.",
-    "moreAboutMe": "المزيد عني"
+    "moreAboutMe": "المزيد عني",
+    "subscriberOne": "{count} مشترك",
+    "subscriberOther": "{count} مشتركين",
+    "customerOne": "{count} عميل",
+    "customerOther": "{count} عملاء"
   },
   "about": {
     "title": "مرحبًا! أنا <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "ستظهر الدول مع توافد الزيارات.",
     "howYouFound": "كيف وصلت إلى الموقع",
     "sourcesEmpty": "ستظهر مصادر الزيارات هنا.",
+    "latestVisitors": "أحدث الزوار",
+    "latestNote": "اليوم، الأحدث أولاً",
+    "latestEmpty": "لا زوار بعد اليوم.",
     "sourceDirect": "مباشر",
-    "sourceOther": "أخرى",
+    "sourceUnknown": "موقع غير معروف",
     "countryUnknown": "غير معروف"
   },
   "notFound": {

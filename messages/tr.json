@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Yazdırılabilir materyaller ve araçlar",
     "aboutHeading": "Merhaba, ben Aldo.",
     "aboutBody": "Amsterdam bölgesinde yaşayan bir teknik kurucu ortak.",
-    "moreAboutMe": "Hakkımda daha fazlası"
+    "moreAboutMe": "Hakkımda daha fazlası",
+    "subscriberOne": "{count} abone",
+    "subscriberOther": "{count} abone",
+    "customerOne": "{count} müşteri",
+    "customerOther": "{count} müşteri"
   },
   "about": {
     "title": "Selam! Ben <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Ziyaretler geldikçe ülkeler burada görünecektir.",
     "howYouFound": "Beni nasıl buldunuz",
     "sourcesEmpty": "Trafik kaynakları burada görünecektir.",
+    "latestVisitors": "Son ziyaretçiler",
+    "latestNote": "Bugün, en yeniler önce",
+    "latestEmpty": "Bugün henüz ziyaretçi yok.",
     "sourceDirect": "Doğrudan",
-    "sourceOther": "Diğer",
+    "sourceUnknown": "Bilinmeyen site",
     "countryUnknown": "Bilinmiyor"
   },
   "notFound": {

@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Εκτυπώσιμα & εργαλεία",
     "aboutHeading": "Γεια σας, είμαι ο Aldo.",
     "aboutBody": "Τεχνικός συνιδρυτής με έδρα την περιοχή του Άμστερνταμ.",
-    "moreAboutMe": "Περισσότερα για μένα"
+    "moreAboutMe": "Περισσότερα για μένα",
+    "subscriberOne": "{count} συνδρομητής",
+    "subscriberOther": "{count} συνδρομητές",
+    "customerOne": "{count} πελάτης",
+    "customerOther": "{count} πελάτες"
   },
   "about": {
     "title": "Γεια σας! Είμαι ο <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Οι χώρες θα εμφανίζονται καθώς έρχονται επισκέψεις.",
     "howYouFound": "Πώς με βρήκατε",
     "sourcesEmpty": "Οι πηγές επισκεψιμότητας θα εμφανίζονται εδώ.",
+    "latestVisitors": "Πρόσφατοι επισκέπτες",
+    "latestNote": "Σήμερα, οι πιο πρόσφατοι πρώτα",
+    "latestEmpty": "Κανένας επισκέπτης ακόμη σήμερα.",
     "sourceDirect": "Απευθείας",
-    "sourceOther": "Άλλο",
+    "sourceUnknown": "Άγνωστος ιστότοπος",
     "countryUnknown": "Άγνωστη"
   },
   "notFound": {

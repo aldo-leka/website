@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "ಪ್ರಿಂಟ್ ಮಾಡಬಹುದಾದವು ಮತ್ತು ಸಾಧನಗಳು",
     "aboutHeading": "ನಮಸ್ಕಾರ, ನಾನು Aldo.",
     "aboutBody": "ಆಂಸ್ಟರ್‌ಡ್ಯಾಮ್ ಪ್ರದೇಶದಲ್ಲಿರುವ ತಾಂತ್ರಿಕ ಸಹ-ಸಂಸ್ಥಾಪಕ.",
-    "moreAboutMe": "ನನ್ನ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು"
+    "moreAboutMe": "ನನ್ನ ಬಗ್ಗೆ ಇನ್ನಷ್ಟು",
+    "subscriberOne": "{count} ಚಂದಾದಾರ",
+    "subscriberOther": "{count} ಚಂದಾದಾರರು",
+    "customerOne": "{count} ಗ್ರಾಹಕ",
+    "customerOther": "{count} ಗ್ರಾಹಕರು"
   },
   "about": {
     "title": "ನಮಸ್ಕಾರ! ನಾನು <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "ಭೇಟಿಗಳು ಬಂದಂತೆ ದೇಶಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
     "howYouFound": "ನೀವು ನನ್ನನ್ನು ಹೇಗೆ ಕಂಡುಕೊಂಡಿರಿ",
     "sourcesEmpty": "ಟ್ರಾಫಿಕ್ ಮೂಲಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+    "latestVisitors": "ಇತ್ತೀಚಿನ ಸಂದರ್ಶಕರು",
+    "latestNote": "ಇಂದು, ಇತ್ತೀಚಿನವರು ಮೊದಲು",
+    "latestEmpty": "ಇಂದು ಇನ್ನೂ ಯಾವುದೇ ಸಂದರ್ಶಕರಿಲ್ಲ.",
     "sourceDirect": "ನೇರ",
-    "sourceOther": "ಇತರೆ",
+    "sourceUnknown": "ಅಜ್ಞಾತ ಸೈಟ್",
     "countryUnknown": "ತಿಳಿದಿಲ್ಲ"
   },
   "notFound": {

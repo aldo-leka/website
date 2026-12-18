@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Printmateriaal en tools",
     "aboutHeading": "Hoi, ik ben Aldo.",
     "aboutBody": "Een technisch medeoprichter uit de regio Amsterdam.",
-    "moreAboutMe": "Meer over mij"
+    "moreAboutMe": "Meer over mij",
+    "subscriberOne": "{count} abonnee",
+    "subscriberOther": "{count} abonnees",
+    "customerOne": "{count} klant",
+    "customerOther": "{count} klanten"
   },
   "about": {
     "title": "Hoi! Ik ben <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Landen verschijnen zodra er bezoeken binnenkomen.",
     "howYouFound": "Hoe je me hebt gevonden",
     "sourcesEmpty": "Verkeersbronnen verschijnen hier.",
+    "latestVisitors": "Laatste bezoekers",
+    "latestNote": "Vandaag, nieuwste eerst",
+    "latestEmpty": "Vandaag nog geen bezoekers.",
     "sourceDirect": "Direct",
-    "sourceOther": "Overig",
+    "sourceUnknown": "Onbekende site",
     "countryUnknown": "Onbekend"
   },
   "notFound": {

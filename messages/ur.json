@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "پرنٹ ایبلز اور ٹولز",
     "aboutHeading": "سلام، میں Aldo ہوں۔",
     "aboutBody": "ایمسٹرڈیم کے علاقے میں مقیم ایک ٹیکنیکل شریک بانی۔",
-    "moreAboutMe": "میرے بارے میں مزید"
+    "moreAboutMe": "میرے بارے میں مزید",
+    "subscriberOne": "{count} سبسکرائبر",
+    "subscriberOther": "{count} سبسکرائبرز",
+    "customerOne": "{count} گاہک",
+    "customerOther": "{count} گاہک"
   },
   "about": {
     "title": "سلام! میں <u>Aldo</u> ہوں",
@@ -207,8 +211,11 @@
     "countriesEmpty": "جیسے جیسے وزٹس آئیں گے، ممالک یہاں نظر آئیں گے۔",
     "howYouFound": "آپ مجھے کیسے تلاش کر کے پہنچے",
     "sourcesEmpty": "ٹریفک کے ذرائع یہاں نظر آئیں گے۔",
+    "latestVisitors": "حالیہ وزیٹرز",
+    "latestNote": "آج، تازہ ترین پہلے",
+    "latestEmpty": "آج ابھی تک کوئی وزیٹر نہیں۔",
     "sourceDirect": "براہ راست",
-    "sourceOther": "دیگر",
+    "sourceUnknown": "نامعلوم سائٹ",
     "countryUnknown": "نامعلوم"
   },
   "notFound": {

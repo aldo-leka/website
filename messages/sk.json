@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Šablóny na tlač a nástroje",
     "aboutHeading": "Ahoj, som Aldo.",
     "aboutBody": "Technický spoluzakladateľ pôsobiaci v okolí Amsterdamu.",
-    "moreAboutMe": "Viac o mne"
+    "moreAboutMe": "Viac o mne",
+    "subscriberOne": "{count} odberateľ",
+    "subscriberOther": "Odberatelia: {count}",
+    "customerOne": "{count} zákazník",
+    "customerOther": "Zákazníci: {count}"
   },
   "about": {
     "title": "Ahoj! Som <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Krajiny sa zobrazia, keď začnú pribúdať návštevy.",
     "howYouFound": "Ako ste ma našli",
     "sourcesEmpty": "Zdroje návštevnosti sa zobrazia tu.",
+    "latestVisitors": "Najnovší návštevníci",
+    "latestNote": "Dnes, najnovší prví",
+    "latestEmpty": "Dnes zatiaľ žiadni návštevníci.",
     "sourceDirect": "Priame",
-    "sourceOther": "Iné",
+    "sourceUnknown": "Neznáma stránka",
     "countryUnknown": "Neznáma"
   },
   "notFound": {

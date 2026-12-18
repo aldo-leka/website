@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Tài liệu in & công cụ",
     "aboutHeading": "Chào bạn, tôi là Aldo.",
     "aboutBody": "Một đồng sáng lập kỹ thuật sống và làm việc tại khu vực Amsterdam.",
-    "moreAboutMe": "Tìm hiểu thêm về tôi"
+    "moreAboutMe": "Tìm hiểu thêm về tôi",
+    "subscriberOne": "{count} người đăng ký",
+    "subscriberOther": "{count} người đăng ký",
+    "customerOne": "{count} khách hàng",
+    "customerOther": "{count} khách hàng"
   },
   "about": {
     "title": "Chào bạn! Tôi là <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Danh sách quốc gia sẽ hiển thị khi có lượt truy cập.",
     "howYouFound": "Cách bạn tìm thấy tôi",
     "sourcesEmpty": "Các nguồn truy cập sẽ hiển thị tại đây.",
+    "latestVisitors": "Khách truy cập gần đây",
+    "latestNote": "Hôm nay, mới nhất trước",
+    "latestEmpty": "Hôm nay chưa có khách truy cập.",
     "sourceDirect": "Trực tiếp",
-    "sourceOther": "Khác",
+    "sourceUnknown": "Trang không xác định",
     "countryUnknown": "Không rõ"
   },
   "notFound": {

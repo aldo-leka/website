@@ -1,6 +1,6 @@
 import "server-only";
 import { Pool } from "pg";
-import { count, dailyCounts, dateRange, emptyStats, ranked, type ProviderRow, type SiteStats, type StatsPeriod } from "./site-stats";
+import { count, dailyCounts, dateRange, emptyStats, latestCountries, ranked, type ProviderRow, type Ranking, type SiteStats, type StatsPeriod } from "./site-stats";
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -41,6 +41,14 @@ const queries = {
       order by visit_id, created_at
     ) as entries group by 1`,
 };
+
+// Today's visitors (distinct Umami sessions) per country since midnight in Amsterdam, the country of the most recent
+// page view first. The time only orders the rows; it never leaves the database.
+const latestQuery = `/* site-stats:latest */
+    select s.country as id, count(distinct e.session_id)::int as count
+    from website_event e join session s on s.session_id = e.session_id
+    where e.website_id = $1 and e.event_type = 1 and e.created_at >= date_trunc('day', now(), 'Europe/Amsterdam')
+    group by 1 order by max(e.created_at) desc, 1`;
 
 let pool: { url: string; pool: Pool } | undefined;
 function database(url: string) {
@@ -84,7 +92,7 @@ async function load(period: StatsPeriod): Promise<{ data: SiteStats; rawCountrie
       data: { status: "ready", period, ...range, trackedSince: config.since,
         updatedAt: new Date().toISOString(), totalVisits, visits,
         countryCount: locations.countryCount, countries: locations.rows,
-        sources: ranked(sources as ProviderRow[], "sources").rows, days },
+        sources: ranked(sources as ProviderRow[], "sources").rows, days, latest: null },
     };
   } catch {
     // No zero substitutes, exception details, database errors or credentials in public responses.
@@ -94,6 +102,35 @@ async function load(period: StatsPeriod): Promise<{ data: SiteStats; rawCountrie
 
 const cache = new Map<StatsPeriod, { data: SiteStats; rawCountries: ProviderRow[]; until: number }>();
 const pending = new Map<StatsPeriod, Promise<{ data: SiteStats; rawCountries: ProviderRow[] }>>();
+
+let latestCache: { rows: ProviderRow[] | null; until: number } | undefined;
+let latestPending: Promise<ProviderRow[] | null> | undefined;
+
+async function latestRows(): Promise<ProviderRow[] | null> {
+  if (latestCache && latestCache.until > Date.now()) return latestCache.rows;
+  latestPending ??= (async () => {
+    const config = analyticsConfig();
+    if (!config) return null;
+    try {
+      const result = await database(config.database).query(latestQuery, [config.websiteId]);
+      if (!Array.isArray(result?.rows)) throw new Error("Missing analytics rows");
+      const rows = result.rows as ProviderRow[];
+      latestCountries(rows); // Validate before caching.
+      return rows;
+    } catch {
+      return null;
+    }
+  })().then(rows => {
+    latestCache = { rows, until: Date.now() + (rows ? 60_000 : 30_000) };
+    return rows;
+  }).finally(() => { latestPending = undefined; });
+  return latestPending;
+}
+
+async function latestVisitors(locale: string): Promise<Ranking[] | null> {
+  const rows = await latestRows();
+  return rows ? latestCountries(rows, locale) : null;
+}
 
 export async function getSiteStats(period: StatsPeriod, locale = "en"): Promise<SiteStats> {
   const saved = cache.get(period);
@@ -111,6 +148,8 @@ export async function getSiteStats(period: StatsPeriod, locale = "en"): Promise<
     }
     entry = await task;
   }
-  if (locale === "en" || entry.data.status !== "ready") return entry.data;
-  return { ...entry.data, countries: ranked(entry.rawCountries, "countries", locale).rows };
+  if (entry.data.status !== "ready") return entry.data;
+  const latest = await latestVisitors(locale);
+  if (locale === "en") return { ...entry.data, latest };
+  return { ...entry.data, countries: ranked(entry.rawCountries, "countries", locale).rows, latest };
 }

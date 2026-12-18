@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Bahan cetakan & alatan",
     "aboutHeading": "Hai, saya Aldo.",
     "aboutBody": "Pengasas bersama teknikal yang berpangkalan di sekitar Amsterdam.",
-    "moreAboutMe": "Lagi tentang saya"
+    "moreAboutMe": "Lagi tentang saya",
+    "subscriberOne": "{count} pelanggan",
+    "subscriberOther": "{count} pelanggan",
+    "customerOne": "{count} klien",
+    "customerOther": "{count} klien"
   },
   "about": {
     "title": "Hai semua! Saya <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Negara akan muncul apabila lawatan masuk.",
     "howYouFound": "Bagaimana anda menemui saya",
     "sourcesEmpty": "Sumber trafik akan muncul di sini.",
+    "latestVisitors": "Pelawat terkini",
+    "latestNote": "Hari ini, yang terbaharu dahulu",
+    "latestEmpty": "Belum ada pelawat hari ini.",
     "sourceDirect": "Terus",
-    "sourceOther": "Lain-lain",
+    "sourceUnknown": "Laman tidak dikenali",
     "countryUnknown": "Tidak diketahui"
   },
   "notFound": {

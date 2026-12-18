@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Nyomtatható anyagok és eszközök",
     "aboutHeading": "Szia, Aldo vagyok.",
     "aboutBody": "Technológiai társalapító Amszterdam környékéről.",
-    "moreAboutMe": "Többet rólam"
+    "moreAboutMe": "Többet rólam",
+    "subscriberOne": "{count} feliratkozó",
+    "subscriberOther": "{count} feliratkozó",
+    "customerOne": "{count} ügyfél",
+    "customerOther": "{count} ügyfél"
   },
   "about": {
     "title": "Szia! <u>Aldo</u> vagyok",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Az országok a látogatások beérkezésével jelennek meg.",
     "howYouFound": "Hogyan találtál rám",
     "sourcesEmpty": "A forgalmi források itt fognak megjelenni.",
+    "latestVisitors": "Legutóbbi látogatók",
+    "latestNote": "Ma, a legfrissebb elöl",
+    "latestEmpty": "Ma még nincs látogató.",
     "sourceDirect": "Közvetlen",
-    "sourceOther": "Egyéb",
+    "sourceUnknown": "Ismeretlen oldal",
     "countryUnknown": "Ismeretlen"
   },
   "notFound": {

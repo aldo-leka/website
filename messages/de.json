@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Druckvorlagen & Tools",
     "aboutHeading": "Hi, ich bin Aldo.",
     "aboutBody": "Ein technischer Mitgründer aus der Region Amsterdam.",
-    "moreAboutMe": "Mehr über mich"
+    "moreAboutMe": "Mehr über mich",
+    "subscriberOne": "{count} Abonnent",
+    "subscriberOther": "{count} Abonnenten",
+    "customerOne": "{count} Kunde",
+    "customerOther": "{count} Kunden"
   },
   "about": {
     "title": "Hallo! Ich bin <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Länder erscheinen, sobald Besuche eingehen.",
     "howYouFound": "Wie du mich gefunden hast",
     "sourcesEmpty": "Besucherquellen erscheinen hier.",
+    "latestVisitors": "Neueste Besucher",
+    "latestNote": "Heute, die neuesten zuerst",
+    "latestEmpty": "Heute noch keine Besucher.",
     "sourceDirect": "Direkt",
-    "sourceOther": "Andere",
+    "sourceUnknown": "Unbekannte Seite",
     "countryUnknown": "Unbekannt"
   },
   "notFound": {

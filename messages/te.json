@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "ప్రింటబుల్స్ & టూల్స్",
     "aboutHeading": "హాయ్, నేను ఆల్డో.",
     "aboutBody": "ఆమ్‌స్టర్‌డ్యామ్ ప్రాంతంలో ఉండే టెక్నికల్ కో-ఫౌండర్.",
-    "moreAboutMe": "నా గురించి మరింత"
+    "moreAboutMe": "నా గురించి మరింత",
+    "subscriberOne": "{count} సబ్‌స్క్రైబర్",
+    "subscriberOther": "{count} సబ్‌స్క్రైబర్‌లు",
+    "customerOne": "{count} కస్టమర్",
+    "customerOther": "{count} కస్టమర్‌లు"
   },
   "about": {
     "title": "హలో! నేను <u>ఆల్డో</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "సందర్శనలు వస్తున్న కొద్దీ దేశాలు కనిపిస్తాయి.",
     "howYouFound": "మీరు నన్ను ఎలా కనుగొన్నారు",
     "sourcesEmpty": "ట్రాఫిక్ మూలాలు ఇక్కడ కనిపిస్తాయి.",
+    "latestVisitors": "ఇటీవలి సందర్శకులు",
+    "latestNote": "ఈరోజు, తాజావి ముందు",
+    "latestEmpty": "ఈరోజు ఇంకా సందర్శకులు లేరు.",
     "sourceDirect": "నేరుగా",
-    "sourceOther": "ఇతర",
+    "sourceUnknown": "తెలియని సైట్",
     "countryUnknown": "తెలియదు"
   },
   "notFound": {

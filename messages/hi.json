@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "प्रिंटेबल्स और टूल्स",
     "aboutHeading": "नमस्ते, मैं Aldo हूँ।",
     "aboutBody": "एम्स्टर्डम क्षेत्र में स्थित एक तकनीकी सह-संस्थापक।",
-    "moreAboutMe": "मेरे बारे में और जानें"
+    "moreAboutMe": "मेरे बारे में और जानें",
+    "subscriberOne": "{count} सब्सक्राइबर",
+    "subscriberOther": "{count} सब्सक्राइबर",
+    "customerOne": "{count} ग्राहक",
+    "customerOther": "{count} ग्राहक"
   },
   "about": {
     "title": "नमस्ते! मैं <u>Aldo</u> हूँ",
@@ -207,8 +211,11 @@
     "countriesEmpty": "जैसे-जैसे विज़िट आएंगे, देश यहाँ दिखने लगेंगे।",
     "howYouFound": "आपने मुझे कैसे खोजा",
     "sourcesEmpty": "ट्रैफ़िक स्रोत यहाँ दिखेंगे।",
+    "latestVisitors": "हाल के विज़िटर",
+    "latestNote": "आज, सबसे नए पहले",
+    "latestEmpty": "आज अभी तक कोई विज़िटर नहीं।",
     "sourceDirect": "डायरेक्ट",
-    "sourceOther": "अन्य",
+    "sourceUnknown": "अज्ञात साइट",
     "countryUnknown": "अज्ञात"
   },
   "notFound": {

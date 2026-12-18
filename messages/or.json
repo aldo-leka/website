@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "ପ୍ରିଣ୍ଟେବଲ୍‌ସ୍ ଏବଂ ଟୁଲ୍‌ସ୍",
     "aboutHeading": "ନମସ୍କାର, ମୁଁ Aldo।",
     "aboutBody": "ଆମଷ୍ଟରଡାମ୍ ଅଞ୍ଚଳରେ ରହୁଥିବା ଜଣେ ଟେକ୍ନିକାଲ୍ ସହ-ପ୍ରତିଷ୍ଠାତା।",
-    "moreAboutMe": "ମୋ ବିଷୟରେ ଅଧିକ"
+    "moreAboutMe": "ମୋ ବିଷୟରେ ଅଧିକ",
+    "subscriberOne": "{count} ସବସ୍କ୍ରାଇବର",
+    "subscriberOther": "{count} ସବସ୍କ୍ରାଇବର",
+    "customerOne": "{count} ଗ୍ରାହକ",
+    "customerOther": "{count} ଗ୍ରାହକ"
   },
   "about": {
     "title": "ନମସ୍କାର! ମୁଁ <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "ଭିଜିଟ୍ ଆସିବା ସହିତ ଦେଶଗୁଡ଼ିକ ଦେଖାଯିବ।",
     "howYouFound": "ଆପଣ ମୋତେ କିପରି ଖୋଜି ପାଇଲେ",
     "sourcesEmpty": "ଟ୍ରାଫିକ୍ ଉତ୍ସଗୁଡ଼ିକ ଏଠାରେ ଦେଖାଯିବ।",
+    "latestVisitors": "ସାମ୍ପ୍ରତିକ ପରିଦର୍ଶକ",
+    "latestNote": "ଆଜି, ସର୍ବଶେଷ ପ୍ରଥମେ",
+    "latestEmpty": "ଆଜି ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପରିଦର୍ଶକ ନାହାଁନ୍ତି।",
     "sourceDirect": "ସିଧାସଳଖ",
-    "sourceOther": "ଅନ୍ୟାନ୍ୟ",
+    "sourceUnknown": "ଅଜଣା ସାଇଟ୍",
     "countryUnknown": "ଅଜଣା"
   },
   "notFound": {

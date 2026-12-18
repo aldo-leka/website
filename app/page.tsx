@@ -6,12 +6,13 @@ import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
 import { downloadTotal, getAppStats } from "@/lib/app-stats-server";
+import { getProjectStats } from "@/lib/project-stats-server";
 import { apps } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 import { websiteIdentity } from "@/lib/site-identity";
 import { formatCount } from "@/lib/site-stats";
 
-// The Armrest, Quill and Edgar Reader cards show download counts from the daily numbers file, which only exists at run time.
+// The cards' counts (downloads, subscribers, customers) come from daily numbers files, which only exist at run time.
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata() {
@@ -19,11 +20,12 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [{ intl, t }, armrestStats, quillStats, edgarStats] = await Promise.all([
+  const [{ intl, t }, armrestStats, quillStats, edgarStats, projectStats] = await Promise.all([
     getI18n(),
     getAppStats("armrest"),
     getAppStats("quill"),
     getAppStats("edgar-reader"),
+    getProjectStats(),
   ]);
   const armrestDownloads = downloadTotal(armrestStats);
   const quillDownloads = downloadTotal(quillStats);
@@ -37,13 +39,15 @@ export default async function HomePage() {
     { key: "show", name: apps.nightShow.name, subtitle: t("apps.nightShow.subtitle"), href: apps.nightShow.path, icon: "/apps/night-show/icon.png" },
   ];
 
-  const downloadsLabel = (n: number) =>
-    renderRich(
-      t(n === 1 ? "common.downloadOne" : "common.downloadOther", {
-        count: `<n>${formatCount(n, intl)}</n>`,
-      }),
-      { n: (c) => <strong>{c}</strong> },
-    );
+  const countLabel = (n: number, one: string, other: string) =>
+    renderRich(t(n === 1 ? one : other, { count: `<n>${formatCount(n, intl)}</n>` }), {
+      n: (c) => <strong>{c}</strong>,
+    });
+  const downloadsLabel = (n: number) => countLabel(n, "common.downloadOne", "common.downloadOther");
+  const { rdvSubscribers, dineMioCustomers, ringBrioCustomers } = projectStats;
+  // The link label sits in its own span so a label that is still too long for a narrow card ends in "…" instead of
+  // wrapping: the link and the stat always share one line (Aldo, 18 Dec 2026).
+  const linkLabel = (text: string) => <span className="link-label">{text}</span>;
 
   return (
     <>
@@ -108,11 +112,11 @@ export default async function HomePage() {
                 <div className="card-bottom">
                   {apps.armrest.storeUrl ? (
                     <a className="text-link" href={apps.armrest.storeUrl}>
-                      {t("common.appStore")} <Arrow diagonal />
+                      {linkLabel(t("common.appStore"))} <Arrow diagonal />
                     </a>
                   ) : (
                     <Link className="text-link" href="/armrest">
-                      {t("home.exploreApp")} <Arrow diagonal />
+                      {linkLabel(t("home.exploreApp"))} <Arrow diagonal />
                     </Link>
                   )}
                   {armrestDownloads ? (
@@ -150,8 +154,13 @@ export default async function HomePage() {
                     className="text-link"
                     href={apps.rogersDeepValue.websiteUrl}
                   >
-                    {t("home.readOnSubstack")} <Arrow diagonal />
+                    {linkLabel(t("home.readOnSubstack"))} <Arrow diagonal />
                   </a>
+                  {rdvSubscribers !== null ? (
+                    <span className="app-count">
+                      {countLabel(rdvSubscribers, "home.subscriberOne", "home.subscriberOther")}
+                    </span>
+                  ) : null}
                 </div>
               </div>
             </article>
@@ -178,11 +187,11 @@ export default async function HomePage() {
                 <div className="card-bottom">
                   {apps.quill.storeUrl ? (
                     <a className="text-link" href={apps.quill.storeUrl}>
-                      {t("common.appStore")} <Arrow diagonal />
+                      {linkLabel(t("common.appStore"))} <Arrow diagonal />
                     </a>
                   ) : (
                     <Link className="text-link" href={apps.quill.path}>
-                      {t("home.seeQuill")} <Arrow diagonal />
+                      {linkLabel(t("home.seeQuill"))} <Arrow diagonal />
                     </Link>
                   )}
                   {quillDownloads ? (
@@ -221,11 +230,11 @@ export default async function HomePage() {
                   {/* Until the iPhone app is public (storeUrl in lib/apps.ts), the card points to its page. */}
                   {apps.edgarReader.storeUrl ? (
                     <a className="text-link" href={apps.edgarReader.storeUrl}>
-                      {t("common.appStore")} <Arrow diagonal />
+                      {linkLabel(t("common.appStore"))} <Arrow diagonal />
                     </a>
                   ) : (
                     <Link className="text-link" href={apps.edgarReader.path}>
-                      {t("home.seeEdgar")} <Arrow diagonal />
+                      {linkLabel(t("home.seeEdgar"))} <Arrow diagonal />
                     </Link>
                   )}
                   {edgarDownloads ? (
@@ -259,8 +268,13 @@ export default async function HomePage() {
                 <p className="app-description">{t("home.dineMioDesc")}</p>
                 <div className="card-bottom">
                   <a className="text-link" href={apps.dineMio.websiteUrl}>
-                    {t("home.visitDineMio")} <Arrow diagonal />
+                    {linkLabel(t("home.visitDineMio"))} <Arrow diagonal />
                   </a>
+                  {dineMioCustomers !== null ? (
+                    <span className="app-count">
+                      {countLabel(dineMioCustomers, "home.customerOne", "home.customerOther")}
+                    </span>
+                  ) : null}
                 </div>
               </div>
             </article>
@@ -287,8 +301,13 @@ export default async function HomePage() {
                 <p className="app-description">{t("home.ringBrioDesc")}</p>
                 <div className="card-bottom">
                   <a className="text-link" href={apps.ringBrio.websiteUrl}>
-                    {t("home.visitRingBrio")} <Arrow diagonal />
+                    {linkLabel(t("home.visitRingBrio"))} <Arrow diagonal />
                   </a>
+                  {ringBrioCustomers !== null ? (
+                    <span className="app-count">
+                      {countLabel(ringBrioCustomers, "home.customerOne", "home.customerOther")}
+                    </span>
+                  ) : null}
                 </div>
               </div>
             </article>

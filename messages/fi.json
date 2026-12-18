@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Tulosteet ja työkalut",
     "aboutHeading": "Hei, olen Aldo.",
     "aboutBody": "Tekninen perustajaosakas Amsterdamin seudulta.",
-    "moreAboutMe": "Lisää minusta"
+    "moreAboutMe": "Lisää minusta",
+    "subscriberOne": "{count} tilaaja",
+    "subscriberOther": "{count} tilaajaa",
+    "customerOne": "{count} asiakas",
+    "customerOther": "{count} asiakasta"
   },
   "about": {
     "title": "Hei! Olen <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Maat ilmestyvät näkyviin käyntien kertyessä.",
     "howYouFound": "Miten löysit minut",
     "sourcesEmpty": "Liikenteen lähteet näkyvät täällä.",
+    "latestVisitors": "Viimeisimmät kävijät",
+    "latestNote": "Tänään, uusimmat ensin",
+    "latestEmpty": "Ei vielä kävijöitä tänään.",
     "sourceDirect": "Suora",
-    "sourceOther": "Muu",
+    "sourceUnknown": "Tuntematon sivusto",
     "countryUnknown": "Tuntematon"
   },
   "notFound": {

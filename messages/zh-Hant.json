@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "可列印表單與實用工具",
     "aboutHeading": "嗨，我是 Aldo。",
     "aboutBody": "現居阿姆斯特丹地區的技術共同創辦人。",
-    "moreAboutMe": "進一步認識我"
+    "moreAboutMe": "進一步認識我",
+    "subscriberOne": "{count} 位訂閱者",
+    "subscriberOther": "{count} 位訂閱者",
+    "customerOne": "{count} 家客戶",
+    "customerOther": "{count} 家客戶"
   },
   "about": {
     "title": "嗨！我是 <u>Aldo</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "有訪客造訪後，國家與地區分布將會顯示在這裡。",
     "howYouFound": "您是如何找到我的",
     "sourcesEmpty": "流量來源將會顯示在這裡。",
+    "latestVisitors": "最新訪客",
+    "latestNote": "今天，最新的在前",
+    "latestEmpty": "今天還沒有訪客。",
     "sourceDirect": "直接造訪",
-    "sourceOther": "其他",
+    "sourceUnknown": "未知網站",
     "countryUnknown": "未知"
   },
   "notFound": {

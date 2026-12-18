@@ -2,17 +2,9 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { sitePages } from "@/lib/site-pages";
-import { directSource, publicSource } from "@/lib/site-stats";
+import { entrySource } from "@/lib/site-stats";
 
 const paths = new Set<string>(Object.values(sitePages).map(page => page.path));
-
-function entrySource() {
-  try {
-    const host = new URL(document.referrer).hostname.replace(/^www\./, "");
-    if (host === "aldoleka.com" || host === "aldo.al") return directSource;
-  } catch { /* No or malformed referrer. */ }
-  return publicSource(document.referrer);
-}
 
 export function SiteAnalytics() {
   const path = usePathname();
@@ -24,8 +16,9 @@ export function SiteAnalytics() {
         !["aldoleka.com", "www.aldoleka.com"].includes(location.hostname) ||
         !paths.has(path) || previous.current === path) return;
     previous.current = path;
-    source.current ??= entrySource();
-    // No queries, fragments, form values, precise referrer URLs or click events.
+    // The referring site's domain only (or "Direct"): never its path, query or fragment.
+    source.current ??= entrySource(document.referrer);
+    // No queries, fragments, form values, referrer paths or click events.
     fetch("/api/collect", {
       method: "POST",
       headers: { "Content-Type": "application/json" },

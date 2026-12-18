@@ -154,7 +154,11 @@
     "lekasoftSubtitle": "Матеріали для друку та інструменти",
     "aboutHeading": "Привіт, я Альдо.",
     "aboutBody": "Технічний співзасновник, живу поблизу Амстердама.",
-    "moreAboutMe": "Більше про мене"
+    "moreAboutMe": "Більше про мене",
+    "subscriberOne": "{count} підписник",
+    "subscriberOther": "Підписників: {count}",
+    "customerOne": "{count} клієнт",
+    "customerOther": "Клієнтів: {count}"
   },
   "about": {
     "title": "Привіт! Я <u>Альдо</u>",
@@ -207,8 +211,11 @@
     "countriesEmpty": "Країни з’являтимуться в міру надходження відвідувань.",
     "howYouFound": "Як ви мене знайшли",
     "sourcesEmpty": "Тут з’являтимуться джерела трафіку.",
+    "latestVisitors": "Останні відвідувачі",
+    "latestNote": "Сьогодні, спершу найновіші",
+    "latestEmpty": "Сьогодні ще не було відвідувачів.",
     "sourceDirect": "Прямий перехід",
-    "sourceOther": "Інше",
+    "sourceUnknown": "Невідомий сайт",
     "countryUnknown": "Невідомо"
   },
   "notFound": {
