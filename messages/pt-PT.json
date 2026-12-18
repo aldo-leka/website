@@ -141,11 +141,11 @@
     "armrestDesc": "Um só comando para qualquer TV no teu Wi-Fi. Gratuito, sem anúncios.",
     "exploreApp": "Explorar a app",
     "rdvDesc": "Agentes de investigação, verificação, reavaliação, escrita e negociação que trabalham como um investidor real. Começou no OpenClaw em março de 2026 e agora funciona através de agentes Claude.",
-    "readOnSubstack": "Ler no Substack",
+    "substackLink": "Substack",
     "quillDesc": "Um diário calmo em estilo de papel para registar calorias e macros no iPhone. Regista refeições por palavras, voz, foto ou código de barras.",
     "seeQuill": "Ver o Quill",
     "edgarDesc": "Relatórios anuais, como um livro. Lê os relatórios da SEC de uma empresa antes de veres o preço da ação.",
-    "seeEdgar": "Ver o Edgar Reader",
+    "seeApp": "Ver a app",
     "dineMioDesc": "Reservas e gestão de mesas para restaurantes.",
     "visitDineMio": "Visitar o DineMio",
     "ringBrioDesc": "Atende o telefone de uma pequena empresa quando ninguém pode atender e envia um resumo de cada chamada.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} subscritor",
     "subscriberOther": "{count} subscritores",
     "customerOne": "{count} cliente",
-    "customerOther": "{count} clientes"
+    "customerOther": "{count} clientes",
+    "cardDownloadOne": "{count} transferência",
+    "cardDownloadOther": "{count} transferências",
+    "cardComingSoon": "Brevemente"
   },
   "about": {
     "title": "Olá! Sou o <u>Aldo</u>",

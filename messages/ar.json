@@ -141,11 +141,11 @@
     "armrestDesc": "ريموت واحد لأي تلفاز على شبكة Wi-Fi لديك. مجاني وبلا إعلانات.",
     "exploreApp": "استكشف التطبيق",
     "rdvDesc": "وكلاء باحثون ومُدقّقون ومُعيدو تقييم وكُتّاب ومتداولون يعملون كمستثمر حقيقي. بدأ على OpenClaw في مارس 2026، ويعمل الآن عبر وكلاء Claude.",
-    "readOnSubstack": "اقرأ على Substack",
+    "substackLink": "Substack",
     "quillDesc": "متتبّع هادئ للسعرات الحرارية والماكروز بأسلوب الدفتر الورقي لجهاز iPhone. سجّل وجباتك بالكلمات أو بالصوت أو بصورة أو بالباركود.",
     "seeQuill": "تعرّف على Quill",
     "edgarDesc": "التقارير السنوية، كأنها كتاب. اقرأ إفصاحات الشركة لدى SEC قبل أن ترى سعر السهم.",
-    "seeEdgar": "تعرّف على Edgar Reader",
+    "seeApp": "عرض التطبيق",
     "dineMioDesc": "إدارة الحجوزات والطاولات للمطاعم.",
     "visitDineMio": "زُر DineMio",
     "ringBrioDesc": "يرد على هاتف المشروع الصغير عندما لا يتمكن أحد من الرد، ويرسل ملخصًا لكل مكالمة.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} مشترك",
     "subscriberOther": "{count} مشتركين",
     "customerOne": "{count} عميل",
-    "customerOther": "{count} عملاء"
+    "customerOther": "{count} عملاء",
+    "cardDownloadOne": "{count} تنزيل",
+    "cardDownloadOther": "{count} تنزيلات",
+    "cardComingSoon": "قريبًا"
   },
   "about": {
     "title": "مرحبًا! أنا <u>Aldo</u>",

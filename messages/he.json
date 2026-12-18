@@ -141,11 +141,11 @@
     "armrestDesc": "שלט אחד לכל טלוויזיה ב-Wi-Fi שלכם. חינמי, בלי פרסומות.",
     "exploreApp": "לעמוד האפליקציה",
     "rdvDesc": "סוכני מחקר, אימות, הערכה מחדש, כתיבה ומסחר שעובדים כמו משקיע אמיתי. התחיל ב-OpenClaw במרץ 2026, וכיום פועל באמצעות סוכני Claude.",
-    "readOnSubstack": "קריאה ב-Substack",
+    "substackLink": "Substack",
     "quillDesc": "מעקב קלוריות ומאקרו רגוע בסגנון יומן נייר ל-iPhone. תעדו ארוחות במילים, בדיבור, בתמונה או בברקוד.",
     "seeQuill": "הכירו את Quill",
     "edgarDesc": "דוחות שנתיים, כמו ספר. קראו את דוחות ה-SEC של החברה לפני שאתם רואים את מחיר המניה.",
-    "seeEdgar": "הכירו את Edgar Reader",
+    "seeApp": "לאפליקציה",
     "dineMioDesc": "הזמנות וניהול שולחנות למסעדות.",
     "visitDineMio": "מעבר ל-DineMio",
     "ringBrioDesc": "עונה לטלפון של עסק קטן כשאף אחד לא זמין, ושולח סיכום של כל שיחה.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} מנוי",
     "subscriberOther": "{count} מנויים",
     "customerOne": "{count} לקוח",
-    "customerOther": "{count} לקוחות"
+    "customerOther": "{count} לקוחות",
+    "cardDownloadOne": "{count} הורדה",
+    "cardDownloadOther": "{count} הורדות",
+    "cardComingSoon": "בקרוב"
   },
   "about": {
     "title": "שלום! אני <u>אלדו</u>",

@@ -141,11 +141,11 @@
     "armrestDesc": "Jeden pilot do każdego telewizora w Twojej sieci Wi-Fi. Za darmo, bez reklam.",
     "exploreApp": "Poznaj aplikację",
     "rdvDesc": "Agenci badacza, weryfikatora, ponownego analityka, autora i tradera działający jak prawdziwy inwestor. Projekt rozpoczęty na OpenClaw w marcu 2026 r., obecnie działa przez agentów Claude.",
-    "readOnSubstack": "Czytaj na Substack",
+    "substackLink": "Substack",
     "quillDesc": "Spokojny dziennik kalorii i makroskładników na iPhone w stylu papierowego notesu. Zapisuj posiłki słowami, głosem, zdjęciem lub kodem kreskowym.",
     "seeQuill": "Zobacz Quill",
     "edgarDesc": "Raporty roczne jak książka. Czytaj dokumenty SEC spółki, zanim zobaczysz cenę akcji.",
-    "seeEdgar": "Zobacz Edgar Reader",
+    "seeApp": "O aplikacji",
     "dineMioDesc": "Rezerwacje i zarządzanie stolikami dla restauracji.",
     "visitDineMio": "Odwiedź DineMio",
     "ringBrioDesc": "Odbiera telefon w małej firmie, gdy nikt nie może podejść, i wysyła podsumowanie każdej rozmowy.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} subskrybent",
     "subscriberOther": "Subskrybenci: {count}",
     "customerOne": "{count} klient",
-    "customerOther": "Klienci: {count}"
+    "customerOther": "Klienci: {count}",
+    "cardDownloadOne": "{count} pobranie",
+    "cardDownloadOther": "{count} pobrań",
+    "cardComingSoon": "Wkrótce"
   },
   "about": {
     "title": "Cześć! Jestem <u>Aldo</u>",

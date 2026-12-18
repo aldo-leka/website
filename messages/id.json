@@ -141,11 +141,11 @@
     "armrestDesc": "Satu remote untuk semua TV di jaringan Wi-Fi Anda. Gratis, tanpa iklan.",
     "exploreApp": "Jelajahi aplikasi",
     "rdvDesc": "Agen peneliti, verifikator, evaluator ulang, penulis, dan trader yang bekerja layaknya investor sungguhan. Dimulai di OpenClaw pada Maret 2026, kini berjalan melalui agen Claude.",
-    "readOnSubstack": "Baca di Substack",
+    "substackLink": "Substack",
     "quillDesc": "Pelacak kalori dan makro bergaya buku catatan kertas yang tenang untuk iPhone. Catat makanan dengan kata-kata, suara, foto, atau kode batang.",
     "seeQuill": "Lihat Quill",
     "edgarDesc": "Laporan tahunan, layaknya sebuah buku. Baca laporan SEC perusahaan sebelum Anda melihat harga sahamnya.",
-    "seeEdgar": "Lihat Edgar Reader",
+    "seeApp": "Lihat aplikasi",
     "dineMioDesc": "Reservasi dan manajemen meja untuk restoran.",
     "visitDineMio": "Kunjungi DineMio",
     "ringBrioDesc": "Membantu usaha kecil menjawab telepon saat tidak ada yang sempat mengangkat, lalu mengirimkan ringkasan setiap panggilan.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} pelanggan",
     "subscriberOther": "{count} pelanggan",
     "customerOne": "{count} klien",
-    "customerOther": "{count} klien"
+    "customerOther": "{count} klien",
+    "cardDownloadOne": "{count} unduhan",
+    "cardDownloadOther": "{count} unduhan",
+    "cardComingSoon": "Segera hadir"
   },
   "about": {
     "title": "Halo! Saya <u>Aldo</u>",

@@ -141,11 +141,11 @@
     "armrestDesc": "O singură telecomandă pentru orice televizor din rețeaua ta Wi-Fi. Gratuită, fără reclame.",
     "exploreApp": "Explorează aplicația",
     "rdvDesc": "Agenți de cercetare, verificare, reevaluare, redactare și tranzacționare care lucrează ca un investitor adevărat. A început pe OpenClaw în martie 2026, iar acum rulează prin agenți Claude.",
-    "readOnSubstack": "Citește pe Substack",
+    "substackLink": "Substack",
     "quillDesc": "Un jurnal calm de calorii și macronutrienți pentru iPhone, în stil agendă de hârtie. Notează mesele în cuvinte, vocal, cu o poză sau un cod de bare.",
     "seeQuill": "Vezi Quill",
     "edgarDesc": "Rapoarte anuale, ca o carte. Citește rapoartele SEC ale unei companii înainte să vezi prețul acțiunii.",
-    "seeEdgar": "Vezi Edgar Reader",
+    "seeApp": "Vezi aplicația",
     "dineMioDesc": "Rezervări și gestionarea meselor pentru restaurante.",
     "visitDineMio": "Vizitează DineMio",
     "ringBrioDesc": "Răspunde la telefonul unei afaceri mici atunci când nimeni nu poate prelua și trimite un rezumat al fiecărui apel.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} abonat",
     "subscriberOther": "{count} abonați",
     "customerOne": "{count} client",
-    "customerOther": "{count} clienți"
+    "customerOther": "{count} clienți",
+    "cardDownloadOne": "{count} descărcare",
+    "cardDownloadOther": "{count} descărcări",
+    "cardComingSoon": "În curând"
   },
   "about": {
     "title": "Salut! Sunt <u>Aldo</u>",

@@ -141,11 +141,11 @@
     "armrestDesc": "Én fjernbetjening til ethvert TV på dit Wi-Fi. Gratis, uden reklamer.",
     "exploreApp": "Udforsk appen",
     "rdvDesc": "Research-, verificerings-, re-evaluerings-, skrive- og trading-agenter, der arbejder som en rigtig investor. Startede på OpenClaw i marts 2026 og kører nu via Claude-agenter.",
-    "readOnSubstack": "Læs på Substack",
+    "substackLink": "Substack",
     "quillDesc": "En rolig kalorie- og makrodagbog i papirformat til iPhone. Log måltider med ord, stemme, billede eller stregkode.",
     "seeQuill": "Se Quill",
     "edgarDesc": "Årsrapporter som en bog. Læs et selskabs SEC-indberetninger, før du ser aktiekursen.",
-    "seeEdgar": "Se Edgar Reader",
+    "seeApp": "Se appen",
     "dineMioDesc": "Bordreservation og bordstyring til restauranter.",
     "visitDineMio": "Besøg DineMio",
     "ringBrioDesc": "Tager telefonen for en mindre virksomhed, når ingen selv kan nå den, og sender et resumé af hvert opkald.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} abonnent",
     "subscriberOther": "{count} abonnenter",
     "customerOne": "{count} kunde",
-    "customerOther": "{count} kunder"
+    "customerOther": "{count} kunder",
+    "cardDownloadOne": "{count} download",
+    "cardDownloadOther": "{count} downloads",
+    "cardComingSoon": "Kommer snart"
   },
   "about": {
     "title": "Hej med dig! Jeg er <u>Aldo</u>",

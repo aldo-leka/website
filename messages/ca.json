@@ -141,11 +141,11 @@
     "armrestDesc": "Un sol comandament per a qualsevol televisor de la teva Wi-Fi. Gratuït, sense anuncis.",
     "exploreApp": "Explora l'aplicació",
     "rdvDesc": "Agents d'investigació, verificació, reavaluació, redacció i operació que treballen com un inversor real. Va començar a OpenClaw el març del 2026 i ara funciona amb agents de Claude.",
-    "readOnSubstack": "Llegeix a Substack",
+    "substackLink": "Substack",
     "quillDesc": "Un registre de calories i macros tranquil com un diari en paper per a iPhone. Apunta els àpats amb paraules, per veu, foto o codi de barres.",
-    "seeQuill": "Descobreix Quill",
+    "seeQuill": "Veure Quill",
     "edgarDesc": "Informes anuals, com un llibre. Llegeix els documents de la SEC d'una empresa abans de veure el preu de l'acció.",
-    "seeEdgar": "Descobreix Edgar Reader",
+    "seeApp": "Veure l’app",
     "dineMioDesc": "Reserves i gestió de taules per a restaurants.",
     "visitDineMio": "Visita DineMio",
     "ringBrioDesc": "Contesta el telèfon d'un petit negoci quan ningú no pot, i envia un resum de cada trucada.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} subscriptor",
     "subscriberOther": "{count} subscriptors",
     "customerOne": "{count} client",
-    "customerOther": "{count} clients"
+    "customerOther": "{count} clients",
+    "cardDownloadOne": "{count} descàrrega",
+    "cardDownloadOther": "{count} descàrregues",
+    "cardComingSoon": "Properament"
   },
   "about": {
     "title": "Hola! Soc l'<u>Aldo</u>",

@@ -43,7 +43,7 @@ export default async function HomePage() {
     renderRich(t(n === 1 ? one : other, { count: `<n>${formatCount(n, intl)}</n>` }), {
       n: (c) => <strong>{c}</strong>,
     });
-  const downloadsLabel = (n: number) => countLabel(n, "common.downloadOne", "common.downloadOther");
+  const downloadsLabel = (n: number) => countLabel(n, "home.cardDownloadOne", "home.cardDownloadOther");
   const { rdvSubscribers, dineMioCustomers, ringBrioCustomers } = projectStats;
   // The link label sits in its own span so a label that is still too long for a narrow card ends in "…" instead of
   // wrapping: the link and the stat always share one line (Aldo, 18 Dec 2026).
@@ -154,7 +154,7 @@ export default async function HomePage() {
                     className="text-link"
                     href={apps.rogersDeepValue.websiteUrl}
                   >
-                    {linkLabel(t("home.readOnSubstack"))} <Arrow diagonal />
+                    {linkLabel(t("home.substackLink"))} <Arrow diagonal />
                   </a>
                   {rdvSubscribers !== null ? (
                     <span className="app-count">
@@ -199,7 +199,7 @@ export default async function HomePage() {
                       {downloadsLabel(quillDownloads)}
                     </Link>
                   ) : !apps.quill.storeUrl ? (
-                    <span className="app-count">{t("common.comingSoon")}</span>
+                    <span className="app-count">{t("home.cardComingSoon")}</span>
                   ) : null}
                 </div>
               </div>
@@ -234,7 +234,7 @@ export default async function HomePage() {
                     </a>
                   ) : (
                     <Link className="text-link" href={apps.edgarReader.path}>
-                      {linkLabel(t("home.seeEdgar"))} <Arrow diagonal />
+                      {linkLabel(t("home.seeApp"))} <Arrow diagonal />
                     </Link>
                   )}
                   {edgarDownloads ? (

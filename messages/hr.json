@@ -141,11 +141,11 @@
     "armrestDesc": "Jedan daljinski za svaki TV na vašoj Wi-Fi mreži. Besplatno, bez oglasa.",
     "exploreApp": "Istraži aplikaciju",
     "rdvDesc": "Agenti za istraživanje, provjeru, ponovnu procjenu, pisanje i trgovanje koji rade poput pravog investitora. Pokrenuto na platformi OpenClaw u ožujku 2026., sada radi putem Claude agenata.",
-    "readOnSubstack": "Čitaj na platformi Substack",
+    "substackLink": "Substack",
     "quillDesc": "Miran dnevnik kalorija i makronutrijenata nalik papirnatom notesu za iPhone. Bilježite obroke riječima, glasom, fotografijom ili barkodom.",
     "seeQuill": "Pogledaj Quill",
     "edgarDesc": "Godišnja izvješća kao knjiga. Pročitajte SEC podneske tvrtke prije nego što vidite cijenu dionice.",
-    "seeEdgar": "Pogledaj Edgar Reader",
+    "seeApp": "O aplikaciji",
     "dineMioDesc": "Rezervacije i upravljanje stolovima za restorane.",
     "visitDineMio": "Posjeti DineMio",
     "ringBrioDesc": "Javlja se na telefon malog poduzeća kad nitko ne stigne i šalje sažetak svakog poziva.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} pretplatnik",
     "subscriberOther": "Pretplatnici: {count}",
     "customerOne": "{count} klijent",
-    "customerOther": "Klijenti: {count}"
+    "customerOther": "Klijenti: {count}",
+    "cardDownloadOne": "{count} preuzimanje",
+    "cardDownloadOther": "{count} preuzimanja",
+    "cardComingSoon": "Uskoro"
   },
   "about": {
     "title": "Pozdrav! Ja sam <u>Aldo</u>",

@@ -141,11 +141,11 @@
     "armrestDesc": "Një telekomandë e vetme për çdo televizor në Wi-Fi tënd. Falas, pa reklama.",
     "exploreApp": "Zbulo aplikacionin",
     "rdvDesc": "Agjentë kërkues, verifikues, rivlerësues, shkrues dhe tregtues që punojnë si një investitor i vërtetë. Filloi në OpenClaw në mars 2026, tani funksionon përmes agjentëve Claude.",
-    "readOnSubstack": "Lexo në Substack",
+    "substackLink": "Substack",
     "quillDesc": "Një ditar i qetë si letër për ndjekjen e kalorive dhe makrove në iPhone. Regjistro vaktet me fjalë, me zë, foto ose barkod.",
     "seeQuill": "Shiko Quill",
     "edgarDesc": "Raportet vjetore, si një libër. Lexo raportet e SEC të një kompanie para se të shohësh çmimin e aksionit.",
-    "seeEdgar": "Shiko Edgar Reader",
+    "seeApp": "Më shumë",
     "dineMioDesc": "Rezervime dhe menaxhim tavolinash për restorante.",
     "visitDineMio": "Vizito DineMio",
     "ringBrioDesc": "Përgjigjet në telefonin e një biznesi të vogël kur askush nuk mundet, dhe dërgon një përmbledhje të çdo telefonate.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} abonent",
     "subscriberOther": "{count} abonentë",
     "customerOne": "{count} klient",
-    "customerOther": "{count} klientë"
+    "customerOther": "{count} klientë",
+    "cardDownloadOne": "{count} shkarkim",
+    "cardDownloadOther": "{count} shkarkime",
+    "cardComingSoon": "Së shpejti"
   },
   "about": {
     "title": "Përshëndetje! Unë jam <u>Aldo</u>",

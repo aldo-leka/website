@@ -141,11 +141,11 @@
     "armrestDesc": "Satu alat kawalan jauh untuk mana-mana TV pada Wi-Fi anda. Percuma, tiada iklan.",
     "exploreApp": "Terokai aplikasi",
     "rdvDesc": "Ejen penyelidik, pengesah, penilai semula, penulis dan pedagang yang bekerja seperti pelabur sebenar. Bermula di OpenClaw pada Mac 2026, kini berjalan melalui ejen Claude.",
-    "readOnSubstack": "Baca di Substack",
+    "substackLink": "Substack",
     "quillDesc": "Penjejak kalori dan makro bergaya diari kertas yang tenang untuk iPhone. Catat hidangan dengan kata-kata, suara, foto atau kod bar.",
     "seeQuill": "Lihat Quill",
     "edgarDesc": "Laporan tahunan, seperti sebuah buku. Baca pemfailan SEC syarikat sebelum anda melihat harga sahamnya.",
-    "seeEdgar": "Lihat Edgar Reader",
+    "seeApp": "Lihat apl",
     "dineMioDesc": "Tempahan dan pengurusan meja untuk restoran.",
     "visitDineMio": "Lawati DineMio",
     "ringBrioDesc": "Menjawab panggilan telefon perniagaan kecil apabila tiada siapa dapat menjawab, dan menghantar ringkasan bagi setiap panggilan.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} pelanggan",
     "subscriberOther": "{count} pelanggan",
     "customerOne": "{count} klien",
-    "customerOther": "{count} klien"
+    "customerOther": "{count} klien",
+    "cardDownloadOne": "{count} muat turun",
+    "cardDownloadOther": "{count} muat turun",
+    "cardComingSoon": "Akan datang"
   },
   "about": {
     "title": "Hai semua! Saya <u>Aldo</u>",

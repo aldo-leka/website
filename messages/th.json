@@ -141,11 +141,11 @@
     "armrestDesc": "รีโมตเดียวสำหรับทีวีทุกเครื่องบน Wi-Fi ของคุณ ฟรี ไม่มีโฆษณา",
     "exploreApp": "ดูรายละเอียดแอป",
     "rdvDesc": "เอเจนต์สายวิจัย ตรวจสอบ ประเมินซ้ำ เขียนวิเคราะห์ และเทรดที่ทำงานเหมือนนักลงทุนตัวจริง เริ่มต้นบน OpenClaw ในเดือนมีนาคม 2026 ปัจจุบันทำงานผ่าน Claude agents",
-    "readOnSubstack": "อ่านต่อบน Substack",
+    "substackLink": "Substack",
     "quillDesc": "แอปบันทึกแคลอรีและสารอาหารสำหรับ iPhone สไตล์สมุดบันทึกกระดาษที่เรียบง่าย บันทึกมื้ออาหารด้วยคำพูด เสียง รูปถ่าย หรือบาร์โค้ด",
     "seeQuill": "ดูข้อมูล Quill",
     "edgarDesc": "อ่านรายงานประจำปีเหมือนอ่านหนังสือ ดูเอกสารที่บริษัทยื่นต่อ SEC ก่อนที่จะเห็นราคาหุ้น",
-    "seeEdgar": "ดูข้อมูล Edgar Reader",
+    "seeApp": "ดูแอป",
     "dineMioDesc": "ระบบจองโต๊ะและจัดการโต๊ะสำหรับร้านอาหาร",
     "visitDineMio": "เยี่ยมชม DineMio",
     "ringBrioDesc": "ช่วยรับสายโทรศัพท์ให้ธุรกิจขนาดเล็กเวลาไม่มีคนสะดวกรับ และส่งสรุปให้ทุกสาย",
@@ -158,7 +158,10 @@
     "subscriberOne": "ผู้ติดตาม {count} คน",
     "subscriberOther": "ผู้ติดตาม {count} คน",
     "customerOne": "ลูกค้า {count} ราย",
-    "customerOther": "ลูกค้า {count} ราย"
+    "customerOther": "ลูกค้า {count} ราย",
+    "cardDownloadOne": "ดาวน์โหลด {count} ครั้ง",
+    "cardDownloadOther": "ดาวน์โหลด {count} ครั้ง",
+    "cardComingSoon": "เร็วๆ นี้"
   },
   "about": {
     "title": "สวัสดีครับ! ผมชื่อ <u>Aldo</u>",

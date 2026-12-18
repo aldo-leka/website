@@ -141,11 +141,11 @@
     "armrestDesc": "Une seule télécommande pour n’importe quel téléviseur sur votre Wi-Fi. Gratuit, sans publicité.",
     "exploreApp": "Découvrir l’application",
     "rdvDesc": "Des agents chercheur, vérificateur, réévaluateur, rédacteur et négociateur qui travaillent comme un véritable investisseur. Lancé sur OpenClaw en mars 2026, maintenant propulsé par des agents Claude.",
-    "readOnSubstack": "Lire sur Substack",
+    "substackLink": "Substack",
     "quillDesc": "Un suivi de calories et de macros sur iPhone, simple et apaisant comme un carnet papier. Notez vos repas avec des mots, à la voix, par photo ou code-barres.",
-    "seeQuill": "Découvrir Quill",
+    "seeQuill": "Voir Quill",
     "edgarDesc": "Des rapports annuels, comme un livre. Lisez les dépôts SEC d’une entreprise avant de voir le cours de son action.",
-    "seeEdgar": "Découvrir Edgar Reader",
+    "seeApp": "Voir l’appli",
     "dineMioDesc": "Réservations et gestion des tables pour les restaurants.",
     "visitDineMio": "Visiter DineMio",
     "ringBrioDesc": "Répond au téléphone d’une petite entreprise quand personne n’est disponible, et envoie un résumé de chaque appel.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} abonné",
     "subscriberOther": "{count} abonnés",
     "customerOne": "{count} client",
-    "customerOther": "{count} clients"
+    "customerOther": "{count} clients",
+    "cardDownloadOne": "{count} installation",
+    "cardDownloadOther": "{count} installations",
+    "cardComingSoon": "Bientôt"
   },
   "about": {
     "title": "Allô! Moi c’est <u>Aldo</u>",

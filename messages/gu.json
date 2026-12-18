@@ -141,11 +141,11 @@
     "armrestDesc": "તમારા Wi-Fi પરના કોઈપણ ટીવી માટે એક રિમોટ. મફત, જાહેરાતો વિના.",
     "exploreApp": "ઍપ જુઓ",
     "rdvDesc": "સંશોધક, ચકાસણીકર્તા, પુનઃમૂલ્યાંકનકર્તા, લેખક અને ટ્રેડર એજન્ટ્સ જે વાસ્તવિક રોકાણકારની જેમ કામ કરે છે. માર્ચ 2026 માં OpenClaw પર શરૂ થયું, હવે Claude એજન્ટ્સ દ્વારા ચાલે છે.",
-    "readOnSubstack": "Substack પર વાંચો",
+    "substackLink": "Substack",
     "quillDesc": "iPhone માટે શાંત કાગળની ડાયરી જેવું કેલરી અને મેક્રો ટ્રેકર. શબ્દોમાં, અવાજ, ફોટો અથવા બારકોડથી ભોજન નોંધો.",
     "seeQuill": "Quill જુઓ",
     "edgarDesc": "વાર્ષિક અહેવાલો, એક પુસ્તકની જેમ. શેરનો ભાવ જોતા પહેલા કંપનીના SEC ફાઇલિંગ્સ વાંચો.",
-    "seeEdgar": "Edgar Reader જુઓ",
+    "seeApp": "ઍપ જુઓ",
     "dineMioDesc": "રેસ્ટોરાં માટે રિઝર્વેશન અને ટેબલ મેનેજમેન્ટ.",
     "visitDineMio": "DineMio ની મુલાકાત લો",
     "ringBrioDesc": "જ્યારે કોઈ ફોન ઉપાડી ન શકે ત્યારે નાના વ્યવસાયનો ફોન ઉપાડે છે, અને દરેક કૉલનો સારાંશ મોકલે છે.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} સબ્સ્ક્રાઇબર",
     "subscriberOther": "{count} સબ્સ્ક્રાઇબર્સ",
     "customerOne": "{count} ગ્રાહક",
-    "customerOther": "{count} ગ્રાહકો"
+    "customerOther": "{count} ગ્રાહકો",
+    "cardDownloadOne": "{count} ડાઉનલોડ",
+    "cardDownloadOther": "{count} ડાઉનલોડ્સ",
+    "cardComingSoon": "ટૂંક સમયમાં"
   },
   "about": {
     "title": "નમસ્તે! હું <u>Aldo</u> છું",

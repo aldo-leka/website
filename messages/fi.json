@@ -141,11 +141,11 @@
     "armrestDesc": "Yksi kaukosäädin kaikille Wi-Fi-verkkosi televisioille. Ilmainen, ei mainoksia.",
     "exploreApp": "Tutustu sovellukseen",
     "rdvDesc": "Tutkija-, varmistaja-, uudelleenarvioija-, kirjoittaja- ja kaupankäyntiagentit, jotka toimivat kuin oikea sijoittaja. Alkoi OpenClawilla maaliskuussa 2026, toimii nyt Claude-agenteilla.",
-    "readOnSubstack": "Lue Substackissa",
+    "substackLink": "Substack",
     "quillDesc": "Rauhallinen paperipäiväkirjan tuntuinen kalori- ja makroseuranta iPhonelle. Kirjaa ateriat sanoin, äänellä, kuvalla tai viivakoodilla.",
     "seeQuill": "Tutustu Quilliin",
     "edgarDesc": "Vuosikertomukset kuin kirjana. Lue yhtiön SEC-raportit ennen kuin näet osakekurssin.",
-    "seeEdgar": "Tutustu Edgar Readeriin",
+    "seeApp": "Katso sovellus",
     "dineMioDesc": "Pöytävaraukset ja salinhallinta ravintoloille.",
     "visitDineMio": "Siirry DineMioon",
     "ringBrioDesc": "Vastaa pienyrityksen puhelimeen silloin, kun kukaan muu ei ehdi, ja lähettää yhteenvedon jokaisesta puhelusta.",
@@ -158,7 +158,10 @@
     "subscriberOne": "{count} tilaaja",
     "subscriberOther": "{count} tilaajaa",
     "customerOne": "{count} asiakas",
-    "customerOther": "{count} asiakasta"
+    "customerOther": "{count} asiakasta",
+    "cardDownloadOne": "{count} lataus",
+    "cardDownloadOther": "{count} latausta",
+    "cardComingSoon": "Tulossa pian"
   },
   "about": {
     "title": "Hei! Olen <u>Aldo</u>",
