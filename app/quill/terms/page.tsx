@@ -51,6 +51,11 @@ export default async function QuillTermsPage() {
             appleRefund: (c) => (
               <a href="https://reportaproblem.apple.com/">{c}</a>
             ),
+            googleRefund: (c) => (
+              <a href="https://support.google.com/googleplay/answer/2479637">
+                {c}
+              </a>
+            ),
           })}
         </p>
         <h2 id="medical">{t("apps.quill.termsH5")}</h2>
