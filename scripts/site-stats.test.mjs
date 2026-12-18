@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { chartPoints, count, dailyCounts, dateRange, emptyStats, publicSource, ranked, sourceReferrer } from '../lib/site-stats.ts';
+import { chartPoints, count, dailyCounts, dateRange, emptyStats, entrySource, latestCountries, publicSource, ranked, sourceHost, sourceReferrer } from '../lib/site-stats.ts';
 
 test('UTC windows and all-time include the right days across a leap year', () => {
   const now = new Date('2024-03-02T01:00:00+02:00');
@@ -41,22 +41,39 @@ test('unconfigured and failed counts are unknown, not zero', () => {
     assert.deepEqual(stats.days, []);
   }
 });
-test('referrer normalization never exposes URLs, queries or arbitrary input', () => {
+test('referring sites show as a readable name or their own domain, never a path, query or credentials', () => {
   assert.equal(publicSource('https://www.google.com/search?q=private'), 'Google');
+  assert.equal(publicSource('https://www.google.de/'), 'Google');
+  assert.equal(publicSource('google.co.uk'), 'Google');
   assert.equal(publicSource('https://m.linkedin.com/in/private-person'), 'LinkedIn');
-  for (const raw of ['https://google.com.attacker.test/private', 'https://google.com@attacker.test/', 'https://private.example/invite?secret=abc', '<script>alert(1)</script>']) {
-    assert.equal(publicSource(raw), 'Other');
+  assert.equal(publicSource('l.facebook.com'), 'Facebook');
+  assert.equal(publicSource('rogersdeepvalue.substack.com'), 'Substack');
+  assert.equal(publicSource('gemini.google.com'), 'Gemini');
+  assert.equal(publicSource('android-app://com.google.android.gm/'), 'Gmail');
+  assert.equal(publicSource('https://private.example/invite?secret=abc'), 'private.example');
+  assert.equal(publicSource('https://Blog.Example.ORG:8443/post'), 'blog.example.org');
+  assert.equal(publicSource('news.ycombinator.com'), 'Hacker News');
+  assert.equal(publicSource('https://google.com.attacker.test/private'), 'google.com.attacker.test');
+  for (const raw of ['https://google.com@attacker.test/', '<script>alert(1)</script>', 'https://192.168.1.5/admin', 'secret-link',
+    'Other', 'other.invalid', 'Other sources', '%E0%A4%A']) {
+    assert.equal(publicSource(raw), 'Unknown');
   }
-  assert.equal(publicSource(''), 'Direct');
-  assert.equal(publicSource('Direct / unknown'), 'Direct');
-  assert.equal(publicSource('Direct'), 'Direct');
+  for (const raw of ['', null, 'Direct', 'Direct / unknown', 'Direct%20/%20unknown', 'https://aldoleka.com/stats', 'www.aldo.al']) {
+    assert.equal(publicSource(raw), 'Direct');
+  }
+  for (const raw of ['https%3A%2F%2Fwww.google.com%2Fsearch%3Fq%3Dprivate']) assert.equal(publicSource(raw), 'Google');
+  assert.equal(publicSource('https%3A%2F%2Fprivate.example%2Finvite%3Fsecret%3Dabc'), 'private.example');
 });
-test('encoded provider referrers retain known labels without exposing private URLs', () => {
-  assert.equal(publicSource('Direct%20/%20unknown'), 'Direct');
-  assert.equal(publicSource('https%3A%2F%2Fwww.google.com%2Fsearch%3Fq%3Dprivate'), 'Google');
-  for (const raw of ['https%3A%2F%2Fprivate.example%2Finvite%3Fsecret%3Dabc', 'https%3A%2F%2Fgoogle.com%40attacker.test%2F', '%E0%A4%A']) {
-    assert.equal(publicSource(raw), 'Other');
-  }
+test('the page sends only the referring site\'s domain', () => {
+  assert.equal(entrySource(''), 'Direct');
+  assert.equal(entrySource('https://www.aldoleka.com/armrest'), 'Direct');
+  assert.equal(entrySource('https://aldo.al/'), 'Direct');
+  assert.equal(entrySource('https://news.ycombinator.com/item?id=123'), 'news.ycombinator.com');
+  assert.equal(entrySource('https://www.google.nl/'), 'google.nl');
+  assert.equal(entrySource('android-app://com.google.android.gm/'), 'com.google.android.gm');
+  assert.equal(entrySource('https://10.0.0.1/private'), 'Other');
+  assert.equal(sourceHost('https://user:pw@example.com/'), null);
+  assert.equal(sourceHost('https://' + 'a'.repeat(64) + '.com/'), null);
 });
 test('countries are named even with one or two visits and only unknown codes are grouped', () => {
   const result = ranked([{ id: 'NL', name: 'private text', count: 2 }, { id: 'AL', count: 1 }, { id: 'XX', name: 'fake place', count: 2 }, { id: 'ZZ', count: 1 }], 'countries');
@@ -74,13 +91,24 @@ test('all named countries remain ranked without a top-five cutoff', () => {
   assert.equal(many.countryCount, 7);
   assert.equal(many.rows.reduce((n, r) => n + r.count, 0), 91);
 });
-test('source groups merge and raw labels are removed', () => {
-  assert.deepEqual(ranked([{ name: 'Google', count: 3 }, { name: 'https://google.com/private', count: 3 }, { name: 'secret-link', count: 1 }], 'sources').rows,
-    [{ label: 'Google', count: 6 }, { label: 'Other', count: 1 }]);
+test('source groups merge, every other site keeps its own domain and unreadable ones are Unknown', () => {
+  assert.deepEqual(ranked([{ name: 'Google', count: 3 }, { name: 'https://google.com/private', count: 3 }, { name: 'google.nl', count: 1 },
+    { name: 'secret-link', count: 1 }, { name: 'other.invalid', count: 2 }, { name: 'news.example.com', count: 2 }], 'sources').rows,
+    [{ label: 'Google', count: 7 }, { label: 'news.example.com', count: 2 }, { label: 'Unknown', count: 3 }].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)));
 });
-test('known sources with fewer than five visits retain their names', () => {
-  assert.deepEqual(ranked([{ name: 'Google', count: 3 }, { name: 'Bing', count: 1 }, { name: 'secret-link', count: 1 }], 'sources').rows,
-    [{ label: 'Google', count: 3 }, { label: 'Bing', count: 1 }, { label: 'Other', count: 1 }]);
+test('sources with one visit keep their names', () => {
+  assert.deepEqual(ranked([{ name: 'Google', count: 3 }, { name: 'bing.com', count: 1 }, { name: 'tiny.example', count: 1 }], 'sources').rows,
+    [{ label: 'Google', count: 3 }, { label: 'Bing', count: 1 }, { label: 'tiny.example', count: 1 }]);
+});
+test('latest visitors keep the database order (most recent country first) and only names and counts', () => {
+  const rows = [{ id: 'US', count: 10, last: '2026-12-18T11:00:00Z' }, { id: 'NL', count: 3 }, { id: null, count: 1 }, { id: 'AL', count: 2 },
+    { id: 'XX', count: 2 }, { id: 'DE', count: 0 }];
+  assert.deepEqual(latestCountries(rows), [
+    { label: 'United States', count: 10 }, { label: 'Netherlands', count: 3 }, { label: 'Unknown', count: 3 }, { label: 'Albania', count: 2 }]);
+  assert.deepEqual(latestCountries(rows, 'nl').slice(0, 2), [{ label: 'Verenigde Staten', count: 10 }, { label: 'Nederland', count: 3 }]);
+  assert.ok(!JSON.stringify(latestCountries(rows)).includes('2026'));
+  assert.deepEqual(latestCountries([]), []);
+  for (const invalid of [-1, 1.5, '2', null]) assert.throws(() => latestCountries([{ id: 'NL', count: invalid }]));
 });
 test('daily series fills missing days and excludes the next UTC day', () => {
   const days = dailyCounts([{ day: '2024-02-28', daily: 2 }, { day: '2024-03-01', daily: 50 }], '2024-02-28', '2024-03-01');
@@ -95,14 +123,20 @@ test('long all-time charts group by month without losing visits', () => {
   assert.equal(points[0].date, '2024-01-01');
   assert.equal(points.reduce((n, p) => n + p.count, 0), days.reduce((n, p) => n + p.count, 0));
 });
-test('every public source label survives the round trip through a referrer domain', () => {
-  for (const label of ['Google', 'Bing', 'DuckDuckGo', 'Yahoo', 'LinkedIn', 'Facebook', 'Instagram', 'Reddit', 'GitHub', 'YouTube', 'ChatGPT', 'X', 'Other']) {
+test('older pages’ labels and the referring domain both reach Umami as a bare domain, nothing else', () => {
+  for (const label of ['Google', 'Bing', 'DuckDuckGo', 'Yahoo', 'LinkedIn', 'Facebook', 'Instagram', 'Reddit', 'GitHub', 'YouTube', 'ChatGPT', 'X']) {
     const url = sourceReferrer(label);
     assert.match(url, /^https:\/\/[a-z.]+\/$/);
     assert.equal(publicSource(new URL(url).hostname), label);
   }
+  assert.equal(sourceReferrer('Other'), 'https://other.invalid/');
   assert.equal(sourceReferrer('Other sources'), sourceReferrer('Other'));
-  for (const label of ['Direct', 'Direct / unknown', 'https://private.example/', '', null, 'constructor', '__proto__']) {
-    assert.equal(sourceReferrer(label), undefined);
+  assert.equal(publicSource(new URL(sourceReferrer('Other')).hostname), 'Unknown');
+  assert.equal(sourceReferrer('news.ycombinator.com'), 'https://news.ycombinator.com/');
+  assert.equal(sourceReferrer('com.google.android.gm'), 'https://com.google.android.gm/');
+  for (const label of ['Direct', 'Direct / unknown', 'https://private.example/', 'private.example/path', 'private.example?q=1',
+    'Private.Example', 'www.private.example', 'aldoleka.com', '10.0.0.1', 'user@private.example', '', null, 'constructor', '__proto__',
+    'a'.repeat(300) + '.com']) {
+    assert.equal(sourceReferrer(label), undefined, String(label));
   }
 });

@@ -36,8 +36,16 @@ test('today’s two visits, country and source survive every queried range', asy
   Pool.prototype.query = async function (text, values) {
     const name = /site-stats:(\w+)/.exec(text)[1]; calls.push(name);
     assert.equal(values[0], websiteId);
-    assert.match(values[1], /^\d{4}-\d{2}-\d{2}T00:00:00Z$/);
     assert.match(text, /event_type = 1/);
+    if (name === 'latest') {
+      // Today in Amsterdam, newest country first; the time orders the rows and never leaves the database.
+      assert.equal(values.length, 1);
+      assert.match(text, /date_trunc\('day', now\(\), 'Europe\/Amsterdam'\)/);
+      assert.match(text, /order by max\(e\.created_at\) desc/);
+      assert.doesNotMatch(text.split(/\bfrom\b/)[0], /created_at/);
+      return { rows: [{ id: 'US', count: 1 }, { id: 'NL', count: 2 }] };
+    }
+    assert.match(values[1], /^\d{4}-\d{2}-\d{2}T00:00:00Z$/);
     if (name === 'total') return { rows: [{ visits: 2 }] };
     if (name === 'daily') return { rows: [{ day: today, daily: 2 }] };
     if (name === 'countries') return { rows: [{ id: 'NL', count: 2 }] };
@@ -48,7 +56,10 @@ test('today’s two visits, country and source survive every queried range', asy
   assert.equal(data.totalVisits, 2);
   assert.deepEqual(data.sources, [{ label: 'Direct', count: 1 }, { label: 'Google', count: 1 }]);
   assert.deepEqual(data.countries, [{ label: 'Netherlands', count: 2 }]);
-  assert.deepEqual(calls.sort(), ['countries', 'daily', 'sources', 'total']);
+  assert.deepEqual(data.latest, [{ label: 'United States', count: 1 }, { label: 'Netherlands', count: 2 }]);
+  assert.deepEqual(calls.sort(), ['countries', 'daily', 'latest', 'sources', 'total']);
+  const dutch = await (await GET(new Request('http://localhost/api/site-stats?days=all&lang=nl'))).json();
+  assert.deepEqual(dutch.latest, [{ label: 'Verenigde Staten', count: 1 }, { label: 'Nederland', count: 2 }]);
   assert.ok(!JSON.stringify(data).includes('local-test-password'));
   const recent = await (await GET(request(30))).json();
   assert.equal(recent.status, 'ready');
@@ -94,6 +105,13 @@ test('collect forwards a sanitized public page view to Umami', async () => {
   assert.deepEqual(payload, { website: websiteId, hostname: 'aldoleka.com', url: '/jobalbum',
     title: 'JobAlbum: Timestamp Camera', screen: '390x844', language: 'nl-NL', referrer: 'https://google.com/' });
   assert.ok(!sent[0].options.body.includes('private.example'));
+});
+test('collect forwards the referring site as a bare domain and refuses anything more', async () => {
+  const sent = [];
+  globalThis.fetch = async (url, options) => { sent.push(JSON.parse(options.body).payload.referrer); return new Response('{}'); };
+  for (const source of ['news.ycombinator.com', 'https://private.example/secret?q=1', 'private.example/secret', 'Direct', 'aldoleka.com', 'Other'])
+    assert.equal((await POST(collect({ path: '/', source }))).status, 204);
+  assert.deepEqual(sent, ['https://news.ycombinator.com/', undefined, undefined, undefined, undefined, 'https://other.invalid/']);
 });
 test('collect drops privacy signals, other sites and unknown paths', async () => {
   const sent = [];

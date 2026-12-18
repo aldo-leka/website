@@ -12,7 +12,8 @@
     "test:stats": "node --experimental-strip-types --test scripts/site-stats.test.mjs",
     "test:stats-api": "node --test scripts/site-stats-api.test.mjs",
     "test:app-stats": "node --experimental-strip-types --test scripts/app-stats.test.mjs",
-    "test:i18n": "node scripts/check-i18n.mjs"
+    "test:i18n": "node scripts/check-i18n.mjs",
+    "test:project-stats": "node --experimental-strip-types --test scripts/project-stats.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.0",
