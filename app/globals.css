@@ -2009,3 +2009,259 @@ html[dir="rtl"] .plus-doodle {
     padding-inline: 16px;
   }
 }
+
+/* Live radio stop-motion animation in the hero slot */
+.home-hero {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 448px);
+  gap: 28px;
+}
+.home-hero .hero-art.hero-art-radio {
+  padding-top: 0;
+  margin: 0;
+  justify-self: end;
+  width: min(100%, 448px);
+}
+.hero-radio {
+  --radio-accent: var(--coral);
+  margin: 0;
+  border-radius: 23px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, #fffaf0 0%, #fffdf8 100%);
+  box-shadow: 0 14px 32px rgba(45, 34, 24, 0.08);
+  transition:
+    transform 0.24s ease,
+    box-shadow 0.24s ease,
+    border-color 0.24s ease;
+}
+.hero-radio:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(45, 34, 24, 0.11);
+}
+.hero-radio.is-playing {
+  border-color: color-mix(in srgb, var(--radio-accent) 42%, var(--line));
+  box-shadow: 0 16px 38px rgba(45, 34, 24, 0.12), 0 0 0 2px color-mix(in srgb, var(--radio-accent) 18%, transparent);
+}
+.hero-radio-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #ede4d6;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: start;
+  color: var(--ink);
+  font: inherit;
+}
+.hero-radio-stage:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 22px 22px 0 0;
+}
+.hero-radio-poster,
+.hero-radio-canvas,
+.hero-radio-tint {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hero-radio-poster {
+  background-size: cover;
+  background-position: center;
+  filter: saturate(0.88) contrast(0.95) brightness(1.04);
+}
+.hero-radio-canvas {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.hero-radio-canvas.is-ready {
+  opacity: 1;
+}
+.hero-radio-tint {
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 247, 232, 0.16) 0%, rgba(255, 228, 217, 0.08) 60%, rgba(255, 250, 240, 0.14) 100%);
+  mix-blend-mode: soft-light;
+}
+.hero-radio-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 223, 215, 0.9);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  box-shadow: 0 4px 14px rgba(32, 33, 38, 0.1);
+}
+.hero-radio-badge-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-radio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: #3f8f54;
+  box-shadow: 0 0 0 0 rgba(63, 143, 84, 0.55);
+  animation: radio-live-pulse 2.2s ease-out infinite;
+}
+@keyframes radio-live-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(63, 143, 84, 0.55); }
+  75%, 100% { box-shadow: 0 0 0 7px rgba(63, 143, 84, 0); }
+}
+.hero-radio-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 223, 215, 0.85);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  box-shadow: 0 4px 14px rgba(32, 33, 38, 0.14);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.hero-radio-stage:hover .hero-radio-pill {
+  background: rgba(255, 253, 248, 0.98);
+  transform: translateY(-1px);
+}
+.hero-radio-pill.is-live {
+  background: rgba(255, 240, 232, 0.94);
+  border-color: color-mix(in srgb, var(--radio-accent) 45%, #e2dfd7);
+  color: var(--accent);
+}
+.hero-radio-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.hero-radio-bars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: radio-bar-bounce 0.9s ease-in-out infinite;
+}
+.hero-radio-bars i:nth-child(2) { animation-delay: 0.18s; height: 9px; }
+.hero-radio-bars i:nth-child(3) { animation-delay: 0.34s; height: 6px; }
+.hero-radio-bars i:nth-child(4) { animation-delay: 0.12s; height: 10px; }
+@keyframes radio-bar-bounce {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+.hero-radio-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 253, 248, 0.32);
+  pointer-events: none;
+}
+.hero-radio-progress > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--coral) 0%, var(--radio-accent) 100%);
+  transition: width 0.2s linear;
+}
+.hero-radio-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px 10px;
+  border-top: 1px solid var(--line);
+  background: #fffbf3;
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+.hero-radio-track {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.hero-radio-track strong {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.hero-radio-mood {
+  color: var(--muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-radio-specs {
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 20px;
+  }
+  .home-hero .hero-art.hero-art-radio {
+    width: min(100%, 360px);
+  }
+}
+@media (max-width: 760px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 6px 26px;
+  }
+  .home-hero .hero-art.hero-art-radio {
+    width: 100%;
+    justify-self: stretch;
+  }
+  .hero-radio-badge {
+    font-size: 10.5px;
+    padding: 4px 9px;
+  }
+  .hero-radio-meta {
+    padding: 8px 12px 9px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-radio-dot,
+  .hero-radio-bars i {
+    animation: none;
+  }
+}
