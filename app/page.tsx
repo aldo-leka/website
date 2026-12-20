@@ -71,7 +71,8 @@ export default async function HomePage() {
           <ShaderHeroRadio
             initialNow={initialRadio}
             variant="corkboard"
-            naturalPhoto
+            initialShader="ink-bleed"
+            frameless
             paperColor="#fffdf8"
             labels={{
               liveFrom: t("home.liveFromJimmyPc"),

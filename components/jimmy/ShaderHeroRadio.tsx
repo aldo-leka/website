@@ -44,6 +44,7 @@ interface ShaderHeroRadioProps {
   paperColor?: string;
   dark?: boolean;
   naturalPhoto?: boolean;
+  frameless?: boolean;
   labels?: ShaderRadioLabels;
 }
 
@@ -282,6 +283,44 @@ function drawCover2d(
   ctx.restore();
 }
 
+function applyInkMask2d(ctx: CanvasRenderingContext2D, w: number, h: number) {
+  ctx.save();
+  ctx.globalCompositeOperation = "destination-in";
+
+  // Horizontal edge feather (pure transparent outer edges, ~82% solid center).
+  const gx = ctx.createLinearGradient(0, 0, w, 0);
+  gx.addColorStop(0, "rgba(0,0,0,0)");
+  gx.addColorStop(0.08, "rgba(0,0,0,0.86)");
+  gx.addColorStop(0.14, "rgba(0,0,0,1)");
+  gx.addColorStop(0.86, "rgba(0,0,0,1)");
+  gx.addColorStop(0.92, "rgba(0,0,0,0.86)");
+  gx.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = gx;
+  ctx.fillRect(0, 0, w, h);
+
+  // Vertical edge feather.
+  const gy = ctx.createLinearGradient(0, 0, 0, h);
+  gy.addColorStop(0, "rgba(0,0,0,0)");
+  gy.addColorStop(0.10, "rgba(0,0,0,0.86)");
+  gy.addColorStop(0.17, "rgba(0,0,0,1)");
+  gy.addColorStop(0.83, "rgba(0,0,0,1)");
+  gy.addColorStop(0.90, "rgba(0,0,0,0.86)");
+  gy.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = gy;
+  ctx.fillRect(0, 0, w, h);
+
+  // Gentle corner rounding fade (zero white fill).
+  ctx.translate(w * 0.5, h * 0.5);
+  ctx.scale(w * 0.5, h * 0.5);
+  const gr = ctx.createRadialGradient(0, 0, 0.72, 0, 0, 1.32);
+  gr.addColorStop(0, "rgba(0,0,0,1)");
+  gr.addColorStop(0.68, "rgba(0,0,0,0.88)");
+  gr.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = gr;
+  ctx.fillRect(-1.2, -1.2, 2.4, 2.4);
+  ctx.restore();
+}
+
 export function ShaderHeroRadio({
   initialNow,
   variant = "lab",
@@ -290,6 +329,7 @@ export function ShaderHeroRadio({
   paperColor = "#fffdf8",
   dark = false,
   naturalPhoto = false,
+  frameless = false,
   labels,
 }: ShaderHeroRadioProps) {
   const liveFromLabel = labels?.liveFrom ?? "live from jimmy-pc";
@@ -349,6 +389,7 @@ export function ShaderHeroRadio({
   const audioTrackUrlRef = useRef<{ a: string; b: string }>({ a: "", b: "" });
   const audioSrcRef = useRef<{ a: string; b: string }>({ a: "", b: "" });
   const barLevelsRef = useRef<number[]>(new Array<number>(BAR_COUNT).fill(BAR_FLOOR));
+  const shaderBandsRef = useRef<number[]>(new Array<number>(BAR_COUNT).fill(0));
   const pendingSeekCleanupRef = useRef<(() => void) | null>(null);
   const bassEnvRef = useRef(0);
   const midEnvRef = useRef(0);
@@ -357,6 +398,10 @@ export function ShaderHeroRadio({
   const adaptiveRef = useRef({
     bassFloor: 0.1,
     bassPeak: 0.55,
+    midFloor: 0.08,
+    midPeak: 0.5,
+    highFloor: 0.06,
+    highPeak: 0.45,
     energyFloor: 0.1,
     energyPeak: 0.55,
   });
@@ -1111,7 +1156,7 @@ export function ShaderHeroRadio({
         const context = canvas.getContext("webgl", {
           alpha: true,
           antialias: true,
-          premultipliedAlpha: false,
+          premultipliedAlpha: true,
           preserveDrawingBuffer: true,
         });
         if (!context) return null;
@@ -1223,8 +1268,13 @@ export function ShaderHeroRadio({
       const ad = adaptiveRef.current;
       if (!graph || !isUnmutedRef.current || graph.ctx.state !== "running") {
         barLevelsRef.current.fill(BAR_FLOOR);
+        shaderBandsRef.current.fill(0);
         ad.bassFloor = 0.1;
         ad.bassPeak = 0.55;
+        ad.midFloor = 0.08;
+        ad.midPeak = 0.5;
+        ad.highFloor = 0.06;
+        ad.highPeak = 0.45;
         ad.energyFloor = 0.1;
         ad.energyPeak = 0.55;
         if (barsRef.current) {
@@ -1266,24 +1316,39 @@ export function ShaderHeroRadio({
       const energyBase = clamp01((weightedSum - BAR_FLOOR) / (1 - BAR_FLOOR));
 
       const floorTau = 1 - Math.exp(-dt / 1.4);
-      const peakDecay = 1 - Math.exp(-dt / 3.2);
-      const peakRise = 1 - Math.exp(-dt / 0.12);
+      const peakDecay = 1 - Math.exp(-dt / 3.0);
+      const peakRise = 1 - Math.exp(-dt / 0.11);
 
-      ad.bassFloor += (bassBase * 0.78 - ad.bassFloor) * floorTau;
-      ad.bassPeak = bassBase > ad.bassPeak
-        ? ad.bassPeak + (bassBase - ad.bassPeak) * peakRise
-        : ad.bassPeak + (Math.max(bassBase, ad.bassFloor + 0.16) - ad.bassPeak) * peakDecay;
-      const dynBass = clamp01((bassBase - ad.bassFloor) / Math.max(0.14, ad.bassPeak - ad.bassFloor));
-      const rawBass = Math.pow(clamp01(0.24 * bassBase + 0.76 * dynBass) * clamp01(bassBase / 0.12), 1.15);
+      const normalizeBand = (
+        val: number,
+        floorKey: "bassFloor" | "midFloor" | "highFloor" | "energyFloor",
+        peakKey: "bassPeak" | "midPeak" | "highPeak" | "energyPeak",
+        minGate: number,
+      ) => {
+        ad[floorKey] += (val * 0.78 - ad[floorKey]) * floorTau;
+        ad[peakKey] = val > ad[peakKey]
+          ? ad[peakKey] + (val - ad[peakKey]) * peakRise
+          : ad[peakKey] + (Math.max(val, ad[floorKey] + 0.15) - ad[peakKey]) * peakDecay;
+        const dyn = clamp01((val - ad[floorKey]) / Math.max(0.12, ad[peakKey] - ad[floorKey]));
+        return Math.pow(clamp01(0.24 * val + 0.76 * dyn) * clamp01(val / minGate), 1.12);
+      };
 
-      ad.energyFloor += (energyBase * 0.8 - ad.energyFloor) * floorTau;
-      ad.energyPeak = energyBase > ad.energyPeak
-        ? ad.energyPeak + (energyBase - ad.energyPeak) * peakRise
-        : ad.energyPeak + (Math.max(energyBase, ad.energyFloor + 0.16) - ad.energyPeak) * peakDecay;
-      const dynEnergy = clamp01((energyBase - ad.energyFloor) / Math.max(0.14, ad.energyPeak - ad.energyFloor));
-      const rawEnergy = Math.pow(clamp01(0.26 * energyBase + 0.74 * dynEnergy) * clamp01(energyBase / 0.1), 1.15);
+      const rawBass = normalizeBand(bassBase, "bassFloor", "bassPeak", 0.11);
+      const rawMid = normalizeBand(midBase, "midFloor", "midPeak", 0.09);
+      const rawHigh = normalizeBand(highBase, "highFloor", "highPeak", 0.07);
+      const rawEnergy = normalizeBand(energyBase, "energyFloor", "energyPeak", 0.09);
 
-      return { rawBass, rawMid: midBase, rawHigh: highBase, rawEnergy };
+      const normBands = shaderBandsRef.current;
+      const eSpan = Math.max(0.14, ad.energyPeak - ad.energyFloor);
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const bRaw = clamp01((levels[i] - BAR_FLOOR) / (1 - BAR_FLOOR));
+        const bDyn = clamp01((bRaw - ad.energyFloor * 0.9) / eSpan);
+        const target = clamp01((0.28 * bRaw + 0.72 * bDyn) * clamp01(bRaw / 0.08));
+        const rise = target > normBands[i] ? 0.34 : 0.11;
+        normBands[i] += (target - normBands[i]) * (1 - Math.pow(1 - rise, dt / 0.033));
+      }
+
+      return { rawBass, rawMid, rawHigh, rawEnergy };
     };
 
     const getDrawState = (): DrawState | null => {
@@ -1443,11 +1508,13 @@ export function ShaderHeroRadio({
         highEnvRef.current = 0;
         energyEnvRef.current = 0;
       } else {
+        const aRiseBass = 1 - Math.pow(1 - 0.40, dt / 0.033);
+        const aFallBass = 1 - Math.pow(1 - 0.12, dt / 0.033);
         const aRise = 1 - Math.pow(1 - 0.28, dt / 0.033);
-        const aFall = 1 - Math.pow(1 - 0.075, dt / 0.033);
-        const smooth = (prev: number, target: number) =>
-          prev + (target - prev) * (target > prev ? aRise : aFall);
-        bassEnvRef.current = smooth(bassEnvRef.current, liveReactive ? rawBass : 0);
+        const aFall = 1 - Math.pow(1 - 0.09, dt / 0.033);
+        const smooth = (prev: number, target: number, rise = aRise, fall = aFall) =>
+          prev + (target - prev) * (target > prev ? rise : fall);
+        bassEnvRef.current = smooth(bassEnvRef.current, liveReactive ? rawBass : 0, aRiseBass, aFallBass);
         midEnvRef.current = smooth(midEnvRef.current, liveReactive ? rawMid : 0);
         highEnvRef.current = smooth(highEnvRef.current, liveReactive ? rawHigh : 0);
         energyEnvRef.current = smooth(energyEnvRef.current, liveReactive ? rawEnergy : 0);
@@ -1569,7 +1636,7 @@ export function ShaderHeroRadio({
 
           const [ar, ag, ab] = hexToRgb01(track.accent);
           const [pr, pg, pb] = paperRgbRef.current;
-          const lv = barLevelsRef.current;
+          const lv = liveReactive ? shaderBandsRef.current : barLevelsRef.current;
           const idleZoom = reduced ? 1.03 : 1.03 + 0.032 * localFrac;
 
           gl.uniform1f(progInfo.uniforms.blend, blend);
@@ -1581,8 +1648,21 @@ export function ShaderHeroRadio({
           gl.uniform1f(progInfo.uniforms.mid, midEnv);
           gl.uniform1f(progInfo.uniforms.high, highEnv);
           gl.uniform1f(progInfo.uniforms.energy, energyEnv);
-          gl.uniform4f(progInfo.uniforms.bands0, lv[0] ?? 0.14, lv[1] ?? 0.14, lv[2] ?? 0.14, lv[3] ?? 0.14);
-          gl.uniform4f(progInfo.uniforms.bands1, lv[4] ?? 0.14, lv[5] ?? 0.14, lv[6] ?? 0.14, 0);
+          const zeroed = currentShaderKey === "ink-bleed" && !liveReactive;
+          gl.uniform4f(
+            progInfo.uniforms.bands0,
+            zeroed ? 0 : (lv[0] ?? 0),
+            zeroed ? 0 : (lv[1] ?? 0),
+            zeroed ? 0 : (lv[2] ?? 0),
+            zeroed ? 0 : (lv[3] ?? 0),
+          );
+          gl.uniform4f(
+            progInfo.uniforms.bands1,
+            zeroed ? 0 : (lv[4] ?? 0),
+            zeroed ? 0 : (lv[5] ?? 0),
+            zeroed ? 0 : (lv[6] ?? 0),
+            0,
+          );
           gl.uniform3f(progInfo.uniforms.accent, ar, ag, ab);
           gl.uniform3f(progInfo.uniforms.paper, pr, pg, pb);
           gl.uniform1f(progInfo.uniforms.dark, darkFlagRef.current);
@@ -1600,6 +1680,9 @@ export function ShaderHeroRadio({
         const img1 = url1 ? imageCacheRef.current.get(url1) : undefined;
         if (img0) drawCover2d(ctx2d, img0, targetW, targetH, 1);
         if (img1 && blend > 0.01) drawCover2d(ctx2d, img1, targetW, targetH, blend);
+        if (currentShaderKey !== "__natural__") {
+          applyInkMask2d(ctx2d, targetW, targetH);
+        }
         setCanvasReady((prev) => (prev ? prev : true));
       }
 
@@ -1798,14 +1881,19 @@ export function ShaderHeroRadio({
   }
 
   if (variant === "corkboard") {
+    const centeredMeta = naturalPhoto || frameless;
     return (
       <figure
-        className={`jr-cork-radio${naturalPhoto ? " is-natural" : ""}${isUnmuted ? " is-playing" : ""}${prefersReducedMotion ? " reduced-motion" : ""}`}
+        className={`jr-cork-radio${naturalPhoto ? " is-natural" : ""}${frameless ? " is-frameless" : ""}${isUnmuted ? " is-playing" : ""}${prefersReducedMotion ? " reduced-motion" : ""}`}
         style={{ "--radio-accent": accentColor } as React.CSSProperties}
         aria-label="Live radio pinned strip from Jimmy-PC"
       >
-        <span className="jr-tape jr-tape-left" aria-hidden="true" />
-        <span className="jr-tape jr-tape-right" aria-hidden="true" />
+        {!frameless ? (
+          <>
+            <span className="jr-tape jr-tape-left" aria-hidden="true" />
+            <span className="jr-tape jr-tape-right" aria-hidden="true" />
+          </>
+        ) : null}
         <button
           type="button"
           className="jr-cork-stage"
@@ -1820,19 +1908,24 @@ export function ShaderHeroRadio({
           <span className="jr-cork-frame">
             {posterUrl ? (
               <span
-                className={`hero-radio-poster${naturalPhoto ? " is-natural" : " shader-radio-poster"}`}
+                className={`hero-radio-poster${naturalPhoto ? " is-natural" : frameless ? " is-ink-poster" : " shader-radio-poster"}`}
                 style={{ backgroundImage: `url("${posterUrl}")`, opacity: canvasReady ? 0 : 1 }}
               />
             ) : null}
             {canvasElement}
             {listenPill}
-            {naturalPhoto ? (
+            {naturalPhoto && !frameless ? (
               <span className="jr-cork-frame-progress" aria-hidden="true">
                 <span ref={progressRef} />
               </span>
             ) : null}
           </span>
-          {naturalPhoto ? (
+          {frameless ? (
+            <span className="jr-cork-ink-progress" aria-hidden="true">
+              <span ref={progressRef} />
+            </span>
+          ) : null}
+          {centeredMeta ? (
             <span className="jr-cork-strip-meta">
               <strong className="jr-cork-title">{currentTrack?.title ?? tuningInLabel}</strong>
               {currentTrack ? (
@@ -1853,7 +1946,7 @@ export function ShaderHeroRadio({
             </span>
           )}
         </button>
-        {!naturalPhoto ? (
+        {!centeredMeta ? (
           <span className="jr-cork-progress" aria-hidden="true"><span ref={progressRef} /></span>
         ) : null}
         {audioElements}

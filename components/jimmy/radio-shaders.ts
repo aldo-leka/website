@@ -133,44 +133,104 @@ vec3 warmEditorialGrade(vec3 c, float boost) {
 export const SHADER_FRAGMENT_SOURCES: Record<RadioShaderId, string> = {
   "ink-bleed": `
 ${COMMON_GLSL}
+float sdRoundBox(vec2 pt, vec2 b, float r) {
+  vec2 d = abs(pt) - b + vec2(r);
+  return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r;
+}
+
+float samplePerimeterBand(float t) {
+  float bf = clamp(t, 0.0, 1.0) * 6.0;
+  float v = mix(u_bands0.x, u_bands0.y, clamp(bf - 0.0, 0.0, 1.0));
+  v = mix(v, u_bands0.z, clamp(bf - 1.0, 0.0, 1.0));
+  v = mix(v, u_bands0.w, clamp(bf - 2.0, 0.0, 1.0));
+  v = mix(v, u_bands1.x, clamp(bf - 3.0, 0.0, 1.0));
+  v = mix(v, u_bands1.y, clamp(bf - 4.0, 0.0, 1.0));
+  v = mix(v, u_bands1.z, clamp(bf - 5.0, 0.0, 1.0));
+  return v;
+}
+
 void main() {
   float motion = 1.0 - u_reduced;
-  vec2 p = (v_uv - 0.5) * vec2(u_res.x / max(1.0, u_res.y), 1.0);
+  float live = motion * u_unmuted;
+  float aspect = max(0.001, u_res.x / max(1.0, u_res.y));
+  vec2 p = (v_uv - 0.5) * vec2(aspect, 1.0);
+  vec2 halfBox = vec2(0.5 * aspect, 0.5);
   float dist = length(p);
-  float t = u_time * 0.42 * motion;
+  float ang = dist > 0.0001 ? atan(p.y, p.x) : 0.0;
 
-  float n1 = fbm(p * 3.1 + vec2(t * 0.5, -t * 0.35));
-  float n2 = fbm(p * 6.4 - vec2(t * 0.4, t * 0.6) + n1 * 1.4);
-  float wave = sin(dist * 16.0 - u_time * (2.6 + u_bass * 2.2) * motion) * 0.5 + 0.5;
-  float rippleAmt = (0.004 + u_bass * 0.018 + u_energy * 0.008) * motion;
+  // Calm and still when muted; alive with the music when unmuted.
+  float t = u_time * (0.48 + u_energy * 0.28) * live;
+
+  // Perimeter frequency band lookup (seam-free symmetric wrap).
+  float seamFree = abs(ang) / 3.14159265;
+  float bandVal = samplePerimeterBand(seamFree);
+
+  // Layered watercolor fbm noise (organic lobes even when calm, animated when live).
+  float n1 = fbm(p * 3.2 + vec2(t * 0.45, -t * 0.32));
+  float n2 = fbm(p * 6.2 - vec2(t * 0.38, t * 0.52) + n1 * 1.35);
+
+  // Gentle bass ripple & mid/high texture warp inside the image when live.
+  float wave = sin(dist * 15.0 - u_time * (2.8 + u_bass * 2.6) * live) * 0.5 + 0.5;
+  float rippleAmt = (0.003 + u_bass * 0.017 + u_energy * 0.007) * live;
   vec2 dir = dist > 0.001 ? normalize(p) : vec2(0.0);
-  vec2 warp = dir * (wave - 0.5) * rippleAmt * smoothstep(0.05, 0.72, dist);
-  warp += (vec2(n1, n2) - 0.5) * (0.01 + u_mid * 0.02) * motion;
+  vec2 warp = dir * (wave - 0.5) * rippleAmt * smoothstep(0.06, 0.68, dist);
+  warp += (vec2(n1, n2) - 0.5) * (0.004 + u_mid * 0.016 + u_high * 0.006) * live;
 
-  vec3 col = sampleScene(v_uv + warp, u_bass * 0.032 * motion);
-  col = warmEditorialGrade(col, u_energy * motion);
+  vec3 col = sampleScene(v_uv + warp, u_bass * 0.035 * live);
+  col = warmEditorialGrade(col, u_energy * live);
 
-  // Subtle watercolor pigment granulation & paper bleed rim.
-  float edgeNoise = fbm(p * 5.2 + vec2(t * 0.25, -t * 0.2) + n2 * 0.8);
-  float edgeRadius = 0.74 + (edgeNoise - 0.5) * 0.28 + u_bass * 0.06 * motion;
-  float radial = length((v_uv - 0.5) * vec2(1.9, 2.02));
-  float alpha = 1.0 - smoothstep(edgeRadius - 0.28, edgeRadius + 0.08, radial);
+  // Rounded-rectangle SDF matching the 16:9 stage so ~78-84% stays crisp and unmistakable.
+  float cornerR = 0.085;
+  float bassBloom = u_bass * 0.022 * live;
+  vec2 innerHalf = halfBox - vec2(max(0.044, 0.066 - bassBloom));
+  float sdfBase = sdRoundBox(p, innerHalf, cornerR);
 
-  // Darkened capillary ink line where wet watercolor meets dry paper.
-  float rim = exp(-pow((radial - (edgeRadius - 0.11)) / 0.075, 2.0));
-  vec3 inkEdge = mix(u_accent * 0.62 + vec3(0.18, 0.11, 0.09), u_accent, u_dark * 0.65);
-  col = mix(col, mix(col * inkEdge, inkEdge, 0.28), rim * (0.38 + u_bass * 0.26));
+  // Organic watercolor tendrils modulated around the perimeter by real 7-band audio.
+  float edgeNoise = fbm(p * 5.2 + vec2(t * 0.28, -t * 0.22) + n2 * 0.85);
+  float tendrilNoise = fbm(p * 9.5 + vec2(-t * 0.42, t * 0.36));
+  float perimWave =
+    sin(ang * 5.0 + u_time * 1.7 * live) * u_mid * 0.010 +
+    cos(ang * 9.0 - u_time * 2.5 * live) * u_high * 0.007;
+  float bandPush = (bandVal * 0.018 + perimWave) * live;
+  float perturb =
+    (edgeNoise - 0.5) * (0.044 + u_mid * 0.018 * live) +
+    (tendrilNoise - 0.5) * (0.016 + u_high * 0.014 * live) +
+    bandPush;
 
-  // Subtle concentric pigment pulse when unmuted.
-  float ring = exp(-pow((dist - fract(u_time * 0.28) * 0.95) / 0.055, 2.0));
-  col = mix(col, mix(col, u_accent * 1.05, 0.26), ring * u_bass * 0.42 * motion * u_unmuted);
+  float sdf = sdfBase - perturb;
 
-  // Delicate cold-press paper tooth.
-  float paperGrain = (noise(v_uv * u_res * 0.45) - 0.5) * 0.045;
+  // Tight organic bleed band: crisp solid interior, feathery true watercolor edge into transparency.
+  float alpha = 1.0 - smoothstep(-0.006, 0.038, sdf);
+
+  // Capillary wet-ink pooling rim strictly along the inner edge, pulsing with bass/mid/high/bands.
+  float rimWidth = 0.021 + 0.013 * u_bass * live;
+  float rimD = (sdf + 0.008) / rimWidth;
+  float rim = exp(-(rimD * rimD));
+  vec3 inkEdge = mix(u_accent * 0.65 + vec3(0.14, 0.09, 0.07), u_accent, u_dark * 0.65);
+  float rimStrength = 0.32 + (u_bass * 0.26 + u_mid * 0.16 + u_high * 0.14 + bandVal * 0.24) * live;
+  col = mix(col, mix(col * inkEdge, inkEdge, 0.26), rim * clamp(rimStrength, 0.0, 0.72));
+
+  // Dual soft concentric accent pigment rings traveling outward through the ink on live bass hits.
+  float p1 = fract(u_time * 0.34 * live);
+  float p2 = fract(u_time * 0.34 * live + 0.5);
+  float r1D = (dist - p1 * 0.96) / 0.056;
+  float r2D = (dist - p2 * 0.96) / 0.046;
+  float ring1 = exp(-(r1D * r1D)) * (1.0 - p1 * 0.65);
+  float ring2 = exp(-(r2D * r2D)) * (1.0 - p2 * 0.75);
+  float ringAmt = (ring1 + ring2 * 0.55) * (u_bass * 0.44 + u_energy * 0.18) * live;
+  col = mix(col, mix(col, u_accent * 1.12, 0.34), clamp(ringAmt, 0.0, 0.48));
+
+  // Delicate cold-press paper tooth strictly inside outAlpha.
+  float paperGrain = (noise(v_uv * u_res * 0.45) - 0.5) * 0.036;
   col = clamp(col + paperGrain, 0.0, 1.0);
 
-  float outAlpha = clamp(alpha, 0.0, 1.0);
-  gl_FragColor = vec4(mix(u_paper, col, outAlpha), outAlpha);
+  // Guarantee pure rgba(0,0,0,0) on outer canvas pixels (zero box clip, zero white halo).
+  float safeX = smoothstep(0.0, 0.016, min(v_uv.x, 1.0 - v_uv.x));
+  float safeY = smoothstep(0.0, 0.028, min(v_uv.y, 1.0 - v_uv.y));
+  float outAlpha = clamp(alpha * safeX * safeY, 0.0, 1.0);
+
+  // Pure premultiplied alpha output: NEVER mix(u_paper, col, outAlpha).
+  gl_FragColor = vec4(col * outAlpha, outAlpha);
 }
 `,
 
@@ -205,7 +265,7 @@ void main() {
   col += glow * (spec + rimSheen * 0.45);
 
   float alpha = paperEdgeMask(v_uv, 0.18);
-  gl_FragColor = vec4(mix(u_paper, clamp(col, 0.0, 1.0), alpha), alpha);
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
 }
 `,
 
@@ -275,7 +335,7 @@ void main() {
 
   float edgeBreak = (noise(fragPx * 0.06) - 0.5) * 0.16;
   float mask = paperEdgeMask(v_uv + vec2(edgeBreak * 0.08), 0.14);
-  gl_FragColor = vec4(mix(u_paper, clamp(printed, 0.0, 1.0), mask), mask);
+  gl_FragColor = vec4(clamp(printed, 0.0, 1.0) * mask, mask);
 }
 `,
 
@@ -326,7 +386,7 @@ void main() {
   float glare = exp(-pow((curved.x + curved.y * 0.65 + 0.36) / 0.12, 2.0)) * smoothstep(-0.45, 0.1, -curved.y);
   col += vec3(1.0, 0.98, 0.94) * glare * 0.095;
 
-  gl_FragColor = vec4(mix(u_paper, clamp(col, 0.0, 1.0), alpha), alpha);
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
 }
 `,
 
@@ -364,11 +424,10 @@ void main() {
   vec3 haloColor = mix(rose, gold, 0.45);
 
   float frameMask = paperEdgeMask(v_uv, 0.2);
-  vec3 outCol = mix(u_paper, clamp(col, 0.0, 1.0), frameMask);
-  float haloAlpha = clamp((ring1 + ring2) * haloStrength, 0.0, 0.75);
-  outCol = mix(outCol, haloColor, haloAlpha * (1.0 - frameMask * 0.45));
-  float outAlpha = clamp(max(frameMask, haloAlpha * 0.85), 0.0, 1.0);
-  gl_FragColor = vec4(outCol, outAlpha);
+  float haloA = clamp((ring1 + ring2) * haloStrength, 0.0, 0.75) * (1.0 - frameMask * 0.45);
+  vec3 outPremul = clamp(haloColor * haloA + clamp(col, 0.0, 1.0) * frameMask * (1.0 - haloA), 0.0, 1.0);
+  float outAlpha = clamp(haloA + frameMask * (1.0 - haloA), 0.0, 1.0);
+  gl_FragColor = vec4(outPremul, outAlpha);
 }
 `,
 
@@ -409,7 +468,7 @@ void main() {
   col = mix(col, vec3(0.95, 0.52, 0.28), burn * 0.26);
 
   float mask = paperEdgeMask(v_uv, 0.16);
-  gl_FragColor = vec4(mix(u_paper, clamp(col, 0.0, 1.0), mask), mask);
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0) * mask, mask);
 }
 `,
 };
