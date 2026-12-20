@@ -161,7 +161,21 @@
     "customerOther": "{count} πελάτες",
     "cardDownloadOne": "{count} λήψη",
     "cardDownloadOther": "{count} λήψεις",
-    "cardComingSoon": "Σύντομα"
+    "cardComingSoon": "Σύντομα",
+    "pinnedRadioNote": "καρφιτσωμένο τώρα, πάτα για να ακούσεις",
+    "tagMostUsed": "πιο δημοφιλές",
+    "tagAiAgents": "πράκτορες AI",
+    "tagComingSoon": "έρχεται σύντομα",
+    "tagForInvestors": "για επενδυτές",
+    "tagRestaurants": "εστιατόρια",
+    "tagPhoneAi": "AI τηλεφώνου",
+    "moreOnWall": "Περισσότερα στον τοίχο",
+    "liveFromJimmyPc": "ζωντανά από jimmy-pc",
+    "radioListenLive": "Άκου ζωντανά",
+    "radioListen": "Άκου",
+    "radioMute": "Σίγαση",
+    "radioRetry": "Επανάληψη",
+    "radioTuningIn": "Συντονισμός..."
   },
   "about": {
     "title": "Γεια σας! Είμαι ο <u>Aldo</u>",

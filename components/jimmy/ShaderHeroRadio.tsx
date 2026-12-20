@@ -11,6 +11,7 @@ import {
   type RadioTrack,
 } from "@/lib/radio";
 import {
+  NATURAL_PHOTO_FRAGMENT_SHADER,
   RADIO_SHADERS,
   SHADER_FRAGMENT_SOURCES,
   VERTEX_SHADER_SRC,
@@ -26,6 +27,15 @@ export type ShaderRadioVariant =
   | "bento"
   | "vinyl";
 
+export interface ShaderRadioLabels {
+  liveFrom?: string;
+  listenLive?: string;
+  listen?: string;
+  mute?: string;
+  retry?: string;
+  tuningIn?: string;
+}
+
 interface ShaderHeroRadioProps {
   initialNow: RadioNow | null;
   variant?: ShaderRadioVariant;
@@ -33,6 +43,8 @@ interface ShaderHeroRadioProps {
   showShaderPicker?: boolean;
   paperColor?: string;
   dark?: boolean;
+  naturalPhoto?: boolean;
+  labels?: ShaderRadioLabels;
 }
 
 interface DrawState {
@@ -188,9 +200,16 @@ function compileShader(gl: WebGLRenderingContext, type: number, src: string): We
   return sh;
 }
 
-function createProgram(gl: WebGLRenderingContext, shaderId: RadioShaderId): ShaderProgramInfo | null {
+function createProgram(
+  gl: WebGLRenderingContext,
+  shaderKey: RadioShaderId | "__natural__",
+): ShaderProgramInfo | null {
   const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER_SRC);
-  const fs = compileShader(gl, gl.FRAGMENT_SHADER, SHADER_FRAGMENT_SOURCES[shaderId]);
+  const fsSrc =
+    shaderKey === "__natural__"
+      ? NATURAL_PHOTO_FRAGMENT_SHADER
+      : SHADER_FRAGMENT_SOURCES[shaderKey];
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
   if (!vs || !fs) {
     if (vs) gl.deleteShader(vs);
     if (fs) gl.deleteShader(fs);
@@ -270,7 +289,15 @@ export function ShaderHeroRadio({
   showShaderPicker = false,
   paperColor = "#fffdf8",
   dark = false,
+  naturalPhoto = false,
+  labels,
 }: ShaderHeroRadioProps) {
+  const liveFromLabel = labels?.liveFrom ?? "live from jimmy-pc";
+  const listenLiveLabel = labels?.listenLive ?? "Listen live";
+  const listenLabel = labels?.listen ?? "Listen";
+  const muteLabel = labels?.mute ?? "Mute";
+  const retryLabel = labels?.retry ?? "Retry";
+  const tuningInLabel = labels?.tuningIn ?? "Tuning in...";
   const [playlist, setPlaylist] = useState<RadioPlaylist | null>(initialNow?.playlist ?? null);
   const [activeIndex, setActiveIndex] = useState<number>(initialNow?.trackIndex ?? 0);
   const [isUnmuted, setIsUnmuted] = useState(false);
@@ -301,6 +328,8 @@ export function ShaderHeroRadio({
 
   const shaderRef = useRef<RadioShaderId>(initialShader);
   shaderRef.current = shaderId;
+  const naturalPhotoRef = useRef<boolean>(naturalPhoto);
+  naturalPhotoRef.current = naturalPhoto;
   const paperRgbRef = useRef<[number, number, number]>(hexToRgb01(paperColor));
   paperRgbRef.current = hexToRgb01(paperColor);
   const darkFlagRef = useRef<number>(dark ? 1 : 0);
@@ -1072,7 +1101,7 @@ export function ShaderHeroRadio({
     let gl: WebGLRenderingContext | null = null;
     let ctx2d: CanvasRenderingContext2D | null = null;
     let quadBuf: WebGLBuffer | null = null;
-    const programs = new Map<RadioShaderId, ShaderProgramInfo>();
+    const programs = new Map<RadioShaderId | "__natural__", ShaderProgramInfo>();
     const textures = new Map<string, TexEntry>();
     let fallbackTex: TexEntry | null = null;
     let webglLost = false;
@@ -1156,7 +1185,10 @@ export function ShaderHeroRadio({
       }
     };
 
-    const getProgram = (context: WebGLRenderingContext, id: RadioShaderId): ShaderProgramInfo | null => {
+    const getProgram = (
+      context: WebGLRenderingContext,
+      id: RadioShaderId | "__natural__",
+    ): ShaderProgramInfo | null => {
       const existing = programs.get(id);
       if (existing) return existing;
       const compiled = createProgram(context, id);
@@ -1500,18 +1532,21 @@ export function ShaderHeroRadio({
         canvas.height = targetH;
       }
 
-      const currentShader = shaderRef.current;
-      const attrKey = `${currentShader}:${liveReactive ? "live" : "calm"}:${energyEnv.toFixed(2)}:${bassEnv.toFixed(2)}`;
+      const currentShaderKey: RadioShaderId | "__natural__" = naturalPhotoRef.current
+        ? "__natural__"
+        : shaderRef.current;
+      const attrShaderName = naturalPhotoRef.current ? "natural-photo" : shaderRef.current;
+      const attrKey = `${attrShaderName}:${liveReactive ? "live" : "calm"}:${energyEnv.toFixed(2)}:${bassEnv.toFixed(2)}`;
       if (attrKey !== lastAttrKey) {
         lastAttrKey = attrKey;
-        canvas.setAttribute("data-shader", currentShader);
+        canvas.setAttribute("data-shader", attrShaderName);
         canvas.setAttribute("data-reactive", liveReactive ? "live" : "calm");
         canvas.setAttribute("data-energy", energyEnv.toFixed(3));
         canvas.setAttribute("data-bass", bassEnv.toFixed(3));
       }
 
       if (gl && !webglLost && quadBuf) {
-        const progInfo = getProgram(gl, currentShader);
+        const progInfo = getProgram(gl, currentShaderKey);
         const tex0 = getTexture(gl, url0);
         const tex1 = getTexture(gl, url1);
         if (progInfo && tex0 && tex1) {
@@ -1625,8 +1660,8 @@ export function ShaderHeroRadio({
               <i key={i} />
             ))}
           </span>
-          <span className="hero-radio-pill-long">On air · Mute</span>
-          <span className="hero-radio-pill-short">Mute</span>
+          <span className="hero-radio-pill-long">{muteLabel}</span>
+          <span className="hero-radio-pill-short">{muteLabel}</span>
         </>
       ) : (
         <>
@@ -1635,8 +1670,8 @@ export function ShaderHeroRadio({
             <path d="M22 9l-6 6" />
             <path d="M16 9l6 6" />
           </svg>
-          <span className="hero-radio-pill-long">{statusError ?? "Listen live"}</span>
-          <span className="hero-radio-pill-short">{statusError ? "Retry" : "Listen"}</span>
+          <span className="hero-radio-pill-long">{statusError ?? listenLiveLabel}</span>
+          <span className="hero-radio-pill-short">{statusError ? retryLabel : listenLabel}</span>
         </>
       )}
     </span>
@@ -1646,7 +1681,7 @@ export function ShaderHeroRadio({
     <canvas
       ref={canvasRef}
       className={`shader-radio-canvas${canvasReady ? " is-ready" : ""}`}
-      data-shader={shaderId}
+      data-shader={naturalPhoto ? "natural-photo" : shaderId}
       data-renderer={rendererMode}
       data-reactive="calm"
       data-playing={isUnmuted ? "true" : "false"}
@@ -1765,7 +1800,7 @@ export function ShaderHeroRadio({
   if (variant === "corkboard") {
     return (
       <figure
-        className={`jr-cork-radio${isUnmuted ? " is-playing" : ""}`}
+        className={`jr-cork-radio${naturalPhoto ? " is-natural" : ""}${isUnmuted ? " is-playing" : ""}${prefersReducedMotion ? " reduced-motion" : ""}`}
         style={{ "--radio-accent": accentColor } as React.CSSProperties}
         aria-label="Live radio pinned strip from Jimmy-PC"
       >
@@ -1776,19 +1811,51 @@ export function ShaderHeroRadio({
           className="jr-cork-stage"
           onClick={handleToggle}
           aria-pressed={isUnmuted}
-          aria-label={isUnmuted ? `Mute live radio, ${currentTrack?.title ?? ""}` : `Play live radio, ${currentTrack?.title ?? ""}`}
+          aria-label={
+            isUnmuted
+              ? `${muteLabel}, ${currentTrack?.title ?? ""}`
+              : `${listenLiveLabel}, ${currentTrack?.title ?? ""}`
+          }
         >
           <span className="jr-cork-frame">
-            {posterUrl ? <span className="hero-radio-poster" style={{ backgroundImage: `url("${posterUrl}")` }} /> : null}
+            {posterUrl ? (
+              <span
+                className={`hero-radio-poster${naturalPhoto ? " is-natural" : " shader-radio-poster"}`}
+                style={{ backgroundImage: `url("${posterUrl}")`, opacity: canvasReady ? 0 : 1 }}
+              />
+            ) : null}
             {canvasElement}
             {listenPill}
+            {naturalPhoto ? (
+              <span className="jr-cork-frame-progress" aria-hidden="true">
+                <span ref={progressRef} />
+              </span>
+            ) : null}
           </span>
-          <span className="jr-cork-strip-footer">
-            <strong>{currentTrack?.title ?? "Tuning in..."}</strong>
-            <span className="handwritten jr-cork-note">live from jimmy-pc</span>
-          </span>
+          {naturalPhoto ? (
+            <span className="jr-cork-strip-meta">
+              <strong className="jr-cork-title">{currentTrack?.title ?? tuningInLabel}</strong>
+              {currentTrack ? (
+                <span className="jr-cork-mood" aria-label={currentTrack.mood}>
+                  {moodPrimary}
+                  {moodSecondary ? <span className="jr-cork-mood-rest">{moodSecondary}</span> : null}
+                </span>
+              ) : null}
+              <span className="handwritten jr-cork-note">
+                <span className="hero-radio-dot jr-cork-dot" aria-hidden="true" />
+                <span>{liveFromLabel}</span>
+              </span>
+            </span>
+          ) : (
+            <span className="jr-cork-strip-footer">
+              <strong>{currentTrack?.title ?? tuningInLabel}</strong>
+              <span className="handwritten jr-cork-note">{liveFromLabel}</span>
+            </span>
+          )}
         </button>
-        <span className="jr-cork-progress" aria-hidden="true"><span ref={progressRef} /></span>
+        {!naturalPhoto ? (
+          <span className="jr-cork-progress" aria-hidden="true"><span ref={progressRef} /></span>
+        ) : null}
         {audioElements}
       </figure>
     );

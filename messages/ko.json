@@ -161,7 +161,21 @@
     "customerOther": "고객 {count}곳",
     "cardDownloadOne": "{count}회 다운로드",
     "cardDownloadOther": "{count}회 다운로드",
-    "cardComingSoon": "곧 출시"
+    "cardComingSoon": "곧 출시",
+    "pinnedRadioNote": "지금 고정됨, 탭해서 듣기",
+    "tagMostUsed": "가장 많이 사용",
+    "tagAiAgents": "AI 에이전트",
+    "tagComingSoon": "출시 예정",
+    "tagForInvestors": "투자자용",
+    "tagRestaurants": "레스토랑",
+    "tagPhoneAi": "전화 AI",
+    "moreOnWall": "벽의 다른 프로젝트",
+    "liveFromJimmyPc": "jimmy-pc에서 라이브",
+    "radioListenLive": "라이브 듣기",
+    "radioListen": "듣기",
+    "radioMute": "음소거",
+    "radioRetry": "다시 시도",
+    "radioTuningIn": "튜닝 중..."
   },
   "about": {
     "title": "안녕하세요! 저는 <u>Aldo</u>입니다",

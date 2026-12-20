@@ -161,7 +161,21 @@
     "customerOther": "{count} ഇടപാടുകാർ",
     "cardDownloadOne": "{count} ഡൗൺലോഡ്",
     "cardDownloadOther": "{count} ഡൗൺലോഡ്",
-    "cardComingSoon": "ഉടൻ വരുന്നു"
+    "cardComingSoon": "ഉടൻ വരുന്നു",
+    "pinnedRadioNote": "ഇപ്പോൾ പിൻ ചെയ്‌തിരിക്കുന്നു, കേൾക്കാൻ ടാപ്പ് ചെയ്യുക",
+    "tagMostUsed": "ഏറ്റവും കൂടുതൽ ഉപയോഗിക്കുന്നത്",
+    "tagAiAgents": "AI ഏജന്റുകൾ",
+    "tagComingSoon": "ഉടൻ വരുന്നു",
+    "tagForInvestors": "നിക്ഷേപകർക്കായി",
+    "tagRestaurants": "റെസ്റ്റോറന്റുകൾ",
+    "tagPhoneAi": "ഫോൺ AI",
+    "moreOnWall": "ചുവരിൽ കൂടുതൽ",
+    "liveFromJimmyPc": "jimmy-pc യിൽ നിന്ന് ലൈവ്",
+    "radioListenLive": "ലൈവായി കേൾക്കൂ",
+    "radioListen": "കേൾക്കൂ",
+    "radioMute": "മ്യൂട്ട്",
+    "radioRetry": "വീണ്ടും ശ്രമിക്കുക",
+    "radioTuningIn": "ട്യൂൺ ചെയ്യുന്നു..."
   },
   "about": {
     "title": "ഹേയ്! ഞാൻ <u>Aldo</u> ആണ്",

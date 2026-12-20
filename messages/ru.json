@@ -161,7 +161,21 @@
     "customerOther": "Клиентов: {count}",
     "cardDownloadOne": "{count} загрузка",
     "cardDownloadOther": "Загрузок: {count}",
-    "cardComingSoon": "Скоро"
+    "cardComingSoon": "Скоро",
+    "pinnedRadioNote": "закреплено сейчас, нажми и слушай",
+    "tagMostUsed": "популярное",
+    "tagAiAgents": "ИИ-агенты",
+    "tagComingSoon": "скоро",
+    "tagForInvestors": "для инвесторов",
+    "tagRestaurants": "рестораны",
+    "tagPhoneAi": "ИИ-телефон",
+    "moreOnWall": "Ещё на стене",
+    "liveFromJimmyPc": "эфир с jimmy-pc",
+    "radioListenLive": "Слушать эфир",
+    "radioListen": "Слушать",
+    "radioMute": "Без звука",
+    "radioRetry": "Повторить",
+    "radioTuningIn": "Настройка..."
   },
   "about": {
     "title": "Привет! Я <u>Альдо</u>",

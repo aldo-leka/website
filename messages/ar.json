@@ -161,7 +161,21 @@
     "customerOther": "{count} عملاء",
     "cardDownloadOne": "{count} تنزيل",
     "cardDownloadOther": "{count} تنزيلات",
-    "cardComingSoon": "قريبًا"
+    "cardComingSoon": "قريبًا",
+    "pinnedRadioNote": "مثبت الآن، اضغط للاستماع",
+    "tagMostUsed": "الأكثر استخداماً",
+    "tagAiAgents": "وكلاء ذكاء اصطناعي",
+    "tagComingSoon": "قريباً",
+    "tagForInvestors": "للمستثمرين",
+    "tagRestaurants": "مطاعم",
+    "tagPhoneAi": "ذكاء الهاتف",
+    "moreOnWall": "المزيد على الجدار",
+    "liveFromJimmyPc": "مباشر من jimmy-pc",
+    "radioListenLive": "استمع مباشرة",
+    "radioListen": "استمع",
+    "radioMute": "كتم",
+    "radioRetry": "إعادة المحاولة",
+    "radioTuningIn": "جارٍ الضبط..."
   },
   "about": {
     "title": "مرحبًا! أنا <u>Aldo</u>",

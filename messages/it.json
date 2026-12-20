@@ -161,7 +161,21 @@
     "customerOther": "{count} clienti",
     "cardDownloadOne": "{count} download",
     "cardDownloadOther": "{count} download",
-    "cardComingSoon": "Prossimamente"
+    "cardComingSoon": "Prossimamente",
+    "pinnedRadioNote": "appeso ora, tocca per ascoltare",
+    "tagMostUsed": "più usato",
+    "tagAiAgents": "agenti IA",
+    "tagComingSoon": "in arrivo",
+    "tagForInvestors": "per investitori",
+    "tagRestaurants": "ristoranti",
+    "tagPhoneAi": "IA telefonica",
+    "moreOnWall": "Altro sul muro",
+    "liveFromJimmyPc": "in diretta da jimmy-pc",
+    "radioListenLive": "Ascolta dal vivo",
+    "radioListen": "Ascolta",
+    "radioMute": "Muto",
+    "radioRetry": "Riprova",
+    "radioTuningIn": "Sintonizzazione..."
   },
   "about": {
     "title": "Ciao! Sono <u>Aldo</u>",

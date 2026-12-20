@@ -161,7 +161,21 @@
     "customerOther": "{count} ਗਾਹਕ",
     "cardDownloadOne": "{count} ਡਾਊਨਲੋਡ",
     "cardDownloadOther": "{count} ਡਾਊਨਲੋਡ",
-    "cardComingSoon": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ"
+    "cardComingSoon": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ",
+    "pinnedRadioNote": "ਹੁਣੇ ਪਿੰਨ ਕੀਤਾ, ਸੁਣਨ ਲਈ ਟੈਪ ਕਰੋ",
+    "tagMostUsed": "ਸਭ ਤੋਂ ਵੱਧ ਵਰਤਿਆ",
+    "tagAiAgents": "AI ਏਜੰਟ",
+    "tagComingSoon": "ਜਲਦੀ ਆ ਰਿਹਾ",
+    "tagForInvestors": "ਨਿਵੇਸ਼ਕਾਂ ਲਈ",
+    "tagRestaurants": "ਰੈਸਟੋਰੈਂਟ",
+    "tagPhoneAi": "ਫ਼ੋਨ AI",
+    "moreOnWall": "ਕੰਧ 'ਤੇ ਹੋਰ",
+    "liveFromJimmyPc": "jimmy-pc ਤੋਂ ਲਾਈਵ",
+    "radioListenLive": "ਲਾਈਵ ਸੁਣੋ",
+    "radioListen": "ਸੁਣੋ",
+    "radioMute": "ਮਿਊਟ",
+    "radioRetry": "ਮੁੜ ਕੋਸ਼ਿਸ਼",
+    "radioTuningIn": "ਟਿਊਨ ਹੋ ਰਿਹਾ ਹੈ..."
   },
   "about": {
     "title": "ਹੈਲੋ! ਮੈਂ <u>Aldo</u> ਹਾਂ",

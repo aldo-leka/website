@@ -161,7 +161,21 @@
     "customerOther": "{count} clientes",
     "cardDownloadOne": "{count} transferência",
     "cardDownloadOther": "{count} transferências",
-    "cardComingSoon": "Brevemente"
+    "cardComingSoon": "Brevemente",
+    "pinnedRadioNote": "afixado agora, toca para ouvir",
+    "tagMostUsed": "mais usado",
+    "tagAiAgents": "agentes de IA",
+    "tagComingSoon": "em breve",
+    "tagForInvestors": "para investidores",
+    "tagRestaurants": "restaurantes",
+    "tagPhoneAi": "IA telefónica",
+    "moreOnWall": "Mais na parede",
+    "liveFromJimmyPc": "em direto de jimmy-pc",
+    "radioListenLive": "Ouvir em direto",
+    "radioListen": "Ouvir",
+    "radioMute": "Silenciar",
+    "radioRetry": "Tentar de novo",
+    "radioTuningIn": "A sintonizar..."
   },
   "about": {
     "title": "Olá! Sou o <u>Aldo</u>",

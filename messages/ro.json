@@ -161,7 +161,21 @@
     "customerOther": "{count} clienți",
     "cardDownloadOne": "{count} descărcare",
     "cardDownloadOther": "{count} descărcări",
-    "cardComingSoon": "În curând"
+    "cardComingSoon": "În curând",
+    "pinnedRadioNote": "fixat acum, atinge pentru a asculta",
+    "tagMostUsed": "cel mai folosit",
+    "tagAiAgents": "agenți AI",
+    "tagComingSoon": "în curând",
+    "tagForInvestors": "pentru investitori",
+    "tagRestaurants": "restaurante",
+    "tagPhoneAi": "AI telefonic",
+    "moreOnWall": "Mai multe pe perete",
+    "liveFromJimmyPc": "live de pe jimmy-pc",
+    "radioListenLive": "Ascultă live",
+    "radioListen": "Ascultă",
+    "radioMute": "Mut",
+    "radioRetry": "Reîncearcă",
+    "radioTuningIn": "Se acordează..."
   },
   "about": {
     "title": "Salut! Sunt <u>Aldo</u>",

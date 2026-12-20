@@ -413,3 +413,36 @@ void main() {
 }
 `,
 };
+
+// Full-bleed natural stop-motion photo shader for the production corkboard polaroid radio.
+// Keeps photographs crisp with subtle warm film grade and gentle live audio-reactive glow,
+// without halftone grids or circular paper cutouts.
+export const NATURAL_PHOTO_FRAGMENT_SHADER = `
+${COMMON_GLSL}
+void main() {
+  float motion = 1.0 - u_reduced;
+  vec2 p = v_uv - 0.5;
+  float dist = length(p * vec2(1.0, 1.15));
+  float t = u_time * 0.48 * motion;
+
+  float breathZoom = (u_bass * 0.026 + u_energy * 0.01) * motion * u_unmuted;
+  vec2 drift = vec2(sin(t * 0.55), cos(t * 0.42)) * 0.004 * motion;
+  vec3 col = sampleScene(v_uv + drift, breathZoom);
+  col = warmEditorialGrade(col, (u_energy * 0.65 + 0.06) * motion);
+
+  // Subtle sunlit warmth lifting shadows slightly on the beat while keeping full photographic clarity.
+  float glowRing = exp(-pow((dist - 0.56) / 0.28, 2.0));
+  vec3 warmGlow = mix(vec3(1.0, 0.9, 0.78), u_accent, 0.35);
+  col += warmGlow * glowRing * (0.04 + (u_bass * 0.09 + u_energy * 0.04) * u_unmuted) * motion;
+
+  // Delicate photographic corner softening (keeps corners bright and intact).
+  float vig = 1.0 - smoothstep(0.45, 0.95, dist) * 0.14;
+  col *= vig;
+
+  // Micro film grain so stills feel like developed analog prints.
+  float grain = (noise(v_uv * u_res * 0.52 + vec2(floor(u_time * 8.0 * motion) * 7.1, 3.7)) - 0.5) * 0.022;
+  col = clamp(col + grain, 0.0, 1.0);
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;

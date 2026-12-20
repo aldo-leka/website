@@ -161,7 +161,21 @@
     "customerOther": "{count} clients",
     "cardDownloadOne": "{count} descàrrega",
     "cardDownloadOther": "{count} descàrregues",
-    "cardComingSoon": "Properament"
+    "cardComingSoon": "Properament",
+    "pinnedRadioNote": "fixat ara mateix, toca per escoltar",
+    "tagMostUsed": "més usat",
+    "tagAiAgents": "agents d'IA",
+    "tagComingSoon": "properament",
+    "tagForInvestors": "per a inversors",
+    "tagRestaurants": "restaurants",
+    "tagPhoneAi": "IA telefònica",
+    "moreOnWall": "Més al mur",
+    "liveFromJimmyPc": "en directe des de jimmy-pc",
+    "radioListenLive": "Escolta en directe",
+    "radioListen": "Escolta",
+    "radioMute": "Silencia",
+    "radioRetry": "Reintenta",
+    "radioTuningIn": "Sintonitzant..."
   },
   "about": {
     "title": "Hola! Soc l'<u>Aldo</u>",

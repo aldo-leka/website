@@ -161,7 +161,21 @@
     "customerOther": "ลูกค้า {count} ราย",
     "cardDownloadOne": "ดาวน์โหลด {count} ครั้ง",
     "cardDownloadOther": "ดาวน์โหลด {count} ครั้ง",
-    "cardComingSoon": "เร็วๆ นี้"
+    "cardComingSoon": "เร็วๆ นี้",
+    "pinnedRadioNote": "ปักหมุดไว้ตอนนี้ แตะเพื่อฟัง",
+    "tagMostUsed": "ใช้บ่อยที่สุด",
+    "tagAiAgents": "เอเจนต์ AI",
+    "tagComingSoon": "เร็วๆ นี้",
+    "tagForInvestors": "สำหรับนักลงทุน",
+    "tagRestaurants": "ร้านอาหาร",
+    "tagPhoneAi": "AI รับสาย",
+    "moreOnWall": "เพิ่มเติมบนผนัง",
+    "liveFromJimmyPc": "สดจาก jimmy-pc",
+    "radioListenLive": "ฟังสด",
+    "radioListen": "ฟัง",
+    "radioMute": "ปิดเสียง",
+    "radioRetry": "ลองอีกครั้ง",
+    "radioTuningIn": "กำลังจูน..."
   },
   "about": {
     "title": "สวัสดีครับ! ผมชื่อ <u>Aldo</u>",

@@ -161,7 +161,21 @@
     "customerOther": "Klijenti: {count}",
     "cardDownloadOne": "{count} preuzimanje",
     "cardDownloadOther": "{count} preuzimanja",
-    "cardComingSoon": "Uskoro"
+    "cardComingSoon": "Uskoro",
+    "pinnedRadioNote": "prikvačeno sad, dodirni za slušanje",
+    "tagMostUsed": "najkorištenije",
+    "tagAiAgents": "AI agenti",
+    "tagComingSoon": "uskoro",
+    "tagForInvestors": "za ulagače",
+    "tagRestaurants": "restorani",
+    "tagPhoneAi": "telefonski AI",
+    "moreOnWall": "Još na zidu",
+    "liveFromJimmyPc": "uživo s jimmy-pc",
+    "radioListenLive": "Slušaj uživo",
+    "radioListen": "Slušaj",
+    "radioMute": "Utišaj",
+    "radioRetry": "Pokušaj opet",
+    "radioTuningIn": "Ugađam..."
   },
   "about": {
     "title": "Pozdrav! Ja sam <u>Aldo</u>",

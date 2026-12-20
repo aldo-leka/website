@@ -161,7 +161,21 @@
     "customerOther": "{count} klanten",
     "cardDownloadOne": "{count} download",
     "cardDownloadOther": "{count} downloads",
-    "cardComingSoon": "Binnenkort"
+    "cardComingSoon": "Binnenkort",
+    "pinnedRadioNote": "nu vastgeprikt, tik om te luisteren",
+    "tagMostUsed": "meest gebruikt",
+    "tagAiAgents": "AI-agenten",
+    "tagComingSoon": "binnenkort",
+    "tagForInvestors": "voor beleggers",
+    "tagRestaurants": "restaurants",
+    "tagPhoneAi": "telefoon-AI",
+    "moreOnWall": "Meer op de muur",
+    "liveFromJimmyPc": "live vanaf jimmy-pc",
+    "radioListenLive": "Luister live",
+    "radioListen": "Luister",
+    "radioMute": "Dempen",
+    "radioRetry": "Opnieuw",
+    "radioTuningIn": "Afstemmen..."
   },
   "about": {
     "title": "Hoi! Ik ben <u>Aldo</u>",

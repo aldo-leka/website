@@ -1453,7 +1453,7 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
                   <i key={i} />
                 ))}
               </span>
-              <span className="hero-radio-pill-long">On air · Mute</span>
+              <span className="hero-radio-pill-long">Mute</span>
               <span className="hero-radio-pill-short">Mute</span>
             </>
           ) : (

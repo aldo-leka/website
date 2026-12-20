@@ -161,7 +161,21 @@
     "customerOther": "{count} khách hàng",
     "cardDownloadOne": "{count} lượt tải",
     "cardDownloadOther": "{count} lượt tải",
-    "cardComingSoon": "Sắp ra mắt"
+    "cardComingSoon": "Sắp ra mắt",
+    "pinnedRadioNote": "đang ghim lúc này, chạm để nghe",
+    "tagMostUsed": "dùng nhiều nhất",
+    "tagAiAgents": "tác tử AI",
+    "tagComingSoon": "sắp ra mắt",
+    "tagForInvestors": "cho nhà đầu tư",
+    "tagRestaurants": "nhà hàng",
+    "tagPhoneAi": "AI điện thoại",
+    "moreOnWall": "Thêm trên tường",
+    "liveFromJimmyPc": "trực tiếp từ jimmy-pc",
+    "radioListenLive": "Nghe trực tiếp",
+    "radioListen": "Nghe",
+    "radioMute": "Tắt tiếng",
+    "radioRetry": "Thử lại",
+    "radioTuningIn": "Đang dò sóng..."
   },
   "about": {
     "title": "Chào bạn! Tôi là <u>Aldo</u>",

@@ -14,37 +14,42 @@ export async function generateMetadata() {
 export default async function AboutPage() {
   const { t } = await getI18n();
   return (
-    <div className="reading-page wrap">
+    <div className="reading-page cork-reading-page wrap">
       <StructuredData data={profileIdentity} />
-      <h1>
+      <h1 className="cork-page-title">
         {renderRich(t("about.title"), {
           u: (c) => <span className="underlined">{c}</span>,
         })}
       </h1>
-      <div className="prose">
-        <p>{t("about.p1")}</p>
-        <p>{t("about.p2")}</p>
-        <p>
-          {renderRich(t("about.p3"), {
-            quill: (c) => <Link href="/quill">{c}</Link>,
-          })}
-        </p>
-        <p>{t("about.p4")}</p>
-        <div className="note-box">
-          <Asterisk />
-          <p>{t("about.note")}</p>
+      <article className="cork-sheet is-letter">
+        <span className="jr-tape jr-tape-left" aria-hidden="true" />
+        <span className="jr-tape jr-tape-right" aria-hidden="true" />
+        <div className="prose">
+          <p>{t("about.p1")}</p>
+          <p>{t("about.p2")}</p>
+          <p>
+            {renderRich(t("about.p3"), {
+              quill: (c) => <Link href="/quill">{c}</Link>,
+            })}
+          </p>
+          <p>{t("about.p4")}</p>
         </div>
-      </div>
-      <div className="link-row">
-        <Link href="/contact" className="text-link">
-          {t("about.letsTalk")} <Arrow diagonal />
-        </Link>
-        <a href="https://www.linkedin.com/in/aldo-leka/" className="text-link">
-          LinkedIn <Arrow diagonal />
-        </a>
-        <a href="https://github.com/aldo-leka" className="text-link">
-          GitHub <Arrow diagonal />
-        </a>
+        <div className="link-row cork-sheet-links">
+          <Link href="/contact" className="text-link">
+            {t("about.letsTalk")} <Arrow diagonal />
+          </Link>
+          <a href="https://www.linkedin.com/in/aldo-leka/" className="text-link">
+            LinkedIn <Arrow diagonal />
+          </a>
+          <a href="https://github.com/aldo-leka" className="text-link">
+            GitHub <Arrow diagonal />
+          </a>
+        </div>
+      </article>
+      <div className="cork-sticky is-butter">
+        <span className="cork-pin-tape" aria-hidden="true" />
+        <Asterisk />
+        <p>{t("about.note")}</p>
       </div>
     </div>
   );
