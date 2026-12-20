@@ -43,8 +43,85 @@ const VISUALIZER_BANDS: ReadonlyArray<readonly [number, number]> = [
   [4200, 9600],
 ];
 
+const ENERGY_WEIGHTS: ReadonlyArray<number> = [0.22, 0.2, 0.16, 0.14, 0.12, 0.09, 0.07];
+const BAR_FLOOR = 0.16;
 const BAR_COUNT = VISUALIZER_BANDS.length;
 const MAX_BLOB_CACHE = 6;
+
+interface AdaptiveEnvState {
+  bassFloor: number;
+  bassPeak: number;
+  energyFloor: number;
+  energyPeak: number;
+}
+
+function clamp01(v: number): number {
+  return Math.max(0, Math.min(1, v));
+}
+
+function drawBottomWaveContour(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  dpr: number,
+  levels: number[],
+  energy: number,
+  bass: number,
+  accent: string,
+  timeSec: number,
+) {
+  if (levels.length < 2 || energy < 0.015) return;
+  const startX = w * 0.1;
+  const endX = w * 0.9;
+  const spanX = endX - startX;
+  const baseY = h * 0.855;
+  const maxAmp = h * (0.048 + bass * 0.055);
+  const pts: Array<{ x: number; y: number }> = [];
+
+  for (let i = 0; i < levels.length; i++) {
+    const t = i / (levels.length - 1);
+    const windowEnv = Math.sin(t * Math.PI);
+    const norm = clamp01((levels[i] - BAR_FLOOR) / 0.72);
+    const drift = Math.sin(timeSec * 3.1 + i * 0.9) * 0.14 * energy;
+    const x = startX + spanX * t;
+    const y = baseY - (norm + Math.max(0, drift)) * maxAmp * windowEnv;
+    pts.push({ x, y });
+  }
+
+  const grad = ctx.createLinearGradient(startX, 0, endX, 0);
+  grad.addColorStop(0, "rgba(255, 253, 248, 0)");
+  grad.addColorStop(0.22, `rgba(255, 253, 248, ${(0.18 + energy * 0.24).toFixed(3)})`);
+  grad.addColorStop(0.5, hexToRgba(accent, 0.2 + energy * 0.22));
+  grad.addColorStop(0.78, `rgba(255, 253, 248, ${(0.18 + energy * 0.24).toFixed(3)})`);
+  grad.addColorStop(1, "rgba(255, 253, 248, 0)");
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 0; i < pts.length - 1; i++) {
+    const midX = (pts[i].x + pts[i + 1].x) * 0.5;
+    const midY = (pts[i].y + pts[i + 1].y) * 0.5;
+    ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
+  }
+  const last = pts[pts.length - 1];
+  ctx.lineTo(last.x, last.y);
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = Math.max(1.2, 1.5 * dpr);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke();
+
+  // Whisper-soft ivory mist tucked under the wave contour.
+  ctx.lineTo(endX, h);
+  ctx.lineTo(startX, h);
+  ctx.closePath();
+  const mist = ctx.createLinearGradient(0, baseY - maxAmp * 0.4, 0, h);
+  mist.addColorStop(0, `rgba(255, 250, 240, ${(0.04 + energy * 0.08).toFixed(3)})`);
+  mist.addColorStop(1, "rgba(255, 253, 248, 0)");
+  ctx.fillStyle = mist;
+  ctx.fill();
+  ctx.restore();
+}
 
 function hexToRgba(hex: string, alpha: number): string {
   const clean = hex.replace("#", "");
@@ -161,9 +238,9 @@ function computeBarLevels(graph: AudioGraph): number[] {
     const avg = count > 0 ? sum / count : 0;
     const raw = (0.62 * avg + 0.38 * peak) / 255;
     // Slight perceptual tilt so hi-hats/air stay visible alongside bass energy.
-    const tilted = Math.min(1, raw * (1.0 + i * 0.075));
-    const shaped = Math.pow(tilted, 0.85);
-    levels[i] = Math.max(0.16, Math.min(1, shaped));
+    const tilted = Math.min(1, raw * (0.94 + i * 0.07));
+    const shaped = Math.pow(tilted, 0.96);
+    levels[i] = Math.max(BAR_FLOOR, Math.min(1, shaped));
   }
 
   return levels;
@@ -178,6 +255,8 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const mediaRef = useRef<HTMLSpanElement | null>(null);
+  const haloRef = useRef<HTMLSpanElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
   const barsRef = useRef<HTMLSpanElement | null>(null);
   const audioARef = useRef<HTMLAudioElement | null>(null);
@@ -199,8 +278,16 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
   const lastSyncEpochRef = useRef<number>(Date.now());
   const audioTrackUrlRef = useRef<{ a: string; b: string }>({ a: "", b: "" });
   const audioSrcRef = useRef<{ a: string; b: string }>({ a: "", b: "" });
-  const barLevelsRef = useRef<number[]>(new Array<number>(BAR_COUNT).fill(0.16));
+  const barLevelsRef = useRef<number[]>(new Array<number>(BAR_COUNT).fill(BAR_FLOOR));
   const pendingSeekCleanupRef = useRef<(() => void) | null>(null);
+  const bassEnvRef = useRef(0);
+  const energyEnvRef = useRef(0);
+  const adaptiveRef = useRef<AdaptiveEnvState>({
+    bassFloor: 0.1,
+    bassPeak: 0.55,
+    energyFloor: 0.1,
+    energyPeak: 0.55,
+  });
 
   const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const grainCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -258,9 +345,9 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       const analyser = ctx.createAnalyser();
 
       analyser.fftSize = 512;
-      analyser.smoothingTimeConstant = 0.68;
+      analyser.smoothingTimeConstant = 0.62;
       analyser.minDecibels = -85;
-      analyser.maxDecibels = -18;
+      analyser.maxDecibels = -11;
 
       gainA.gain.value = 1;
       gainB.gain.value = 0;
@@ -804,19 +891,25 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
     let rafId = 0;
     let lastDrawTime = 0;
     let lastMutedPrewireTrackId = "";
+    let lastAttrKey = "";
 
-    const updateVisualizerBars = () => {
+    const updateVisualizerBars = (dt: number): { rawBass: number; rawEnergy: number } => {
       const container = barsRef.current;
       const graph = audioGraphRef.current;
+      const ad = adaptiveRef.current;
       if (!container || !graph || !isUnmutedRef.current || graph.ctx.state !== "running") {
-        barLevelsRef.current.fill(0.16);
+        barLevelsRef.current.fill(BAR_FLOOR);
+        ad.bassFloor = 0.1;
+        ad.bassPeak = 0.55;
+        ad.energyFloor = 0.1;
+        ad.energyPeak = 0.55;
         if (container) {
           const bars = container.children;
           for (let i = 0; i < bars.length; i++) {
             (bars[i] as HTMLElement).style.transform = "scaleY(0.18)";
           }
         }
-        return 0;
+        return { rawBass: 0, rawEnergy: 0 };
       }
 
       const levels = computeBarLevels(graph);
@@ -825,7 +918,39 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       for (let i = 0; i < bars.length && i < levels.length; i++) {
         (bars[i] as HTMLElement).style.transform = `scaleY(${levels[i].toFixed(3)})`;
       }
-      return (levels[0] + levels[1]) * 0.5;
+
+      // Normalize 0..1 across full bar range, then adapt against a slow rolling floor/peak
+      // so both quiet indie tracks and loud mastered club tracks breathe dynamically.
+      const bassBase = clamp01(((levels[0] + levels[1]) * 0.5 - BAR_FLOOR) / (1 - BAR_FLOOR));
+      let weightedSum = 0;
+      for (let i = 0; i < levels.length; i++) {
+        weightedSum += levels[i] * (ENERGY_WEIGHTS[i] ?? 0);
+      }
+      const energyBase = clamp01((weightedSum - BAR_FLOOR) / (1 - BAR_FLOOR));
+
+      const floorTau = 1 - Math.exp(-dt / 1.4);
+      const peakDecay = 1 - Math.exp(-dt / 3.2);
+      const peakRise = 1 - Math.exp(-dt / 0.12);
+
+      const bFloorTarget = bassBase * 0.78;
+      ad.bassFloor += (bFloorTarget - ad.bassFloor) * floorTau;
+      ad.bassPeak = bassBase > ad.bassPeak
+        ? ad.bassPeak + (bassBase - ad.bassPeak) * peakRise
+        : ad.bassPeak + (Math.max(bassBase, ad.bassFloor + 0.16) - ad.bassPeak) * peakDecay;
+      const dynBass = clamp01((bassBase - ad.bassFloor) / Math.max(0.14, ad.bassPeak - ad.bassFloor));
+      const bassGate = clamp01(bassBase / 0.12);
+      const rawBass = Math.pow(clamp01(0.24 * bassBase + 0.76 * dynBass) * bassGate, 1.15);
+
+      const eFloorTarget = energyBase * 0.8;
+      ad.energyFloor += (eFloorTarget - ad.energyFloor) * floorTau;
+      ad.energyPeak = energyBase > ad.energyPeak
+        ? ad.energyPeak + (energyBase - ad.energyPeak) * peakRise
+        : ad.energyPeak + (Math.max(energyBase, ad.energyFloor + 0.16) - ad.energyPeak) * peakDecay;
+      const dynEnergy = clamp01((energyBase - ad.energyFloor) / Math.max(0.14, ad.energyPeak - ad.energyFloor));
+      const energyGate = clamp01(energyBase / 0.1);
+      const rawEnergy = Math.pow(clamp01(0.26 * energyBase + 0.74 * dynEnergy) * energyGate, 1.15);
+
+      return { rawBass, rawEnergy };
     };
 
     const getDrawState = (): DrawState | null => {
@@ -994,7 +1119,8 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       overallAlpha: number,
       saltOffset: number,
       stepClock: number,
-      bassEnergy: number,
+      bassEnv: number,
+      energyEnv: number,
     ) => {
       const frames = track.frames;
       if (frames.length === 0) return;
@@ -1004,14 +1130,15 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       const sceneIdx = Math.floor(scenePos);
       const nextSceneIdx = (sceneIdx + 1) % frames.length;
       const localFrac = scenePos - sceneIdx;
-      const fadeWindow = Math.min(0.18, 0.7 / sceneDur);
+      // Gentle ~0.38s smoothstep crossfade between consecutive stop-motion frames.
+      const fadeWindow = Math.min(0.16, 0.38 / sceneDur);
 
       const reduced = reducedMotionRef.current;
-      const jx = reduced ? 0 : seededNoise(stepClock, 1 + saltOffset) * 2.1;
-      const jy = reduced ? 0 : seededNoise(stepClock, 2 + saltOffset) * 1.6;
-      const rot = reduced ? 0 : seededNoise(stepClock, 3 + saltOffset) * 0.0068;
-      const kenBurns = reduced ? 1.03 : 1.035 + 0.042 * localFrac;
-      const beatPulse = !reduced && isUnmutedRef.current ? bassEnergy * 0.014 : 0;
+      const jx = reduced ? 0 : seededNoise(stepClock, 1 + saltOffset) * 1.8;
+      const jy = reduced ? 0 : seededNoise(stepClock, 2 + saltOffset) * 1.35;
+      const rot = reduced ? 0 : seededNoise(stepClock, 3 + saltOffset) * 0.0056;
+      const kenBurns = reduced ? 1.03 : 1.035 + 0.038 * localFrac;
+      const beatPulse = !reduced && isUnmutedRef.current ? bassEnv * 0.032 + energyEnv * 0.006 : 0;
 
       const currentImg = cache.get(frames[sceneIdx]);
       const nextImg = cache.get(frames[nextSceneIdx]);
@@ -1023,18 +1150,81 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       if (frames.length > 1 && localFrac > 1 - fadeWindow && nextImg) {
         const blend = (localFrac - (1 - fadeWindow)) / fadeWindow;
         const smooth = blend * blend * (3 - 2 * blend);
-        const jx2 = reduced ? 0 : seededNoise(stepClock + 7, 4 + saltOffset) * 1.8;
-        const jy2 = reduced ? 0 : seededNoise(stepClock + 7, 5 + saltOffset) * 1.4;
-        drawCoverImage(ctx, nextImg, w, h, 1.03 + 0.01 * smooth, jx2, jy2, -rot * 0.5, overallAlpha * smooth);
+        const jx2 = reduced ? 0 : seededNoise(stepClock + 7, 4 + saltOffset) * 1.5;
+        const jy2 = reduced ? 0 : seededNoise(stepClock + 7, 5 + saltOffset) * 1.2;
+        drawCoverImage(
+          ctx,
+          nextImg,
+          w,
+          h,
+          1.03 + 0.008 * smooth + beatPulse * 0.85,
+          jx2,
+          jy2,
+          -rot * 0.45,
+          overallAlpha * smooth,
+        );
       }
     };
 
     const renderFrame = (timestamp: number) => {
       rafId = window.requestAnimationFrame(renderFrame);
-      if (timestamp - lastDrawTime < 30) return;
+      const rawDtMs = lastDrawTime > 0 ? timestamp - lastDrawTime : 33;
+      if (rawDtMs < 30) return;
       lastDrawTime = timestamp;
+      const dt = Math.max(0.008, Math.min(0.1, rawDtMs / 1000));
 
-      const bassEnergy = updateVisualizerBars();
+      const { rawBass, rawEnergy } = updateVisualizerBars(dt);
+      const reduced = reducedMotionRef.current;
+      const liveReactive = !reduced && isUnmutedRef.current;
+      const targetBass = liveReactive ? rawBass : 0;
+      const targetEnergy = liveReactive ? rawEnergy : 0;
+
+      if (reduced) {
+        bassEnvRef.current = 0;
+        energyEnvRef.current = 0;
+      } else {
+        const attackAlpha = 1 - Math.pow(1 - 0.26, dt / 0.033);
+        const releaseAlpha = 1 - Math.pow(1 - 0.068, dt / 0.033);
+        const bPrev = bassEnvRef.current;
+        const ePrev = energyEnvRef.current;
+        bassEnvRef.current = bPrev + (targetBass - bPrev) * (targetBass > bPrev ? attackAlpha : releaseAlpha);
+        energyEnvRef.current = ePrev + (targetEnergy - ePrev) * (targetEnergy > ePrev ? attackAlpha : releaseAlpha);
+        if (bassEnvRef.current < 0.001 && targetBass === 0) bassEnvRef.current = 0;
+        if (energyEnvRef.current < 0.001 && targetEnergy === 0) energyEnvRef.current = 0;
+      }
+
+      const bassEnv = bassEnvRef.current;
+      const energyEnv = energyEnvRef.current;
+
+      // GPU-composited audio-reactive breathing on the feathered media layer & ambient halo ONLY.
+      const mediaEl = mediaRef.current;
+      if (mediaEl) {
+        const mediaOpacity = reduced
+          ? 0.86
+          : liveReactive
+            ? Math.min(1, 0.8 + energyEnv * 0.16 + bassEnv * 0.06)
+            : 0.83 + energyEnv * 0.12;
+        const mediaScale = reduced ? 1 : 1 + bassEnv * 0.022 + energyEnv * 0.008;
+        mediaEl.style.opacity = mediaOpacity.toFixed(3);
+        mediaEl.style.transform = `scale(${mediaScale.toFixed(4)})`;
+      }
+      const haloEl = haloRef.current;
+      if (haloEl) {
+        const haloOpacity = reduced ? 0.06 : 0.06 + bassEnv * 0.095 + energyEnv * 0.035;
+        const haloScale = reduced ? 1 : 0.98 + bassEnv * 0.065;
+        haloEl.style.opacity = haloOpacity.toFixed(3);
+        haloEl.style.transform = `scale(${haloScale.toFixed(4)})`;
+      }
+
+      const reactiveMode = liveReactive ? "live" : "calm";
+      const attrKey = `${reactiveMode}:${energyEnv.toFixed(3)}:${bassEnv.toFixed(3)}`;
+      if (attrKey !== lastAttrKey) {
+        lastAttrKey = attrKey;
+        canvas.setAttribute("data-reactive", reactiveMode);
+        canvas.setAttribute("data-energy", energyEnv.toFixed(3));
+        canvas.setAttribute("data-bass", bassEnv.toFixed(3));
+      }
+
       const state = getDrawState();
       const pl = playlistRef.current;
       if (!state || !pl) return;
@@ -1061,15 +1251,16 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
 
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#efe8dc";
+      ctx.fillStyle = "#f4ede1";
       ctx.fillRect(0, 0, w, h);
 
-      ctx.filter = "saturate(0.92) contrast(0.96) brightness(1.04)";
-      const stepClock = Math.floor((Date.now() / 1000) * 6);
+      ctx.filter = "saturate(0.94) contrast(0.97) brightness(1.03)";
+      const nowSecWall = Date.now() / 1000;
+      const stepClock = Math.floor(nowSecWall * 6);
 
       if (state.crossfadeNextIndex !== null && state.crossfadeAlpha > 0) {
         const nextTrack = pl.tracks[state.crossfadeNextIndex];
-        drawTrackScene(track, state.positionSec, w, h, 1 - state.crossfadeAlpha * 0.65, 0, stepClock, bassEnergy);
+        drawTrackScene(track, state.positionSec, w, h, 1 - state.crossfadeAlpha * 0.65, 0, stepClock, bassEnv, energyEnv);
         if (nextTrack) {
           drawTrackScene(
             nextTrack,
@@ -1079,44 +1270,53 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
             state.crossfadeAlpha,
             19,
             stepClock,
-            bassEnergy,
+            bassEnv,
+            energyEnv,
           );
         }
       } else {
-        drawTrackScene(track, state.positionSec, w, h, 1, 0, stepClock, bassEnergy);
+        drawTrackScene(track, state.positionSec, w, h, 1, 0, stepClock, bassEnv, energyEnv);
       }
 
       ctx.filter = "none";
 
       ctx.globalCompositeOperation = "screen";
-      ctx.fillStyle = "rgba(54, 42, 34, 0.22)";
+      ctx.fillStyle = "rgba(54, 42, 34, 0.16)";
       ctx.fillRect(0, 0, w, h);
 
       ctx.globalCompositeOperation = "soft-light";
-      ctx.fillStyle = "rgba(255, 228, 217, 0.28)";
+      ctx.fillStyle = "rgba(255, 228, 217, 0.24)";
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = hexToRgba(track.accent, 0.22);
+      const accentLift = liveReactive ? 0.18 + bassEnv * 0.12 : 0.18;
+      ctx.fillStyle = hexToRgba(track.accent, accentLift);
       ctx.fillRect(0, 0, w, h);
 
+      // Dreamy warm-ivory exposure veil: slightly faded when muted or quiet, lifting clear on swells.
       ctx.globalCompositeOperation = "source-over";
-      const vig = ctx.createRadialGradient(w * 0.5, h * 0.46, w * 0.22, w * 0.5, h * 0.5, w * 0.72);
-      vig.addColorStop(0, "rgba(255, 250, 240, 0)");
-      vig.addColorStop(0.75, "rgba(46, 35, 29, 0.08)");
-      vig.addColorStop(1, "rgba(42, 31, 25, 0.24)");
-      ctx.fillStyle = vig;
+      const ivoryVeilAlpha = reduced ? 0.08 : liveReactive ? Math.max(0, 0.11 - energyEnv * 0.11) : 0.1;
+      if (ivoryVeilAlpha > 0.004) {
+        ctx.fillStyle = `rgba(255, 253, 248, ${ivoryVeilAlpha.toFixed(3)})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Soft ivory edge bloom inside the mask so feathered edges melt cleanly into #fffdf8 + pattern.
+      const rimGlow = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.24, w * 0.5, h * 0.5, w * 0.62);
+      rimGlow.addColorStop(0, "rgba(255, 253, 248, 0)");
+      rimGlow.addColorStop(0.76, "rgba(255, 251, 242, 0.08)");
+      rimGlow.addColorStop(1, "rgba(255, 253, 248, 0.34)");
+      ctx.fillStyle = rimGlow;
       ctx.fillRect(0, 0, w, h);
 
-      const bottomShade = ctx.createLinearGradient(0, h * 0.65, 0, h);
-      bottomShade.addColorStop(0, "rgba(40, 30, 24, 0)");
-      bottomShade.addColorStop(1, "rgba(38, 28, 22, 0.26)");
-      ctx.fillStyle = bottomShade;
-      ctx.fillRect(0, h * 0.65, w, h * 0.35);
+      // Whisper-subtle organic wave arc & mist inside the feathered canvas when live.
+      if (liveReactive) {
+        drawBottomWaveContour(ctx, w, h, dpr, barLevelsRef.current, energyEnv, bassEnv, track.accent, nowSecWall);
+      }
 
       const grain = grainCanvasRef.current;
       if (grain) {
         const pattern = ctx.createPattern(grain, "repeat");
         if (pattern) {
-          ctx.globalAlpha = 0.22;
+          ctx.globalAlpha = 0.18;
           ctx.fillStyle = pattern;
           ctx.fillRect(0, 0, w, h);
         }
@@ -1155,17 +1355,21 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
             : `Click animation to listen to live radio${currentTrack ? `, now playing ${currentTrack.title}, ${currentTrack.mood}` : ""}`
         }
       >
-        <span
-          className="hero-radio-poster"
-          style={posterUrl ? { backgroundImage: `url("${posterUrl}")` } : undefined}
-          aria-hidden="true"
-        />
-        <canvas
-          ref={canvasRef}
-          className={`hero-radio-canvas${canvasReady ? " is-ready" : ""}`}
-          aria-hidden="true"
-        />
-        <span className="hero-radio-tint" aria-hidden="true" />
+        <span ref={haloRef} className="hero-radio-halo" aria-hidden="true" />
+        <span ref={mediaRef} className="hero-radio-media" aria-hidden="true">
+          <span
+            className="hero-radio-poster"
+            style={posterUrl ? { backgroundImage: `url("${posterUrl}")` } : undefined}
+          />
+          <canvas
+            ref={canvasRef}
+            className={`hero-radio-canvas${canvasReady ? " is-ready" : ""}`}
+            data-reactive="calm"
+            data-energy="0.000"
+            data-bass="0.000"
+          />
+          <span className="hero-radio-tint" />
+        </span>
         <span className={`hero-radio-pill${isUnmuted ? " is-live" : ""}`} aria-hidden="true">
           {isUnmuted ? (
             <>
