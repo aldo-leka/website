@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CardShelf } from "@/components/CardShelf";
+import { HeroRadio } from "@/components/HeroRadio";
 import { Arrow, Asterisk, LekasoftIcon, Squiggle } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
 import { downloadTotal, getAppStats } from "@/lib/app-stats-server";
 import { getProjectStats } from "@/lib/project-stats-server";
+import { getRadioNow } from "@/lib/radio-server";
 import { apps } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 import { websiteIdentity } from "@/lib/site-identity";
@@ -20,12 +22,13 @@ export async function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const [{ intl, t }, armrestStats, quillStats, edgarStats, projectStats] = await Promise.all([
+  const [{ intl, t }, armrestStats, quillStats, edgarStats, projectStats, initialRadio] = await Promise.all([
     getI18n(),
     getAppStats("armrest"),
     getAppStats("quill"),
     getAppStats("edgar-reader"),
     getProjectStats(),
+    getRadioNow(),
   ]);
   const armrestDownloads = downloadTotal(armrestStats);
   const quillDownloads = downloadTotal(quillStats);
@@ -60,15 +63,8 @@ export default async function HomePage() {
             })}
           </h1>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <Image
-            src="/art/amsterdam.webp"
-            alt=""
-            width={900}
-            height={600}
-            priority
-            sizes="(max-width: 760px) 92vw, 48vw"
-          />
+        <div className="hero-art hero-art-radio">
+          <HeroRadio initialNow={initialRadio} />
         </div>
       </section>
       <section

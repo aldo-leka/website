@@ -16,6 +16,8 @@ services:
       - ./data/apps:/app/data/apps:ro
       # The project cards' subscriber and customer counts, written daily by ops/card-stats.py (see docs/card-stats.md).
       - ./data/cards:/app/data/cards:ro
+      # Live hero radio tracks and stop-motion frames (no rebuild needed to add tracks).
+      - ./data/radio:/app/data/radio:ro
     expose:
       - "3000"
     networks:
