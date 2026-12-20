@@ -161,7 +161,21 @@
     "customerOther": "{count} clients",
     "cardDownloadOne": "{count} installation",
     "cardDownloadOther": "{count} installations",
-    "cardComingSoon": "Bientôt"
+    "cardComingSoon": "Bientôt",
+    "pinnedRadioNote": "épinglé ici, touche pour écouter",
+    "tagMostUsed": "plus utilisé",
+    "tagAiAgents": "agents IA",
+    "tagComingSoon": "bientôt",
+    "tagForInvestors": "investisseurs",
+    "tagRestaurants": "restaurants",
+    "tagPhoneAi": "IA téléphonique",
+    "moreOnWall": "Aussi sur le mur",
+    "liveFromJimmyPc": "en direct de jimmy-pc",
+    "radioListenLive": "Écouter en direct",
+    "radioListen": "Écouter",
+    "radioMute": "Muet",
+    "radioRetry": "Réessayer",
+    "radioTuningIn": "Syntonisation..."
   },
   "about": {
     "title": "Salut ! Moi c’est <u>Aldo</u>",

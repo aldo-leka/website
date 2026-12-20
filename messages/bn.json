@@ -161,7 +161,21 @@
     "customerOther": "{count} জন গ্রাহক",
     "cardDownloadOne": "{count}টি ডাউনলোড",
     "cardDownloadOther": "{count}টি ডাউনলোড",
-    "cardComingSoon": "শীঘ্রই আসছে"
+    "cardComingSoon": "শীঘ্রই আসছে",
+    "pinnedRadioNote": "এখন পিন করা আছে, শুনতে ট্যাপ করুন",
+    "tagMostUsed": "সবচেয়ে বেশি ব্যবহৃত",
+    "tagAiAgents": "AI এজেন্ট",
+    "tagComingSoon": "শীঘ্রই আসছে",
+    "tagForInvestors": "বিনিয়োগকারীদের জন্য",
+    "tagRestaurants": "রেস্তোরাঁ",
+    "tagPhoneAi": "ফোন AI",
+    "moreOnWall": "দেয়ালে আরও আছে",
+    "liveFromJimmyPc": "jimmy-pc থেকে লাইভ",
+    "radioListenLive": "লাইভ শুনুন",
+    "radioListen": "শুনুন",
+    "radioMute": "মিউট",
+    "radioRetry": "আবার চেষ্টা করুন",
+    "radioTuningIn": "টিউন করা হচ্ছে..."
   },
   "about": {
     "title": "হ্যালো! আমি <u>আলডো</u>",

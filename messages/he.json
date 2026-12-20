@@ -161,7 +161,21 @@
     "customerOther": "{count} לקוחות",
     "cardDownloadOne": "{count} הורדה",
     "cardDownloadOther": "{count} הורדות",
-    "cardComingSoon": "בקרוב"
+    "cardComingSoon": "בקרוב",
+    "pinnedRadioNote": "נעוץ עכשיו, לחץ להאזנה",
+    "tagMostUsed": "הכי בשימוש",
+    "tagAiAgents": "סוכני AI",
+    "tagComingSoon": "בקרוב",
+    "tagForInvestors": "למשקיעים",
+    "tagRestaurants": "מסעדות",
+    "tagPhoneAi": "AI לטלפון",
+    "moreOnWall": "עוד על הקיר",
+    "liveFromJimmyPc": "שידור חי מ-jimmy-pc",
+    "radioListenLive": "האזן בשידור חי",
+    "radioListen": "האזן",
+    "radioMute": "השתק",
+    "radioRetry": "נסה שוב",
+    "radioTuningIn": "מתכוונן..."
   },
   "about": {
     "title": "שלום! אני <u>אלדו</u>",

@@ -161,7 +161,21 @@
     "customerOther": "{count} klien",
     "cardDownloadOne": "{count} unduhan",
     "cardDownloadOther": "{count} unduhan",
-    "cardComingSoon": "Segera hadir"
+    "cardComingSoon": "Segera hadir",
+    "pinnedRadioNote": "disematkan sekarang, ketuk untuk dengar",
+    "tagMostUsed": "paling sering dipakai",
+    "tagAiAgents": "agen AI",
+    "tagComingSoon": "segera hadir",
+    "tagForInvestors": "untuk investor",
+    "tagRestaurants": "restoran",
+    "tagPhoneAi": "AI telepon",
+    "moreOnWall": "Lainnya di dinding",
+    "liveFromJimmyPc": "langsung dari jimmy-pc",
+    "radioListenLive": "Dengar langsung",
+    "radioListen": "Dengar",
+    "radioMute": "Bisukan",
+    "radioRetry": "Coba lagi",
+    "radioTuningIn": "Menyetel..."
   },
   "about": {
     "title": "Halo! Saya <u>Aldo</u>",

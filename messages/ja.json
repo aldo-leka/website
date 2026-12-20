@@ -161,7 +161,21 @@
     "customerOther": "顧客 {count} 社",
     "cardDownloadOne": "{count} ダウンロード",
     "cardDownloadOther": "{count} ダウンロード",
-    "cardComingSoon": "近日公開"
+    "cardComingSoon": "近日公開",
+    "pinnedRadioNote": "いまピン留め中、タップして聴く",
+    "tagMostUsed": "いちばん人気",
+    "tagAiAgents": "AIエージェント",
+    "tagComingSoon": "まもなく公開",
+    "tagForInvestors": "投資家向け",
+    "tagRestaurants": "飲食店向け",
+    "tagPhoneAi": "電話AI",
+    "moreOnWall": "壁のその他の作品",
+    "liveFromJimmyPc": "jimmy-pcから配信中",
+    "radioListenLive": "ライブで聴く",
+    "radioListen": "聴く",
+    "radioMute": "ミュート",
+    "radioRetry": "再試行",
+    "radioTuningIn": "チューニング中..."
   },
   "about": {
     "title": "こんにちは！<u>Aldo</u> です",

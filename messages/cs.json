@@ -161,7 +161,21 @@
     "customerOther": "Zákazníci: {count}",
     "cardDownloadOne": "{count} stažení",
     "cardDownloadOther": "{count} stažení",
-    "cardComingSoon": "Již brzy"
+    "cardComingSoon": "Již brzy",
+    "pinnedRadioNote": "právě připnuto, klepni a poslouchej",
+    "tagMostUsed": "nejpoužívanější",
+    "tagAiAgents": "AI agenti",
+    "tagComingSoon": "již brzy",
+    "tagForInvestors": "pro investory",
+    "tagRestaurants": "restaurace",
+    "tagPhoneAi": "telefonní AI",
+    "moreOnWall": "Další na nástěnce",
+    "liveFromJimmyPc": "živě z jimmy-pc",
+    "radioListenLive": "Poslouchat živě",
+    "radioListen": "Poslouchat",
+    "radioMute": "Ztlumit",
+    "radioRetry": "Zkusit znovu",
+    "radioTuningIn": "Ladím..."
   },
   "about": {
     "title": "Ahoj! Jsem <u>Aldo</u>",

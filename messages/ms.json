@@ -161,7 +161,21 @@
     "customerOther": "{count} klien",
     "cardDownloadOne": "{count} muat turun",
     "cardDownloadOther": "{count} muat turun",
-    "cardComingSoon": "Akan datang"
+    "cardComingSoon": "Akan datang",
+    "pinnedRadioNote": "disemat sekarang, ketik untuk dengar",
+    "tagMostUsed": "paling kerap digunakan",
+    "tagAiAgents": "ejen AI",
+    "tagComingSoon": "akan datang",
+    "tagForInvestors": "untuk pelabur",
+    "tagRestaurants": "restoran",
+    "tagPhoneAi": "AI telefon",
+    "moreOnWall": "Lagi di dinding",
+    "liveFromJimmyPc": "secara langsung dari jimmy-pc",
+    "radioListenLive": "Dengar secara langsung",
+    "radioListen": "Dengar",
+    "radioMute": "Senyapkan",
+    "radioRetry": "Cuba lagi",
+    "radioTuningIn": "Menala..."
   },
   "about": {
     "title": "Hai semua! Saya <u>Aldo</u>",

@@ -161,7 +161,21 @@
     "customerOther": "{count} ügyfél",
     "cardDownloadOne": "{count} letöltés",
     "cardDownloadOther": "{count} letöltés",
-    "cardComingSoon": "Hamarosan"
+    "cardComingSoon": "Hamarosan",
+    "pinnedRadioNote": "most kitűzve, koppints a hallgatáshoz",
+    "tagMostUsed": "legtöbbet használt",
+    "tagAiAgents": "AI-ügynökök",
+    "tagComingSoon": "hamarosan",
+    "tagForInvestors": "befektetőknek",
+    "tagRestaurants": "éttermek",
+    "tagPhoneAi": "telefonos AI",
+    "moreOnWall": "Még a falon",
+    "liveFromJimmyPc": "élőben a jimmy-pc-ről",
+    "radioListenLive": "Hallgasd élőben",
+    "radioListen": "Hallgasd",
+    "radioMute": "Némítás",
+    "radioRetry": "Újra",
+    "radioTuningIn": "Hangolás..."
   },
   "about": {
     "title": "Szia! <u>Aldo</u> vagyok",

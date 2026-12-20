@@ -161,7 +161,21 @@
     "customerOther": "{count} కస్టమర్‌లు",
     "cardDownloadOne": "{count} డౌన్‌లోడ్",
     "cardDownloadOther": "{count} డౌన్‌లోడ్‌లు",
-    "cardComingSoon": "త్వరలో వస్తోంది"
+    "cardComingSoon": "త్వరలో వస్తోంది",
+    "pinnedRadioNote": "ఇప్పుడు పిన్ చేయబడింది, వినడానికి ట్యాప్ చేయండి",
+    "tagMostUsed": "ఎక్కువగా వాడినది",
+    "tagAiAgents": "AI ఏజెంట్లు",
+    "tagComingSoon": "త్వరలో వస్తోంది",
+    "tagForInvestors": "పెట్టుబడిదారుల కోసం",
+    "tagRestaurants": "రెస్టారెంట్లు",
+    "tagPhoneAi": "ఫోన్ AI",
+    "moreOnWall": "గోడపై మరిన్ని",
+    "liveFromJimmyPc": "jimmy-pc నుండి లైవ్",
+    "radioListenLive": "లైవ్ వినండి",
+    "radioListen": "వినండి",
+    "radioMute": "మ్యూట్",
+    "radioRetry": "మళ్లీ ప్రయత్నించండి",
+    "radioTuningIn": "ట్యూన్ అవుతోంది..."
   },
   "about": {
     "title": "హలో! నేను <u>ఆల్డో</u>",

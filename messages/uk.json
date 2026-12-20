@@ -161,7 +161,21 @@
     "customerOther": "Клієнтів: {count}",
     "cardDownloadOne": "{count} завантаження",
     "cardDownloadOther": "{count} завантажень",
-    "cardComingSoon": "Незабаром"
+    "cardComingSoon": "Незабаром",
+    "pinnedRadioNote": "закріплено зараз, торкнись і слухай",
+    "tagMostUsed": "найпопулярніше",
+    "tagAiAgents": "AI-агенти",
+    "tagComingSoon": "незабаром",
+    "tagForInvestors": "для інвесторів",
+    "tagRestaurants": "ресторани",
+    "tagPhoneAi": "телефонний AI",
+    "moreOnWall": "Ще на стіні",
+    "liveFromJimmyPc": "наживо з jimmy-pc",
+    "radioListenLive": "Слухати наживо",
+    "radioListen": "Слухати",
+    "radioMute": "Без звуку",
+    "radioRetry": "Повторити",
+    "radioTuningIn": "Налаштування..."
   },
   "about": {
     "title": "Привіт! Я <u>Альдо</u>",

@@ -161,7 +161,21 @@
     "customerOther": "{count} klientë",
     "cardDownloadOne": "{count} shkarkim",
     "cardDownloadOther": "{count} shkarkime",
-    "cardComingSoon": "Së shpejti"
+    "cardComingSoon": "Së shpejti",
+    "pinnedRadioNote": "fiksuar tani, prek për ta dëgjuar",
+    "tagMostUsed": "më i përdoruri",
+    "tagAiAgents": "agjentë AI",
+    "tagComingSoon": "së shpejti",
+    "tagForInvestors": "për investitorë",
+    "tagRestaurants": "restorante",
+    "tagPhoneAi": "AI telefoni",
+    "moreOnWall": "Më shumë në mur",
+    "liveFromJimmyPc": "drejtpërdrejt nga jimmy-pc",
+    "radioListenLive": "Dëgjo live",
+    "radioListen": "Dëgjo",
+    "radioMute": "Pa zë",
+    "radioRetry": "Provo sërish",
+    "radioTuningIn": "Po sintonizohet..."
   },
   "about": {
     "title": "Përshëndetje! Unë jam <u>Aldo</u>",

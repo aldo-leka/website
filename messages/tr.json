@@ -161,7 +161,21 @@
     "customerOther": "{count} müşteri",
     "cardDownloadOne": "{count} indirme",
     "cardDownloadOther": "{count} indirme",
-    "cardComingSoon": "Yakında"
+    "cardComingSoon": "Yakında",
+    "pinnedRadioNote": "şu an iğneli, dinlemek için dokun",
+    "tagMostUsed": "en çok kullanılan",
+    "tagAiAgents": "yapay zeka ajanları",
+    "tagComingSoon": "yakında",
+    "tagForInvestors": "yatırımcılar için",
+    "tagRestaurants": "restoranlar",
+    "tagPhoneAi": "telefon AI",
+    "moreOnWall": "Duvarda daha fazlası",
+    "liveFromJimmyPc": "jimmy-pc üzerinden canlı",
+    "radioListenLive": "Canlı dinle",
+    "radioListen": "Dinle",
+    "radioMute": "Sessiz",
+    "radioRetry": "Tekrar dene",
+    "radioTuningIn": "Ayarlanıyor..."
   },
   "about": {
     "title": "Selam! Ben <u>Aldo</u>",

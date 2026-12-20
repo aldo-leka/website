@@ -161,7 +161,21 @@
     "customerOther": "{count} گاہک",
     "cardDownloadOne": "{count} ڈاؤن لوڈ",
     "cardDownloadOther": "{count} ڈاؤن لوڈز",
-    "cardComingSoon": "جلد آ رہا ہے"
+    "cardComingSoon": "جلد آ رہا ہے",
+    "pinnedRadioNote": "ابھی پن کیا گیا، سننے کے لیے ٹیپ کریں",
+    "tagMostUsed": "سب سے زیادہ استعمال شدہ",
+    "tagAiAgents": "AI ایجنٹس",
+    "tagComingSoon": "جلد آ رہا ہے",
+    "tagForInvestors": "سرمایہ کاروں کے لیے",
+    "tagRestaurants": "ریستوران",
+    "tagPhoneAi": "فون AI",
+    "moreOnWall": "دیوار پر مزید",
+    "liveFromJimmyPc": "jimmy-pc سے لائیو",
+    "radioListenLive": "لائیو سنیں",
+    "radioListen": "سنیں",
+    "radioMute": "خاموش",
+    "radioRetry": "دوبارہ کوشش کریں",
+    "radioTuningIn": "ٹیون ہو رہا ہے..."
   },
   "about": {
     "title": "سلام! میں <u>Aldo</u> ہوں",

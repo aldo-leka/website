@@ -161,7 +161,21 @@
     "customerOther": "{count} kunder",
     "cardDownloadOne": "{count} nedladdning",
     "cardDownloadOther": "{count} nedladdningar",
-    "cardComingSoon": "Kommer snart"
+    "cardComingSoon": "Kommer snart",
+    "pinnedRadioNote": "fastnålad nu, tryck för att lyssna",
+    "tagMostUsed": "mest använd",
+    "tagAiAgents": "AI-agenter",
+    "tagComingSoon": "kommer snart",
+    "tagForInvestors": "för investerare",
+    "tagRestaurants": "restauranger",
+    "tagPhoneAi": "telefon-AI",
+    "moreOnWall": "Mer på väggen",
+    "liveFromJimmyPc": "live från jimmy-pc",
+    "radioListenLive": "Lyssna live",
+    "radioListen": "Lyssna",
+    "radioMute": "Tysta",
+    "radioRetry": "Försök igen",
+    "radioTuningIn": "Ställer in..."
   },
   "about": {
     "title": "Hej där! Jag är <u>Aldo</u>",

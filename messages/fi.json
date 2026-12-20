@@ -161,7 +161,21 @@
     "customerOther": "{count} asiakasta",
     "cardDownloadOne": "{count} lataus",
     "cardDownloadOther": "{count} latausta",
-    "cardComingSoon": "Tulossa pian"
+    "cardComingSoon": "Tulossa pian",
+    "pinnedRadioNote": "kiinnitetty nyt, napauta kuunnellaksesi",
+    "tagMostUsed": "käytetyin",
+    "tagAiAgents": "tekoälyagentit",
+    "tagComingSoon": "tulossa pian",
+    "tagForInvestors": "sijoittajille",
+    "tagRestaurants": "ravintolat",
+    "tagPhoneAi": "puhelin-AI",
+    "moreOnWall": "Lisää seinällä",
+    "liveFromJimmyPc": "suorana jimmy-pc:ltä",
+    "radioListenLive": "Kuuntele livenä",
+    "radioListen": "Kuuntele",
+    "radioMute": "Mykistä",
+    "radioRetry": "Yritä uudelleen",
+    "radioTuningIn": "Viritetään..."
   },
   "about": {
     "title": "Hei! Olen <u>Aldo</u>",

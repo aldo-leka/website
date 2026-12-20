@@ -161,7 +161,21 @@
     "customerOther": "{count} ગ્રાહકો",
     "cardDownloadOne": "{count} ડાઉનલોડ",
     "cardDownloadOther": "{count} ડાઉનલોડ્સ",
-    "cardComingSoon": "ટૂંક સમયમાં"
+    "cardComingSoon": "ટૂંક સમયમાં",
+    "pinnedRadioNote": "અત્યારે પિન કરેલું, સાંભળવા ટૅપ કરો",
+    "tagMostUsed": "સૌથી વધુ વપરાયેલું",
+    "tagAiAgents": "AI એજન્ટ્સ",
+    "tagComingSoon": "ટૂંક સમયમાં",
+    "tagForInvestors": "રોકાણકારો માટે",
+    "tagRestaurants": "રેસ્ટોરન્ટ્સ",
+    "tagPhoneAi": "ફોન AI",
+    "moreOnWall": "દિવાલ પર વધુ",
+    "liveFromJimmyPc": "jimmy-pc પરથી લાઇવ",
+    "radioListenLive": "લાઇવ સાંભળો",
+    "radioListen": "સાંભળો",
+    "radioMute": "મ્યૂટ",
+    "radioRetry": "ફરી પ્રયાસ કરો",
+    "radioTuningIn": "ટ્યૂન થઈ રહ્યું છે..."
   },
   "about": {
     "title": "નમસ્તે! હું <u>Aldo</u> છું",

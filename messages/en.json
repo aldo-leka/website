@@ -161,7 +161,21 @@
     "customerOther": "{count} customers",
     "cardDownloadOne": "{count} download",
     "cardDownloadOther": "{count} downloads",
-    "cardComingSoon": "Coming soon"
+    "cardComingSoon": "Coming soon",
+    "pinnedRadioNote": "pinned right now, tap to listen",
+    "tagMostUsed": "most used",
+    "tagAiAgents": "AI agents",
+    "tagComingSoon": "coming soon",
+    "tagForInvestors": "for investors",
+    "tagRestaurants": "restaurants",
+    "tagPhoneAi": "phone AI",
+    "moreOnWall": "More on the wall",
+    "liveFromJimmyPc": "live from jimmy-pc",
+    "radioListenLive": "Listen live",
+    "radioListen": "Listen",
+    "radioMute": "Mute",
+    "radioRetry": "Retry",
+    "radioTuningIn": "Tuning in..."
   },
   "about": {
     "title": "Hey there! I am <u>Aldo</u>",

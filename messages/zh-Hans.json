@@ -161,7 +161,21 @@
     "customerOther": "{count} 家客户",
     "cardDownloadOne": "{count} 次下载",
     "cardDownloadOther": "{count} 次下载",
-    "cardComingSoon": "即将推出"
+    "cardComingSoon": "即将推出",
+    "pinnedRadioNote": "此刻置顶，点一下收听",
+    "tagMostUsed": "最常使用",
+    "tagAiAgents": "AI 智能体",
+    "tagComingSoon": "即将推出",
+    "tagForInvestors": "面向投资者",
+    "tagRestaurants": "餐厅管理",
+    "tagPhoneAi": "电话 AI",
+    "moreOnWall": "墙上更多作品",
+    "liveFromJimmyPc": "来自 jimmy-pc 的直播",
+    "radioListenLive": "收听直播",
+    "radioListen": "收听",
+    "radioMute": "静音",
+    "radioRetry": "重试",
+    "radioTuningIn": "调谐中..."
   },
   "about": {
     "title": "嗨！我是 <u>Aldo</u>",
