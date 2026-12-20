@@ -294,9 +294,6 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
   const audioBlobCacheRef = useRef<Map<string, string>>(new Map());
   const audioBlobPromiseRef = useRef<Map<string, Promise<string | null>>>(new Map());
 
-  const getPrimaryAudio = () => (primarySlotRef.current === "a" ? audioARef.current : audioBRef.current);
-  const getSecondaryAudio = () => (primarySlotRef.current === "a" ? audioBRef.current : audioARef.current);
-
   const setSlotVolume = useCallback((slot: "a" | "b", vol: number, tau = 0.02) => {
     const graph = audioGraphRef.current;
     const el = slot === "a" ? audioARef.current : audioBRef.current;
@@ -757,6 +754,186 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
     }
   }, [muteRadio, unmuteRadio]);
 
+  // Runs outside requestAnimationFrame too (timeupdate, ended, setInterval, visibilitychange)
+  // so unmuted radio keeps preloading, crossfading, and advancing seamlessly in background tabs.
+  const advancePlaybackFromAudio = useCallback((forceEnded = false): DrawState | null => {
+    const pl = playlistRef.current;
+    if (!pl || pl.tracks.length === 0 || !isUnmutedRef.current) return null;
+
+    const primarySlot = primarySlotRef.current;
+    const nextSlot = primarySlot === "a" ? "b" : "a";
+    const primary = primarySlot === "a" ? audioARef.current : audioBRef.current;
+    const secondary = nextSlot === "a" ? audioARef.current : audioBRef.current;
+    const idx = activeIndexRef.current % pl.tracks.length;
+    const track = pl.tracks[idx];
+    const nextIdx = (idx + 1) % pl.tracks.length;
+    const nextTrack = pl.tracks[nextIdx];
+    const pos = primary ? primary.currentTime : 0;
+    const dur = primary && Number.isFinite(primary.duration) && primary.duration > 1
+      ? primary.duration
+      : track.durationSec;
+    const effectiveFade = getEffectiveCrossfade(track, nextTrack, pl.tracks.length, pl.crossfadeSec);
+    const stepSec = getTrackStepSec(track, pl.tracks.length, effectiveFade);
+    const primaryEnded = Boolean(forceEnded || primary?.ended);
+
+    // Preload next track ahead of crossfade.
+    if (dur - pos <= effectiveFade + 16) {
+      preloadTrackFrames(nextTrack);
+      void ensureAudioBlob(nextTrack.audioUrl);
+      if (!crossfadeActiveRef.current) {
+        ensureAudioSrc(nextSlot, nextTrack.audioUrl, { preferBlobOnly: true });
+      }
+    }
+
+    // Start overlapping crossfade when approaching the end of this track.
+    if (pl.tracks.length > 1 && effectiveFade > 0 && pos >= stepSec && !primaryEnded && !crossfadeActiveRef.current) {
+      const nextEl = ensureAudioSrc(nextSlot, nextTrack.audioUrl, { allowReloadIfPaused: true });
+      if (nextEl) {
+        crossfadeActiveRef.current = true;
+        crossfadeTrackIndexRef.current = nextIdx;
+        try {
+          nextEl.currentTime = 0;
+        } catch {
+          // Starts at 0 on load.
+        }
+        nextEl.muted = false;
+        setSlotVolume(nextSlot, 0, 0.01);
+        void nextEl.play().catch(() => {});
+      }
+    }
+
+    // Drive dual-<audio> GainNode crossfade ramp and canvas blend.
+    if (crossfadeActiveRef.current && secondary && effectiveFade > 0 && crossfadeTrackIndexRef.current !== null) {
+      const fadeProgress = primaryEnded
+        ? 1
+        : Math.max(0, Math.min(1, (pos - stepSec) / effectiveFade));
+      const eased = fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
+      setSlotVolume(primarySlot, 1 - eased, 0.025);
+      setSlotVolume(nextSlot, eased, 0.025);
+
+      if (fadeProgress >= 0.995 || primaryEnded) {
+        if (primary) {
+          primary.pause();
+          primary.muted = true;
+        }
+        setSlotVolume(primarySlot, 0, 0.01);
+        primarySlotRef.current = nextSlot;
+        const promotedIdx = crossfadeTrackIndexRef.current;
+        crossfadeActiveRef.current = false;
+        crossfadeTrackIndexRef.current = null;
+        activeIndexRef.current = promotedIdx;
+        setActiveIndex(promotedIdx);
+        secondary.muted = false;
+        setSlotVolume(nextSlot, 1, 0.02);
+        if (secondary.paused) {
+          if (secondary.ended) {
+            try {
+              secondary.currentTime = 0;
+            } catch {
+              // ignore
+            }
+          }
+          void secondary.play().catch(() => {});
+        }
+        void syncWithServer();
+        return {
+          trackIndex: promotedIdx,
+          positionSec: secondary.currentTime ?? 0,
+          crossfadeNextIndex: null,
+          crossfadeAlpha: 0,
+        };
+      }
+
+      return {
+        trackIndex: idx,
+        positionSec: pos,
+        crossfadeNextIndex: crossfadeTrackIndexRef.current,
+        crossfadeAlpha: eased,
+      };
+    }
+
+    // Single-track loop fallback or end-of-track safety net (including background tabs).
+    if (primary && primaryEnded) {
+      if (pl.tracks.length > 1) {
+        const nextEl = ensureAudioSrc(nextSlot, nextTrack.audioUrl, { allowReloadIfPaused: true });
+        if (nextEl) {
+          primary.pause();
+          primary.muted = true;
+          try {
+            nextEl.currentTime = 0;
+          } catch {
+            // ignore
+          }
+          nextEl.muted = false;
+          setSlotVolume(primarySlot, 0, 0.01);
+          setSlotVolume(nextSlot, 1, 0.01);
+          primarySlotRef.current = nextSlot;
+          activeIndexRef.current = nextIdx;
+          setActiveIndex(nextIdx);
+          void nextEl.play().catch(() => {});
+          void syncWithServer();
+          return {
+            trackIndex: nextIdx,
+            positionSec: nextEl.currentTime ?? 0,
+            crossfadeNextIndex: null,
+            crossfadeAlpha: 0,
+          };
+        }
+      } else {
+        try {
+          primary.currentTime = 0;
+        } catch {
+          // ignore
+        }
+        primary.muted = false;
+        void primary.play().catch(() => {});
+      }
+      void syncWithServer();
+    }
+
+    return {
+      trackIndex: idx,
+      positionSec: pos,
+      crossfadeNextIndex: null,
+      crossfadeAlpha: 0,
+    };
+  }, [ensureAudioBlob, ensureAudioSrc, preloadTrackFrames, setSlotVolume, syncWithServer]);
+
+  useEffect(() => {
+    const a = audioARef.current;
+    const b = audioBRef.current;
+    const onTimeA = () => {
+      if (primarySlotRef.current === "a") advancePlaybackFromAudio(false);
+    };
+    const onTimeB = () => {
+      if (primarySlotRef.current === "b") advancePlaybackFromAudio(false);
+    };
+    const onEndA = () => {
+      if (primarySlotRef.current === "a") advancePlaybackFromAudio(true);
+    };
+    const onEndB = () => {
+      if (primarySlotRef.current === "b") advancePlaybackFromAudio(true);
+    };
+    a?.addEventListener("timeupdate", onTimeA);
+    b?.addEventListener("timeupdate", onTimeB);
+    a?.addEventListener("ended", onEndA);
+    b?.addEventListener("ended", onEndB);
+
+    const bgTimer = window.setInterval(() => {
+      if (isUnmutedRef.current) {
+        advancePlaybackFromAudio(false);
+      }
+    }, 1000);
+
+    return () => {
+      a?.removeEventListener("timeupdate", onTimeA);
+      b?.removeEventListener("timeupdate", onTimeB);
+      a?.removeEventListener("ended", onEndA);
+      b?.removeEventListener("ended", onEndB);
+      window.clearInterval(bgTimer);
+    };
+  }, [advancePlaybackFromAudio]);
+
   useEffect(() => {
     if (audioARef.current) {
       audioARef.current.defaultMuted = true;
@@ -811,6 +988,15 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
         void graph.ctx.resume().catch(() => {});
       }
       setMasterGain(1, false);
+      const currentPrimarySlot = primarySlotRef.current;
+      const currentPrimary = currentPrimarySlot === "a" ? audioARef.current : audioBRef.current;
+      if (!currentPrimary) return;
+
+      // Advance immediately if the active track finished (or is mid-crossfade) while backgrounded.
+      if (currentPrimary.ended || crossfadeActiveRef.current) {
+        advancePlaybackFromAudio(currentPrimary.ended);
+      }
+
       const primarySlot = primarySlotRef.current;
       const primary = primarySlot === "a" ? audioARef.current : audioBRef.current;
       if (!primary) return;
@@ -820,7 +1006,7 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
         setSlotVolume(primarySlot, 1, 0.015);
       }
 
-      // Only intervene if the browser unexpectedly paused or ended playback while backgrounded.
+      // Only intervene if the browser unexpectedly paused playback while backgrounded.
       if (primary.paused && !primary.ended) {
         const pl = playlistRef.current;
         if (pl && !crossfadeActiveRef.current && primary.readyState >= 1) {
@@ -862,6 +1048,7 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       window.clearInterval(poll);
     };
   }, [
+    advancePlaybackFromAudio,
     ensureAudioBlob,
     handlePlaybackFailure,
     initialNow,
@@ -958,119 +1145,7 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       if (!pl || pl.tracks.length === 0) return null;
 
       if (isUnmutedRef.current) {
-        const primarySlot = primarySlotRef.current;
-        const nextSlot = primarySlot === "a" ? "b" : "a";
-        const primary = getPrimaryAudio();
-        const secondary = getSecondaryAudio();
-        const idx = activeIndexRef.current % pl.tracks.length;
-        const track = pl.tracks[idx];
-        const nextIdx = (idx + 1) % pl.tracks.length;
-        const nextTrack = pl.tracks[nextIdx];
-        const pos = primary ? primary.currentTime : 0;
-        const dur = primary && Number.isFinite(primary.duration) && primary.duration > 1
-          ? primary.duration
-          : track.durationSec;
-        const effectiveFade = getEffectiveCrossfade(track, nextTrack, pl.tracks.length, pl.crossfadeSec);
-        const stepSec = getTrackStepSec(track, pl.tracks.length, effectiveFade);
-
-        // Preload next track ahead of crossfade.
-        if (dur - pos <= effectiveFade + 16) {
-          preloadTrackFrames(nextTrack);
-          void ensureAudioBlob(nextTrack.audioUrl);
-          if (!crossfadeActiveRef.current) {
-            ensureAudioSrc(nextSlot, nextTrack.audioUrl, { preferBlobOnly: true });
-          }
-        }
-
-        // Start overlapping crossfade when approaching the end of this track.
-        if (pl.tracks.length > 1 && effectiveFade > 0 && pos >= stepSec && !crossfadeActiveRef.current) {
-          const nextEl = ensureAudioSrc(nextSlot, nextTrack.audioUrl, { allowReloadIfPaused: true });
-          if (nextEl) {
-            crossfadeActiveRef.current = true;
-            crossfadeTrackIndexRef.current = nextIdx;
-            try {
-              nextEl.currentTime = 0;
-            } catch {
-              // Starts at 0 on load.
-            }
-            nextEl.muted = false;
-            setSlotVolume(nextSlot, 0, 0.01);
-            void nextEl.play().catch(() => {});
-          }
-        }
-
-        // Drive dual-<audio> GainNode crossfade ramp and canvas blend.
-        if (crossfadeActiveRef.current && secondary && effectiveFade > 0 && crossfadeTrackIndexRef.current !== null) {
-          const fadeProgress = Math.max(0, Math.min(1, (pos - stepSec) / effectiveFade));
-          const eased = fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
-          setSlotVolume(primarySlot, 1 - eased, 0.025);
-          setSlotVolume(nextSlot, eased, 0.025);
-
-          if (fadeProgress >= 0.995 || (primary && primary.ended)) {
-            if (primary) {
-              primary.pause();
-              primary.muted = true;
-            }
-            setSlotVolume(primarySlot, 0, 0.01);
-            primarySlotRef.current = nextSlot;
-            const promotedIdx = crossfadeTrackIndexRef.current;
-            crossfadeActiveRef.current = false;
-            crossfadeTrackIndexRef.current = null;
-            activeIndexRef.current = promotedIdx;
-            setActiveIndex(promotedIdx);
-            setSlotVolume(nextSlot, 1, 0.02);
-            void syncWithServer();
-            return {
-              trackIndex: promotedIdx,
-              positionSec: getPrimaryAudio()?.currentTime ?? 0,
-              crossfadeNextIndex: null,
-              crossfadeAlpha: 0,
-            };
-          }
-
-          return {
-            trackIndex: idx,
-            positionSec: pos,
-            crossfadeNextIndex: crossfadeTrackIndexRef.current,
-            crossfadeAlpha: eased,
-          };
-        }
-
-        // Single-track loop fallback or end-of-track safety net.
-        if (primary && primary.ended) {
-          if (pl.tracks.length > 1) {
-            const nextEl = ensureAudioSrc(nextSlot, nextTrack.audioUrl, { allowReloadIfPaused: true });
-            if (nextEl) {
-              try {
-                nextEl.currentTime = 0;
-              } catch {
-                // ignore
-              }
-              nextEl.muted = false;
-              setSlotVolume(primarySlot, 0, 0.01);
-              setSlotVolume(nextSlot, 1, 0.01);
-              primarySlotRef.current = nextSlot;
-              activeIndexRef.current = nextIdx;
-              setActiveIndex(nextIdx);
-              void nextEl.play().catch(() => {});
-            }
-          } else {
-            try {
-              primary.currentTime = 0;
-            } catch {
-              // ignore
-            }
-            void primary.play().catch(() => {});
-          }
-          void syncWithServer();
-        }
-
-        return {
-          trackIndex: idx,
-          positionSec: pos,
-          crossfadeNextIndex: null,
-          crossfadeAlpha: 0,
-        };
+        return advancePlaybackFromAudio(false);
       }
 
       // Muted live mode: advance frames & crossfades strictly from the shared server clock.
@@ -1328,7 +1403,7 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
 
     rafId = window.requestAnimationFrame(renderFrame);
     return () => window.cancelAnimationFrame(rafId);
-  }, [ensureAudioBlob, ensureAudioSrc, preloadTrackFrames, prewireMutedTrack, setSlotVolume, syncWithServer]);
+  }, [advancePlaybackFromAudio, ensureAudioBlob, preloadTrackFrames, prewireMutedTrack]);
 
   const currentTrack = playlist?.tracks[activeIndex % (playlist.tracks.length || 1)] ?? null;
   const posterUrl = currentTrack?.frames[0] ?? null;
