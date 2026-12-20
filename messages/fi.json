@@ -140,7 +140,7 @@
     "swipeForMore": "Pyyhkäise nähdäksesi lisää",
     "armrestDesc": "Yksi kaukosäädin kaikille Wi-Fi-verkkosi televisioille. Ilmainen, ei mainoksia.",
     "exploreApp": "Tutustu sovellukseen",
-    "rdvDesc": "Tutkija-, varmistaja-, uudelleenarvioija-, kirjoittaja- ja kaupankäyntiagentit, jotka toimivat kuin oikea sijoittaja. Alkoi OpenClawilla maaliskuussa 2026, toimii nyt Claude-agenteilla.",
+    "rdvDesc": "Tutkija-, varmistaja-, uudelleenarvioija-, kirjoittaja- ja kaupankäyntiagentit, jotka toimivat kuin oikea sijoittaja. Alkoi OpenClawilla maaliskuussa 2026, toimii nyt CLI-agenteilla.",
     "substackLink": "Substack",
     "quillDesc": "Rauhallinen paperipäiväkirjan tuntuinen kalori- ja makroseuranta iPhonelle. Kirjaa ateriat sanoin, äänellä, kuvalla tai viivakoodilla.",
     "seeQuill": "Tutustu Quilliin",

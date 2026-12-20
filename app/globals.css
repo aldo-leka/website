@@ -148,12 +148,20 @@ html {
 }
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: url("/art/bg-pattern.webp");
+  background-repeat: repeat;
+  background-size: 460px 460px;
   color: var(--ink);
   font-family: "DM Sans Variable", sans-serif;
   font-size: 17px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+}
+@media (max-width: 640px) {
+  body {
+    background-size: 360px 360px;
+  }
 }
 a {
   color: inherit;
