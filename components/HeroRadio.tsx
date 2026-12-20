@@ -1133,6 +1133,10 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
   const currentTrack = playlist?.tracks[activeIndex % (playlist.tracks.length || 1)] ?? null;
   const posterUrl = currentTrack?.frames[0] ?? null;
   const accentColor = currentTrack?.accent ?? "#f7665d";
+  const moodPrimary = currentTrack ? currentTrack.mood.split(" / ")[0] : "";
+  const moodSecondary = currentTrack && currentTrack.mood.includes(" / ")
+    ? currentTrack.mood.slice(moodPrimary.length)
+    : "";
 
   return (
     <figure
@@ -1147,8 +1151,8 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
         aria-pressed={isUnmuted}
         aria-label={
           isUnmuted
-            ? `Mute live radio animation${currentTrack ? `, playing ${currentTrack.title}` : ""}`
-            : `Click animation to listen to live radio${currentTrack ? `, now playing ${currentTrack.title}` : ""}`
+            ? `Mute live radio animation${currentTrack ? `, playing ${currentTrack.title}, ${currentTrack.mood}` : ""}`
+            : `Click animation to listen to live radio${currentTrack ? `, now playing ${currentTrack.title}, ${currentTrack.mood}` : ""}`
         }
       >
         <span
@@ -1162,10 +1166,6 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
           aria-hidden="true"
         />
         <span className="hero-radio-tint" aria-hidden="true" />
-        <span className="hero-radio-mobile-dot" aria-hidden="true">
-          <span className="hero-radio-dot" />
-          <span>Live</span>
-        </span>
         <span className={`hero-radio-pill${isUnmuted ? " is-live" : ""}`} aria-hidden="true">
           {isUnmuted ? (
             <>
@@ -1200,7 +1200,12 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       <figcaption className="hero-radio-meta">
         <span className="hero-radio-track">
           <strong>{currentTrack ? currentTrack.title : "Tuning in..."}</strong>
-          {currentTrack ? <span className="hero-radio-mood">{currentTrack.mood}</span> : null}
+          {currentTrack ? (
+            <span className="hero-radio-mood" aria-label={currentTrack.mood}>
+              {moodPrimary}
+              {moodSecondary ? <span className="hero-radio-mood-rest">{moodSecondary}</span> : null}
+            </span>
+          ) : null}
         </span>
       </figcaption>
       <audio ref={audioARef} preload="none" playsInline />
