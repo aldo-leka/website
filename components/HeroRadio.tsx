@@ -22,6 +22,30 @@ interface DrawState {
   crossfadeAlpha: number;
 }
 
+interface AudioGraph {
+  ctx: AudioContext;
+  sourceA: MediaElementAudioSourceNode;
+  sourceB: MediaElementAudioSourceNode;
+  gainA: GainNode;
+  gainB: GainNode;
+  masterGain: GainNode;
+  analyser: AnalyserNode;
+  freqData: Uint8Array<ArrayBuffer>;
+}
+
+const VISUALIZER_BANDS: ReadonlyArray<readonly [number, number]> = [
+  [55, 125],
+  [125, 240],
+  [240, 480],
+  [480, 980],
+  [980, 2000],
+  [2000, 4200],
+  [4200, 9600],
+];
+
+const BAR_COUNT = VISUALIZER_BANDS.length;
+const MAX_BLOB_CACHE = 6;
+
 function hexToRgba(hex: string, alpha: number): string {
   const clean = hex.replace("#", "");
   if (clean.length !== 6) return `rgba(247, 102, 93, ${alpha})`;
@@ -96,8 +120,53 @@ function safeSetVolume(el: HTMLAudioElement | null, vol: number) {
   try {
     el.volume = clamped;
   } catch {
-    // Some mobile browsers keep HTMLAudioElement.volume read-only.
+    // iOS Safari keeps HTMLAudioElement.volume read-only; GainNode handles fading there.
   }
+}
+
+function setGainSmooth(node: GainNode, value: number, ctx: AudioContext, tau = 0.018) {
+  const clamped = Math.max(0, Math.min(1, value));
+  try {
+    node.gain.cancelScheduledValues(ctx.currentTime);
+    node.gain.setTargetAtTime(clamped, ctx.currentTime, tau);
+  } catch {
+    node.gain.value = clamped;
+  }
+}
+
+function isAbortError(err: unknown): boolean {
+  return Boolean(err && typeof err === "object" && "name" in err && (err as { name: unknown }).name === "AbortError");
+}
+
+function computeBarLevels(graph: AudioGraph): number[] {
+  const { analyser, ctx, freqData } = graph;
+  analyser.getByteFrequencyData(freqData);
+  const nyquist = ctx.sampleRate * 0.5;
+  const binWidth = nyquist / freqData.length;
+  const levels = new Array<number>(BAR_COUNT);
+
+  for (let i = 0; i < BAR_COUNT; i++) {
+    const [loHz, hiHz] = VISUALIZER_BANDS[i];
+    const loBin = Math.max(1, Math.min(freqData.length - 1, Math.floor(loHz / binWidth)));
+    const hiBin = Math.max(loBin, Math.min(freqData.length - 1, Math.ceil(hiHz / binWidth)));
+    let sum = 0;
+    let peak = 0;
+    let count = 0;
+    for (let b = loBin; b <= hiBin; b++) {
+      const v = freqData[b];
+      sum += v;
+      if (v > peak) peak = v;
+      count += 1;
+    }
+    const avg = count > 0 ? sum / count : 0;
+    const raw = (0.62 * avg + 0.38 * peak) / 255;
+    // Slight perceptual tilt so hi-hats/air stay visible alongside bass energy.
+    const tilted = Math.min(1, raw * (1.0 + i * 0.075));
+    const shaped = Math.pow(tilted, 0.85);
+    levels[i] = Math.max(0.16, Math.min(1, shaped));
+  }
+
+  return levels;
 }
 
 export function HeroRadio({ initialNow }: HeroRadioProps) {
@@ -110,8 +179,10 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const progressRef = useRef<HTMLSpanElement | null>(null);
+  const barsRef = useRef<HTMLSpanElement | null>(null);
   const audioARef = useRef<HTMLAudioElement | null>(null);
   const audioBRef = useRef<HTMLAudioElement | null>(null);
+  const audioGraphRef = useRef<AudioGraph | null>(null);
   const primarySlotRef = useRef<"a" | "b">("a");
 
   const playlistRef = useRef<RadioPlaylist | null>(initialNow?.playlist ?? null);
@@ -119,13 +190,17 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
     initialNow ? initialNow.serverEpochSec - Date.now() / 1000 : 0,
   );
   const isUnmutedRef = useRef(false);
+  const toggleSeqRef = useRef(0);
   const reducedMotionRef = useRef(false);
   const activeIndexRef = useRef<number>(initialNow?.trackIndex ?? 0);
   const crossfadeActiveRef = useRef(false);
   const crossfadeTrackIndexRef = useRef<number | null>(null);
   const fetchInFlightRef = useRef(false);
   const lastSyncEpochRef = useRef<number>(Date.now());
+  const audioTrackUrlRef = useRef<{ a: string; b: string }>({ a: "", b: "" });
   const audioSrcRef = useRef<{ a: string; b: string }>({ a: "", b: "" });
+  const barLevelsRef = useRef<number[]>(new Array<number>(BAR_COUNT).fill(0.16));
+  const pendingSeekCleanupRef = useRef<(() => void) | null>(null);
 
   const imageCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const grainCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -135,8 +210,98 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
   const getPrimaryAudio = () => (primarySlotRef.current === "a" ? audioARef.current : audioBRef.current);
   const getSecondaryAudio = () => (primarySlotRef.current === "a" ? audioBRef.current : audioARef.current);
 
-  // Cache small track MP3s as local blob URLs so browsers always report full seekable range
-  // and jump straight to the exact server-clock second even when proxies chunk-encode streams.
+  const setSlotVolume = useCallback((slot: "a" | "b", vol: number, tau = 0.02) => {
+    const graph = audioGraphRef.current;
+    const el = slot === "a" ? audioARef.current : audioBRef.current;
+    if (graph) {
+      const node = slot === "a" ? graph.gainA : graph.gainB;
+      setGainSmooth(node, vol, graph.ctx, tau);
+      safeSetVolume(el, 1);
+    } else {
+      safeSetVolume(el, vol);
+    }
+  }, []);
+
+  const setMasterGain = useCallback((vol: number, immediate = false) => {
+    const graph = audioGraphRef.current;
+    if (!graph) return;
+    if (immediate) {
+      try {
+        graph.masterGain.gain.cancelScheduledValues(graph.ctx.currentTime);
+        graph.masterGain.gain.setValueAtTime(Math.max(0, Math.min(1, vol)), graph.ctx.currentTime);
+      } catch {
+        graph.masterGain.gain.value = Math.max(0, Math.min(1, vol));
+      }
+    } else {
+      setGainSmooth(graph.masterGain, vol, graph.ctx, 0.018);
+    }
+  }, []);
+
+  // Lazily create WebAudio graph synchronously inside the first tap gesture so iOS Safari unlocks cleanly.
+  const ensureAudioGraph = useCallback((): AudioGraph | null => {
+    if (audioGraphRef.current) return audioGraphRef.current;
+    const a = audioARef.current;
+    const b = audioBRef.current;
+    if (!a || !b || typeof window === "undefined") return null;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return null;
+
+    try {
+      const ctx = new AudioCtx();
+      const sourceA = ctx.createMediaElementSource(a);
+      const sourceB = ctx.createMediaElementSource(b);
+      const gainA = ctx.createGain();
+      const gainB = ctx.createGain();
+      const masterGain = ctx.createGain();
+      const analyser = ctx.createAnalyser();
+
+      analyser.fftSize = 512;
+      analyser.smoothingTimeConstant = 0.68;
+      analyser.minDecibels = -85;
+      analyser.maxDecibels = -18;
+
+      gainA.gain.value = 1;
+      gainB.gain.value = 0;
+      masterGain.gain.value = 0;
+
+      sourceA.connect(gainA);
+      sourceB.connect(gainB);
+      gainA.connect(masterGain);
+      gainB.connect(masterGain);
+      masterGain.connect(analyser);
+      analyser.connect(ctx.destination);
+
+      safeSetVolume(a, 1);
+      safeSetVolume(b, 1);
+
+      const graph: AudioGraph = {
+        ctx,
+        sourceA,
+        sourceB,
+        gainA,
+        gainB,
+        masterGain,
+        analyser,
+        freqData: new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount)),
+      };
+      audioGraphRef.current = graph;
+      return graph;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const clearPendingSeek = useCallback(() => {
+    if (pendingSeekCleanupRef.current) {
+      pendingSeekCleanupRef.current();
+      pendingSeekCleanupRef.current = null;
+    }
+  }, []);
+
+  // Cache track MP3s as local same-origin blob URLs so browsers always report full [0, duration]
+  // seekability and work cleanly with WebAudio createMediaElementSource.
   const ensureAudioBlob = useCallback((url: string): Promise<string | null> => {
     const existing = audioBlobCacheRef.current.get(url);
     if (existing) return Promise.resolve(existing);
@@ -148,12 +313,16 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
         const blob = await res.blob();
         const blobUrl = URL.createObjectURL(blob);
         const cache = audioBlobCacheRef.current;
-        if (cache.size >= 4) {
-          const oldestKey = cache.keys().next().value;
-          if (oldestKey) {
-            const oldestUrl = cache.get(oldestKey);
-            if (oldestUrl) URL.revokeObjectURL(oldestUrl);
-            cache.delete(oldestKey);
+        if (cache.size >= MAX_BLOB_CACHE) {
+          // Avoid revoking a blob URL currently assigned to either audio element.
+          const inUseA = audioSrcRef.current.a;
+          const inUseB = audioSrcRef.current.b;
+          for (const [k, v] of cache.entries()) {
+            if (v !== inUseA && v !== inUseB) {
+              URL.revokeObjectURL(v);
+              cache.delete(k);
+              break;
+            }
           }
         }
         cache.set(url, blobUrl);
@@ -179,11 +348,28 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
     }
   }, []);
 
-  const ensureAudioSrc = useCallback((slot: "a" | "b", url: string) => {
+  // Never swap src on an actively playing slot for the same track (prevents tab-switch restarts).
+  const ensureAudioSrc = useCallback((
+    slot: "a" | "b",
+    canonicalUrl: string,
+    options?: { preferBlobOnly?: boolean; allowReloadIfPaused?: boolean },
+  ) => {
     const el = slot === "a" ? audioARef.current : audioBRef.current;
     if (!el) return null;
-    const resolved = audioBlobCacheRef.current.get(url) ?? url;
-    if (audioSrcRef.current[slot] !== resolved) {
+    const blobUrl = audioBlobCacheRef.current.get(canonicalUrl) ?? null;
+    if (options?.preferBlobOnly && !blobUrl) return el;
+
+    const sameTrack = audioTrackUrlRef.current[slot] === canonicalUrl;
+    const currentSrc = audioSrcRef.current[slot];
+    if (sameTrack) {
+      if (!el.paused) return el;
+      if (currentSrc.startsWith("blob:")) return el;
+      if (!blobUrl || options?.allowReloadIfPaused === false) return el;
+    }
+
+    const resolved = blobUrl ?? canonicalUrl;
+    if (currentSrc !== resolved) {
+      audioTrackUrlRef.current[slot] = canonicalUrl;
       audioSrcRef.current[slot] = resolved;
       el.src = resolved;
       el.load();
@@ -191,7 +377,27 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
     return el;
   }, []);
 
-  const syncWithServer = useCallback(async (alignAudioIfUnmuted = false) => {
+  // Silently wire the muted primary element to its cached blob so the user's tap can seek + play synchronously.
+  const prewireMutedTrack = useCallback((track: RadioTrack | undefined) => {
+    if (!track || isUnmutedRef.current) return;
+    const slot = primarySlotRef.current;
+    const blobUrl = audioBlobCacheRef.current.get(track.audioUrl);
+    if (blobUrl) {
+      ensureAudioSrc(slot, track.audioUrl, { preferBlobOnly: true });
+      return;
+    }
+    void ensureAudioBlob(track.audioUrl).then((readyBlob) => {
+      if (!readyBlob || isUnmutedRef.current) return;
+      const pl = playlistRef.current;
+      if (!pl) return;
+      const current = pl.tracks[activeIndexRef.current % pl.tracks.length];
+      if (current && current.audioUrl === track.audioUrl) {
+        ensureAudioSrc(primarySlotRef.current, track.audioUrl, { preferBlobOnly: true });
+      }
+    });
+  }, [ensureAudioBlob, ensureAudioSrc]);
+
+  const syncWithServer = useCallback(async () => {
     if (fetchInFlightRef.current) return null;
     fetchInFlightRef.current = true;
     try {
@@ -206,60 +412,63 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       serverOffsetRef.current = data.serverEpochSec - midpointEpochSec;
       lastSyncEpochRef.current = t1;
 
+      const prevPlaylist = playlistRef.current;
+      const playingId = prevPlaylist?.tracks[activeIndexRef.current % prevPlaylist.tracks.length]?.id ?? null;
+
       playlistRef.current = data.playlist;
       setPlaylist(data.playlist);
-
-      const currentTrack = data.playlist.tracks[data.trackIndex];
-      const nextTrack = data.playlist.tracks[data.nextTrackIndex];
-      preloadTrackFrames(currentTrack);
-      preloadTrackFrames(nextTrack);
-      if (currentTrack) void ensureAudioBlob(currentTrack.audioUrl);
 
       if (!isUnmutedRef.current) {
         activeIndexRef.current = data.trackIndex;
         setActiveIndex(data.trackIndex);
-      } else if (alignAudioIfUnmuted) {
-        const primary = getPrimaryAudio();
-        if (primary && currentTrack) {
-          const slot = primarySlotRef.current;
-          ensureAudioSrc(slot, currentTrack.audioUrl);
-          try {
-            primary.currentTime = Math.min(Math.max(0, data.positionSec), Math.max(0, currentTrack.durationSec - 0.5));
-          } catch {
-            // Wait until metadata is ready.
-          }
-          primary.muted = false;
-          safeSetVolume(primary, 1);
-          activeIndexRef.current = data.trackIndex;
-          setActiveIndex(data.trackIndex);
-          crossfadeActiveRef.current = false;
-          crossfadeTrackIndexRef.current = null;
-          await primary.play().catch(() => {});
+        const currentTrack = data.playlist.tracks[data.trackIndex];
+        const nextTrack = data.playlist.tracks[data.nextTrackIndex];
+        preloadTrackFrames(currentTrack);
+        preloadTrackFrames(nextTrack);
+        prewireMutedTrack(currentTrack);
+        if (nextTrack) void ensureAudioBlob(nextTrack.audioUrl);
+      } else if (playingId) {
+        // Keep the active track label locked to the song actually playing even if playlist order updates.
+        const matchedIdx = data.playlist.tracks.findIndex((t) => t.id === playingId);
+        if (matchedIdx >= 0 && matchedIdx !== activeIndexRef.current) {
+          activeIndexRef.current = matchedIdx;
+          setActiveIndex(matchedIdx);
         }
+        const activeIdx = activeIndexRef.current % data.playlist.tracks.length;
+        const nextTrack = data.playlist.tracks[(activeIdx + 1) % data.playlist.tracks.length];
+        preloadTrackFrames(data.playlist.tracks[activeIdx]);
+        preloadTrackFrames(nextTrack);
+        if (nextTrack) void ensureAudioBlob(nextTrack.audioUrl);
       }
+
       return data;
     } catch {
       return null;
     } finally {
       fetchInFlightRef.current = false;
     }
-  }, [ensureAudioBlob, ensureAudioSrc, preloadTrackFrames]);
+  }, [ensureAudioBlob, preloadTrackFrames, prewireMutedTrack]);
 
   const stopSecondary = useCallback(() => {
-    const secondary = getSecondaryAudio();
+    const secondarySlot = primarySlotRef.current === "a" ? "b" : "a";
+    const secondary = secondarySlot === "a" ? audioARef.current : audioBRef.current;
     if (secondary) {
       secondary.pause();
       secondary.muted = true;
-      safeSetVolume(secondary, 0);
     }
+    setSlotVolume(secondarySlot, 0, 0.01);
     crossfadeActiveRef.current = false;
     crossfadeTrackIndexRef.current = null;
-  }, []);
+  }, [setSlotVolume]);
 
-  const muteRadio = useCallback(() => {
+  const handlePlaybackFailure = useCallback((seq: number, err: unknown) => {
+    if (seq !== toggleSeqRef.current) return;
+    if (isAbortError(err)) return;
+    clearPendingSeek();
     isUnmutedRef.current = false;
     setIsUnmuted(false);
-    setStatusError(null);
+    setStatusError("Tap again to listen");
+    setMasterGain(0, true);
     const a = audioARef.current;
     const b = audioBRef.current;
     if (a) {
@@ -272,89 +481,213 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
     }
     crossfadeActiveRef.current = false;
     crossfadeTrackIndexRef.current = null;
-  }, []);
+  }, [clearPendingSeek, setMasterGain]);
 
-  const unmuteRadio = useCallback(async () => {
+  const muteRadio = useCallback(() => {
+    toggleSeqRef.current += 1;
+    clearPendingSeek();
+    isUnmutedRef.current = false;
+    setIsUnmuted(false);
     setStatusError(null);
-    let currentPlaylist = playlistRef.current;
-    let nowData: RadioNow | null = null;
-    if (!currentPlaylist || Date.now() - lastSyncEpochRef.current > 20_000) {
-      nowData = await syncWithServer(false);
-      currentPlaylist = nowData?.playlist ?? playlistRef.current;
+    setMasterGain(0, true);
+    const a = audioARef.current;
+    const b = audioBRef.current;
+    if (a) {
+      a.muted = true;
+      a.pause();
     }
-    if (!currentPlaylist || currentPlaylist.tracks.length === 0) {
-      setStatusError("Station warming up");
+    if (b) {
+      b.muted = true;
+      b.pause();
+    }
+    crossfadeActiveRef.current = false;
+    crossfadeTrackIndexRef.current = null;
+    barLevelsRef.current.fill(0.16);
+  }, [clearPendingSeek, setMasterGain]);
+
+  const seekWhenReadyAndPlay = useCallback((
+    el: HTMLAudioElement,
+    track: RadioTrack,
+    playlistSnapshot: RadioPlaylist,
+    targetTrackIndex: number,
+    seq: number,
+    revealMasterGain: boolean,
+  ) => {
+    clearPendingSeek();
+    const applySeek = () => {
+      if (seq !== toggleSeqRef.current || !isUnmutedRef.current) return;
+      const freshNowSec = Date.now() / 1000 + serverOffsetRef.current;
+      const freshLive = computeRadioNow(playlistSnapshot, freshNowSec);
+      const maxDur = Number.isFinite(el.duration) && el.duration > 1 ? el.duration : track.durationSec;
+      const targetPos = freshLive.trackIndex === targetTrackIndex
+        ? Math.max(0, Math.min(freshLive.positionSec, Math.max(0, maxDur - 0.5)))
+        : 0;
+      if (Math.abs(el.currentTime - targetPos) > 0.25) {
+        try {
+          el.currentTime = targetPos;
+        } catch {
+          // Proceed from current offset if seeking is temporarily disallowed.
+        }
+      }
+      if (revealMasterGain) {
+        setMasterGain(1, false);
+      }
+    };
+
+    if (el.readyState >= 1) {
+      applySeek();
       return;
     }
 
+    const onReady = () => {
+      clearPendingSeek();
+      applySeek();
+    };
+    const timer = window.setTimeout(onReady, 2500);
+    el.addEventListener("loadedmetadata", onReady, { once: true });
+    el.addEventListener("error", onReady, { once: true });
+    pendingSeekCleanupRef.current = () => {
+      window.clearTimeout(timer);
+      el.removeEventListener("loadedmetadata", onReady);
+      el.removeEventListener("error", onReady);
+    };
+  }, [clearPendingSeek, setMasterGain]);
+
+  const unmuteRadio = useCallback(() => {
+    const seq = toggleSeqRef.current + 1;
+    toggleSeqRef.current = seq;
+    clearPendingSeek();
+
+    const currentPlaylist = playlistRef.current;
+    if (!currentPlaylist || currentPlaylist.tracks.length === 0) {
+      isUnmutedRef.current = false;
+      setIsUnmuted(false);
+      setStatusError("Station warming up");
+      void syncWithServer();
+      return;
+    }
+
+    // 1. Update intent & unlock WebAudio synchronously inside the tap gesture (never await first!).
+    isUnmutedRef.current = true;
+    setIsUnmuted(true);
+    setStatusError(null);
+
+    const graph = ensureAudioGraph();
+    if (graph && graph.ctx.state !== "running") {
+      void graph.ctx.resume().catch(() => {});
+    }
+
     const nowSec = Date.now() / 1000 + serverOffsetRef.current;
-    const live = nowData ?? computeRadioNow(currentPlaylist, nowSec);
+    const live = computeRadioNow(currentPlaylist, nowSec);
     const currentTrack = currentPlaylist.tracks[live.trackIndex];
     const nextTrack = currentPlaylist.tracks[live.nextTrackIndex];
     preloadTrackFrames(currentTrack);
     preloadTrackFrames(nextTrack);
+    activeIndexRef.current = live.trackIndex;
+    setActiveIndex(live.trackIndex);
 
     const primarySlot = primarySlotRef.current;
-    const blobUrl = await ensureAudioBlob(currentTrack.audioUrl);
-    const resolvedSrc = blobUrl ?? currentTrack.audioUrl;
-    const isFreshSrc = audioSrcRef.current[primarySlot] !== resolvedSrc;
-    const primary = ensureAudioSrc(primarySlot, currentTrack.audioUrl);
     stopSecondary();
-    if (!primary) return;
+    setSlotVolume(primarySlot, 1, 0.01);
 
-    const seekAndPlay = async () => {
-      // Wait for metadata on a fresh source so loadstart never resets currentTime back to 0.
-      if (isFreshSrc || primary.readyState < 1) {
-        await new Promise<void>((resolve) => {
-          const done = () => {
-            primary.removeEventListener("loadedmetadata", done);
-            primary.removeEventListener("error", done);
-            resolve();
-          };
-          primary.addEventListener("loadedmetadata", done, { once: true });
-          primary.addEventListener("error", done, { once: true });
-          window.setTimeout(done, 4000);
+    const cachedBlob = audioBlobCacheRef.current.get(currentTrack.audioUrl) ?? null;
+    const primary = ensureAudioSrc(primarySlot, currentTrack.audioUrl, { allowReloadIfPaused: true });
+    if (!primary) {
+      handlePlaybackFailure(seq, new Error("Missing audio element"));
+      return;
+    }
+
+    primary.muted = false;
+
+    if (cachedBlob || audioSrcRef.current[primarySlot].startsWith("blob:")) {
+      // Fast path: blob is local in memory, so seek + unmute + play fire cleanly with zero 0:00 flash.
+      if (primary.readyState >= 1) {
+        seekWhenReadyAndPlay(primary, currentTrack, currentPlaylist, live.trackIndex, seq, false);
+        setMasterGain(1, false);
+      } else {
+        setMasterGain(0, true);
+        seekWhenReadyAndPlay(primary, currentTrack, currentPlaylist, live.trackIndex, seq, true);
+      }
+
+      const playPromise = primary.play();
+      if (playPromise) {
+        playPromise.catch((err) => handlePlaybackFailure(seq, err));
+      }
+    } else {
+      // Cold-tap fallback: unlock <audio> synchronously right inside the gesture, then upgrade to blob.
+      setMasterGain(0, true);
+      const unlockPromise = primary.play();
+      if (unlockPromise) {
+        unlockPromise.catch((err) => {
+          if (seq === toggleSeqRef.current && !isAbortError(err)) {
+            handlePlaybackFailure(seq, err);
+          }
         });
       }
 
-      const freshNowSec = Date.now() / 1000 + serverOffsetRef.current;
-      const freshLive = computeRadioNow(currentPlaylist, freshNowSec);
-      const maxDur = Number.isFinite(primary.duration) && primary.duration > 1 ? primary.duration : currentTrack.durationSec;
-      const targetPos = freshLive.trackIndex === live.trackIndex
-        ? Math.max(0, Math.min(freshLive.positionSec, Math.max(0, maxDur - 0.5)))
-        : 0;
-
-      if (targetPos > 0.25) {
-        try {
-          primary.currentTime = targetPos;
-        } catch {
-          // Proceed from start if browser refuses seeking before buffer fills.
+      void ensureAudioBlob(currentTrack.audioUrl).then((blobUrl) => {
+        if (seq !== toggleSeqRef.current || !isUnmutedRef.current) return;
+        const freshNowSec = Date.now() / 1000 + serverOffsetRef.current;
+        const freshLive = computeRadioNow(currentPlaylist, freshNowSec);
+        if (blobUrl && freshLive.trackIndex === live.trackIndex && !audioSrcRef.current[primarySlot].startsWith("blob:")) {
+          audioTrackUrlRef.current[primarySlot] = currentTrack.audioUrl;
+          audioSrcRef.current[primarySlot] = blobUrl;
+          primary.src = blobUrl;
+          primary.load();
+          primary.muted = false;
+          seekWhenReadyAndPlay(primary, currentTrack, currentPlaylist, live.trackIndex, seq, true);
+          const p = primary.play();
+          if (p) p.catch((err) => handlePlaybackFailure(seq, err));
+        } else {
+          // Blob fetch failed: reveal the direct stream so the user still hears live audio.
+          setMasterGain(1, false);
         }
-      }
-
-      primary.muted = false;
-      safeSetVolume(primary, 1);
-      await primary.play();
-    };
-
-    try {
-      await seekAndPlay();
-      isUnmutedRef.current = true;
-      setIsUnmuted(true);
-      activeIndexRef.current = live.trackIndex;
-      setActiveIndex(live.trackIndex);
-    } catch {
-      setStatusError("Tap again to listen");
+      });
     }
-  }, [ensureAudioBlob, ensureAudioSrc, preloadTrackFrames, stopSecondary, syncWithServer]);
+
+    // Refresh playlist & server clock silently in the background AFTER play has started.
+    void syncWithServer();
+    if (nextTrack) void ensureAudioBlob(nextTrack.audioUrl);
+  }, [
+    clearPendingSeek,
+    ensureAudioBlob,
+    ensureAudioGraph,
+    ensureAudioSrc,
+    handlePlaybackFailure,
+    preloadTrackFrames,
+    seekWhenReadyAndPlay,
+    setMasterGain,
+    setSlotVolume,
+    stopSecondary,
+    syncWithServer,
+  ]);
 
   const handleToggle = useCallback(() => {
     if (isUnmutedRef.current) {
       muteRadio();
     } else {
-      void unmuteRadio();
+      unmuteRadio();
     }
   }, [muteRadio, unmuteRadio]);
+
+  useEffect(() => {
+    if (audioARef.current) {
+      audioARef.current.defaultMuted = true;
+      audioARef.current.muted = true;
+    }
+    if (audioBRef.current) {
+      audioBRef.current.defaultMuted = true;
+      audioBRef.current.muted = true;
+    }
+    return () => {
+      clearPendingSeek();
+      const graph = audioGraphRef.current;
+      if (graph) {
+        void graph.ctx.close().catch(() => {});
+        audioGraphRef.current = null;
+      }
+    };
+  }, [clearPendingSeek]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -371,21 +704,69 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
   useEffect(() => {
     grainCanvasRef.current = createGrainCanvas();
     if (initialNow?.playlist) {
-      preloadTrackFrames(initialNow.playlist.tracks[initialNow.trackIndex]);
-      preloadTrackFrames(initialNow.playlist.tracks[initialNow.nextTrackIndex]);
+      const currentTrack = initialNow.playlist.tracks[initialNow.trackIndex];
+      const nextTrack = initialNow.playlist.tracks[initialNow.nextTrackIndex];
+      preloadTrackFrames(currentTrack);
+      preloadTrackFrames(nextTrack);
+      prewireMutedTrack(currentTrack);
+      if (nextTrack) void ensureAudioBlob(nextTrack.audioUrl);
     }
-    void syncWithServer(false);
+    void syncWithServer();
 
     const onVisibility = () => {
-      if (document.visibilityState === "visible") {
-        void syncWithServer(isUnmutedRef.current);
+      if (document.visibilityState !== "visible") return;
+      // Always refresh playlist/clock silently; NEVER re-seek or restart an actively playing element.
+      void syncWithServer();
+
+      if (!isUnmutedRef.current) return;
+      const graph = audioGraphRef.current;
+      if (graph && graph.ctx.state !== "running") {
+        void graph.ctx.resume().catch(() => {});
+      }
+      setMasterGain(1, false);
+      const primarySlot = primarySlotRef.current;
+      const primary = primarySlot === "a" ? audioARef.current : audioBRef.current;
+      if (!primary) return;
+
+      primary.muted = false;
+      if (!crossfadeActiveRef.current) {
+        setSlotVolume(primarySlot, 1, 0.015);
+      }
+
+      // Only intervene if the browser unexpectedly paused or ended playback while backgrounded.
+      if (primary.paused && !primary.ended) {
+        const pl = playlistRef.current;
+        if (pl && !crossfadeActiveRef.current && primary.readyState >= 1) {
+          const live = computeRadioNow(pl, Date.now() / 1000 + serverOffsetRef.current);
+          if (live.trackIndex === activeIndexRef.current) {
+            const drift = Math.abs(primary.currentTime - live.positionSec);
+            if (drift > 5) {
+              const track = pl.tracks[live.trackIndex];
+              const maxDur = Number.isFinite(primary.duration) && primary.duration > 1 ? primary.duration : track.durationSec;
+              try {
+                primary.currentTime = Math.max(0, Math.min(live.positionSec, Math.max(0, maxDur - 0.5)));
+              } catch {
+                // Keep playing from current spot.
+              }
+            }
+          }
+        }
+        const seq = toggleSeqRef.current;
+        const p = primary.play();
+        if (p) {
+          p.catch((err) => {
+            if (seq === toggleSeqRef.current && !isAbortError(err)) {
+              handlePlaybackFailure(seq, err);
+            }
+          });
+        }
       }
     };
     document.addEventListener("visibilitychange", onVisibility);
 
     const poll = window.setInterval(() => {
       if (document.visibilityState === "visible" && !isUnmutedRef.current) {
-        void syncWithServer(false);
+        void syncWithServer();
       }
     }, 120_000);
 
@@ -393,7 +774,16 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       document.removeEventListener("visibilitychange", onVisibility);
       window.clearInterval(poll);
     };
-  }, [initialNow, preloadTrackFrames, syncWithServer]);
+  }, [
+    ensureAudioBlob,
+    handlePlaybackFailure,
+    initialNow,
+    preloadTrackFrames,
+    prewireMutedTrack,
+    setMasterGain,
+    setSlotVolume,
+    syncWithServer,
+  ]);
 
   useEffect(() => {
     const cache = audioBlobCacheRef.current;
@@ -413,12 +803,38 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
 
     let rafId = 0;
     let lastDrawTime = 0;
+    let lastMutedPrewireTrackId = "";
+
+    const updateVisualizerBars = () => {
+      const container = barsRef.current;
+      const graph = audioGraphRef.current;
+      if (!container || !graph || !isUnmutedRef.current || graph.ctx.state !== "running") {
+        barLevelsRef.current.fill(0.16);
+        if (container) {
+          const bars = container.children;
+          for (let i = 0; i < bars.length; i++) {
+            (bars[i] as HTMLElement).style.transform = "scaleY(0.18)";
+          }
+        }
+        return 0;
+      }
+
+      const levels = computeBarLevels(graph);
+      barLevelsRef.current = levels;
+      const bars = container.children;
+      for (let i = 0; i < bars.length && i < levels.length; i++) {
+        (bars[i] as HTMLElement).style.transform = `scaleY(${levels[i].toFixed(3)})`;
+      }
+      return (levels[0] + levels[1]) * 0.5;
+    };
 
     const getDrawState = (): DrawState | null => {
       const pl = playlistRef.current;
       if (!pl || pl.tracks.length === 0) return null;
 
       if (isUnmutedRef.current) {
+        const primarySlot = primarySlotRef.current;
+        const nextSlot = primarySlot === "a" ? "b" : "a";
         const primary = getPrimaryAudio();
         const secondary = getSecondaryAudio();
         const idx = activeIndexRef.current % pl.tracks.length;
@@ -436,53 +852,49 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
         if (dur - pos <= effectiveFade + 16) {
           preloadTrackFrames(nextTrack);
           void ensureAudioBlob(nextTrack.audioUrl);
-          const nextSlot = primarySlotRef.current === "a" ? "b" : "a";
-          const nextResolved = audioBlobCacheRef.current.get(nextTrack.audioUrl) ?? nextTrack.audioUrl;
-          if (!crossfadeActiveRef.current && audioSrcRef.current[nextSlot] !== nextResolved) {
-            ensureAudioSrc(nextSlot, nextTrack.audioUrl);
+          if (!crossfadeActiveRef.current) {
+            ensureAudioSrc(nextSlot, nextTrack.audioUrl, { preferBlobOnly: true });
           }
         }
 
         // Start overlapping crossfade when approaching the end of this track.
         if (pl.tracks.length > 1 && effectiveFade > 0 && pos >= stepSec && !crossfadeActiveRef.current) {
-          const nextSlot = primarySlotRef.current === "a" ? "b" : "a";
-          const nextEl = ensureAudioSrc(nextSlot, nextTrack.audioUrl);
+          const nextEl = ensureAudioSrc(nextSlot, nextTrack.audioUrl, { allowReloadIfPaused: true });
           if (nextEl) {
             crossfadeActiveRef.current = true;
             crossfadeTrackIndexRef.current = nextIdx;
             try {
               nextEl.currentTime = 0;
             } catch {
-              // Start at 0 on load.
+              // Starts at 0 on load.
             }
             nextEl.muted = false;
-            safeSetVolume(nextEl, 0);
+            setSlotVolume(nextSlot, 0, 0.01);
             void nextEl.play().catch(() => {});
           }
         }
 
-        // Drive dual-<audio> crossfade ramp and canvas blend.
+        // Drive dual-<audio> GainNode crossfade ramp and canvas blend.
         if (crossfadeActiveRef.current && secondary && effectiveFade > 0 && crossfadeTrackIndexRef.current !== null) {
           const fadeProgress = Math.max(0, Math.min(1, (pos - stepSec) / effectiveFade));
           const eased = fadeProgress * fadeProgress * (3 - 2 * fadeProgress);
-          safeSetVolume(primary, 1 - eased);
-          safeSetVolume(secondary, eased);
+          setSlotVolume(primarySlot, 1 - eased, 0.025);
+          setSlotVolume(nextSlot, eased, 0.025);
 
           if (fadeProgress >= 0.995 || (primary && primary.ended)) {
             if (primary) {
               primary.pause();
               primary.muted = true;
-              safeSetVolume(primary, 0);
             }
-            primarySlotRef.current = primarySlotRef.current === "a" ? "b" : "a";
+            setSlotVolume(primarySlot, 0, 0.01);
+            primarySlotRef.current = nextSlot;
             const promotedIdx = crossfadeTrackIndexRef.current;
             crossfadeActiveRef.current = false;
             crossfadeTrackIndexRef.current = null;
             activeIndexRef.current = promotedIdx;
             setActiveIndex(promotedIdx);
-            safeSetVolume(getPrimaryAudio(), 1);
-            // Refresh playlist in the background so newly added weekly tracks pick up automatically.
-            void syncWithServer(false);
+            setSlotVolume(nextSlot, 1, 0.02);
+            void syncWithServer();
             return {
               trackIndex: promotedIdx,
               positionSec: getPrimaryAudio()?.currentTime ?? 0,
@@ -499,15 +911,33 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
           };
         }
 
-        // Single-track loop fallback.
+        // Single-track loop fallback or end-of-track safety net.
         if (primary && primary.ended) {
-          try {
-            primary.currentTime = 0;
-          } catch {
-            // ignore
+          if (pl.tracks.length > 1) {
+            const nextEl = ensureAudioSrc(nextSlot, nextTrack.audioUrl, { allowReloadIfPaused: true });
+            if (nextEl) {
+              try {
+                nextEl.currentTime = 0;
+              } catch {
+                // ignore
+              }
+              nextEl.muted = false;
+              setSlotVolume(primarySlot, 0, 0.01);
+              setSlotVolume(nextSlot, 1, 0.01);
+              primarySlotRef.current = nextSlot;
+              activeIndexRef.current = nextIdx;
+              setActiveIndex(nextIdx);
+              void nextEl.play().catch(() => {});
+            }
+          } else {
+            try {
+              primary.currentTime = 0;
+            } catch {
+              // ignore
+            }
+            void primary.play().catch(() => {});
           }
-          void primary.play().catch(() => {});
-          void syncWithServer(false);
+          void syncWithServer();
         }
 
         return {
@@ -529,6 +959,11 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       if (activeIndexRef.current !== live.trackIndex) {
         activeIndexRef.current = live.trackIndex;
         setActiveIndex(live.trackIndex);
+      }
+      if (track && lastMutedPrewireTrackId !== track.id) {
+        lastMutedPrewireTrackId = track.id;
+        prewireMutedTrack(track);
+        if (nextTrack) void ensureAudioBlob(nextTrack.audioUrl);
       }
 
       const effectiveFade = getEffectiveCrossfade(track, nextTrack, pl.tracks.length, pl.crossfadeSec);
@@ -559,6 +994,7 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       overallAlpha: number,
       saltOffset: number,
       stepClock: number,
+      bassEnergy: number,
     ) => {
       const frames = track.frames;
       if (frames.length === 0) return;
@@ -571,16 +1007,11 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       const fadeWindow = Math.min(0.18, 0.7 / sceneDur);
 
       const reduced = reducedMotionRef.current;
-      // Subtle stepped ~6 fps stop-motion craft jitter & gentle drift.
       const jx = reduced ? 0 : seededNoise(stepClock, 1 + saltOffset) * 2.1;
       const jy = reduced ? 0 : seededNoise(stepClock, 2 + saltOffset) * 1.6;
       const rot = reduced ? 0 : seededNoise(stepClock, 3 + saltOffset) * 0.0068;
       const kenBurns = reduced ? 1.03 : 1.035 + 0.042 * localFrac;
-
-      const beatFreq = (track.bpm || 120) / 60;
-      const beatPulse = !reduced && isUnmutedRef.current
-        ? Math.pow(0.5 + 0.5 * Math.cos(Math.PI * 2 * posSec * beatFreq), 4) * 0.012
-        : 0;
+      const beatPulse = !reduced && isUnmutedRef.current ? bassEnergy * 0.014 : 0;
 
       const currentImg = cache.get(frames[sceneIdx]);
       const nextImg = cache.get(frames[nextSceneIdx]);
@@ -600,10 +1031,10 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
 
     const renderFrame = (timestamp: number) => {
       rafId = window.requestAnimationFrame(renderFrame);
-      // Throttle smoothly (~30 fps compositor, stepped 6 fps stop-motion feel inside).
       if (timestamp - lastDrawTime < 30) return;
       lastDrawTime = timestamp;
 
+      const bassEnergy = updateVisualizerBars();
       const state = getDrawState();
       const pl = playlistRef.current;
       if (!state || !pl) return;
@@ -623,47 +1054,50 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       const track = pl.tracks[state.trackIndex];
       if (!track) return;
 
-      // Update thin progress bar cleanly without triggering React re-renders.
       if (progressRef.current) {
         const pct = Math.max(0, Math.min(100, (state.positionSec / Math.max(1, track.durationSec)) * 100));
         progressRef.current.style.width = `${pct.toFixed(2)}%`;
       }
 
-      // Warm charcoal-ivory base (never stark digital black).
       ctx.save();
       ctx.globalCompositeOperation = "source-over";
       ctx.fillStyle = "#efe8dc";
       ctx.fillRect(0, 0, w, h);
 
-      // Gentle film-palette grade matching aldoleka.com warm ivory / peach / butter theme.
       ctx.filter = "saturate(0.92) contrast(0.96) brightness(1.04)";
       const stepClock = Math.floor((Date.now() / 1000) * 6);
 
       if (state.crossfadeNextIndex !== null && state.crossfadeAlpha > 0) {
         const nextTrack = pl.tracks[state.crossfadeNextIndex];
-        drawTrackScene(track, state.positionSec, w, h, 1 - state.crossfadeAlpha * 0.65, 0, stepClock);
+        drawTrackScene(track, state.positionSec, w, h, 1 - state.crossfadeAlpha * 0.65, 0, stepClock, bassEnergy);
         if (nextTrack) {
-          drawTrackScene(nextTrack, Math.max(0, state.crossfadeAlpha * pl.crossfadeSec), w, h, state.crossfadeAlpha, 19, stepClock);
+          drawTrackScene(
+            nextTrack,
+            Math.max(0, state.crossfadeAlpha * pl.crossfadeSec),
+            w,
+            h,
+            state.crossfadeAlpha,
+            19,
+            stepClock,
+            bassEnergy,
+          );
         }
       } else {
-        drawTrackScene(track, state.positionSec, w, h, 1, 0, stepClock);
+        drawTrackScene(track, state.positionSec, w, h, 1, 0, stepClock, bassEnergy);
       }
 
       ctx.filter = "none";
 
-      // Lift deepest shadows toward warm sepia-paper so frames mesh seamlessly with #fffdf8 ivory.
       ctx.globalCompositeOperation = "screen";
       ctx.fillStyle = "rgba(54, 42, 34, 0.22)";
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle soft-light wash blending peach (#ffe4d9) and active track accent.
       ctx.globalCompositeOperation = "soft-light";
       ctx.fillStyle = "rgba(255, 228, 217, 0.28)";
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = hexToRgba(track.accent, 0.22);
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle warm paper-edge vignette.
       ctx.globalCompositeOperation = "source-over";
       const vig = ctx.createRadialGradient(w * 0.5, h * 0.46, w * 0.22, w * 0.5, h * 0.5, w * 0.72);
       vig.addColorStop(0, "rgba(255, 250, 240, 0)");
@@ -672,14 +1106,12 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, w, h);
 
-      // Soft bottom readability haze for the subtle listen pill.
       const bottomShade = ctx.createLinearGradient(0, h * 0.65, 0, h);
       bottomShade.addColorStop(0, "rgba(40, 30, 24, 0)");
       bottomShade.addColorStop(1, "rgba(38, 28, 22, 0.26)");
       ctx.fillStyle = bottomShade;
       ctx.fillRect(0, h * 0.65, w, h * 0.35);
 
-      // Fine tactile film grain.
       const grain = grainCanvasRef.current;
       if (grain) {
         const pattern = ctx.createPattern(grain, "repeat");
@@ -696,7 +1128,7 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
 
     rafId = window.requestAnimationFrame(renderFrame);
     return () => window.cancelAnimationFrame(rafId);
-  }, [ensureAudioBlob, ensureAudioSrc, preloadTrackFrames, syncWithServer]);
+  }, [ensureAudioBlob, ensureAudioSrc, preloadTrackFrames, prewireMutedTrack, setSlotVolume, syncWithServer]);
 
   const currentTrack = playlist?.tracks[activeIndex % (playlist.tracks.length || 1)] ?? null;
   const posterUrl = currentTrack?.frames[0] ?? null;
@@ -730,20 +1162,20 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
           aria-hidden="true"
         />
         <span className="hero-radio-tint" aria-hidden="true" />
-        <span className="hero-radio-badge" aria-hidden="true">
+        <span className="hero-radio-mobile-dot" aria-hidden="true">
           <span className="hero-radio-dot" />
-          <span className="hero-radio-badge-text">{RADIO_BADGE_TEXT}</span>
+          <span>Live</span>
         </span>
         <span className={`hero-radio-pill${isUnmuted ? " is-live" : ""}`} aria-hidden="true">
           {isUnmuted ? (
             <>
-              <span className="hero-radio-bars">
-                <i />
-                <i />
-                <i />
-                <i />
+              <span ref={barsRef} className="hero-radio-bars">
+                {Array.from({ length: BAR_COUNT }).map((_, i) => (
+                  <i key={i} />
+                ))}
               </span>
-              <span>On air · Mute</span>
+              <span className="hero-radio-pill-long">On air · Mute</span>
+              <span className="hero-radio-pill-short">Mute</span>
             </>
           ) : (
             <>
@@ -752,7 +1184,8 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
                 <path d="M22 9l-6 6" />
                 <path d="M16 9l6 6" />
               </svg>
-              <span>{statusError ?? "Click animation to listen"}</span>
+              <span className="hero-radio-pill-long">{statusError ?? "Click animation to listen"}</span>
+              <span className="hero-radio-pill-short">{statusError ? "Retry" : "Listen"}</span>
             </>
           )}
         </span>
@@ -760,19 +1193,18 @@ export function HeroRadio({ initialNow }: HeroRadioProps) {
           <span ref={progressRef} />
         </span>
       </button>
+      <span className="hero-radio-badge">
+        <span className="hero-radio-dot" aria-hidden="true" />
+        <span className="hero-radio-badge-text">{RADIO_BADGE_TEXT}</span>
+      </span>
       <figcaption className="hero-radio-meta">
         <span className="hero-radio-track">
           <strong>{currentTrack ? currentTrack.title : "Tuning in..."}</strong>
           {currentTrack ? <span className="hero-radio-mood">{currentTrack.mood}</span> : null}
         </span>
-        {currentTrack ? (
-          <span className="hero-radio-specs">
-            {currentTrack.bpm} BPM{currentTrack.key ? ` · ${currentTrack.key}` : ""}
-          </span>
-        ) : null}
       </figcaption>
-      <audio ref={audioARef} preload="none" muted playsInline />
-      <audio ref={audioBRef} preload="none" muted playsInline />
+      <audio ref={audioARef} preload="none" playsInline />
+      <audio ref={audioBRef} preload="none" playsInline />
     </figure>
   );
 }
