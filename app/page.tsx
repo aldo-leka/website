@@ -226,7 +226,7 @@ export default async function HomePage() {
                   <Link className="app-count" href={`${apps.quill.path}#downloads`}>
                     {downloadsLabel(quillDownloads)}
                   </Link>
-                ) : !apps.quill.storeUrl ? (
+                ) : !apps.quill.storeUrl && !apps.quill.playUrl ? (
                   <span className="app-count">{t("home.cardComingSoon")}</span>
                 ) : null}
               </div>

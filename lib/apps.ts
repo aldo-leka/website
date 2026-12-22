@@ -35,6 +35,7 @@ export const apps = {
     subtitle: "Calorie & Macro Diary",
     path: "/quill",
     storeUrl: null,
+    playUrl: "https://play.google.com/store/apps/details?id=com.aldoleka.quill",
   },
   edgarReader: {
     name: "Edgar Reader",
@@ -56,6 +57,6 @@ export const apps = {
 };
 // Set storeUrl to the PUBLIC apps.apple.com listing when each app is available.
 // A TestFlight invitation or a private App Store Connect record is not a store URL.
-// playUrl (Armrest and Edgar Reader) is the PUBLIC Google Play listing of the Android app.
+// playUrl (Armrest, Quill and Edgar Reader) is the PUBLIC Google Play listing of the Android app.
 export const contactEmail = "hello@aldoleka.com";
 export const supportEmail = "help@aldoleka.com";

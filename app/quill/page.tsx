@@ -24,7 +24,7 @@ export default async function QuillPage() {
         <div>
           <p className="eyebrow">
             {t("apps.quill.eyebrow")}
-            {!apps.quill.storeUrl ? ` · ${t("common.comingSoon")}` : ""}
+            {!apps.quill.storeUrl && !apps.quill.playUrl ? ` · ${t("common.comingSoon")}` : ""}
           </p>
           <h1>{renderRich(t("apps.quill.heroTitle"), u)}</h1>
           <p className="hero-description">{t("apps.quill.heroDesc")}</p>
@@ -41,6 +41,7 @@ export default async function QuillPage() {
           </div>
           <StoreLink
             url={apps.quill.storeUrl}
+            playUrl={apps.quill.playUrl}
             labels={storeLinkLabels(t)}
           />
         </div>
@@ -129,7 +130,7 @@ export default async function QuillPage() {
         app={{
           name: apps.quill.name,
           heading: t("apps.quill.statsHeading"),
-          stores: ["appStore"],
+          stores: ["appStore", "googlePlay"],
           appStoreLive: !!apps.quill.storeUrl,
         }}
       />
