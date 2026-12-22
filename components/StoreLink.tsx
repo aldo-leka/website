@@ -22,11 +22,20 @@ export function StoreLink({
   labels?: StoreLinkLabels;
 }) {
   if (!url) {
-    return (
+    const soon = (
       <p className="store-soon">
         <span aria-hidden="true" className="status-dot" />
         {labels.comingSoon}
       </p>
+    );
+    if (!playUrl) return soon;
+    return (
+      <div className="store-links">
+        <a className="button store-link" href={playUrl}>
+          {labels.getOnGooglePlay} <Arrow diagonal />
+        </a>
+        {soon}
+      </div>
     );
   }
   const appStore = (
