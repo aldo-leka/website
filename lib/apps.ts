@@ -41,7 +41,7 @@ export const apps = {
     name: "Edgar Reader",
     subtitle: "SEC 10-K Filings",
     path: "/edgar-reader",
-    storeUrl: null,
+    storeUrl: "https://apps.apple.com/app/id6843453347",
     chromeUrl:
       "https://chromewebstore.google.com/detail/obbkeiaeaboofjobngdeahebgiacpfgo",
     playUrl:
