@@ -54,9 +54,14 @@ export default async function PrivacyPage() {
             ),
           })}
         </p>
+        <p>{t("apps.edgarReader.privacyH1P3")}</p>
         <h2 id="device">{t("apps.edgarReader.privacyH2")}</h2>
         <p>{t("apps.edgarReader.privacyH2P1")}</p>
-        <p>{t("apps.edgarReader.privacyH2P2")}</p>
+        <p>
+          {renderRich(t("apps.edgarReader.privacyH2P2"), {
+            syncLink: (c) => <a href="#sync">{c}</a>,
+          })}
+        </p>
         <h2 id="icloud">{t("apps.edgarReader.privacyH3")}</h2>
         <p>
           {renderRich(t("apps.edgarReader.privacyH3P1"), {
