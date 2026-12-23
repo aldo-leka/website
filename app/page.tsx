@@ -190,9 +190,11 @@ export default async function HomePage() {
             style={{ "--tilt": TILTS[2] } as React.CSSProperties}
           >
             <span className="cork-pin-tape" aria-hidden="true" />
-            <span className="handwritten cork-stamp" aria-hidden="true">
-              {t("home.tagComingSoon")}
-            </span>
+            {apps.quill.storeUrl ? null : (
+              <span className="handwritten cork-stamp" aria-hidden="true">
+                {apps.quill.playUrl ? t("common.googlePlay") : t("home.tagComingSoon")}
+              </span>
+            )}
             <Link
               className="cork-card-art cork-art-icon"
               href={apps.quill.path}
