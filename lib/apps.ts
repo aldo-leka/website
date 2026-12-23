@@ -34,7 +34,7 @@ export const apps = {
     name: "Quill",
     subtitle: "Calorie & Macro Diary",
     path: "/quill",
-    storeUrl: null,
+    storeUrl: "https://apps.apple.com/app/id6848796186",
     playUrl: "https://play.google.com/store/apps/details?id=com.aldoleka.quill",
   },
   edgarReader: {
