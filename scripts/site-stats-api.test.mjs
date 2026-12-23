@@ -55,11 +55,11 @@ test('today’s two visits, country and source survive every queried range', asy
   assert.equal(data.status, 'ready');
   assert.equal(data.totalVisits, 2);
   assert.deepEqual(data.sources, [{ label: 'Direct', count: 1 }, { label: 'Google', count: 1 }]);
-  assert.deepEqual(data.countries, [{ label: 'Netherlands', count: 2 }]);
-  assert.deepEqual(data.latest, [{ label: 'United States', count: 1 }, { label: 'Netherlands', count: 2 }]);
+  assert.deepEqual(data.countries, [{ label: 'Netherlands', count: 2, code: 'NL' }]);
+  assert.deepEqual(data.latest, [{ label: 'United States', count: 1, code: 'US' }, { label: 'Netherlands', count: 2, code: 'NL' }]);
   assert.deepEqual(calls.sort(), ['countries', 'daily', 'latest', 'sources', 'total']);
   const dutch = await (await GET(new Request('http://localhost/api/site-stats?days=all&lang=nl'))).json();
-  assert.deepEqual(dutch.latest, [{ label: 'Verenigde Staten', count: 1 }, { label: 'Nederland', count: 2 }]);
+  assert.deepEqual(dutch.latest, [{ label: 'Verenigde Staten', count: 1, code: 'US' }, { label: 'Nederland', count: 2, code: 'NL' }]);
   assert.ok(!JSON.stringify(data).includes('local-test-password'));
   const recent = await (await GET(request(30))).json();
   assert.equal(recent.status, 'ready');

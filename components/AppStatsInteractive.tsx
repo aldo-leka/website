@@ -69,15 +69,16 @@ export function DailyBars({
   </div>;
 }
 
+function Flag({ code }: { code: string | null }) {
+  const src = code ? flag(code) : null;
+  // eslint-disable-next-line @next/next/no-img-element -- a 1 KB SVG: nothing for next/image to do
+  return src ? <img className="downloads-flag" src={src} alt="" width={18} height={18} loading="lazy" decoding="async" /> : null;
+}
+
 function Row({ row, widest }: { row: FormattedCountryRow; widest: number }) {
-  const src = row.code ? flag(row.code) : null;
   return <>
     <div>
-      <span>
-        {/* eslint-disable-next-line @next/next/no-img-element -- a 1 KB SVG: nothing for next/image to do */}
-        {src ? <img className="downloads-flag" src={src} alt="" width={18} height={18} loading="lazy" decoding="async" /> : null}
-        {row.label}
-      </span>
+      <span><Flag code={row.code} />{row.label}</span>
       <strong>{row.formattedCount}</strong>
     </div>
     <span className="stats-bar" aria-hidden="true"><span style={{ width: `${Math.max(1, row.share / widest * 100)}%` }} /></span>
@@ -115,7 +116,7 @@ export function CountryRanking({
   </ol>;
 }
 
-// The world map. Pointing at (or tapping) a country with downloads shows its name and count beside the pointer.
+// The world map. Pointing at (or tapping) a country with downloads shows its flag, name and count beside the pointer.
 export function MapTip({
   children,
   countLabels,
@@ -123,12 +124,13 @@ export function MapTip({
   children: React.ReactNode;
   countLabels: DownloadCountLabels;
 }) {
-  const [tip, setTip] = useState<{ name: string; count: number; formatted: string; x: number; y: number; width: number } | null>(null);
+  const [tip, setTip] = useState<{ code: string | null; name: string; count: number; formatted: string; x: number; y: number; width: number } | null>(null);
   const show = (event: React.PointerEvent<HTMLDivElement>) => {
     const hit = (event.target as Element).closest?.("[data-name]") as SVGElement | null;
     if (!hit) return setTip(null);
     const box = event.currentTarget.getBoundingClientRect();
     setTip({
+      code: hit.dataset.code || null,
       name: hit.dataset.name || "",
       count: Number(hit.dataset.count),
       formatted: hit.dataset.formatted || hit.dataset.count || "",
@@ -141,7 +143,7 @@ export function MapTip({
     {children}
     {tip && <p className="downloads-tip map" role="status"
       style={{ left: Math.min(Math.max(tip.x, 75), tip.width - 75), top: tip.y }}>
-      <strong>{tip.name}</strong>
+      <strong><Flag code={tip.code} />{tip.name}</strong>
       <span>{formatDownloadLabel(tip.count, tip.formatted, countLabels)}</span>
     </p>}
   </div>;

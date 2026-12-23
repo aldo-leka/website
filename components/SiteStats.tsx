@@ -231,7 +231,7 @@ function Folded({
 }) {
   if (!rows.length) return <p className="stats-empty-small">{empty}</p>;
   const total = rows.reduce((sum, row) => sum + row.count, 0) || 1;
-  const all: FormattedCountryRow[] = rows.map(row => ({ code: null, label: mapLabel(row.label), count: row.count,
+  const all: FormattedCountryRow[] = rows.map(row => ({ code: row.code ?? null, label: mapLabel(row.label), count: row.count,
     share: row.count / total, formattedCount: formatCount(row.count, intl) }));
   const rest = all.slice(FOLD);
   const restCount = rest.reduce((sum, row) => sum + row.count, 0);
