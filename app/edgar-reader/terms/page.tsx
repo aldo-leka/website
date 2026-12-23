@@ -55,6 +55,16 @@ export default async function TermsPage() {
         <p>{t("apps.edgarReader.termsH4P2")}</p>
         <h2 id="refunds">{t("apps.edgarReader.termsH5")}</h2>
         <p>{t("apps.edgarReader.termsH5P1")}</p>
+        <p>
+          {renderRich(t("apps.edgarReader.termsH5P2"), {
+            appleRefund: (c) => (
+              <a href="https://reportaproblem.apple.com">{c}</a>
+            ),
+            googleRefund: (c) => (
+              <a href="https://play.google.com/store/account">{c}</a>
+            ),
+          })}
+        </p>
         <h2 id="service">{t("apps.edgarReader.termsH6")}</h2>
         <p>
           {renderRich(t("apps.edgarReader.termsH6P1"), {
