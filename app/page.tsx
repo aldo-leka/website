@@ -62,10 +62,6 @@ export default async function HomePage() {
               u: (c) => <span className="underlined">{c}</span>,
             })}
           </h1>
-          <p className="handwritten cork-arrow-note" aria-hidden="true">
-            <span>{t("home.pinnedRadioNote")}</span>
-            <Arrow />
-          </p>
         </div>
         <div className="cork-hero-radio-slot">
           <ShaderHeroRadio

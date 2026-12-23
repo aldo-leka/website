@@ -2489,14 +2489,6 @@ html[dir="rtl"] .plus-doodle {
 .cork-hero h1 {
   font-size: clamp(48px, 5.4vw, 72px);
 }
-.cork-arrow-note {
-  margin-top: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  transform: rotate(-4deg);
-}
 .cork-hero-radio-slot {
   width: 100%;
   max-width: 410px;
@@ -3351,11 +3343,7 @@ html[dir="rtl"] .cork-stamp {
   left: 12px;
   transform: rotate(6deg);
 }
-html[dir="rtl"] .cork-arrow-note svg {
-  transform: scaleX(-1);
-}
 html[data-script="non-latin"] .cork-stamp,
-html[data-script="non-latin"] .cork-arrow-note,
 html[data-script="non-latin"] .jr-cork-note {
   font-family: inherit;
   font-size: 14px;
@@ -3395,9 +3383,6 @@ html[data-script="non-latin"] .jr-cork-note {
   }
   .cork-hero .underlined:after {
     height: 6px;
-  }
-  .cork-arrow-note {
-    display: none;
   }
   .cork-hero-radio-slot {
     justify-self: end;
