@@ -148,9 +148,9 @@ html {
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: url("/art/bg-pattern.webp");
+  background-image: url("/art/bg-things-i-like.webp");
   background-repeat: repeat;
-  background-size: 460px 460px;
+  background-size: 760px 760px;
   color: var(--ink);
   font-family: "DM Sans Variable", sans-serif;
   font-size: 17px;
@@ -159,7 +159,7 @@ body {
 }
 @media (max-width: 640px) {
   body {
-    background-size: 360px 360px;
+    background-size: 600px 600px;
   }
 }
 a {
