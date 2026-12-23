@@ -17,7 +17,7 @@ apps=(
   "count-my-shift|Count My Shift|6814605499|-|-|/root/website/data/apps/count-my-shift.json"
   "steady-rounds|Steady Rounds|6814609737|-|-|/root/website/data/apps/steady-rounds.json"
   "jobalbum|JobAlbum|6814814479|-|-|/root/website/data/apps/jobalbum.json"
-  # "quill|Quill|<APPLE_ID>|-|-|/opt/apps/website/data/apps/quill.json"
+  "quill|Quill|6848796186|com.aldoleka.quill|-|/root/website/data/apps/quill.json"
 )
 check='import json, sys; d = json.loads(sys.argv[1]); assert d["version"] == 1 and d["stores"]["appStore"]["total"] >= 0'
 summary='import json, sys
