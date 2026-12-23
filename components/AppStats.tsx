@@ -51,7 +51,7 @@ function WorldMap({
       })}
       {/* Invisible wider copies on top: they close the gaps between the dots, so pointing anywhere in a country counts. */}
       {shown.map(c => <path key={c.code} className="downloads-hit" d={countryDots[c.code]} stroke="transparent" strokeWidth="4.6"
-        strokeLinecap="square" data-name={name(c.code)} data-count={c.count} data-formatted={formatCount(c.count, intl)} />)}
+        strokeLinecap="square" data-code={c.code} data-name={name(c.code)} data-count={c.count} data-formatted={formatCount(c.count, intl)} />)}
     </svg>
   </MapTip>;
 }

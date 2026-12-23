@@ -1,6 +1,7 @@
 export const statsPeriods = [7, 30, 90, "all"] as const;
 export type StatsPeriod = (typeof statsPeriods)[number];
-export type Ranking = { label: string; count: number };
+// code: the country's two letters, for its flag; left out for sources and for unknown countries.
+export type Ranking = { label: string; count: number; code?: string };
 export type DayCount = { date: string; count: number };
 export type SiteStats = {
   status: "ready" | "not-configured" | "unavailable";
@@ -166,10 +167,15 @@ function countryName(id: unknown, regions: Intl.DisplayNames): { code: string | 
   return name && name !== code && code !== "ZZ" ? { code, label: name } : { code: null, label: "Unknown" };
 }
 
+function ranking(label: string, count: number, codes: Map<string, string>): Ranking {
+  const code = codes.get(label);
+  return code ? { label, count, code } : { label, count };
+}
+
 export function ranked(rows: ProviderRow[], kind: "countries" | "sources", locale = "en") {
   const totals = new Map<string, number>();
   const regions = new Intl.DisplayNames([locale], { type: "region" });
-  const countryCodes = new Set<string>();
+  const codes = new Map<string, string>();
   for (const row of rows) {
     const visits = count(row.count);
     if (!visits) continue;
@@ -177,29 +183,31 @@ export function ranked(rows: ProviderRow[], kind: "countries" | "sources", local
     if (kind === "sources") label = publicSource(row.name);
     else {
       const country = countryName(row.id, regions);
-      if (country.code) countryCodes.add(country.code);
+      if (country.code) codes.set(country.label, country.code);
       label = country.label;
     }
     totals.set(label, (totals.get(label) ?? 0) + visits);
   }
-  const countryCount = countryCodes.size;
-  const result: Ranking[] = [...totals].map(([label, visits]) => ({ label, count: visits }));
+  const countryCount = codes.size;
+  const result = [...totals].map(([label, visits]) => ranking(label, visits, codes));
   result.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label, locale));
   return { rows: result, countryCount };
 }
 
 // Today's visitors per country, in the order the database returns them (the country of the most recent visit first).
-// Only a name and a count leave this function: no times, cities or anything about one visitor.
+// Only a name, its country code and a count leave this function: no times, cities or anything about one visitor.
 export function latestCountries(rows: ProviderRow[], locale = "en"): Ranking[] {
   const regions = new Intl.DisplayNames([locale], { type: "region" });
   const totals = new Map<string, number>();
+  const codes = new Map<string, string>();
   for (const row of rows) {
     const visitors = count(row.count);
     if (!visitors) continue;
-    const { label } = countryName(row.id, regions);
+    const { code, label } = countryName(row.id, regions);
+    if (code) codes.set(label, code);
     totals.set(label, (totals.get(label) ?? 0) + visitors);
   }
-  return [...totals].map(([label, visitors]) => ({ label, count: visitors }));
+  return [...totals].map(([label, visitors]) => ranking(label, visitors, codes));
 }
 
 export function dailyCounts(raw: unknown, start: string, end: string): DayCount[] {

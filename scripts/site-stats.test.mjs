@@ -77,16 +77,16 @@ test('the page sends only the referring site\'s domain', () => {
 });
 test('countries are named even with one or two visits and only unknown codes are grouped', () => {
   const result = ranked([{ id: 'NL', name: 'private text', count: 2 }, { id: 'AL', count: 1 }, { id: 'XX', name: 'fake place', count: 2 }, { id: 'ZZ', count: 1 }], 'countries');
-  assert.deepEqual(result.rows, [{ label: 'Unknown', count: 3 }, { label: 'Netherlands', count: 2 }, { label: 'Albania', count: 1 }]);
+  assert.deepEqual(result.rows, [{ label: 'Unknown', count: 3 }, { label: 'Netherlands', count: 2, code: 'NL' }, { label: 'Albania', count: 1, code: 'AL' }]);
   assert.equal(result.countryCount, 2);
 });
 test('all named countries remain ranked without a top-five cutoff', () => {
   const many = ranked(['NL','US','GB','DE','FR','AL','IT'].map((id, i) => ({ id, count: 10 + i })), 'countries');
   assert.deepEqual(many.rows, [
-    { label: 'Italy', count: 16 }, { label: 'Albania', count: 15 },
-    { label: 'France', count: 14 }, { label: 'Germany', count: 13 },
-    { label: 'United Kingdom', count: 12 }, { label: 'United States', count: 11 },
-    { label: 'Netherlands', count: 10 },
+    { label: 'Italy', count: 16, code: 'IT' }, { label: 'Albania', count: 15, code: 'AL' },
+    { label: 'France', count: 14, code: 'FR' }, { label: 'Germany', count: 13, code: 'DE' },
+    { label: 'United Kingdom', count: 12, code: 'GB' }, { label: 'United States', count: 11, code: 'US' },
+    { label: 'Netherlands', count: 10, code: 'NL' },
   ]);
   assert.equal(many.countryCount, 7);
   assert.equal(many.rows.reduce((n, r) => n + r.count, 0), 91);
@@ -100,12 +100,12 @@ test('sources with one visit keep their names', () => {
   assert.deepEqual(ranked([{ name: 'Google', count: 3 }, { name: 'bing.com', count: 1 }, { name: 'tiny.example', count: 1 }], 'sources').rows,
     [{ label: 'Google', count: 3 }, { label: 'Bing', count: 1 }, { label: 'tiny.example', count: 1 }]);
 });
-test('latest visitors keep the database order (most recent country first) and only names and counts', () => {
+test('latest visitors keep the database order (most recent country first) and only names, codes and counts', () => {
   const rows = [{ id: 'US', count: 10, last: '2026-12-18T11:00:00Z' }, { id: 'NL', count: 3 }, { id: null, count: 1 }, { id: 'AL', count: 2 },
     { id: 'XX', count: 2 }, { id: 'DE', count: 0 }];
   assert.deepEqual(latestCountries(rows), [
-    { label: 'United States', count: 10 }, { label: 'Netherlands', count: 3 }, { label: 'Unknown', count: 3 }, { label: 'Albania', count: 2 }]);
-  assert.deepEqual(latestCountries(rows, 'nl').slice(0, 2), [{ label: 'Verenigde Staten', count: 10 }, { label: 'Nederland', count: 3 }]);
+    { label: 'United States', count: 10, code: 'US' }, { label: 'Netherlands', count: 3, code: 'NL' }, { label: 'Unknown', count: 3 }, { label: 'Albania', count: 2, code: 'AL' }]);
+  assert.deepEqual(latestCountries(rows, 'nl').slice(0, 2), [{ label: 'Verenigde Staten', count: 10, code: 'US' }, { label: 'Nederland', count: 3, code: 'NL' }]);
   assert.ok(!JSON.stringify(latestCountries(rows)).includes('2026'));
   assert.deepEqual(latestCountries([]), []);
   for (const invalid of [-1, 1.5, '2', null]) assert.throws(() => latestCountries([{ id: 'NL', count: invalid }]));
