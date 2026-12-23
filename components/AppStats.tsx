@@ -104,7 +104,7 @@ function ByStore({
           <td>{chromeUsers ? <strong>{formatCount(chromeUsers.count, intl)}{chromeUsers.rounded ? "+" : ""}</strong> : soon}</td></tr>}
       </tbody>
     </table>
-    <p className="downloads-stores-note">{t("common.appStatsActiveNote", { app: app.name })}</p>
+    <p className="downloads-stores-note">{t("common.appStatsActiveNote", { app: app.name })} {t("common.appStatsFinePrint")}</p>
   </section>;
 }
 
@@ -189,6 +189,5 @@ export async function AppStats({ stats, app }: { stats: AppStats; app: StatsAppI
         <ByStore stats={stats} app={app} intl={intl} t={t} />
       </div>
     </>}
-    <p className="fine-print downloads-note">{t("common.appStatsFinePrint")}</p>
   </section>;
 }
