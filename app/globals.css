@@ -96,7 +96,7 @@
 .downloads-ranking li + li { margin-top: 14px; }
 .downloads-ranking li > div { margin-bottom: 7px; }
 .downloads-ranking .stats-bar { height: 8px; }
-.downloads-flag { margin-inline-end: 8px; }
+.downloads-flag { display: inline-block; width: 18px; height: 18px; margin-inline-end: 9px; vertical-align: -4px; border-radius: 50%; box-shadow: 0 0 0 1px #0000001a; }
 .downloads-bars { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .downloads-bars g { cursor: pointer; }
 .downloads-bars-wrap { position: relative; margin-top: 22px; padding-top: 46px; }
@@ -116,7 +116,6 @@
 .downloads-stores-note { margin-top: 14px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 .downloads-stores strong { font-size: 22px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .downloads-stores em { font-style: normal; color: var(--muted); font-size: 13px; padding: 4px 11px; border-radius: 999px; background: #f0ece4; }
-.downloads-note { margin-top: 22px; }
 @media (max-width: 900px) {
   .downloads-world-grid, .downloads-row { grid-template-columns: 1fr; gap: 24px; }
   .downloads-map { position: relative; top: 0; }

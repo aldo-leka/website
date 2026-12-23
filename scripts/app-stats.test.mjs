@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { existsSync } from 'node:fs';
 import { combined, countryRows, daysBehind, flag, parseDownloads, toStats } from '../lib/app-stats.ts';
 import { countryDots } from '../lib/world-dots.ts';
 
@@ -53,7 +54,9 @@ test('the country list keeps the top seven and folds the rest without losing any
   assert.equal(rows.reduce((sum, row) => sum + row.count, 0), 60);
   assert.equal(countryRows([{ code: 'ZZ', count: 3 }])[0].label, 'Unknown');
   assert.deepEqual(countryRows([]), []);
-  assert.equal(flag('NL'), '🇳🇱');
+  assert.equal(flag('NL'), '/flags/nl.svg');
+  assert.equal(flag('ZZ'), null);
+  for (const code of Object.keys(countryDots)) assert.ok(existsSync(new URL(`../public${flag(code)}`, import.meta.url)), code);
 });
 test('the map has a place for every country Armrest is downloaded in, small ones included', () => {
   for (const code of ['US', 'RU', 'GB', 'FR', 'NO', 'NL', 'SG', 'HK', 'BH', 'MT', 'AL', 'XK', 'QA', 'DE']) assert.ok(countryDots[code], code);

@@ -200,6 +200,7 @@ export function countryRows(
   return rows;
 }
 
+// The round flag in public/flags (circle-flags, MIT). Not the emoji: Windows shows those as two letters.
 export function flag(code: string) {
-  return String.fromCodePoint(...[...code].map(letter => 0x1f1e6 + letter.charCodeAt(0) - 65));
+  return /^[A-Z]{2}$/.test(code) && code !== "ZZ" ? `/flags/${code.toLowerCase()}.svg` : null;
 }

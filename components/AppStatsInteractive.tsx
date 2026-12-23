@@ -70,10 +70,12 @@ export function DailyBars({
 }
 
 function Row({ row, widest }: { row: FormattedCountryRow; widest: number }) {
+  const src = row.code ? flag(row.code) : null;
   return <>
     <div>
       <span>
-        {row.code && row.code !== "ZZ" ? <span className="downloads-flag" aria-hidden="true">{flag(row.code)}</span> : null}
+        {/* eslint-disable-next-line @next/next/no-img-element -- a 1 KB SVG: nothing for next/image to do */}
+        {src ? <img className="downloads-flag" src={src} alt="" width={18} height={18} loading="lazy" decoding="async" /> : null}
         {row.label}
       </span>
       <strong>{row.formattedCount}</strong>
