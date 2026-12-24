@@ -1,0 +1,14 @@
+# Installed on Jimmy-PC as /etc/systemd/system/activity.service (with activity.timer); see docs/activity.md.
+[Unit]
+Description=Aldo's GitHub activity for the graph on aldoleka.com/about (aldo-leka/website ops/activity.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=jimmy
+Environment=HOME=/home/jimmy PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/python3 -I /usr/local/lib/activity/activity.py
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=120

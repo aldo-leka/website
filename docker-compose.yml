@@ -18,6 +18,8 @@ services:
       - ./data/cards:/app/data/cards:ro
       # The song Aldo has on right now, written every minute by the reader on Jimmy-PC (see docs/listening.md).
       - ./data/listening:/app/data/listening:ro
+      # Aldo's activity per day for the graph on /about, written hourly on Jimmy-PC (see docs/activity.md).
+      - ./data/activity:/app/data/activity:ro
     expose:
       - "3000"
     networks:
