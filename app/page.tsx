@@ -381,12 +381,6 @@ export default async function HomePage() {
             <Link className="text-link" href="/about">
               {t("home.moreAboutMe")} <Arrow diagonal />
             </Link>
-            <a
-              className="text-link"
-              href="https://www.linkedin.com/in/aldo-leka/"
-            >
-              LinkedIn <Arrow diagonal />
-            </a>
           </div>
         </div>
       </section>
