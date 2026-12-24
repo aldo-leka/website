@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Zum Inhalt springen",
     "mainNavLabel": "Hauptnavigation",
-    "navApps": "Apps",
+    "navHome": "Startseite",
     "navAbout": "Über mich",
-    "navContact": "Kontakt",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Sprache",
     "allApps": "Alle Apps",
@@ -85,8 +84,6 @@
     "home.description": "Unabhängige Apps und Software von Aldo Leka. Entdecke Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio und mehr, und lerne den Entwickler dahinter kennen.",
     "about.title": "Über Aldo Leka",
     "about.description": "Technischer Mitgründer. Produktentwicklung, praxisnahe AI und Automatisierung.",
-    "contact.title": "Kontakt zu Aldo Leka",
-    "contact.description": "Ideen, Projekte, Partnerschaften oder eine Frage zu einer App.",
     "quill.title": "Quill: Kalorien- & Makro-Tagebuch",
     "quill.description": "Ein ruhiges Kalorien- und Makro-Tagebuch im Papierstil für das iPhone. Erfasse Mahlzeiten in eigenen Worten, per Sprache, Foto oder Barcode, oder gib die Werte selbst ein.",
     "quill-privacy.title": "Quill Datenschutzerklärung",
@@ -169,19 +166,12 @@
     "tagRestaurants": "Restaurants",
     "tagPhoneAi": "Telefon-KI",
     "moreOnWall": "Mehr an der Wand",
-    "liveFromJimmyPc": "live von jimmy-pc",
-    "radioListenLive": "Live hören",
-    "radioListen": "Hören",
-    "radioMute": "Stumm",
-    "radioRetry": "Nochmal",
-    "radioTuningIn": "Stelle ein...",
     "listeningMine": "in meinen Kopfhörern",
     "listeningNow": "Höre ich gerade",
     "listeningLast": "Zuletzt gehört {time}",
     "listeningLastPlain": "Zuletzt gehört",
     "listeningPlay": "Abspielen",
     "listeningClose": "Schließen",
-    "listeningOpen": "In YouTube Music öffnen",
     "listeningPrivacy": "Erst wenn du beim Song auf der Startseite auf Abspielen drückst, wird der Player von YouTube geladen; vorher geht nichts an YouTube oder Google."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Gleichzeitig schaue ich mir gern Berichte börsennotierter Unternehmen an, um unterbewertete Chancen zu finden, so wie es mein Vorbild Warren Buffett früher getan hat. Ich berechne gern den Wert von Unternehmen und mache mir ein Bild von ihrer Zukunft. Gleichzeitig bleibe ich gern über Wirtschaft, Politik, Makroökonomie und Ähnliches auf dem Laufenden. Das Ziel ist intellektuelle Erfüllung und, warum nicht, dabei auch etwas Geld zu verdienen.",
     "note": "Ich bin offen für Remote-Arbeit bei Softwareprojekten, also zögere nicht, mich zu kontaktieren.",
     "letsTalk": "Lass uns sprechen"
-  },
-  "contact": {
-    "title": "Lass uns <u>sprechen.</u>",
-    "lead": "Hast du etwas im Kopf? Ich höre gern davon.",
-    "body": "Für Projektarbeit, Partnerschaften oder allgemeine Fragen schreib mir einfach eine E-Mail. Du findest mich auch auf <linkedin>LinkedIn</linkedin> und <github>GitHub</github>.",
-    "noteTitle": "Brauchst du Hilfe mit einer App?",
-    "noteBody": "Schreib mir eine E-Mail mit dem Namen der App und wobei du Hilfe brauchst. Ich zeige dir den richtigen Weg."
   },
   "stats": {
     "title": "Seiten-<u>Statistiken.</u>",

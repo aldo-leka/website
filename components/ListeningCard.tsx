@@ -2,14 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type SyntheticEvent } from "react";
-import {
-  LISTENING_POLL_MS,
-  RADIO_PLAYS_EVENT,
-  SONG_PLAYS_EVENT,
-  startSecond,
-  type ListeningCardData,
-} from "@/lib/listening";
-import { Arrow } from "./Marks";
+import { LISTENING_POLL_MS, startSecond, type ListeningCardData } from "@/lib/listening";
 
 const YOUTUBE = "https://www.youtube-nocookie.com";
 
@@ -20,12 +13,10 @@ export interface ListeningLabels {
   lastPlain: string;
   play: string;
   close: string;
-  open: string;
   privacy: string;
 }
 
 const songName = (song: ListeningCardData) => [song.title, song.artists].filter(Boolean).join(" – ");
-const musicUrl = (song: ListeningCardData) => `https://music.youtube.com/watch?v=${song.videoId}`;
 
 // Not inline: next/image loads the picture again whenever this function changes.
 const hideCover = (event: SyntheticEvent<HTMLImageElement>) => {
@@ -46,7 +37,6 @@ export function ListeningCard({
   // The song a visitor started: the card stays on it until they close it.
   const [playing, setPlaying] = useState<ListeningCardData | null>(null);
   const [startSec, setStartSec] = useState(0);
-  const [refused, setRefused] = useState<string | null>(null);
   const nowForSec = useRef(initial?.nowForSec ?? 0);
   const answeredAt = useRef(0);
 
@@ -90,38 +80,43 @@ export function ListeningCard({
     };
   }, [locale]);
 
-  // Someone turned the radio on: our song stops, never two at once.
-  useEffect(() => {
-    const stop = () => setPlaying(null);
-    window.addEventListener(RADIO_PLAYS_EVENT, stop);
-    return () => window.removeEventListener(RADIO_PLAYS_EVENT, stop);
-  }, []);
-
   const song = playing ?? latest;
   if (!song) return null;
 
   const isLatest = latest?.videoId === song.videoId;
   const onNow = !isLatest && latest?.status === "now" ? latest : null;
-  const canPlay = song.embeddable !== false && refused !== song.videoId;
+  const canPlay = song.embeddable !== false;
+  const isNew = song.videoId === initial?.videoId ? "" : " is-new";
 
   const toggle = () => {
-    if (!playing) {
-      window.dispatchEvent(new Event(SONG_PLAYS_EVENT));
-      // Tune in about where Aldo is, like a radio.
-      setStartSec(startSecond(song, (Date.now() - answeredAt.current) / 1000));
-    }
+    // Tune in about where Aldo is, like a radio.
+    if (!playing) setStartSec(startSecond(song, (Date.now() - answeredAt.current) / 1000));
     setPlaying(playing ? null : song);
   };
 
   return (
     <aside className={`listening-card${playing ? " is-open" : ""}`} aria-label={labels.mine}>
-      <span className="cork-pin-tape" aria-hidden="true" />
       <span className="handwritten cork-stamp" aria-hidden="true">
         {labels.mine}
       </span>
-      <div className="listening-row">
-        <div className={`listening-song${song.videoId === initial?.videoId ? "" : " is-new"}`} key={song.videoId}>
-          <span className="listening-sleeve" aria-hidden="true">
+      <div className="listening-stage">
+        {playing ? (
+          <iframe
+            key={playing.videoId}
+            src={playerUrl(playing, startSec, locale)}
+            title={songName(playing)}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          // The button does the same for keyboards and screen readers.
+          <span
+            className={`listening-sleeve${canPlay ? " can-play" : ""}${isNew}`}
+            key={song.videoId}
+            aria-hidden="true"
+            onClick={canPlay ? toggle : undefined}
+          >
             <span className="listening-disc" />
             <span className="listening-cover">
               {song.coverUrl ? (
@@ -137,152 +132,70 @@ export function ListeningCard({
               ) : null}
             </span>
           </span>
-          <div className="listening-text">
-            {isLatest && latest ? (
-              <p className={`listening-state${latest.status === "now" ? " is-now" : ""}`}>
-                {latest.status === "now" ? (
-                  <span className="listening-bars" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                ) : null}
-                <span>
-                  {latest.status === "now"
-                    ? labels.now
-                    : latest.ago
-                      ? labels.last.replace("{time}", latest.ago)
-                      : labels.lastPlain}
-                </span>
-              </p>
-            ) : null}
-            <p className="listening-title" title={song.title}>
-              <bdi>{song.title}</bdi>
-            </p>
-            {song.artists ? (
-              <p className="listening-artist" title={song.artists}>
-                <bdi>{song.artists}</bdi>
-              </p>
-            ) : null}
-            <a className={`listening-link${canPlay ? "" : " is-only"}`} href={musicUrl(song)} target="_blank" rel="noopener">
-              <span>{labels.open}</span> <Arrow diagonal />
-            </a>
-          </div>
-        </div>
-        {playing || canPlay ? (
-          <button
-            type="button"
-            className="listening-button"
-            onClick={toggle}
-            aria-label={playing ? labels.close : `${labels.play}, ${songName(song)}`}
-            title={playing ? labels.close : labels.privacy}
-          >
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              {playing ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" />}
-            </svg>
-          </button>
-        ) : null}
+        )}
       </div>
+      <div className={`listening-text${isNew}`} key={song.videoId}>
+        <p className={`listening-state${isLatest && latest?.status === "now" ? " is-now" : ""}`}>
+          {isLatest && latest ? (
+            <>
+              {latest.status === "now" ? (
+                <span className="listening-bars" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+              ) : null}
+              <span>
+                {latest.status === "now"
+                  ? labels.now
+                  : latest.ago
+                    ? labels.last.replace("{time}", latest.ago)
+                    : labels.lastPlain}
+              </span>
+            </>
+          ) : null}
+        </p>
+        <p className="listening-title" title={song.title}>
+          <bdi>{song.title}</bdi>
+        </p>
+        <p className="listening-artist" title={song.artists}>
+          <bdi>{song.artists}</bdi>
+        </p>
+      </div>
+      {playing || canPlay ? (
+        <button
+          type="button"
+          className="listening-button"
+          onClick={toggle}
+          aria-label={playing ? labels.close : `${labels.play}, ${songName(song)}`}
+          title={playing ? labels.close : labels.privacy}
+        >
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            {playing ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" />}
+          </svg>
+        </button>
+      ) : null}
       {playing ? (
-        <>
-          <div className="listening-player">
-            {canPlay ? (
-              <YouTubePlayer
-                key={playing.videoId}
-                song={playing}
-                startSec={startSec}
-                locale={locale}
-                onRefused={() => setRefused(playing.videoId)}
-              />
-            ) : (
-              <a className="listening-instead" href={musicUrl(playing)} target="_blank" rel="noopener">
-                {labels.open} <Arrow diagonal />
-              </a>
-            )}
-          </div>
-          <p className="listening-on-now">
-            {onNow ? (
-              <>
-                {labels.now}: <bdi>{songName(onNow)}</bdi>
-              </>
-            ) : null}
-          </p>
-        </>
+        <p className="listening-on-now">
+          {onNow ? (
+            <>
+              {labels.now}: <bdi>{songName(onNow)}</bdi>
+            </>
+          ) : null}
+        </p>
       ) : null}
     </aside>
   );
 }
 
-/**
- * YouTube's own player with its own controls. It is asked for errors with the messages its iframe API uses,
- * so no YouTube script runs on this page.
- */
-function YouTubePlayer({
-  song,
-  startSec,
-  locale,
-  onRefused,
-}: {
-  song: ListeningCardData;
-  startSec: number;
-  locale: string;
-  onRefused: () => void;
-}) {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const greeting = useRef(0);
-  const refusedRef = useRef(onRefused);
-  useEffect(() => {
-    refusedRef.current = onRefused;
-  });
-
-  const say = (message: object) =>
-    frame.current?.contentWindow?.postMessage(JSON.stringify({ ...message, id: 1, channel: "widget" }), YOUTUBE);
-
-  useEffect(() => {
-    const onMessage = (event: MessageEvent) => {
-      if (event.origin !== YOUTUBE || event.source !== frame.current?.contentWindow) return;
-      window.clearInterval(greeting.current);
-      try {
-        if (JSON.parse(event.data).event === "onError") refusedRef.current();
-      } catch {
-        // Not one of the player's messages.
-      }
-    };
-    window.addEventListener("message", onMessage);
-    return () => {
-      window.clearInterval(greeting.current);
-      window.removeEventListener("message", onMessage);
-    };
-  }, []);
-
-  const greet = () => {
-    let tries = 0;
-    window.clearInterval(greeting.current);
-    greeting.current = window.setInterval(() => {
-      if (++tries > 20) window.clearInterval(greeting.current);
-      say({ event: "listening" });
-      say({ event: "command", func: "addEventListener", args: ["onError"] });
-    }, 250);
-  };
-
+/** YouTube's own player with its own controls; when a song may not play here, YouTube says so itself. */
+function playerUrl(song: ListeningCardData, startSec: number, locale: string) {
   const query = new URLSearchParams({
     autoplay: "1",
     playsinline: "1",
     rel: "0",
-    enablejsapi: "1",
-    origin: window.location.origin,
     hl: locale,
     ...(startSec > 0 ? { start: String(startSec) } : {}),
   });
-  return (
-    <iframe
-      ref={frame}
-      src={`${YOUTUBE}/embed/${song.videoId}?${query}`}
-      title={songName(song)}
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-      referrerPolicy="strict-origin-when-cross-origin"
-      allowFullScreen
-      onLoad={greet}
-    />
-  );
+  return `${YOUTUBE}/embed/${song.videoId}?${query}`;
 }

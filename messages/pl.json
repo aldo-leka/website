@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Przejdź do treści",
     "mainNavLabel": "Nawigacja główna",
-    "navApps": "Aplikacje",
+    "navHome": "Strona główna",
     "navAbout": "O mnie",
-    "navContact": "Kontakt",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Język",
     "allApps": "Wszystkie aplikacje",
@@ -85,8 +84,6 @@
     "home.description": "Niezależne aplikacje i oprogramowanie tworzone przez Aldo Leka. Poznaj Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio i inne projekty oraz ich twórcę.",
     "about.title": "O Aldo Leka",
     "about.description": "Techniczny współzałożyciel. Rozwój produktów, praktyczna AI i automatyzacja.",
-    "contact.title": "Kontakt z Aldo Leka",
-    "contact.description": "Pomysły, projekty, współpraca lub pytanie o aplikację.",
     "quill.title": "Quill: Dziennik kalorii i makro",
     "quill.description": "Spokojny dziennik kalorii i makroskładników na iPhone w stylu papierowego notesu. Zapisuj posiłki własnymi słowami, głosem, zdjęciem, kodem kreskowym lub wpisuj liczby samodzielnie.",
     "quill-privacy.title": "Polityka prywatności Quill",
@@ -169,19 +166,12 @@
     "tagRestaurants": "restauracje",
     "tagPhoneAi": "AI telefoniczne",
     "moreOnWall": "Więcej na tablicy",
-    "liveFromJimmyPc": "na żywo z jimmy-pc",
-    "radioListenLive": "Słuchaj na żywo",
-    "radioListen": "Słuchaj",
-    "radioMute": "Wycisz",
-    "radioRetry": "Ponów",
-    "radioTuningIn": "Strojenie...",
     "listeningMine": "w moich słuchawkach",
     "listeningNow": "Teraz słucham",
     "listeningLast": "Ostatnio grane {time}",
     "listeningLastPlain": "Ostatnio grane",
     "listeningPlay": "Odtwórz",
     "listeningClose": "Zamknij",
-    "listeningOpen": "Otwórz w YouTube Music",
     "listeningPrivacy": "Naciśnięcie odtwarzania przy utworze na stronie głównej wczytuje odtwarzacz YouTube; wcześniej nic nie trafia do YouTube ani Google."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Jednocześnie lubię przeglądać raporty spółek publicznych i szukać niedowartościowanych okazji, tak jak robił to mój idol Warren Buffett. Lubię wyceniać firmy i mieć pomysł na ich przyszłość. Przy okazji staram się być na bieżąco ze światem biznesu, polityki, makroekonomii itd. Celem jest satysfakcja intelektualna i, czemu nie, zarobienie przy tym pieniędzy.",
     "note": "Jestem otwarty na pracę zdalną przy projektach programistycznych, więc śmiało się ze mną skontaktuj.",
     "letsTalk": "Porozmawiajmy"
-  },
-  "contact": {
-    "title": "<u>Porozmawiajmy.</u>",
-    "lead": "Masz coś na myśli? Chętnie o tym usłyszę.",
-    "body": "W sprawach projektowych, współpracy lub pytań ogólnych wyślij mi e-mail. Znajdziesz mnie również na <linkedin>LinkedIn</linkedin> i <github>GitHub</github>.",
-    "noteTitle": "Potrzebujesz pomocy z aplikacją?",
-    "noteBody": "Wyślij mi e-mail z nazwą aplikacji i opisem problemu. Wskażę Ci właściwy kierunek."
   },
   "stats": {
     "title": "Statystyki <u>strony.</u>",

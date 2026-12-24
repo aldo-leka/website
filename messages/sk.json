@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Preskočiť na obsah",
     "mainNavLabel": "Hlavná navigácia",
-    "navApps": "Aplikácie",
+    "navHome": "Domov",
     "navAbout": "O mne",
-    "navContact": "Kontakt",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Jazyk",
     "allApps": "Všetky aplikácie",
@@ -85,8 +84,6 @@
     "home.description": "Nezávislé aplikácie a softvér od autora Aldo Leka. Preskúmajte Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio a ďalšie a spoznajte vývojára, ktorý za nimi stojí.",
     "about.title": "O vývojárovi Aldo Leka",
     "about.description": "Technický spoluzakladateľ. Vývoj produktov, praktická AI a automatizácia.",
-    "contact.title": "Kontakt - Aldo Leka",
-    "contact.description": "Nápady, projekty, partnerstvá alebo otázka k niektorej z aplikácií.",
     "quill.title": "Quill: Denník kalórií a makier",
     "quill.description": "Pokojný papierový denník na sledovanie kalórií a makier pre iPhone. Zapisujte jedlá bežnými slovami, hlasom, fotkou alebo čiarovým kódom, prípadne zadajte čísla sami.",
     "quill-privacy.title": "Quill: Zásady ochrany súkromia",
@@ -169,19 +166,12 @@
     "tagRestaurants": "reštaurácie",
     "tagPhoneAi": "telefónna AI",
     "moreOnWall": "Viac na nástenke",
-    "liveFromJimmyPc": "naživo z jimmy-pc",
-    "radioListenLive": "Počúvať naživo",
-    "radioListen": "Počúvať",
-    "radioMute": "Stlmiť",
-    "radioRetry": "Skúsiť znova",
-    "radioTuningIn": "Ladím...",
     "listeningMine": "v mojich slúchadlách",
     "listeningNow": "Práve počúvam",
     "listeningLast": "Naposledy hralo {time}",
     "listeningLastPlain": "Naposledy hralo",
     "listeningPlay": "Prehrať",
     "listeningClose": "Zavrieť",
-    "listeningOpen": "Otvoriť v YouTube Music",
     "listeningPrivacy": "Prehrávač YouTube sa načíta, až keď pri skladbe na úvodnej stránke stlačíte prehrať; dovtedy sa do YouTube ani Google nič neposiela."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Zároveň si rád prechádzam správy verejne obchodovaných spoločností a snažím sa nájsť nesprávne ocenené príležitosti, tak ako to robieval môj vzor Warren Buffett. Rád počítam hodnotu firiem a vytváram si predstavu o ich budúcnosti. Popritom chcem mať prehľad o dianí v biznise, politike, makroekonomike a podobne. Cieľom je intelektuálne naplnenie a prečo nie: popri tom si aj niečo zarobiť.",
     "note": "Som otvorený práci na diaľku na softvérových projektoch, takže ma neváhajte kontaktovať.",
     "letsTalk": "Porozprávajme sa"
-  },
-  "contact": {
-    "title": "Poďme sa <u>porozprávať.</u>",
-    "lead": "Máte niečo na mysli? Rád si to vypočujem.",
-    "body": "V prípade projektovej spolupráce, partnerstiev alebo všeobecných otázok mi pošlite e-mail. Nájdete ma aj na <linkedin>LinkedIn</linkedin> a <github>GitHub</github>.",
-    "noteTitle": "Potrebujete pomôcť s aplikáciou?",
-    "noteBody": "Pošlite mi e-mail s názvom aplikácie a s tým, s čím potrebujete pomôcť. Nasmerujem vás správnym smerom."
   },
   "stats": {
     "title": "Štatistiky <u>webu.</u>",

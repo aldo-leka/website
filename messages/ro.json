@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Sari la conținut",
     "mainNavLabel": "Navigare principală",
-    "navApps": "Aplicații",
+    "navHome": "Acasă",
     "navAbout": "Despre",
-    "navContact": "Contact",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Limbă",
     "allApps": "Toate aplicațiile",
@@ -85,8 +84,6 @@
     "home.description": "Aplicații și software independent de Aldo Leka. Descoperă Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio și altele, și fă cunoștință cu dezvoltatorul din spatele lor.",
     "about.title": "Despre Aldo Leka",
     "about.description": "Cofondator tehnic. Dezvoltare de produs, AI practic și automatizare.",
-    "contact.title": "Contactează-l pe Aldo Leka",
-    "contact.description": "Idei, proiecte, parteneriate sau o întrebare despre o aplicație.",
     "quill.title": "Quill: Jurnal de calorii și macronutrienți",
     "quill.description": "Un jurnal calm de calorii și macronutrienți pentru iPhone, în stil agendă de hârtie. Notează mesele în cuvinte simple, vocal, cu o poză sau un cod de bare, ori introdu tu cifrele.",
     "quill-privacy.title": "Politica de confidențialitate Quill",
@@ -169,19 +166,12 @@
     "tagRestaurants": "restaurante",
     "tagPhoneAi": "AI telefonic",
     "moreOnWall": "Mai multe pe perete",
-    "liveFromJimmyPc": "live de pe jimmy-pc",
-    "radioListenLive": "Ascultă live",
-    "radioListen": "Ascultă",
-    "radioMute": "Mut",
-    "radioRetry": "Reîncearcă",
-    "radioTuningIn": "Se acordează...",
     "listeningMine": "în căștile mele",
     "listeningNow": "Ascult acum",
     "listeningLast": "Ascultat {time}",
     "listeningLastPlain": "Ultima ascultare",
     "listeningPlay": "Redă",
     "listeningClose": "Închide",
-    "listeningOpen": "Deschide în YouTube Music",
     "listeningPrivacy": "Când apeși pe redare la melodia de pe pagina principală se încarcă playerul YouTube; înainte de asta, nu se trimite nimic către YouTube sau Google."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "În același timp, îmi place să parcurg rapoartele companiilor listate ca să încerc să găsesc oportunități subevaluate, așa cum făcea idolul meu Warren Buffett. Îmi place să calculez valoarea companiilor și să îmi formez o idee despre viitorul lor. Totodată, îmi place să fiu la curent cu lumea afacerilor, politica, macroeconomia etc. Scopul este împlinirea intelectuală și, de ce nu, să fac și niște bani în același timp.",
     "note": "Sunt deschis la colaborări remote pe proiecte software, așa că nu ezita să mă contactezi.",
     "letsTalk": "Hai să vorbim"
-  },
-  "contact": {
-    "title": "Hai să <u>vorbim.</u>",
-    "lead": "Ai o idee în minte? Mi-ar plăcea să aud despre ea.",
-    "body": "Pentru proiecte, parteneriate sau întrebări generale, trimite-mi un e-mail. Mă găsești și pe <linkedin>LinkedIn</linkedin> și <github>GitHub</github>.",
-    "noteTitle": "Ai nevoie de ajutor cu o aplicație?",
-    "noteBody": "Trimite-mi un e-mail cu numele aplicației și cu ce ai nevoie de ajutor. Te voi îndruma în direcția potrivită."
   },
   "stats": {
     "title": "Statisticile <u>site-ului.</u>",

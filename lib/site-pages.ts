@@ -25,14 +25,6 @@ export const sitePages = {
     eyebrow: "The person behind the apps",
     color: "#dfe7d5",
   },
-  contact: {
-    path: "/contact",
-    title: "Contact Aldo Leka",
-    headline: "Let’s talk.",
-    description: "Ideas, projects, partnerships or a question about an app.",
-    eyebrow: "Get in touch",
-    color: "#fff0bd",
-  },
   "count-my-shift": {
     path: "/count-my-shift",
     title: "Count My Shift: Tip Tracker",

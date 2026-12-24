@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Ir para o conteúdo",
     "mainNavLabel": "Navegação principal",
-    "navApps": "Apps",
+    "navHome": "Início",
     "navAbout": "Sobre",
-    "navContact": "Contato",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Idioma",
     "allApps": "Todos os apps",
@@ -85,8 +84,6 @@
     "home.description": "Apps e softwares independentes de Aldo Leka. Conheça Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio e muito mais, e saiba quem está por trás deles.",
     "about.title": "Sobre Aldo Leka",
     "about.description": "Cofundador técnico. Desenvolvimento de produtos, AI prática e automação.",
-    "contact.title": "Contato - Aldo Leka",
-    "contact.description": "Ideias, projetos, parcerias ou uma dúvida sobre algum app.",
     "quill.title": "Quill: Diário de Calorias e Macros",
     "quill.description": "Um diário calmo no estilo papel para acompanhar calorias e macros no iPhone. Registre refeições com palavras simples, por voz, foto ou código de barras, ou insira os números você mesmo.",
     "quill-privacy.title": "Política de Privacidade do Quill",
@@ -169,19 +166,12 @@
     "tagRestaurants": "restaurantes",
     "tagPhoneAi": "IA de telefone",
     "moreOnWall": "Mais no mural",
-    "liveFromJimmyPc": "ao vivo de jimmy-pc",
-    "radioListenLive": "Ouvir ao vivo",
-    "radioListen": "Ouvir",
-    "radioMute": "Silenciar",
-    "radioRetry": "Tentar novamente",
-    "radioTuningIn": "Sintonizando...",
     "listeningMine": "nos meus fones",
     "listeningNow": "Ouvindo agora",
     "listeningLast": "Tocou por último {time}",
     "listeningLastPlain": "Tocou por último",
     "listeningPlay": "Tocar",
     "listeningClose": "Fechar",
-    "listeningOpen": "Abrir no YouTube Music",
     "listeningPrivacy": "Ao tocar a música da página inicial, o player do YouTube é carregado; antes disso, nada é enviado ao YouTube ou ao Google."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Ao mesmo tempo, gosto de analisar relatórios de empresas listadas em bolsa para tentar encontrar apostas mal precificadas, como meu ídolo Warren Buffett costumava fazer. Gosto de calcular o valor das empresas e formar uma visão sobre o futuro delas. Paralelamente, gosto de me manter atualizado sobre negócios, política, macroeconomia etc. O objetivo é a realização intelectual e, por que não, ganhar algum dinheiro no caminho.",
     "note": "Estou aberto a trabalho remoto em projetos de software, então não hesite em entrar em contato.",
     "letsTalk": "Vamos conversar"
-  },
-  "contact": {
-    "title": "Vamos <u>conversar.</u>",
-    "lead": "Tem alguma ideia em mente? Eu adoraria ouvir.",
-    "body": "Para projetos, parcerias ou dúvidas gerais, me mande um e-mail. Você também pode me encontrar no <linkedin>LinkedIn</linkedin> e no <github>GitHub</github>.",
-    "noteTitle": "Precisa de ajuda com algum app?",
-    "noteBody": "Me mande um e-mail com o nome do app e o que você precisa resolver. Eu te indico o melhor caminho."
   },
   "stats": {
     "title": "Estatísticas <u>do site.</u>",
