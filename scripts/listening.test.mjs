@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { listeningState, parseListening, timeAgo } from "../lib/listening.ts";
+import { joinUntil, listeningState, parseListening, startSecond, timeAgo } from "../lib/listening.ts";
 
 const T = 1_798_104_600;
 const DAY = 86_400;
@@ -97,4 +97,23 @@ test("time ago is in the page's language and never zero", () => {
   assert.equal(timeAgo(3 * 3600, "de"), "vor 3 Std.");
   assert.equal(timeAgo(47 * 3600, "sq"), "1 ditë më parë");
   assert.equal(timeAgo(50 * 3600, "he"), "לפני יומיים");
+});
+
+test("tuning in: about where Aldo is, and the beginning when that is unknown or almost over", () => {
+  const state = at(T, { startedAt: T - 80 });
+  assert.equal(state.atSec, 80);
+  const card = { status: state.status, atSec: state.atSec, joinUntilSec: joinUntil(state.song) };
+  assert.equal(card.joinUntilSec, 175);
+  assert.equal(startSecond(card, 0), 80);
+  assert.equal(startSecond(card, 12.7), 92);
+  assert.equal(startSecond(card, -5), 80, "a clock that jumped back");
+  assert.equal(startSecond(card, 95), 175);
+  assert.equal(startSecond(card, 96), 0, "too little left");
+  assert.equal(at(T, { startedAt: T + 4 }).atSec, 0);
+  assert.equal(at(T).atSec, null, "an older reader's file");
+  assert.equal(startSecond({ ...card, atSec: null }, 10), 0);
+  assert.equal(startSecond({ ...card, status: "last" }, 10), 0);
+  assert.equal(at(T + 600, { startedAt: T - 80, updatedAt: T + 600 }).atSec, null, "last played");
+  assert.equal(joinUntil({ ...state.song, durationSec: null }), 0);
+  assert.equal(joinUntil({ ...state.song, durationSec: 9 }), 0);
 });

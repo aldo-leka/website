@@ -6,6 +6,7 @@ import {
   LISTENING_POLL_MS,
   RADIO_PLAYS_EVENT,
   SONG_PLAYS_EVENT,
+  startSecond,
   type ListeningCardData,
 } from "@/lib/listening";
 import { Arrow } from "./Marks";
@@ -44,13 +45,16 @@ export function ListeningCard({
   const [latest, setLatest] = useState(initial);
   // The song a visitor started: the card stays on it until they close it.
   const [playing, setPlaying] = useState<ListeningCardData | null>(null);
+  const [startSec, setStartSec] = useState(0);
   const [refused, setRefused] = useState<string | null>(null);
   const nowForSec = useRef(initial?.nowForSec ?? 0);
+  const answeredAt = useRef(0);
 
   useEffect(() => {
     let timer = 0;
     let gone = false;
     let nowUntil = Date.now() + nowForSec.current * 1000;
+    answeredAt.current = Date.now();
 
     const ask = async () => {
       window.clearTimeout(timer);
@@ -64,6 +68,7 @@ export function ListeningCard({
         const { card } = (await response.json()) as { card: ListeningCardData | null };
         if (gone) return;
         nowUntil = Date.now() + (card?.nowForSec ?? 0) * 1000;
+        answeredAt.current = Date.now();
         setLatest(card);
       } catch {
         // No answer: keep the card, but stop saying "now" once that can no longer be known.
@@ -100,7 +105,11 @@ export function ListeningCard({
   const canPlay = song.embeddable !== false && refused !== song.videoId;
 
   const toggle = () => {
-    if (!playing) window.dispatchEvent(new Event(SONG_PLAYS_EVENT));
+    if (!playing) {
+      window.dispatchEvent(new Event(SONG_PLAYS_EVENT));
+      // Tune in about where Aldo is, like a radio.
+      setStartSec(startSecond(song, (Date.now() - answeredAt.current) / 1000));
+    }
     setPlaying(playing ? null : song);
   };
 
@@ -181,6 +190,7 @@ export function ListeningCard({
               <YouTubePlayer
                 key={playing.videoId}
                 song={playing}
+                startSec={startSec}
                 locale={locale}
                 onRefused={() => setRefused(playing.videoId)}
               />
@@ -209,10 +219,12 @@ export function ListeningCard({
  */
 function YouTubePlayer({
   song,
+  startSec,
   locale,
   onRefused,
 }: {
   song: ListeningCardData;
+  startSec: number;
   locale: string;
   onRefused: () => void;
 }) {
@@ -260,6 +272,7 @@ function YouTubePlayer({
     enablejsapi: "1",
     origin: window.location.origin,
     hl: locale,
+    ...(startSec > 0 ? { start: String(startSec) } : {}),
   });
   return (
     <iframe

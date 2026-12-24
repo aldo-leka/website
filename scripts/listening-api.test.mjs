@@ -22,7 +22,7 @@ const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
 const write = async (over = {}, song = {}) => {
   const now = Math.floor(Date.now() / 1000);
   await writeFile(path.join(dir, "now.json"), JSON.stringify({
-    v: 1, updatedAt: now, firstSeenAt: now - 10,
+    v: 1, updatedAt: now, firstSeenAt: now - 10, startedAt: now - 30,
     song: { videoId: ID, title: "Wow", artists: ["INNA"], album: "Secret album", durationSec: 190, cover: `${ID}.jpg`, embeddable: true, ...song },
     ...over,
   }));
@@ -48,10 +48,12 @@ test("the state, never the raw file", async () => {
   await write();
   const { card } = await (await ask()).json();
   assert.ok(card.nowForSec > 170 && card.nowForSec <= 180);
+  assert.ok(card.atSec >= 30 && card.atSec <= 32);
   delete card.nowForSec;
+  delete card.atSec;
   assert.deepEqual(card, {
     status: "now", videoId: ID, title: "Wow", artists: "INNA",
-    coverUrl: `/api/listening/cover/${ID}.jpg`, embeddable: true, ago: null,
+    coverUrl: `/api/listening/cover/${ID}.jpg`, embeddable: true, ago: null, joinUntilSec: 175,
   });
   const now = Math.floor(Date.now() / 1000);
   await write({ firstSeenAt: now - 190 - 20 * 60 - 5 });

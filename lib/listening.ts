@@ -8,7 +8,10 @@ const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/;
 // Control characters and direction overrides: a title must not be able to rearrange the text around it.
 const UNSAFE_CHARS_RE = /[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]+/g;
 
-export const LISTENING_POLL_MS = 30_000;
+/** Too little left of the song to join it. */
+const JOIN_MARGIN_SEC = 15;
+
+export const LISTENING_POLL_MS = 15_000;
 
 /** Page events between the radio and the song card, so there are never two songs at once. */
 export const SONG_PLAYS_EVENT = "aldoleka:song-plays";
@@ -26,6 +29,8 @@ export interface ListeningSong {
 export interface ListeningFile {
   updatedAt: number;
   firstSeenAt: number | null;
+  /** The reader's guess of when Aldo pressed play, good to about ten seconds. */
+  startedAt: number | null;
   song: ListeningSong;
 }
 
@@ -36,6 +41,8 @@ export interface ListeningState {
   endedAt: number | null;
   /** Until when "listening now" may be claimed without asking again. */
   nowUntil: number | null;
+  /** About where Aldo is in the song, in seconds; null when it is not on or its start is unknown. */
+  atSec: number | null;
 }
 
 /** What the browser gets: the state in the page's language, never the raw file. */
@@ -48,6 +55,9 @@ export interface ListeningCardData {
   embeddable: boolean | null;
   ago: string | null;
   nowForSec: number;
+  /** About where Aldo was in the song when this was answered, and the last second worth joining at. */
+  atSec: number | null;
+  joinUntilSec: number;
 }
 
 export function isVideoId(value: unknown): value is string {
@@ -78,6 +88,7 @@ export function parseListening(raw: unknown): ListeningFile | null {
   return {
     updatedAt,
     firstSeenAt: positiveNumber(file.firstSeenAt),
+    startedAt: positiveNumber(file.startedAt),
     song: {
       videoId: song.videoId,
       title,
@@ -94,20 +105,38 @@ export function parseListening(raw: unknown): ListeningFile | null {
  * can still be running. Null: nothing worth showing.
  */
 export function listeningState(file: ListeningFile, nowSec: number): ListeningState | null {
-  const { updatedAt, firstSeenAt, song } = file;
+  const { updatedAt, firstSeenAt, startedAt, song } = file;
   if (firstSeenAt === null) {
     // The song was already there when the reader started: when it played is unknown.
     if (nowSec - updatedAt > MAX_AGE_SEC) return null;
-    return { status: "last", song, endedAt: null, nowUntil: null };
+    return { status: "last", song, endedAt: null, nowUntil: null, atSec: null };
   }
 
   const end = firstSeenAt + (song.durationSec ?? DEFAULT_DURATION_SEC);
   if (nowSec - end > MAX_AGE_SEC) return null;
   if (Math.abs(nowSec - updatedAt) < FRESH_SEC && nowSec < end + GRACE_SEC) {
-    return { status: "now", song, endedAt: null, nowUntil: Math.min(end + GRACE_SEC, updatedAt + FRESH_SEC) };
+    return {
+      status: "now",
+      song,
+      endedAt: null,
+      nowUntil: Math.min(end + GRACE_SEC, updatedAt + FRESH_SEC),
+      atSec: startedAt === null ? null : Math.max(0, nowSec - startedAt),
+    };
   }
   // The reader went quiet mid-song: the last time it saw the song is all that is known.
-  return { status: "last", song, endedAt: end > nowSec ? updatedAt : end, nowUntil: null };
+  return { status: "last", song, endedAt: end > nowSec ? updatedAt : end, nowUntil: null, atSec: null };
+}
+
+/** The last second at which joining the song still makes sense; 0 when its length is unknown. */
+export function joinUntil(song: ListeningSong): number {
+  return song.durationSec === null ? 0 : Math.max(0, Math.floor(song.durationSec - JOIN_MARGIN_SEC));
+}
+
+/** Where a visitor's player starts: about where Aldo is while he listens, otherwise at the beginning. */
+export function startSecond(card: Pick<ListeningCardData, "status" | "atSec" | "joinUntilSec">, sinceAnswerSec: number): number {
+  if (card.status !== "now" || card.atSec === null) return 0;
+  const at = Math.floor(card.atSec + Math.max(0, sinceAnswerSec));
+  return at <= card.joinUntilSec ? at : 0;
 }
 
 export function timeAgo(seconds: number, intl: string): string {
