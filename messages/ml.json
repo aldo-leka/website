@@ -177,7 +177,7 @@
     "radioTuningIn": "ട്യൂൺ ചെയ്യുന്നു...",
     "listeningMine": "എന്റെ ഹെഡ്‌ഫോണിൽ",
     "listeningNow": "ഇപ്പോൾ കേൾക്കുന്നു",
-    "listeningLast": "അവസാനം കേട്ടത് {time}",
+    "listeningLast": "കേട്ടത് {time}",
     "listeningLastPlain": "അവസാനം കേട്ടത്",
     "listeningPlay": "പ്ലേ ചെയ്യുക",
     "listeningClose": "അടയ്ക്കുക",

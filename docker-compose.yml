@@ -18,6 +18,8 @@ services:
       - ./data/cards:/app/data/cards:ro
       # Live hero radio tracks and stop-motion frames (no rebuild needed to add tracks).
       - ./data/radio:/app/data/radio:ro
+      # The song Aldo has on right now, written every minute by the reader on Jimmy-PC (see docs/listening.md).
+      - ./data/listening:/app/data/listening:ro
     expose:
       - "3000"
     networks:

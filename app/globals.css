@@ -2764,6 +2764,9 @@ html[dir="rtl"] .plus-doodle {
   margin: 0;
   transform: rotate(-5deg);
 }
+.listening-card .cork-stamp {
+  top: -19px;
+}
 .listening-row,
 .listening-song {
   display: flex;
@@ -2934,6 +2937,7 @@ html[dir="rtl"] .plus-doodle {
   background: var(--ink);
 }
 .listening-player {
+  width: 100%;
   margin-top: 12px;
   aspect-ratio: 16 / 9;
   min-height: 200px;
@@ -3646,22 +3650,34 @@ html[data-script="non-latin"] .jr-cork-note {
   }
   .listening-card {
     max-width: none;
-    padding: 9px 12px 9px 9px;
+    padding: 9px;
     transform: none;
+  }
+  .listening-row {
+    gap: 8px;
+  }
+  .listening-card .cork-stamp {
+    top: -17px;
+    font-size: 21px;
+    transform: rotate(-3deg);
+  }
+  html[dir="rtl"] .listening-card .cork-stamp {
+    transform: rotate(3deg);
   }
   .listening-song {
     gap: 10px;
   }
   .listening-sleeve {
-    width: 72px;
-    height: 72px;
-    margin-inline-end: 16px;
+    width: 70px;
+    height: 70px;
+    margin-inline-end: 12px;
   }
   .listening-disc {
-    inset-inline-end: -16px;
+    inset-inline-end: -12px;
   }
   .listening-state,
   .listening-link {
+    font-size: 12px;
     line-height: 17px;
   }
   .listening-title {
@@ -3805,6 +3821,15 @@ html[data-script="non-latin"] .jr-cork-note {
     width: calc(100% - 28px);
     margin-block: 22px 48px;
     padding: 28px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .listening-link svg {
+    display: none;
+  }
+  .listening-state {
+    font-size: 11.5px;
   }
 }
 

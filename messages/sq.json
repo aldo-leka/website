@@ -177,7 +177,7 @@
     "radioTuningIn": "Po sintonizohet...",
     "listeningMine": "në kufjet e mia",
     "listeningNow": "Po dëgjoj tani",
-    "listeningLast": "Dëgjuar së fundi {time}",
+    "listeningLast": "Dëgjuar {time}",
     "listeningLastPlain": "Dëgjuar së fundi",
     "listeningPlay": "Luaj",
     "listeningClose": "Mbyll",

@@ -177,7 +177,7 @@
     "radioTuningIn": "Menala...",
     "listeningMine": "dalam fon kepala saya",
     "listeningNow": "Sedang didengari",
-    "listeningLast": "Terakhir dimainkan {time}",
+    "listeningLast": "Dimainkan {time}",
     "listeningLastPlain": "Terakhir dimainkan",
     "listeningPlay": "Main",
     "listeningClose": "Tutup",

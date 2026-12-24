@@ -177,7 +177,7 @@
     "radioTuningIn": "ट्यून हो रहा है...",
     "listeningMine": "मेरे हेडफ़ोन में",
     "listeningNow": "अभी सुन रहा हूँ",
-    "listeningLast": "आख़िरी बार {time} सुना",
+    "listeningLast": "{time} सुना",
     "listeningLastPlain": "आख़िरी बार सुना",
     "listeningPlay": "चलाएँ",
     "listeningClose": "बंद करें",

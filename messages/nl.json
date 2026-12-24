@@ -177,7 +177,7 @@
     "radioTuningIn": "Afstemmen...",
     "listeningMine": "in mijn koptelefoon",
     "listeningNow": "Luister ik nu",
-    "listeningLast": "Laatst gespeeld {time}",
+    "listeningLast": "Gespeeld {time}",
     "listeningLastPlain": "Laatst gespeeld",
     "listeningPlay": "Afspelen",
     "listeningClose": "Sluiten",

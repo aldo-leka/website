@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import {
   LISTENING_POLL_MS,
   RADIO_PLAYS_EVENT,
@@ -25,6 +25,11 @@ export interface ListeningLabels {
 
 const songName = (song: ListeningCardData) => [song.title, song.artists].filter(Boolean).join(" – ");
 const musicUrl = (song: ListeningCardData) => `https://music.youtube.com/watch?v=${song.videoId}`;
+
+// Not inline: next/image loads the picture again whenever this function changes.
+const hideCover = (event: SyntheticEvent<HTMLImageElement>) => {
+  event.currentTarget.style.visibility = "hidden";
+};
 
 /** What Aldo himself has on (docs/listening.md). Nothing of YouTube loads before the visitor presses play. */
 export function ListeningCard({
@@ -118,9 +123,7 @@ export function ListeningCard({
                   height={96}
                   loading="eager"
                   unoptimized
-                  onError={(event) => {
-                    event.currentTarget.style.visibility = "hidden";
-                  }}
+                  onError={hideCover}
                 />
               ) : null}
             </span>

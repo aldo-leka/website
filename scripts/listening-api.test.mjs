@@ -55,8 +55,8 @@ test("the state, never the raw file", async () => {
   });
   const now = Math.floor(Date.now() / 1000);
   await write({ firstSeenAt: now - 190 - 20 * 60 - 5 });
-  assert.equal((await (await ask("de")).json()).card.ago, "vor 20 Minuten");
-  assert.equal((await (await ask("../x")).json()).card.ago, "20 minutes ago");
+  assert.equal((await (await ask("de")).json()).card.ago, "vor 20 Min.");
+  assert.equal((await (await ask("../x")).json()).card.ago, "20 min ago");
 });
 
 test("only the cover of the song on the card", async () => {

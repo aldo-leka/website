@@ -113,8 +113,8 @@ export function listeningState(file: ListeningFile, nowSec: number): ListeningSt
 export function timeAgo(seconds: number, intl: string): string {
   const minutes = Math.max(1, Math.floor(seconds / 60));
   const hours = Math.floor(minutes / 60);
-  const format = new Intl.RelativeTimeFormat(intl);
-  if (hours < 1) return format.format(-minutes, "minute");
-  if (hours < 24) return format.format(-hours, "hour");
-  return format.format(-Math.floor(hours / 24), "day");
+  const [count, unit] =
+    hours < 1 ? ([minutes, "minute"] as const) : hours < 24 ? ([hours, "hour"] as const) : ([Math.floor(hours / 24), "day"] as const);
+  // Hebrew repeats small numbers in brackets: "two days ago (2)".
+  return new Intl.RelativeTimeFormat(intl, { style: "short" }).format(-count, unit).replace(/ \(\d\)$/, "");
 }

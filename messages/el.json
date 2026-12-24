@@ -177,7 +177,7 @@
     "radioTuningIn": "Συντονισμός...",
     "listeningMine": "στα ακουστικά μου",
     "listeningNow": "Ακούω τώρα",
-    "listeningLast": "Τελευταία ακρόαση {time}",
+    "listeningLast": "Έπαιζε {time}",
     "listeningLastPlain": "Τελευταία ακρόαση",
     "listeningPlay": "Αναπαραγωγή",
     "listeningClose": "Κλείσιμο",

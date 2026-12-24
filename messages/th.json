@@ -177,7 +177,7 @@
     "radioTuningIn": "กำลังจูน...",
     "listeningMine": "ในหูฟังของฉัน",
     "listeningNow": "กำลังฟังอยู่",
-    "listeningLast": "ฟังล่าสุดเมื่อ {time}",
+    "listeningLast": "ฟังเมื่อ {time}",
     "listeningLastPlain": "ฟังล่าสุด",
     "listeningPlay": "เล่น",
     "listeningClose": "ปิด",

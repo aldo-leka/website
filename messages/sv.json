@@ -177,7 +177,7 @@
     "radioTuningIn": "Ställer in...",
     "listeningMine": "i mina hörlurar",
     "listeningNow": "Lyssnar nu",
-    "listeningLast": "Spelades senast {time}",
+    "listeningLast": "Spelades {time}",
     "listeningLastPlain": "Spelades senast",
     "listeningPlay": "Spela",
     "listeningClose": "Stäng",

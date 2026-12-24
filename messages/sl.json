@@ -177,7 +177,7 @@
     "radioTuningIn": "Uglašujem...",
     "listeningMine": "v mojih slušalkah",
     "listeningNow": "Zdaj poslušam",
-    "listeningLast": "Nazadnje predvajano {time}",
+    "listeningLast": "Predvajano {time}",
     "listeningLastPlain": "Nazadnje predvajano",
     "listeningPlay": "Predvajaj",
     "listeningClose": "Zapri",

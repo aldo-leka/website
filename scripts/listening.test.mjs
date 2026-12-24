@@ -92,8 +92,9 @@ test("a cover is only ever the song's own; odd values become unknown", () => {
 });
 
 test("time ago is in the page's language and never zero", () => {
-  assert.equal(timeAgo(-5, "en-GB"), "1 minute ago");
-  assert.equal(timeAgo(20 * 60 + 59, "en-GB"), "20 minutes ago");
-  assert.equal(timeAgo(3 * 3600, "de"), "vor 3 Stunden");
+  assert.equal(timeAgo(-5, "en-GB"), "1 min ago");
+  assert.equal(timeAgo(20 * 60 + 59, "en-GB"), "20 min ago");
+  assert.equal(timeAgo(3 * 3600, "de"), "vor 3 Std.");
   assert.equal(timeAgo(47 * 3600, "sq"), "1 ditë më parë");
+  assert.equal(timeAgo(50 * 3600, "he"), "לפני יומיים");
 });

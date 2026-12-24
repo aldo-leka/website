@@ -177,7 +177,7 @@
     "radioTuningIn": "டியூன் ஆகிறது...",
     "listeningMine": "என் ஹெட்ஃபோனில்",
     "listeningNow": "இப்போது கேட்கிறேன்",
-    "listeningLast": "கடைசியாகக் கேட்டது {time}",
+    "listeningLast": "கேட்டது {time}",
     "listeningLastPlain": "கடைசியாகக் கேட்டது",
     "listeningPlay": "இயக்கு",
     "listeningClose": "மூடு",

@@ -177,11 +177,11 @@
     "radioTuningIn": "Hangolás...",
     "listeningMine": "a fülhallgatómban",
     "listeningNow": "Most ezt hallgatom",
-    "listeningLast": "Utoljára {time} szólt",
+    "listeningLast": "{time} szólt",
     "listeningLastPlain": "Utoljára ez szólt",
     "listeningPlay": "Lejátszás",
     "listeningClose": "Bezárás",
-    "listeningOpen": "Megnyitás a YouTube Musicban",
+    "listeningOpen": "Megnyitás: YouTube Music",
     "listeningPrivacy": "A kezdőlapon lévő dal lejátszás gombja betölti a YouTube lejátszóját; előtte semmi nem jut el a YouTube-hoz vagy a Google-höz."
   },
   "about": {
