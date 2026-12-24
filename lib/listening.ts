@@ -13,10 +13,6 @@ const JOIN_MARGIN_SEC = 15;
 
 export const LISTENING_POLL_MS = 15_000;
 
-/** Page events between the radio and the song card, so there are never two songs at once. */
-export const SONG_PLAYS_EVENT = "aldoleka:song-plays";
-export const RADIO_PLAYS_EVENT = "aldoleka:radio-plays";
-
 export interface ListeningSong {
   videoId: string;
   title: string;

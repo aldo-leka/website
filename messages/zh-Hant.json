@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "跳至主要內容",
     "mainNavLabel": "主導覽列",
-    "navApps": "應用程式",
+    "navHome": "首頁",
     "navAbout": "關於",
-    "navContact": "聯絡",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "語言",
     "allApps": "所有應用程式",
@@ -85,8 +84,6 @@
     "home.description": "由 Aldo Leka 開發的獨立應用程式與軟體。探索 Armrest、Rogers Deep Value、Quill、Edgar Reader、DineMio、RingBrio 等作品，並認識背後的開發者。",
     "about.title": "關於 Aldo Leka",
     "about.description": "技術共同創辦人。專注於產品開發、實用 AI 與自動化。",
-    "contact.title": "聯絡 Aldo Leka",
-    "contact.description": "有任何想法、專案合作、夥伴關係或應用程式相關問題，歡迎聯繫。",
     "quill.title": "Quill：熱量與營養素日記",
     "quill.description": "專為 iPhone 打造的紙本筆記風格熱量與巨量營養素記錄應用程式。可用日常文字、語音、拍照或掃描條碼記錄餐點，也能自行輸入數值。",
     "quill-privacy.title": "Quill 隱私權政策",
@@ -169,19 +166,12 @@
     "tagRestaurants": "餐廳管理",
     "tagPhoneAi": "電話 AI",
     "moreOnWall": "牆上更多作品",
-    "liveFromJimmyPc": "來自 jimmy-pc 的直播",
-    "radioListenLive": "收聽直播",
-    "radioListen": "收聽",
-    "radioMute": "靜音",
-    "radioRetry": "重試",
-    "radioTuningIn": "調頻中...",
     "listeningMine": "我的耳機裡",
     "listeningNow": "正在聽",
     "listeningLast": "上次播放 {time}",
     "listeningLastPlain": "上次播放",
     "listeningPlay": "播放",
     "listeningClose": "關閉",
-    "listeningOpen": "在 YouTube Music 中開啟",
     "listeningPrivacy": "按下首頁歌曲的播放鍵後，才會載入 YouTube 的播放器；在此之前，不會向 YouTube 或 Google 傳送任何內容。"
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "同時，我也喜歡研讀上市公司的財報，像我的偶像華倫·巴菲特當年一樣，試著找出價格被低估的投資機會。我享受計算企業內在價值並思考其未來發展的過程，同時也喜歡掌握商業、政治與總體經濟等世界動態。這麼做既是為了知識上的滿足，而且說真的，順便賺點錢也不錯。",
     "note": "我對遠端軟體專案合作持開放態度，歡迎隨時與我聯繫。",
     "letsTalk": "聊聊吧"
-  },
-  "contact": {
-    "title": "歡迎<u>聊聊。</u>",
-    "lead": "腦中有任何想法嗎？我很樂意聽您分享。",
-    "body": "無論是專案合作、夥伴洽談或一般問題，都歡迎寄信給我。您也可以在 <linkedin>LinkedIn</linkedin> 和 <github>GitHub</github> 上找到我。",
-    "noteTitle": "使用應用程式時遇到問題嗎？",
-    "noteBody": "請寄信給我，並註明應用程式名稱及需要協助的地方，我會盡快為您指引解決方向。"
   },
   "stats": {
     "title": "網站<u>統計資料。</u>",

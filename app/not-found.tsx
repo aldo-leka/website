@@ -7,7 +7,6 @@ export default async function NotFound() {
   return (
     <div className="reading-page cork-reading-page wrap">
       <article className="cork-sheet is-flat">
-        <span className="cork-pin-tape" aria-hidden="true" />
         <p className="eyebrow">{t("notFound.eyebrow")}</p>
         <h1>{renderRich(t("notFound.title"))}</h1>
         <p className="lead">{t("notFound.lead")}</p>

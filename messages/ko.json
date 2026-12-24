@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "본문으로 건너뛰기",
     "mainNavLabel": "기본 탐색 메뉴",
-    "navApps": "앱",
+    "navHome": "홈",
     "navAbout": "소개",
-    "navContact": "문의",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "언어",
     "allApps": "모든 앱",
@@ -85,8 +84,6 @@
     "home.description": "Aldo Leka가 만든 독립 앱과 소프트웨어를 소개합니다. Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio 등을 둘러보고 개발자 이야기도 만나보세요.",
     "about.title": "Aldo Leka 소개",
     "about.description": "기술 공동 창업자. 제품 개발, 실용적인 AI 및 자동화를 다룹니다.",
-    "contact.title": "Aldo Leka에게 문의하기",
-    "contact.description": "아이디어, 프로젝트, 파트너십 제안이나 앱 관련 문의를 남겨주세요.",
     "quill.title": "Quill: 칼로리 및 영양소 일기",
     "quill.description": "차분한 종이 다이어리 감성의 iPhone용 칼로리 및 탄단지 기록 앱. 일상적인 문장, 음성, 사진, 바코드로 식단을 기록하거나 수치를 직접 입력할 수 있습니다.",
     "quill-privacy.title": "Quill 개인정보 처리방침",
@@ -169,19 +166,12 @@
     "tagRestaurants": "레스토랑",
     "tagPhoneAi": "전화 AI",
     "moreOnWall": "벽의 다른 프로젝트",
-    "liveFromJimmyPc": "jimmy-pc에서 라이브",
-    "radioListenLive": "라이브 듣기",
-    "radioListen": "듣기",
-    "radioMute": "음소거",
-    "radioRetry": "다시 시도",
-    "radioTuningIn": "튜닝 중...",
     "listeningMine": "내 헤드폰 속 노래",
     "listeningNow": "지금 듣는 중",
     "listeningLast": "마지막 재생 {time}",
     "listeningLastPlain": "마지막 재생",
     "listeningPlay": "재생",
     "listeningClose": "닫기",
-    "listeningOpen": "YouTube Music에서 열기",
     "listeningPrivacy": "홈 페이지의 노래에서 재생을 누르면 YouTube 플레이어가 로드됩니다. 그 전에는 YouTube나 Google로 아무것도 전송되지 않습니다."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "동시에 저의 우상인 워런 버핏이 했던 것처럼 상장 기업의 보고서를 꼼꼼히 읽으며 가치가 저평가된 기회를 찾는 것도 좋아합니다. 기업의 가치를 계산해 보고 미래를 그려보는 일이 참 재미있어요. 비즈니스, 정치, 거시경제 등 세상 돌아가는 흐름을 놓치지 않고 따라가는 것도 즐깁니다. 목표는 지적 충족감, 그리고 겸사겸사 수익도 함께 내는 것입니다.",
     "note": "소프트웨어 프로젝트 원격 협업 제안도 열려 있으니 편하게 연락해 주세요.",
     "letsTalk": "이야기 나누기"
-  },
-  "contact": {
-    "title": "<u>이야기</u> 나눠요.",
-    "lead": "떠올리신 생각이 있으신가요? 편하게 들려주세요.",
-    "body": "프로젝트 협업, 파트너십, 또는 일반적인 문의가 있다면 이메일을 보내주세요. <linkedin>LinkedIn</linkedin>과 <github>GitHub</github>에서도 저를 찾으실 수 있습니다.",
-    "noteTitle": "앱 사용 중 도움이 필요하신가요?",
-    "noteBody": "앱 이름과 도움이 필요한 내용을 적어 이메일로 보내주세요. 알맞은 해결 방법을 안내해 드릴게요."
   },
   "stats": {
     "title": "사이트 <u>통계.</u>",

@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Ir al contenido",
     "mainNavLabel": "Navegación principal",
-    "navApps": "Apps",
+    "navHome": "Inicio",
     "navAbout": "Sobre mí",
-    "navContact": "Contacto",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Idioma",
     "allApps": "Todas las apps",
@@ -85,8 +84,6 @@
     "home.description": "Apps y software independientes de Aldo Leka. Explora Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio y más, y conoce al desarrollador detrás de ellos.",
     "about.title": "Sobre Aldo Leka",
     "about.description": "Cofundador técnico. Desarrollo de productos, AI práctica y automatización.",
-    "contact.title": "Contactar a Aldo Leka",
-    "contact.description": "Ideas, proyectos, alianzas o alguna pregunta sobre una app.",
     "quill.title": "Quill: Diario de calorías y macros",
     "quill.description": "Un registro tranquilo de calorías y macros estilo diario en papel para iPhone. Anota tus comidas con tus propias palabras, por voz, con una foto o código de barras, o ingresa los números tú mismo.",
     "quill-privacy.title": "Política de privacidad de Quill",
@@ -169,19 +166,12 @@
     "tagRestaurants": "restaurantes",
     "tagPhoneAi": "IA telefónica",
     "moreOnWall": "Más en el muro",
-    "liveFromJimmyPc": "en vivo desde jimmy-pc",
-    "radioListenLive": "Escuchar en vivo",
-    "radioListen": "Escuchar",
-    "radioMute": "Silenciar",
-    "radioRetry": "Reintentar",
-    "radioTuningIn": "Sintonizando...",
     "listeningMine": "en mis audífonos",
     "listeningNow": "Escuchando ahora",
     "listeningLast": "Última escucha {time}",
     "listeningLastPlain": "Última escucha",
     "listeningPlay": "Reproducir",
     "listeningClose": "Cerrar",
-    "listeningOpen": "Abrir en YouTube Music",
     "listeningPrivacy": "Al presionar reproducir en la canción de la página de inicio se carga el reproductor de YouTube; antes de eso, no se envía nada a YouTube ni a Google."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Al mismo tiempo, me gusta revisar informes de empresas públicas para intentar encontrar oportunidades mal valoradas por el mercado, como solía hacer mi ídolo Warren Buffett. Me gusta calcular el valor de las empresas y formarme una idea sobre su futuro. A la par, disfruto estar al día con el mundo de los negocios, la política, la macroeconomía, etc. La meta es la satisfacción intelectual y, por qué no, ganar algo de dinero al mismo tiempo.",
     "note": "Estoy abierto a trabajo remoto en proyectos de software, así que no dudes en contactarme.",
     "letsTalk": "Hablemos"
-  },
-  "contact": {
-    "title": "<u>Hablemos.</u>",
-    "lead": "¿Tienes algo en mente? Me encantaría escucharlo.",
-    "body": "Para trabajo en proyectos, alianzas o consultas generales, envíame un correo. También puedes encontrarme en <linkedin>LinkedIn</linkedin> y <github>GitHub</github>.",
-    "noteTitle": "¿Necesitas una mano con una app?",
-    "noteBody": "Envíame un correo con el nombre de la app y en qué necesitas ayuda. Te orientaré en la dirección correcta."
   },
   "stats": {
     "title": "Estadísticas <u>del sitio.</u>",

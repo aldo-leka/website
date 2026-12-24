@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "İçeriğe geç",
     "mainNavLabel": "Ana gezinme",
-    "navApps": "Uygulamalar",
+    "navHome": "Ana sayfa",
     "navAbout": "Hakkımda",
-    "navContact": "İletişim",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Dil",
     "allApps": "Tüm uygulamalar",
@@ -85,8 +84,6 @@
     "home.description": "Aldo Leka tarafından geliştirilen bağımsız uygulamalar ve yazılımlar. Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio ve daha fazlasını keşfedin, arkasındaki geliştiriciyle tanışın.",
     "about.title": "Aldo Leka Hakkında",
     "about.description": "Teknik kurucu ortak. Ürün geliştirme, pratik AI ve otomasyon.",
-    "contact.title": "Aldo Leka ile İletişim",
-    "contact.description": "Fikirler, projeler, iş birlikleri veya bir uygulama hakkında bir soru.",
     "quill.title": "Quill: Kalori ve Makro Günlüğü",
     "quill.description": "iPhone için sakin, kağıt günlük tarzında kalori ve makro takipçisi. Öğünleri sade sözcüklerle, sesle, fotoğrafla veya barkodla kaydedin ya da değerleri kendiniz girin.",
     "quill-privacy.title": "Quill Gizlilik Politikası",
@@ -169,19 +166,12 @@
     "tagRestaurants": "restoranlar",
     "tagPhoneAi": "telefon AI",
     "moreOnWall": "Duvarda daha fazlası",
-    "liveFromJimmyPc": "jimmy-pc üzerinden canlı",
-    "radioListenLive": "Canlı dinle",
-    "radioListen": "Dinle",
-    "radioMute": "Sessiz",
-    "radioRetry": "Tekrar dene",
-    "radioTuningIn": "Ayarlanıyor...",
     "listeningMine": "kulaklığımda",
     "listeningNow": "Şu an dinliyorum",
     "listeningLast": "En son {time} çaldı",
     "listeningLastPlain": "En son çalan",
     "listeningPlay": "Çal",
     "listeningClose": "Kapat",
-    "listeningOpen": "YouTube Music’te aç",
     "listeningPrivacy": "Ana sayfadaki şarkıda oynat düğmesine basınca YouTube’un oynatıcısı yüklenir; öncesinde YouTube’a veya Google’a hiçbir şey gitmez."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Aynı zamanda, idolüm Warren Buffett'ın yaptığı gibi yanlış fiyatlanmış fırsatlar bulmaya çalışmak için halka açık şirketlerin raporlarını incelemeyi seviyorum. Şirketlerin değerini hesaplamayı ve gelecekleri hakkında bir fikir edinmeyi seviyorum. Bunun yanında iş dünyası, siyaset, makroekonomi vb. konularda güncel kalmaktan hoşlanıyorum. Amaç entelektüel tatmin ve neden olmasın: aynı zamanda biraz para kazanmak.",
     "note": "Yazılım projelerinde uzaktan çalışmaya açığım, bu yüzden benimle iletişime geçmekten çekinmeyin.",
     "letsTalk": "Konuşalım"
-  },
-  "contact": {
-    "title": "Haydi <u>konuşalım.</u>",
-    "lead": "Aklınızda bir şey mi var? Dinlemek isterim.",
-    "body": "Proje çalışmaları, iş birlikleri veya genel sorular için bana e-posta gönderin. Beni <linkedin>LinkedIn</linkedin> ve <github>GitHub</github> üzerinden de bulabilirsiniz.",
-    "noteTitle": "Bir uygulamayla ilgili yardıma mı ihtiyacınız var?",
-    "noteBody": "Bana uygulamanın adını ve ne konuda yardıma ihtiyacınız olduğunu içeren bir e-posta gönderin. Sizi doğru yöne yönlendireceğim."
   },
   "stats": {
     "title": "Site <u>istatistikleri.</u>",

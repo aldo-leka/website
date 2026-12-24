@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Langsung ke konten",
     "mainNavLabel": "Navigasi utama",
-    "navApps": "Aplikasi",
+    "navHome": "Beranda",
     "navAbout": "Tentang",
-    "navContact": "Kontak",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Bahasa",
     "allApps": "Semua aplikasi",
@@ -85,8 +84,6 @@
     "home.description": "Aplikasi dan perangkat lunak independen karya Aldo Leka. Jelajahi Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio, dan lainnya, serta kenali pengembang di baliknya.",
     "about.title": "Tentang Aldo Leka",
     "about.description": "Co-founder teknis. Pengembangan produk, AI praktis, dan otomasi.",
-    "contact.title": "Hubungi Aldo Leka",
-    "contact.description": "Ide, proyek, kemitraan, atau pertanyaan tentang aplikasi.",
     "quill.title": "Quill: Catatan Kalori & Makro",
     "quill.description": "Pelacak kalori dan makro bergaya buku catatan kertas yang tenang untuk iPhone. Catat makanan dengan kalimat biasa, suara, foto, kode batang, atau masukkan angkanya sendiri.",
     "quill-privacy.title": "Kebijakan Privasi Quill",
@@ -169,19 +166,12 @@
     "tagRestaurants": "restoran",
     "tagPhoneAi": "AI telepon",
     "moreOnWall": "Lainnya di dinding",
-    "liveFromJimmyPc": "langsung dari jimmy-pc",
-    "radioListenLive": "Dengar langsung",
-    "radioListen": "Dengar",
-    "radioMute": "Bisukan",
-    "radioRetry": "Coba lagi",
-    "radioTuningIn": "Menyetel...",
     "listeningMine": "di headphone saya",
     "listeningNow": "Sedang didengarkan",
     "listeningLast": "Terakhir diputar {time}",
     "listeningLastPlain": "Terakhir diputar",
     "listeningPlay": "Putar",
     "listeningClose": "Tutup",
-    "listeningOpen": "Buka di YouTube Music",
     "listeningPrivacy": "Menekan putar pada lagu di beranda akan memuat pemutar YouTube; sebelum itu, tidak ada yang dikirim ke YouTube atau Google."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Di sisi lain, saya senang menelaah laporan perusahaan terbuka untuk mencoba menemukan peluang yang salah harga, seperti yang biasa dilakukan idola saya Warren Buffett. Saya suka menghitung nilai perusahaan dan membayangkan prospek masa depannya. Bersamaan dengan itu, saya suka mengikuti perkembangan dunia bisnis, politik, ekonomi makro, dan sebagainya. Tujuannya adalah kepuasan intelektual, dan tentu saja: sekalian menghasilkan keuntungan.",
     "note": "Saya terbuka untuk pekerjaan jarak jauh pada proyek perangkat lunak, jadi jangan ragu untuk menghubungi saya.",
     "letsTalk": "Mari berdiskusi"
-  },
-  "contact": {
-    "title": "Mari <u>berdiskusi.</u>",
-    "lead": "Punya sesuatu di pikiran Anda? Saya senang mendengarnya.",
-    "body": "Untuk pekerjaan proyek, kemitraan, atau pertanyaan umum, kirimkan saya email. Anda juga dapat menemukan saya di <linkedin>LinkedIn</linkedin> dan <github>GitHub</github>.",
-    "noteTitle": "Butuh bantuan dengan salah satu aplikasi?",
-    "noteBody": "Kirimkan saya email dengan menyebutkan nama aplikasi dan kendala yang Anda hadapi. Saya akan membantu mengarahkan Anda."
   },
   "stats": {
     "title": "Statistik <u>situs.</u>",

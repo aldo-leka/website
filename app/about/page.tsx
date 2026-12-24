@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Arrow, Asterisk } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
+import { contactEmail } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 import { profileIdentity } from "@/lib/site-identity";
 
@@ -22,8 +23,6 @@ export default async function AboutPage() {
         })}
       </h1>
       <article className="cork-sheet is-letter">
-        <span className="jr-tape jr-tape-left" aria-hidden="true" />
-        <span className="jr-tape jr-tape-right" aria-hidden="true" />
         <div className="prose">
           <p>{t("about.p1")}</p>
           <p>{t("about.p2")}</p>
@@ -35,9 +34,9 @@ export default async function AboutPage() {
           <p>{t("about.p4")}</p>
         </div>
         <div className="link-row cork-sheet-links">
-          <Link href="/contact" className="text-link">
+          <a href={`mailto:${contactEmail}`} className="text-link">
             {t("about.letsTalk")} <Arrow diagonal />
-          </Link>
+          </a>
           <a href="https://www.linkedin.com/in/aldo-leka/" className="text-link">
             LinkedIn <Arrow diagonal />
           </a>
@@ -47,7 +46,6 @@ export default async function AboutPage() {
         </div>
       </article>
       <div className="cork-sticky is-butter">
-        <span className="cork-pin-tape" aria-hidden="true" />
         <Asterisk />
         <p>{t("about.note")}</p>
       </div>

@@ -1,6 +1,6 @@
 # What Aldo is listening to
 
-The card under the home headline shows the song Aldo has on in YouTube Music. A reader on Jimmy-PC writes one small file every 15 to 60 seconds; the website only reads it.
+The card beside the home headline (a strip under it on phones) shows the song Aldo has on in YouTube Music. A reader on Jimmy-PC writes one small file every 15 to 60 seconds; the website only reads it.
 
 ## The folder
 
@@ -24,7 +24,7 @@ YouTube reports neither pause nor stop.
 
 ## Playing
 
-Nothing of YouTube or Google loads before the visitor presses play; the cover comes from this site. Play opens YouTube's own player from `youtube-nocookie.com` and mutes the radio; turning the radio on removes the player. While Aldo is listening, the player starts about where he is in the song, like tuning in to a radio (a pause or a jump of his cannot be seen); with less than 15 seconds left, after his song, or when the start is unknown, it starts at the beginning. The card stays on the visitor's song until they close it. The player's errors arrive through the messages YouTube's iframe API uses, so no YouTube script runs on the page. A song that cannot be embedded gets the "Open in YouTube Music" link instead.
+Nothing of YouTube or Google loads before the visitor presses play; the cover comes from this site. Play puts YouTube's own player from `youtube-nocookie.com` where the cover was. While Aldo is listening, the player starts about where he is in the song, like tuning in to a radio (a pause or a jump of his cannot be seen); with less than 15 seconds left, after his song, or when the start is unknown, it starts at the beginning. The card stays on the visitor's song until they close it. A song known not to play on other sites has no play button; when YouTube refuses one after the press, its own player says so.
 
 The site has no privacy page of its own, so the sentence about this is on `/stats` (linked from every footer) and on the play button's tooltip. Keep it true.
 

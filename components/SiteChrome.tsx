@@ -8,9 +8,8 @@ export async function SiteHeader() {
   return (
     <header className="site-header no-wordmark wrap">
       <nav aria-label={t("common.mainNavLabel")}>
-        <Link href="/#apps">{t("common.navApps")}</Link>
+        <Link href="/">{t("common.navHome")}</Link>
         <Link href="/about">{t("common.navAbout")}</Link>
-        <Link href="/contact">{t("common.navContact")}</Link>
       </nav>
     </header>
   );

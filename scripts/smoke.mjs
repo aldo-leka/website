@@ -144,6 +144,7 @@ for (const href of internalLinks) {
 }
 for (const path of [
   "/projects",
+  "/contact",
   "/blog",
   "/blog/naii-natural-alternatives-analysis",
   "/share/unknown-page",

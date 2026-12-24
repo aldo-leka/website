@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "સામગ્રી પર જાઓ",
     "mainNavLabel": "મુખ્ય નેવિગેશન",
-    "navApps": "ઍપ્સ",
+    "navHome": "હોમ",
     "navAbout": "પરિચય",
-    "navContact": "સંપર્ક",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "ભાષા",
     "allApps": "બધી ઍપ્સ",
@@ -85,8 +84,6 @@
     "home.description": "Aldo Leka દ્વારા સ્વતંત્ર ઍપ્સ અને સૉફ્ટવેર. Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio અને વધુ જુઓ, અને તેના પાછળના ડેવલપરને મળો.",
     "about.title": "Aldo Leka વિશે",
     "about.description": "ટેકનિકલ સહ-સ્થાપક. પ્રોડક્ટ ડેવલપમેન્ટ, વ્યવહારુ AI અને ઓટોમેશન.",
-    "contact.title": "Aldo Leka નો સંપર્ક કરો",
-    "contact.description": "વિચારો, પ્રોજેક્ટ્સ, ભાગીદારી અથવા કોઈ ઍપ વિશે પ્રશ્ન.",
     "quill.title": "Quill: કેલરી અને મેક્રો ડાયરી",
     "quill.description": "iPhone માટે શાંત કાગળની ડાયરી જેવું કેલરી અને મેક્રો ટ્રેકર. સાદા શબ્દોમાં, અવાજથી, ફોટો કે બારકોડથી ભોજન નોંધો, અથવા જાતે આંકડા દાખલ કરો.",
     "quill-privacy.title": "Quill ગોપનીયતા નીતિ",
@@ -169,19 +166,12 @@
     "tagRestaurants": "રેસ્ટોરન્ટ્સ",
     "tagPhoneAi": "ફોન AI",
     "moreOnWall": "દિવાલ પર વધુ",
-    "liveFromJimmyPc": "jimmy-pc પરથી લાઇવ",
-    "radioListenLive": "લાઇવ સાંભળો",
-    "radioListen": "સાંભળો",
-    "radioMute": "મ્યૂટ",
-    "radioRetry": "ફરી પ્રયાસ કરો",
-    "radioTuningIn": "ટ્યૂન થઈ રહ્યું છે...",
     "listeningMine": "મારા હેડફોનમાં",
     "listeningNow": "હમણાં સાંભળું છું",
     "listeningLast": "{time} સાંભળ્યું",
     "listeningLastPlain": "છેલ્લે સાંભળ્યું",
     "listeningPlay": "ચલાવો",
     "listeningClose": "બંધ કરો",
-    "listeningOpen": "YouTube Musicમાં ખોલો",
     "listeningPrivacy": "હોમ પેજ પરના ગીત પર પ્લે દબાવવાથી YouTubeનું પ્લેયર લોડ થાય છે; તે પહેલાં YouTube કે Googleને કંઈ જતું નથી."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "સાથે જ, મને જાહેર કંપનીઓના અહેવાલો વાંચીને ખોટા ભાવ પર મળતા અવસરો શોધવા ગમે છે, જેમ મારા આદર્શ Warren Buffett કરતા હતા. મને કંપનીઓનું મૂલ્ય ગણવું અને તેમના ભવિષ્યનો અંદાજ લગાવવો ગમે છે. સાથોસાથ, મને વ્યવસાય, રાજકારણ, મેક્રો અર્થતંત્ર વગેરેની દુનિયાથી અપડેટ રહેવું પણ ગમે છે. ધ્યેય બૌદ્ધિક સંતોષ છે અને કેમ નહીં: સાથે થોડા પૈસા પણ કમાવા.",
     "note": "હું સૉફ્ટવેર પ્રોજેક્ટ્સમાં રિમોટ કામ માટે ઉપલબ્ધ છું, તેથી સંપર્ક કરવામાં અચકાશો નહીં.",
     "letsTalk": "ચાલો વાત કરીએ"
-  },
-  "contact": {
-    "title": "ચાલો <u>વાત કરીએ.</u>",
-    "lead": "મનમાં કંઈક છે? મને તે સાંભળવું ગમશે.",
-    "body": "પ્રોજેક્ટના કામ, ભાગીદારી અથવા સામાન્ય પ્રશ્નો માટે મને ઇમેઇલ મોકલો. તમે મને <linkedin>LinkedIn</linkedin> અને <github>GitHub</github> પર પણ શોધી શકો છો.",
-    "noteTitle": "કોઈ ઍપમાં મદદ જોઈએ છે?",
-    "noteBody": "ઍપનું નામ અને તમને શામાં મદદ જોઈએ છે તે લખીને મને ઇમેઇલ મોકલો. હું તમને યોગ્ય દિશા બતાવીશ."
   },
   "stats": {
     "title": "સાઇટના <u>આંકડા.</u>",

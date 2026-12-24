@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Hoppa till innehållet",
     "mainNavLabel": "Huvudnavigering",
-    "navApps": "Appar",
+    "navHome": "Hem",
     "navAbout": "Om mig",
-    "navContact": "Kontakt",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Språk",
     "allApps": "Alla appar",
@@ -85,8 +84,6 @@
     "home.description": "Oberoende appar och programvara av Aldo Leka. Utforska Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio med flera, och lär känna utvecklaren bakom dem.",
     "about.title": "Om Aldo Leka",
     "about.description": "Teknisk medgrundare. Produktutveckling, praktisk AI och automatisering.",
-    "contact.title": "Kontakta Aldo Leka",
-    "contact.description": "Idéer, projekt, samarbeten eller en fråga om en app.",
     "quill.title": "Quill: Kalori- och makrodagbok",
     "quill.description": "En lugn kalori- och makrodagbok i pappersstil för iPhone. Logga måltider med vanliga ord, via röst, med foto eller streckkod, eller ange siffrorna själv.",
     "quill-privacy.title": "Quill integritetspolicy",
@@ -169,19 +166,12 @@
     "tagRestaurants": "restauranger",
     "tagPhoneAi": "telefon-AI",
     "moreOnWall": "Mer på väggen",
-    "liveFromJimmyPc": "live från jimmy-pc",
-    "radioListenLive": "Lyssna live",
-    "radioListen": "Lyssna",
-    "radioMute": "Tysta",
-    "radioRetry": "Försök igen",
-    "radioTuningIn": "Ställer in...",
     "listeningMine": "i mina hörlurar",
     "listeningNow": "Lyssnar nu",
     "listeningLast": "Spelades {time}",
     "listeningLastPlain": "Spelades senast",
     "listeningPlay": "Spela",
     "listeningClose": "Stäng",
-    "listeningOpen": "Öppna i YouTube Music",
     "listeningPrivacy": "När du trycker på spela vid låten på startsidan laddas YouTubes spelare; innan dess skickas ingenting till YouTube eller Google."
   },
   "about": {
@@ -192,13 +182,6 @@
     "p4": "Samtidigt gillar jag att gå igenom rapporter från börsnoterade bolag för att försöka hitta felprissatta möjligheter, precis som min idol Warren Buffett brukade göra. Jag tycker om att räkna ut värdet på bolag och få en uppfattning om deras framtid. Samtidigt gillar jag att hålla mig uppdaterad om näringsliv, politik, makroekonomi och liknande. Målet är intellektuell tillfredsställelse och, varför inte, att tjäna lite pengar på köpet.",
     "note": "Jag är öppen för distansarbete inom mjukvaruprojekt, så tveka inte att kontakta mig.",
     "letsTalk": "Låt oss prata"
-  },
-  "contact": {
-    "title": "Låt oss <u>pratas vid.</u>",
-    "lead": "Har du något i åtanke? Jag hör gärna om det.",
-    "body": "För projektarbete, samarbeten eller allmänna frågor, skicka ett mejl till mig. Du hittar mig också på <linkedin>LinkedIn</linkedin> och <github>GitHub</github>.",
-    "noteTitle": "Behöver du hjälp med en app?",
-    "noteBody": "Skicka ett mejl med appens namn och vad du behöver hjälp med. Så hjälper jag dig vidare."
   },
   "stats": {
     "title": "Webbplatsens <u>statistik.</u>",
