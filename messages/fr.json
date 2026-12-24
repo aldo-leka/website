@@ -181,7 +181,9 @@
     "p3": "En ce moment, je développe <quill>Quill</quill>, une application de suivi des calories, pour m’aider à perdre du poids. Je la peaufine avec l’aide de Claude, comme je l’ai fait pour d’autres projets que j’ai créés.",
     "p4": "En parallèle, j’aime éplucher les rapports d’entreprises cotées pour essayer de dénicher des paris mal valorisés, comme le faisait mon idole Warren Buffett. J’aime estimer la valeur des entreprises et me faire une idée de leur avenir. Dans le même temps, j’aime suivre l’actualité des affaires, de la politique, de la macroéconomie, etc. Le but est l’épanouissement intellectuel et, pourquoi pas, de gagner un peu d’argent par la même occasion.",
     "note": "Je suis ouvert au travail à distance sur des projets logiciels, alors n’hésitez pas à me contacter.",
-    "activity": "mes 12 derniers mois en code",
+    "activity": "{count} contributions au cours des 12 derniers mois",
+    "activityOne": "{count} contribution",
+    "activityMany": "{count} contributions",
     "letsTalk": "Discutons-en"
   },
   "stats": {

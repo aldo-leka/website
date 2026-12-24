@@ -181,7 +181,9 @@
     "p3": "Saat ini, saya sedang membangun <quill>Quill</quill>, aplikasi pelacak kalori, untuk membantu saya menurunkan berat badan. Saya menyempurnakannya dengan bantuan Claude, sama seperti proyek-proyek lain yang pernah saya bangun.",
     "p4": "Di sisi lain, saya senang menelaah laporan perusahaan terbuka untuk mencoba menemukan peluang yang salah harga, seperti yang biasa dilakukan idola saya Warren Buffett. Saya suka menghitung nilai perusahaan dan membayangkan prospek masa depannya. Bersamaan dengan itu, saya suka mengikuti perkembangan dunia bisnis, politik, ekonomi makro, dan sebagainya. Tujuannya adalah kepuasan intelektual, dan tentu saja: sekalian menghasilkan keuntungan.",
     "note": "Saya terbuka untuk pekerjaan jarak jauh pada proyek perangkat lunak, jadi jangan ragu untuk menghubungi saya.",
-    "activity": "12 bulan terakhir saya dalam kode",
+    "activity": "{count} kontribusi dalam 12 bulan terakhir",
+    "activityOne": "{count} kontribusi",
+    "activityMany": "{count} kontribusi",
     "letsTalk": "Mari berdiskusi"
   },
   "stats": {

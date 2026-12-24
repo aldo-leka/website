@@ -6,7 +6,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { getActivity } from "@/lib/activity-server";
 import { contactEmail } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
-import { profileIdentity } from "@/lib/site-identity";
+import { githubUrl, profileIdentity } from "@/lib/site-identity";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +35,7 @@ export default async function AboutPage() {
           </p>
           <p>{t("about.p4")}</p>
         </div>
-        {activity ? <ActivityGraph days={activity} title={t("about.activity")} intl={intl} /> : null}
+        {activity ? <ActivityGraph days={activity} href={githubUrl} intl={intl} t={t} /> : null}
         <div className="link-row cork-sheet-links">
           <a href={`mailto:${contactEmail}`} className="text-link">
             {t("about.letsTalk")} <Arrow diagonal />

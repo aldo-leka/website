@@ -181,7 +181,9 @@
     "p3": "Trenutačno razvijam <quill>Quill</quill>, aplikaciju za praćenje kalorija, kako bi mi pomogla smršavjeti. Dotjerujem je uz pomoć sustava Claude, kao što sam radio i na drugim svojim projektima.",
     "p4": "Istovremeno volim pregledavati izvješća javnih tvrtki u potrazi za podcijenjenim prilikama, baš kao što je nekad radio moj uzor Warren Buffett. Volim izračunavati vrijednost tvrtki i imati predodžbu o njihovoj budućnosti. Također volim pratiti zbivanja u svijetu poslovanja, politike, makroekonomije i sličnog. Cilj je intelektualno ispunjenje, a zašto ne: usput i nešto zaraditi.",
     "note": "Otvoren sam za rad na daljinu na softverskim projektima, stoga mi se slobodno javite.",
-    "activity": "mojih zadnjih 12 mjeseci u kodu",
+    "activity": "doprinosi u zadnjih 12 mjeseci: {count}",
+    "activityOne": "doprinosi: {count}",
+    "activityMany": "doprinosi: {count}",
     "letsTalk": "Razgovarajmo"
   },
   "stats": {

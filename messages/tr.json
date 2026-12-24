@@ -181,7 +181,9 @@
     "p3": "Şu sıralar kilo vermeme yardımcı olması için bir kalori takip uygulaması olan <quill>Quill</quill> üzerinde çalışıyorum. Geliştirdiğim diğer projelerde olduğu gibi bunu da Claude yardımıyla ince ayardan geçiriyorum.",
     "p4": "Aynı zamanda, idolüm Warren Buffett'ın yaptığı gibi yanlış fiyatlanmış fırsatlar bulmaya çalışmak için halka açık şirketlerin raporlarını incelemeyi seviyorum. Şirketlerin değerini hesaplamayı ve gelecekleri hakkında bir fikir edinmeyi seviyorum. Bunun yanında iş dünyası, siyaset, makroekonomi vb. konularda güncel kalmaktan hoşlanıyorum. Amaç entelektüel tatmin ve neden olmasın: aynı zamanda biraz para kazanmak.",
     "note": "Yazılım projelerinde uzaktan çalışmaya açığım, bu yüzden benimle iletişime geçmekten çekinmeyin.",
-    "activity": "kodla geçen son 12 ayım",
+    "activity": "son 12 ayda {count} katkı",
+    "activityOne": "{count} katkı",
+    "activityMany": "{count} katkı",
     "letsTalk": "Konuşalım"
   },
   "stats": {

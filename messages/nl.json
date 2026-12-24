@@ -181,7 +181,9 @@
     "p3": "Op dit moment bouw ik <quill>Quill</quill>, een app om calorieën bij te houden die me helpt af te vallen. Ik verfijn de app met hulp van Claude, net als bij andere projecten die ik heb gebouwd.",
     "p4": "Tegelijkertijd duik ik graag in verslagen van beursgenoteerde bedrijven om ondergewaardeerde kansen te vinden, zoals mijn idool Warren Buffett dat altijd deed. Ik bereken graag de waarde van bedrijven en vorm me een beeld van hun toekomst. Daarnaast blijf ik graag op de hoogte van het bedrijfsleven, de politiek, macro-economie en meer. Het doel is intellectuele voldoening en, waarom ook niet, er tegelijkertijd wat geld mee verdienen.",
     "note": "Ik sta open voor werk op afstand in softwareprojecten, dus neem gerust contact met me op.",
-    "activity": "mijn laatste 12 maanden in code",
+    "activity": "{count} bijdragen in de laatste 12 maanden",
+    "activityOne": "{count} bijdrage",
+    "activityMany": "{count} bijdragen",
     "letsTalk": "Laten we praten"
   },
   "stats": {
