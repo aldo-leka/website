@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { ActivityGraph } from "@/components/ActivityGraph";
 import { Arrow, Asterisk } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
+import { getActivity } from "@/lib/activity-server";
 import { contactEmail } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 import { profileIdentity } from "@/lib/site-identity";
@@ -13,7 +15,7 @@ export async function generateMetadata() {
 }
 
 export default async function AboutPage() {
-  const { t } = await getI18n();
+  const [{ intl, t }, activity] = await Promise.all([getI18n(), getActivity()]);
   return (
     <div className="reading-page cork-reading-page wrap">
       <StructuredData data={profileIdentity} />
@@ -33,15 +35,13 @@ export default async function AboutPage() {
           </p>
           <p>{t("about.p4")}</p>
         </div>
+        {activity ? <ActivityGraph days={activity} title={t("about.activity")} intl={intl} /> : null}
         <div className="link-row cork-sheet-links">
           <a href={`mailto:${contactEmail}`} className="text-link">
             {t("about.letsTalk")} <Arrow diagonal />
           </a>
           <a href="https://www.linkedin.com/in/aldo-leka/" className="text-link">
             LinkedIn <Arrow diagonal />
-          </a>
-          <a href="https://github.com/aldo-leka" className="text-link">
-            GitHub <Arrow diagonal />
           </a>
         </div>
       </article>

@@ -1,0 +1,11 @@
+# Installed on Jimmy-PC as /etc/systemd/system/activity.timer; see docs/activity.md.
+[Unit]
+Description=Hourly GitHub activity for the graph on aldoleka.com/about
+
+[Timer]
+OnCalendar=*-*-* *:07:00
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

@@ -2528,6 +2528,42 @@ html[dir="rtl"] .plus-doodle {
 .cork-sheet .prose > p:last-child {
   margin-bottom: 0;
 }
+/* A square per day (docs/activity.md) */
+.activity {
+  margin: 30px 0 0;
+}
+.activity .handwritten {
+  color: var(--accent);
+  font-size: 26px;
+}
+.activity-window {
+  margin-top: 10px;
+  overflow: hidden;
+}
+.activity svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.activity text {
+  fill: var(--muted);
+  font-size: 10px;
+}
+.activity .level-0 {
+  fill: #f1ede4;
+}
+.activity .level-1 {
+  fill: #ffd3c8;
+}
+.activity .level-2 {
+  fill: #ffa494;
+}
+.activity .level-3 {
+  fill: #ee6b5e;
+}
+.activity .level-4 {
+  fill: #b93931;
+}
 .cork-sheet-links {
   margin-top: 28px;
   padding-top: 22px;
@@ -2853,6 +2889,15 @@ html[data-script="non-latin"] .cork-stamp {
   }
   .cork-sheet {
     padding: 26px 20px;
+  }
+  /* The newest weeks of the same drawing, so a square stays a square you can see */
+  .activity-window {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .activity svg {
+    flex: none;
+    width: var(--phone-width);
   }
   .cork-sheet.is-letter,
   .cork-sticky.is-butter,
