@@ -3,6 +3,7 @@ import { readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 import {
   isVideoId,
+  joinUntil,
   listeningState,
   parseListening,
   timeAgo,
@@ -45,7 +46,7 @@ async function coverPath(state: ListeningState): Promise<string | null> {
 export async function getListeningCard(intl: string, nowSec = Date.now() / 1000): Promise<ListeningCardData | null> {
   const state = await getListeningState(nowSec);
   if (!state) return null;
-  const { song, status, endedAt, nowUntil } = state;
+  const { song, status, endedAt, nowUntil, atSec } = state;
   return {
     status,
     videoId: song.videoId,
@@ -55,6 +56,8 @@ export async function getListeningCard(intl: string, nowSec = Date.now() / 1000)
     embeddable: song.embeddable,
     ago: endedAt === null ? null : timeAgo(nowSec - endedAt, intl),
     nowForSec: nowUntil === null ? 0 : Math.max(0, Math.round(nowUntil - nowSec)),
+    atSec: atSec === null ? null : Math.round(atSec),
+    joinUntilSec: joinUntil(song),
   };
 }
 
