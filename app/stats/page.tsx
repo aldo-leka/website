@@ -68,6 +68,7 @@ export default async function StatsPage() {
       <noscript>
         <p className="stats-notice">{t("stats.noscript")}</p>
       </noscript>
+      <p className="stats-song-privacy">{t("home.listeningPrivacy")}</p>
     </div>
   );
 }

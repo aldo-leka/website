@@ -174,7 +174,15 @@
     "radioListen": "Słuchaj",
     "radioMute": "Wycisz",
     "radioRetry": "Ponów",
-    "radioTuningIn": "Strojenie..."
+    "radioTuningIn": "Strojenie...",
+    "listeningMine": "w moich słuchawkach",
+    "listeningNow": "Teraz słucham",
+    "listeningLast": "Ostatnio grane {time}",
+    "listeningLastPlain": "Ostatnio grane",
+    "listeningPlay": "Odtwórz",
+    "listeningClose": "Zamknij",
+    "listeningOpen": "Otwórz w YouTube Music",
+    "listeningPrivacy": "Naciśnięcie odtwarzania przy utworze na stronie głównej wczytuje odtwarzacz YouTube; wcześniej nic nie trafia do YouTube ani Google."
   },
   "about": {
     "title": "Cześć! Jestem <u>Aldo</u>",

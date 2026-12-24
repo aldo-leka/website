@@ -174,7 +174,15 @@
     "radioListen": "Nghe",
     "radioMute": "Tắt tiếng",
     "radioRetry": "Thử lại",
-    "radioTuningIn": "Đang dò sóng..."
+    "radioTuningIn": "Đang dò sóng...",
+    "listeningMine": "trong tai nghe của tôi",
+    "listeningNow": "Đang nghe",
+    "listeningLast": "Nghe lần cuối {time}",
+    "listeningLastPlain": "Nghe lần cuối",
+    "listeningPlay": "Phát",
+    "listeningClose": "Đóng",
+    "listeningOpen": "Mở trong YouTube Music",
+    "listeningPrivacy": "Khi bạn nhấn phát bài hát trên trang chủ, trình phát của YouTube mới được tải; trước đó, không có gì được gửi đến YouTube hay Google."
   },
   "about": {
     "title": "Chào bạn! Tôi là <u>Aldo</u>",

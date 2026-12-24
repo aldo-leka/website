@@ -174,7 +174,15 @@
     "radioListen": "האזן",
     "radioMute": "השתק",
     "radioRetry": "נסה שוב",
-    "radioTuningIn": "מתכוונן..."
+    "radioTuningIn": "מתכוונן...",
+    "listeningMine": "באוזניות שלי",
+    "listeningNow": "מאזין עכשיו",
+    "listeningLast": "נוגן לאחרונה {time}",
+    "listeningLastPlain": "נוגן לאחרונה",
+    "listeningPlay": "נגן",
+    "listeningClose": "סגור",
+    "listeningOpen": "פתיחה ב-YouTube Music",
+    "listeningPrivacy": "לחיצה על ניגון בשיר שבדף הבית טוענת את הנגן של YouTube; לפני כן שום דבר לא נשלח אל YouTube או אל Google."
   },
   "about": {
     "title": "שלום! אני <u>אלדו</u>",

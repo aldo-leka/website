@@ -174,7 +174,15 @@
     "radioListen": "കേൾക്കൂ",
     "radioMute": "മ്യൂട്ട്",
     "radioRetry": "വീണ്ടും ശ്രമിക്കുക",
-    "radioTuningIn": "ട്യൂൺ ചെയ്യുന്നു..."
+    "radioTuningIn": "ട്യൂൺ ചെയ്യുന്നു...",
+    "listeningMine": "എന്റെ ഹെഡ്‌ഫോണിൽ",
+    "listeningNow": "ഇപ്പോൾ കേൾക്കുന്നു",
+    "listeningLast": "അവസാനം കേട്ടത് {time}",
+    "listeningLastPlain": "അവസാനം കേട്ടത്",
+    "listeningPlay": "പ്ലേ ചെയ്യുക",
+    "listeningClose": "അടയ്ക്കുക",
+    "listeningOpen": "YouTube Music-ൽ തുറക്കുക",
+    "listeningPrivacy": "ഹോം പേജിലെ പാട്ടിൽ പ്ലേ അമർത്തുമ്പോൾ YouTube-ന്റെ പ്ലെയർ ലോഡ് ആകും; അതിനുമുമ്പ് YouTube-ലേക്കോ Google-ലേക്കോ ഒന്നും പോകുന്നില്ല."
   },
   "about": {
     "title": "ഹേയ്! ഞാൻ <u>Aldo</u> ആണ്",

@@ -174,7 +174,15 @@
     "radioListen": "Listen",
     "radioMute": "Mute",
     "radioRetry": "Retry",
-    "radioTuningIn": "Tuning in..."
+    "radioTuningIn": "Tuning in...",
+    "listeningMine": "in my headphones",
+    "listeningNow": "Listening now",
+    "listeningLast": "Last played {time}",
+    "listeningLastPlain": "Last played",
+    "listeningPlay": "Play",
+    "listeningClose": "Close",
+    "listeningOpen": "Open in YouTube Music",
+    "listeningPrivacy": "Pressing play on the song on the home page loads YouTube’s player; before that, nothing goes to YouTube or Google."
   },
   "about": {
     "title": "Hey there! I am <u>Aldo</u>",

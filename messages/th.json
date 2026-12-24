@@ -174,7 +174,15 @@
     "radioListen": "ฟัง",
     "radioMute": "ปิดเสียง",
     "radioRetry": "ลองอีกครั้ง",
-    "radioTuningIn": "กำลังจูน..."
+    "radioTuningIn": "กำลังจูน...",
+    "listeningMine": "ในหูฟังของฉัน",
+    "listeningNow": "กำลังฟังอยู่",
+    "listeningLast": "ฟังล่าสุดเมื่อ {time}",
+    "listeningLastPlain": "ฟังล่าสุด",
+    "listeningPlay": "เล่น",
+    "listeningClose": "ปิด",
+    "listeningOpen": "เปิดใน YouTube Music",
+    "listeningPrivacy": "เมื่อกดเล่นเพลงในหน้าแรก เครื่องเล่นของ YouTube จะโหลดขึ้นมา ก่อนหน้านั้นจะไม่มีการส่งข้อมูลใดไปยัง YouTube หรือ Google"
   },
   "about": {
     "title": "สวัสดีครับ! ผมชื่อ <u>Aldo</u>",

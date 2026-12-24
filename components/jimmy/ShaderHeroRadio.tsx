@@ -10,6 +10,7 @@ import {
   type RadioPlaylist,
   type RadioTrack,
 } from "@/lib/radio";
+import { RADIO_PLAYS_EVENT, SONG_PLAYS_EVENT } from "@/lib/listening";
 import {
   NATURAL_PHOTO_FRAGMENT_SHADER,
   RADIO_SHADERS,
@@ -750,6 +751,7 @@ export function ShaderHeroRadio({
     isUnmutedRef.current = true;
     setIsUnmuted(true);
     setStatusError(null);
+    window.dispatchEvent(new Event(RADIO_PLAYS_EVENT));
 
     const graph = ensureAudioGraph();
     if (graph && graph.ctx.state !== "running") {
@@ -834,6 +836,15 @@ export function ShaderHeroRadio({
     if (isUnmutedRef.current) muteRadio();
     else unmuteRadio();
   }, [muteRadio, unmuteRadio]);
+
+  // A song started in the "in my headphones" card: never two at once.
+  useEffect(() => {
+    const onSongPlays = () => {
+      if (isUnmutedRef.current) muteRadio();
+    };
+    window.addEventListener(SONG_PLAYS_EVENT, onSongPlays);
+    return () => window.removeEventListener(SONG_PLAYS_EVENT, onSongPlays);
+  }, [muteRadio]);
 
   const advancePlaybackFromAudio = useCallback((forceEnded = false): DrawState | null => {
     const pl = playlistRef.current;

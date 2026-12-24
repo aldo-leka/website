@@ -174,7 +174,15 @@
     "radioListen": "Ascultă",
     "radioMute": "Mut",
     "radioRetry": "Reîncearcă",
-    "radioTuningIn": "Se acordează..."
+    "radioTuningIn": "Se acordează...",
+    "listeningMine": "în căștile mele",
+    "listeningNow": "Ascult acum",
+    "listeningLast": "Ultima ascultare {time}",
+    "listeningLastPlain": "Ultima ascultare",
+    "listeningPlay": "Redă",
+    "listeningClose": "Închide",
+    "listeningOpen": "Deschide în YouTube Music",
+    "listeningPrivacy": "Când apeși pe redare la melodia de pe pagina principală se încarcă playerul YouTube; înainte de asta, nu se trimite nimic către YouTube sau Google."
   },
   "about": {
     "title": "Salut! Sunt <u>Aldo</u>",

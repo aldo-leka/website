@@ -174,7 +174,15 @@
     "radioListen": "Lyt",
     "radioMute": "Lydløs",
     "radioRetry": "Prøv igen",
-    "radioTuningIn": "Stiller ind..."
+    "radioTuningIn": "Stiller ind...",
+    "listeningMine": "i mine høretelefoner",
+    "listeningNow": "Lytter nu",
+    "listeningLast": "Sidst spillet {time}",
+    "listeningLastPlain": "Sidst spillet",
+    "listeningPlay": "Afspil",
+    "listeningClose": "Luk",
+    "listeningOpen": "Åbn i YouTube Music",
+    "listeningPrivacy": "Når du trykker på afspil ved sangen på forsiden, indlæses YouTubes afspiller; før det sendes der intet til YouTube eller Google."
   },
   "about": {
     "title": "Hej med dig! Jeg er <u>Aldo</u>",

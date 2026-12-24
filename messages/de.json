@@ -174,7 +174,15 @@
     "radioListen": "Hören",
     "radioMute": "Stumm",
     "radioRetry": "Nochmal",
-    "radioTuningIn": "Stelle ein..."
+    "radioTuningIn": "Stelle ein...",
+    "listeningMine": "in meinen Kopfhörern",
+    "listeningNow": "Höre ich gerade",
+    "listeningLast": "Zuletzt gehört {time}",
+    "listeningLastPlain": "Zuletzt gehört",
+    "listeningPlay": "Abspielen",
+    "listeningClose": "Schließen",
+    "listeningOpen": "In YouTube Music öffnen",
+    "listeningPrivacy": "Erst wenn du beim Song auf der Startseite auf Abspielen drückst, wird der Player von YouTube geladen; vorher geht nichts an YouTube oder Google."
   },
   "about": {
     "title": "Hallo! Ich bin <u>Aldo</u>",

@@ -174,7 +174,15 @@
     "radioListen": "ऐका",
     "radioMute": "म्यूट",
     "radioRetry": "पुन्हा प्रयत्न करा",
-    "radioTuningIn": "ट्यून होत आहे..."
+    "radioTuningIn": "ट्यून होत आहे...",
+    "listeningMine": "माझ्या हेडफोनमध्ये",
+    "listeningNow": "आत्ता ऐकत आहे",
+    "listeningLast": "शेवटचे {time} ऐकले",
+    "listeningLastPlain": "शेवटचे ऐकले",
+    "listeningPlay": "प्ले करा",
+    "listeningClose": "बंद करा",
+    "listeningOpen": "YouTube Music मध्ये उघडा",
+    "listeningPrivacy": "मुख्यपृष्ठावरील गाण्यावर प्ले दाबल्यावर YouTube चा प्लेअर लोड होतो; त्यापूर्वी YouTube किंवा Google कडे काहीही जात नाही."
   },
   "about": {
     "title": "नमस्कार! मी <u>Aldo</u>",

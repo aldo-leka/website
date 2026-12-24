@@ -174,7 +174,15 @@
     "radioListen": "收听",
     "radioMute": "静音",
     "radioRetry": "重试",
-    "radioTuningIn": "调谐中..."
+    "radioTuningIn": "调谐中...",
+    "listeningMine": "我的耳机里",
+    "listeningNow": "正在听",
+    "listeningLast": "上次播放 {time}",
+    "listeningLastPlain": "上次播放",
+    "listeningPlay": "播放",
+    "listeningClose": "关闭",
+    "listeningOpen": "在 YouTube Music 中打开",
+    "listeningPrivacy": "点击首页歌曲的播放按钮后，才会加载 YouTube 的播放器；在此之前，不会向 YouTube 或 Google 发送任何内容。"
   },
   "about": {
     "title": "嗨！我是 <u>Aldo</u>",

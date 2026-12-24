@@ -174,7 +174,15 @@
     "radioListen": "Poslouchat",
     "radioMute": "Ztlumit",
     "radioRetry": "Zkusit znovu",
-    "radioTuningIn": "Ladím..."
+    "radioTuningIn": "Ladím...",
+    "listeningMine": "v mých sluchátkách",
+    "listeningNow": "Právě poslouchám",
+    "listeningLast": "Naposledy hrálo {time}",
+    "listeningLastPlain": "Naposledy hrálo",
+    "listeningPlay": "Přehrát",
+    "listeningClose": "Zavřít",
+    "listeningOpen": "Otevřít v YouTube Music",
+    "listeningPrivacy": "Přehrávač YouTube se načte, až když u skladby na úvodní stránce stisknete přehrát; do té doby se do YouTube ani Google nic neposílá."
   },
   "about": {
     "title": "Ahoj! Jsem <u>Aldo</u>",

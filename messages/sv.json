@@ -174,7 +174,15 @@
     "radioListen": "Lyssna",
     "radioMute": "Tysta",
     "radioRetry": "Försök igen",
-    "radioTuningIn": "Ställer in..."
+    "radioTuningIn": "Ställer in...",
+    "listeningMine": "i mina hörlurar",
+    "listeningNow": "Lyssnar nu",
+    "listeningLast": "Spelades senast {time}",
+    "listeningLastPlain": "Spelades senast",
+    "listeningPlay": "Spela",
+    "listeningClose": "Stäng",
+    "listeningOpen": "Öppna i YouTube Music",
+    "listeningPrivacy": "När du trycker på spela vid låten på startsidan laddas YouTubes spelare; innan dess skickas ingenting till YouTube eller Google."
   },
   "about": {
     "title": "Hej där! Jag är <u>Aldo</u>",
