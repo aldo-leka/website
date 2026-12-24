@@ -174,7 +174,15 @@
     "radioListen": "Dëgjo",
     "radioMute": "Pa zë",
     "radioRetry": "Provo sërish",
-    "radioTuningIn": "Po sintonizohet..."
+    "radioTuningIn": "Po sintonizohet...",
+    "listeningMine": "në kufjet e mia",
+    "listeningNow": "Po dëgjoj tani",
+    "listeningLast": "Dëgjuar {time}",
+    "listeningLastPlain": "Dëgjuar së fundi",
+    "listeningPlay": "Luaj",
+    "listeningClose": "Mbyll",
+    "listeningOpen": "Hape në YouTube Music",
+    "listeningPrivacy": "Kur shtyp luaj te kënga në faqen kryesore, ngarkohet luajtësi i YouTube; para kësaj, asgjë nuk shkon te YouTube ose Google."
   },
   "about": {
     "title": "Përshëndetje! Unë jam <u>Aldo</u>",

@@ -174,7 +174,15 @@
     "radioListen": "వినండి",
     "radioMute": "మ్యూట్",
     "radioRetry": "మళ్లీ ప్రయత్నించండి",
-    "radioTuningIn": "ట్యూన్ అవుతోంది..."
+    "radioTuningIn": "ట్యూన్ అవుతోంది...",
+    "listeningMine": "నా హెడ్‌ఫోన్స్‌లో",
+    "listeningNow": "ఇప్పుడు వింటున్నాను",
+    "listeningLast": "విన్నది {time}",
+    "listeningLastPlain": "చివరిగా విన్నది",
+    "listeningPlay": "ప్లే చేయండి",
+    "listeningClose": "మూసివేయండి",
+    "listeningOpen": "YouTube Musicలో తెరవండి",
+    "listeningPrivacy": "హోమ్ పేజీలోని పాటపై ప్లే నొక్కినప్పుడు YouTube ప్లేయర్ లోడ్ అవుతుంది; అంతకు ముందు YouTube లేదా Googleకు ఏమీ వెళ్లదు."
   },
   "about": {
     "title": "హలో! నేను <u>ఆల్డో</u>",

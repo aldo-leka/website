@@ -174,7 +174,15 @@
     "radioListen": "Slušaj",
     "radioMute": "Utišaj",
     "radioRetry": "Pokušaj opet",
-    "radioTuningIn": "Ugađam..."
+    "radioTuningIn": "Ugađam...",
+    "listeningMine": "u mojim slušalicama",
+    "listeningNow": "Upravo slušam",
+    "listeningLast": "Zadnje slušano {time}",
+    "listeningLastPlain": "Zadnje slušano",
+    "listeningPlay": "Reproduciraj",
+    "listeningClose": "Zatvori",
+    "listeningOpen": "Otvori u YouTube Musicu",
+    "listeningPrivacy": "Pritiskom na reprodukciju pjesme na početnoj stranici učitava se YouTubeov player; prije toga se ništa ne šalje YouTubeu ni Googleu."
   },
   "about": {
     "title": "Pozdrav! Ja sam <u>Aldo</u>",

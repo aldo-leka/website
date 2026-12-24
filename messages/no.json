@@ -174,7 +174,15 @@
     "radioListen": "Lytt",
     "radioMute": "Demp",
     "radioRetry": "Prøv igjen",
-    "radioTuningIn": "Stiller inn..."
+    "radioTuningIn": "Stiller inn...",
+    "listeningMine": "i hodetelefonene mine",
+    "listeningNow": "Hører på nå",
+    "listeningLast": "Sist spilt {time}",
+    "listeningLastPlain": "Sist spilt",
+    "listeningPlay": "Spill av",
+    "listeningClose": "Lukk",
+    "listeningOpen": "Åpne i YouTube Music",
+    "listeningPrivacy": "Når du trykker på spill av ved sangen på forsiden, lastes YouTubes avspiller; før det sendes ingenting til YouTube eller Google."
   },
   "about": {
     "title": "Hei der! Jeg er <u>Aldo</u>",

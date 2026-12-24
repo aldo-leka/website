@@ -174,7 +174,15 @@
     "radioListen": "Άκου",
     "radioMute": "Σίγαση",
     "radioRetry": "Επανάληψη",
-    "radioTuningIn": "Συντονισμός..."
+    "radioTuningIn": "Συντονισμός...",
+    "listeningMine": "στα ακουστικά μου",
+    "listeningNow": "Ακούω τώρα",
+    "listeningLast": "Έπαιζε {time}",
+    "listeningLastPlain": "Τελευταία ακρόαση",
+    "listeningPlay": "Αναπαραγωγή",
+    "listeningClose": "Κλείσιμο",
+    "listeningOpen": "Άνοιγμα στο YouTube Music",
+    "listeningPrivacy": "Όταν πατάτε αναπαραγωγή στο τραγούδι της αρχικής σελίδας, φορτώνεται το πρόγραμμα αναπαραγωγής του YouTube· πριν από αυτό, τίποτα δεν στέλνεται στο YouTube ή στην Google."
   },
   "about": {
     "title": "Γεια σας! Είμαι ο <u>Aldo</u>",

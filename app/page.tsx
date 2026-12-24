@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ShaderHeroRadio } from "@/components/jimmy/ShaderHeroRadio";
+import { ListeningCard } from "@/components/ListeningCard";
 import { Arrow, LekasoftIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
 import { downloadTotal, getAppStats } from "@/lib/app-stats-server";
 import { getProjectStats } from "@/lib/project-stats-server";
+import { getListeningCard } from "@/lib/listening-server";
 import { getRadioNow } from "@/lib/radio-server";
 import { apps } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
@@ -23,7 +25,7 @@ export async function generateMetadata() {
 const TILTS = ["-2deg", "1.5deg", "-1deg", "2deg", "-1.4deg", "1.2deg"];
 
 export default async function HomePage() {
-  const [{ intl, t }, armrestStats, quillStats, edgarStats, projectStats, initialRadio] = await Promise.all([
+  const [{ intl, locale, t }, armrestStats, quillStats, edgarStats, projectStats, initialRadio] = await Promise.all([
     getI18n(),
     getAppStats("armrest"),
     getAppStats("quill"),
@@ -31,6 +33,7 @@ export default async function HomePage() {
     getProjectStats(),
     getRadioNow(),
   ]);
+  const initialSong = await getListeningCard(intl);
   const armrestDownloads = downloadTotal(armrestStats);
   const quillDownloads = downloadTotal(quillStats);
   const edgarDownloads = downloadTotal(edgarStats);
@@ -80,6 +83,20 @@ export default async function HomePage() {
             }}
           />
         </div>
+        <ListeningCard
+          initial={initialSong}
+          locale={locale}
+          labels={{
+            mine: t("home.listeningMine"),
+            now: t("home.listeningNow"),
+            last: t("home.listeningLast"),
+            lastPlain: t("home.listeningLastPlain"),
+            play: t("home.listeningPlay"),
+            close: t("home.listeningClose"),
+            open: t("home.listeningOpen"),
+            privacy: t("home.listeningPrivacy"),
+          }}
+        />
       </section>
 
       <section

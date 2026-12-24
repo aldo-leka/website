@@ -174,7 +174,15 @@
     "radioListen": "Luister",
     "radioMute": "Dempen",
     "radioRetry": "Opnieuw",
-    "radioTuningIn": "Afstemmen..."
+    "radioTuningIn": "Afstemmen...",
+    "listeningMine": "in mijn koptelefoon",
+    "listeningNow": "Luister ik nu",
+    "listeningLast": "Gespeeld {time}",
+    "listeningLastPlain": "Laatst gespeeld",
+    "listeningPlay": "Afspelen",
+    "listeningClose": "Sluiten",
+    "listeningOpen": "Openen in YouTube Music",
+    "listeningPrivacy": "Pas als je bij het nummer op de homepage op afspelen drukt, wordt de speler van YouTube geladen; daarvoor gaat er niets naar YouTube of Google."
   },
   "about": {
     "title": "Hoi! Ik ben <u>Aldo</u>",

@@ -174,7 +174,15 @@
     "radioListen": "ਸੁਣੋ",
     "radioMute": "ਮਿਊਟ",
     "radioRetry": "ਮੁੜ ਕੋਸ਼ਿਸ਼",
-    "radioTuningIn": "ਟਿਊਨ ਹੋ ਰਿਹਾ ਹੈ..."
+    "radioTuningIn": "ਟਿਊਨ ਹੋ ਰਿਹਾ ਹੈ...",
+    "listeningMine": "ਮੇਰੇ ਹੈੱਡਫ਼ੋਨ ਵਿੱਚ",
+    "listeningNow": "ਹੁਣ ਸੁਣ ਰਿਹਾ ਹਾਂ",
+    "listeningLast": "{time} ਸੁਣਿਆ",
+    "listeningLastPlain": "ਆਖ਼ਰੀ ਵਾਰ ਸੁਣਿਆ",
+    "listeningPlay": "ਚਲਾਓ",
+    "listeningClose": "ਬੰਦ ਕਰੋ",
+    "listeningOpen": "YouTube Music ਵਿੱਚ ਖੋਲ੍ਹੋ",
+    "listeningPrivacy": "ਹੋਮ ਪੇਜ ਦੇ ਗੀਤ ’ਤੇ ਪਲੇ ਦਬਾਉਣ ਨਾਲ YouTube ਦਾ ਪਲੇਅਰ ਲੋਡ ਹੁੰਦਾ ਹੈ; ਉਸ ਤੋਂ ਪਹਿਲਾਂ YouTube ਜਾਂ Google ਨੂੰ ਕੁਝ ਨਹੀਂ ਜਾਂਦਾ।"
   },
   "about": {
     "title": "ਹੈਲੋ! ਮੈਂ <u>Aldo</u> ਹਾਂ",

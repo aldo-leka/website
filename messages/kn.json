@@ -174,7 +174,15 @@
     "radioListen": "ಕೇಳಿ",
     "radioMute": "ಮ್ಯೂಟ್",
     "radioRetry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
-    "radioTuningIn": "ಟ್ಯೂನ್ ಆಗುತ್ತಿದೆ..."
+    "radioTuningIn": "ಟ್ಯೂನ್ ಆಗುತ್ತಿದೆ...",
+    "listeningMine": "ನನ್ನ ಹೆಡ್‌ಫೋನ್‌ನಲ್ಲಿ",
+    "listeningNow": "ಈಗ ಕೇಳುತ್ತಿದ್ದೇನೆ",
+    "listeningLast": "ಕೇಳಿದ್ದು {time}",
+    "listeningLastPlain": "ಕೊನೆಯದಾಗಿ ಕೇಳಿದ್ದು",
+    "listeningPlay": "ಪ್ಲೇ ಮಾಡಿ",
+    "listeningClose": "ಮುಚ್ಚಿ",
+    "listeningOpen": "YouTube Music ತೆರೆಯಿರಿ",
+    "listeningPrivacy": "ಮುಖಪುಟದಲ್ಲಿರುವ ಹಾಡಿನ ಪ್ಲೇ ಒತ್ತಿದಾಗ YouTube ನ ಪ್ಲೇಯರ್ ಲೋಡ್ ಆಗುತ್ತದೆ; ಅದಕ್ಕೂ ಮೊದಲು YouTube ಅಥವಾ Google ಗೆ ಏನೂ ಹೋಗುವುದಿಲ್ಲ."
   },
   "about": {
     "title": "ನಮಸ್ಕಾರ! ನಾನು <u>Aldo</u>",

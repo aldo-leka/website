@@ -174,7 +174,15 @@
     "radioListen": "Слушать",
     "radioMute": "Без звука",
     "radioRetry": "Повторить",
-    "radioTuningIn": "Настройка..."
+    "radioTuningIn": "Настройка...",
+    "listeningMine": "в моих наушниках",
+    "listeningNow": "Слушаю сейчас",
+    "listeningLast": "Играло {time}",
+    "listeningLastPlain": "Играло последним",
+    "listeningPlay": "Слушать",
+    "listeningClose": "Закрыть",
+    "listeningOpen": "Открыть в YouTube Music",
+    "listeningPrivacy": "Плеер YouTube загружается, только когда вы нажимаете кнопку воспроизведения у песни на главной странице; до этого в YouTube и Google ничего не отправляется."
   },
   "about": {
     "title": "Привет! Я <u>Альдо</u>",

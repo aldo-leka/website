@@ -174,7 +174,15 @@
     "radioListen": "Écouter",
     "radioMute": "Muet",
     "radioRetry": "Réessayer",
-    "radioTuningIn": "Syntonisation..."
+    "radioTuningIn": "Syntonisation...",
+    "listeningMine": "dans mes écouteurs",
+    "listeningNow": "En cours d’écoute",
+    "listeningLast": "Dernière écoute {time}",
+    "listeningLastPlain": "Dernière écoute",
+    "listeningPlay": "Lire",
+    "listeningClose": "Fermer",
+    "listeningOpen": "Ouvrir dans YouTube Music",
+    "listeningPrivacy": "Appuyer sur lecture pour la chanson de la page d’accueil charge le lecteur de YouTube; avant cela, rien n’est envoyé à YouTube ni à Google."
   },
   "about": {
     "title": "Allô! Moi c’est <u>Aldo</u>",

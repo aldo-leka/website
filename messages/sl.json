@@ -174,7 +174,15 @@
     "radioListen": "Poslušaj",
     "radioMute": "Utišaj",
     "radioRetry": "Poskusi znova",
-    "radioTuningIn": "Uglašujem..."
+    "radioTuningIn": "Uglašujem...",
+    "listeningMine": "v mojih slušalkah",
+    "listeningNow": "Zdaj poslušam",
+    "listeningLast": "Predvajano {time}",
+    "listeningLastPlain": "Nazadnje predvajano",
+    "listeningPlay": "Predvajaj",
+    "listeningClose": "Zapri",
+    "listeningOpen": "Odpri v YouTube Music",
+    "listeningPrivacy": "Ko pri skladbi na domači strani pritisnete predvajanje, se naloži YouTubov predvajalnik; pred tem se v YouTube ali Google ne pošlje nič."
   },
   "about": {
     "title": "Živijo! Sem <u>Aldo</u>",

@@ -174,7 +174,15 @@
     "radioListen": "Escuchar",
     "radioMute": "Silenciar",
     "radioRetry": "Reintentar",
-    "radioTuningIn": "Sintonizando..."
+    "radioTuningIn": "Sintonizando...",
+    "listeningMine": "en mis auriculares",
+    "listeningNow": "Escuchando ahora",
+    "listeningLast": "Última escucha {time}",
+    "listeningLastPlain": "Última escucha",
+    "listeningPlay": "Reproducir",
+    "listeningClose": "Cerrar",
+    "listeningOpen": "Abrir en YouTube Music",
+    "listeningPrivacy": "Al pulsar reproducir en la canción de la página de inicio se carga el reproductor de YouTube; antes de eso, no se envía nada a YouTube ni a Google."
   },
   "about": {
     "title": "¡Hola! Soy <u>Aldo</u>",

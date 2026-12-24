@@ -174,7 +174,15 @@
     "radioListen": "Ascolta",
     "radioMute": "Muto",
     "radioRetry": "Riprova",
-    "radioTuningIn": "Sintonizzazione..."
+    "radioTuningIn": "Sintonizzazione...",
+    "listeningMine": "nelle mie cuffie",
+    "listeningNow": "In ascolto ora",
+    "listeningLast": "Ultimo ascolto {time}",
+    "listeningLastPlain": "Ultimo ascolto",
+    "listeningPlay": "Riproduci",
+    "listeningClose": "Chiudi",
+    "listeningOpen": "Apri in YouTube Music",
+    "listeningPrivacy": "Premendo play sulla canzone nella home page si carica il player di YouTube; prima di allora, nulla viene inviato a YouTube o a Google."
   },
   "about": {
     "title": "Ciao! Sono <u>Aldo</u>",

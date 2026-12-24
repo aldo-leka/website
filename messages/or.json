@@ -174,7 +174,15 @@
     "radioListen": "ଶୁଣନ୍ତୁ",
     "radioMute": "ମ୍ୟୁଟ୍",
     "radioRetry": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
-    "radioTuningIn": "ଟ୍ୟୁନ୍ ହେଉଛି..."
+    "radioTuningIn": "ଟ୍ୟୁନ୍ ହେଉଛି...",
+    "listeningMine": "ମୋ ହେଡଫୋନରେ",
+    "listeningNow": "ଏବେ ଶୁଣୁଛି",
+    "listeningLast": "ଶୁଣିଥିଲି {time}",
+    "listeningLastPlain": "ଶେଷଥର ଶୁଣିଥିଲି",
+    "listeningPlay": "ଚଲାନ୍ତୁ",
+    "listeningClose": "ବନ୍ଦ କରନ୍ତୁ",
+    "listeningOpen": "YouTube Musicରେ ଖୋଲନ୍ତୁ",
+    "listeningPrivacy": "ମୁଖ୍ୟ ପୃଷ୍ଠାର ଗୀତରେ ପ୍ଲେ ଦବାଇଲେ YouTubeର ପ୍ଲେୟାର ଲୋଡ୍ ହୁଏ; ତା’ ପୂର୍ବରୁ YouTube କିମ୍ବା Googleକୁ କିଛି ଯାଏ ନାହିଁ।"
   },
   "about": {
     "title": "ନମସ୍କାର! ମୁଁ <u>Aldo</u>",

@@ -174,7 +174,15 @@
     "radioListen": "Dengar",
     "radioMute": "Bisukan",
     "radioRetry": "Coba lagi",
-    "radioTuningIn": "Menyetel..."
+    "radioTuningIn": "Menyetel...",
+    "listeningMine": "di headphone saya",
+    "listeningNow": "Sedang didengarkan",
+    "listeningLast": "Terakhir diputar {time}",
+    "listeningLastPlain": "Terakhir diputar",
+    "listeningPlay": "Putar",
+    "listeningClose": "Tutup",
+    "listeningOpen": "Buka di YouTube Music",
+    "listeningPrivacy": "Menekan putar pada lagu di beranda akan memuat pemutar YouTube; sebelum itu, tidak ada yang dikirim ke YouTube atau Google."
   },
   "about": {
     "title": "Halo! Saya <u>Aldo</u>",

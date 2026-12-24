@@ -174,7 +174,15 @@
     "radioListen": "Escolta",
     "radioMute": "Silencia",
     "radioRetry": "Reintenta",
-    "radioTuningIn": "Sintonitzant..."
+    "radioTuningIn": "Sintonitzant...",
+    "listeningMine": "als meus auriculars",
+    "listeningNow": "Escoltant ara",
+    "listeningLast": "Última escolta {time}",
+    "listeningLastPlain": "Última escolta",
+    "listeningPlay": "Reprodueix",
+    "listeningClose": "Tanca",
+    "listeningOpen": "Obre a YouTube Music",
+    "listeningPrivacy": "En prémer reproduir a la cançó de la pàgina d’inici es carrega el reproductor de YouTube; abans d’això, no s’envia res a YouTube ni a Google."
   },
   "about": {
     "title": "Hola! Soc l'<u>Aldo</u>",

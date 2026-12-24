@@ -174,7 +174,15 @@
     "radioListen": "سنیں",
     "radioMute": "خاموش",
     "radioRetry": "دوبارہ کوشش کریں",
-    "radioTuningIn": "ٹیون ہو رہا ہے..."
+    "radioTuningIn": "ٹیون ہو رہا ہے...",
+    "listeningMine": "میرے ہیڈفون میں",
+    "listeningNow": "ابھی سن رہا ہوں",
+    "listeningLast": "آخری بار {time} سنا",
+    "listeningLastPlain": "آخری بار سنا",
+    "listeningPlay": "چلائیں",
+    "listeningClose": "بند کریں",
+    "listeningOpen": "YouTube Music میں کھولیں",
+    "listeningPrivacy": "ہوم پیج کے گانے پر پلے دبانے سے YouTube کا پلیئر لوڈ ہوتا ہے؛ اس سے پہلے YouTube یا Google کو کچھ نہیں جاتا۔"
   },
   "about": {
     "title": "سلام! میں <u>Aldo</u> ہوں",

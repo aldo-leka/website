@@ -174,7 +174,15 @@
     "radioListen": "Слухати",
     "radioMute": "Без звуку",
     "radioRetry": "Повторити",
-    "radioTuningIn": "Налаштування..."
+    "radioTuningIn": "Налаштування...",
+    "listeningMine": "у моїх навушниках",
+    "listeningNow": "Слухаю зараз",
+    "listeningLast": "Грало {time}",
+    "listeningLastPlain": "Востаннє грало",
+    "listeningPlay": "Слухати",
+    "listeningClose": "Закрити",
+    "listeningOpen": "Відкрити в YouTube Music",
+    "listeningPrivacy": "Плеєр YouTube завантажується, лише коли ви натискаєте кнопку відтворення біля пісні на головній сторінці; до цього до YouTube чи Google нічого не надсилається."
   },
   "about": {
     "title": "Привіт! Я <u>Альдо</u>",

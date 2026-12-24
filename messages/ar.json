@@ -174,7 +174,15 @@
     "radioListen": "استمع",
     "radioMute": "كتم",
     "radioRetry": "إعادة المحاولة",
-    "radioTuningIn": "جارٍ الضبط..."
+    "radioTuningIn": "جارٍ الضبط...",
+    "listeningMine": "في سماعاتي",
+    "listeningNow": "أستمع الآن",
+    "listeningLast": "آخر استماع {time}",
+    "listeningLastPlain": "آخر استماع",
+    "listeningPlay": "تشغيل",
+    "listeningClose": "إغلاق",
+    "listeningOpen": "افتح في YouTube Music",
+    "listeningPrivacy": "الضغط على زر التشغيل للأغنية في الصفحة الرئيسية يحمّل مشغّل YouTube؛ وقبل ذلك لا يُرسَل أي شيء إلى YouTube أو Google."
   },
   "about": {
     "title": "مرحبًا! أنا <u>Aldo</u>",

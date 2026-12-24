@@ -174,7 +174,15 @@
     "radioListen": "শুনুন",
     "radioMute": "মিউট",
     "radioRetry": "আবার চেষ্টা করুন",
-    "radioTuningIn": "টিউন করা হচ্ছে..."
+    "radioTuningIn": "টিউন করা হচ্ছে...",
+    "listeningMine": "আমার হেডফোনে",
+    "listeningNow": "এখন শুনছি",
+    "listeningLast": "শেষ শুনেছি {time}",
+    "listeningLastPlain": "শেষ শুনেছি",
+    "listeningPlay": "চালান",
+    "listeningClose": "বন্ধ করুন",
+    "listeningOpen": "YouTube Music-এ খুলুন",
+    "listeningPrivacy": "হোম পেজের গানটিতে প্লে চাপলে YouTube-এর প্লেয়ার লোড হয়; তার আগে YouTube বা Google-এ কিছুই যায় না।"
   },
   "about": {
     "title": "হ্যালো! আমি <u>আলডো</u>",

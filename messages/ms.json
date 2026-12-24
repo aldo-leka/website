@@ -174,7 +174,15 @@
     "radioListen": "Dengar",
     "radioMute": "Senyapkan",
     "radioRetry": "Cuba lagi",
-    "radioTuningIn": "Menala..."
+    "radioTuningIn": "Menala...",
+    "listeningMine": "dalam fon kepala saya",
+    "listeningNow": "Sedang didengari",
+    "listeningLast": "Dimainkan {time}",
+    "listeningLastPlain": "Terakhir dimainkan",
+    "listeningPlay": "Main",
+    "listeningClose": "Tutup",
+    "listeningOpen": "Buka dalam YouTube Music",
+    "listeningPrivacy": "Menekan main pada lagu di laman utama akan memuatkan pemain YouTube; sebelum itu, tiada apa-apa dihantar ke YouTube atau Google."
   },
   "about": {
     "title": "Hai semua! Saya <u>Aldo</u>",

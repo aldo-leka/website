@@ -174,7 +174,15 @@
     "radioListen": "聴く",
     "radioMute": "ミュート",
     "radioRetry": "再試行",
-    "radioTuningIn": "チューニング中..."
+    "radioTuningIn": "チューニング中...",
+    "listeningMine": "ヘッドホンの中",
+    "listeningNow": "いま聴いています",
+    "listeningLast": "最後に聴いたのは{time}",
+    "listeningLastPlain": "最後に聴いた曲",
+    "listeningPlay": "再生",
+    "listeningClose": "閉じる",
+    "listeningOpen": "YouTube Musicで開く",
+    "listeningPrivacy": "ホームページの曲の再生ボタンを押すと、YouTubeのプレーヤーが読み込まれます。それまでは、YouTubeやGoogleには何も送信されません。"
   },
   "about": {
     "title": "こんにちは！<u>Aldo</u> です",

@@ -174,7 +174,15 @@
     "radioListen": "Kuuntele",
     "radioMute": "Mykistä",
     "radioRetry": "Yritä uudelleen",
-    "radioTuningIn": "Viritetään..."
+    "radioTuningIn": "Viritetään...",
+    "listeningMine": "kuulokkeissani",
+    "listeningNow": "Kuuntelen nyt",
+    "listeningLast": "Viimeksi soinut {time}",
+    "listeningLastPlain": "Viimeksi soinut",
+    "listeningPlay": "Toista",
+    "listeningClose": "Sulje",
+    "listeningOpen": "Avaa YouTube Musicissa",
+    "listeningPrivacy": "YouTuben soitin latautuu vasta, kun painat etusivun kappaleen toistopainiketta; sitä ennen YouTubelle tai Googlelle ei lähetetä mitään."
   },
   "about": {
     "title": "Hei! Olen <u>Aldo</u>",
