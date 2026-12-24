@@ -181,7 +181,9 @@
     "p3": "Actualment estic creant <quill>Quill</quill>, una aplicació de registre de calories, per ajudar-me a perdre pes. L'estic afinant amb l'ajuda de Claude, tal com vaig fer amb altres projectes que he construït.",
     "p4": "Al mateix temps, m'agrada revisar informes d'empreses cotitzades per intentar trobar oportunitats mal valorades, tal com solia fer el meu ídol Warren Buffett. M'agrada calcular el valor de les empreses i fer-me una idea del seu futur. Paral·lelament, m'agrada estar al dia del món dels negocis, la política, la macroeconomia, etc. L'objectiu és la satisfacció intel·lectual i, per què no, guanyar alguns diners alhora.",
     "note": "Estic obert a treballar en remot en projectes de programari, així que no dubtis a contactar amb mi.",
-    "activity": "els meus últims 12 mesos en codi",
+    "activity": "{count} contribucions en els últims 12 mesos",
+    "activityOne": "{count} contribució",
+    "activityMany": "{count} contribucions",
     "letsTalk": "Parlem-ne"
   },
   "stats": {

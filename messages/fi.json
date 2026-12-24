@@ -181,7 +181,9 @@
     "p3": "Tällä hetkellä rakennan <quill>Quill</quill>-kaloriseurantasovellusta painonpudotuksen tueksi. Hion sitä kuntoon Clauden avulla, kuten olen tehnyt muissakin projekteissani.",
     "p4": "Samalla käyn mielelläni läpi pörssiyhtiöiden raportteja ja yritän löytää väärin hinnoiteltuja kohteita, aivan kuten esikuvani Warren Buffett tapasi tehdä. Pidän yhtiöiden arvon laskemisesta ja näkemyksen muodostamisesta niiden tulevaisuudesta. Lisäksi seuraan aktiivisesti liike-elämää, politiikkaa, makrotaloutta ja muita ilmiöitä. Tavoitteena on älyllinen täyttymys, ja miksei siinä sivussa myös rahan tekeminen.",
     "note": "Olen avoin etätyölle ohjelmistoprojekteissa, joten ota rohkeasti yhteyttä.",
-    "activity": "viimeiset 12 kuukauttani koodina",
+    "activity": "{count} kontribuutiota viimeisten 12 kuukauden aikana",
+    "activityOne": "{count} kontribuutio",
+    "activityMany": "{count} kontribuutiota",
     "letsTalk": "Jutellaan"
   },
   "stats": {

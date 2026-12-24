@@ -181,7 +181,9 @@
     "p3": "Momentálně vyvíjím aplikaci na sledování kalorií <quill>Quill</quill>, která mi pomáhá hubnout. Dolaďuji ji s pomocí Claude, stejně jako u dalších projektů, které jsem vytvořil.",
     "p4": "Zároveň rád pročítám zprávy veřejně obchodovaných firem a snažím se najít podhodnocené příležitosti, tak jak to dělával můj vzor Warren Buffett. Baví mě počítat hodnotu společností a tvořit si představu o jejich budoucnosti. Současně rád sleduji dění ve světě byznysu, politiky, makroekonomiky a podobně. Cílem je intelektuální naplnění a proč ne: zároveň si i něco vydělat.",
     "note": "Jsem otevřený práci na dálku na softwarových projektech, takže se mi neváhejte ozvat.",
-    "activity": "mých posledních 12 měsíců v kódu",
+    "activity": "příspěvky za posledních 12 měsíců: {count}",
+    "activityOne": "příspěvky: {count}",
+    "activityMany": "příspěvky: {count}",
     "letsTalk": "Pojďme si promluvit"
   },
   "stats": {

@@ -2536,9 +2536,34 @@ html[dir="rtl"] .plus-doodle {
   color: var(--accent);
   font-size: 26px;
 }
-.activity-window {
+.activity-hover {
+  position: relative;
   margin-top: 10px;
+}
+.activity-window {
+  display: block;
   overflow: hidden;
+  border-radius: 4px;
+}
+.activity rect:hover {
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.activity-tip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: max-content;
+  max-width: 200px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 7px));
 }
 .activity svg {
   display: block;

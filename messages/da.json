@@ -181,7 +181,9 @@
     "p3": "Lige nu bygger jeg <quill>Quill</quill>, en app til kalorietælling, som skal hjælpe mig med at tabe mig. Jeg finpudser den med hjælp fra Claude, ligesom jeg gjorde med andre projekter, jeg har bygget.",
     "p4": "Samtidig kan jeg godt lide at gennemgå rapporter fra børsnoterede selskaber for at prøve at finde fejlprisede muligheder, sådan som mit idol Warren Buffett plejede at gøre. Jeg kan godt lide at beregne selskabers værdi og danne mig et indtryk af deres fremtid. Samtidig holder jeg af at følge med i erhvervsliv, politik, makroøkonomi osv. Målet er intellektuel tilfredsstillelse, og hvorfor ikke: også at tjene lidt penge undervejs.",
     "note": "Jeg er åben for remote arbejde i softwareprojekter, så tøv ikke med at kontakte mig.",
-    "activity": "mine sidste 12 måneder i kode",
+    "activity": "{count} bidrag de sidste 12 måneder",
+    "activityOne": "{count} bidrag",
+    "activityMany": "{count} bidrag",
     "letsTalk": "Lad os snakke"
   },
   "stats": {
