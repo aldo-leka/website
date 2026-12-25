@@ -102,6 +102,7 @@ export default async function QuillPrivacyPage() {
         <p>{t("apps.quill.privacyH6P1")}</p>
         <p>{t("apps.quill.privacyH6P3")}</p>
         <p>{t("apps.quill.privacyH6P2")}</p>
+        <p>{t("apps.quill.privacyH6P4")}</p>
         <h2 id="export">{t("apps.quill.privacyH7")}</h2>
         <ul>
           <li>{t("apps.quill.privacyH7L1")}</li>
