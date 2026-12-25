@@ -84,6 +84,7 @@ export default async function QuillPrivacyPage() {
             off: (c) => <a href="https://world.openfoodfacts.org/">{c}</a>,
           })}
         </p>
+        <p>{t("apps.quill.privacyH4P3")}</p>
         <p>{t("apps.quill.privacyH4P2")}</p>
         <h2 id="health">{t("apps.quill.privacyH5")}</h2>
         <p>{t("apps.quill.privacyH5P1")}</p>
@@ -99,6 +100,7 @@ export default async function QuillPrivacyPage() {
         </p>
         <h2 id="subscriptions">{t("apps.quill.privacyH6")}</h2>
         <p>{t("apps.quill.privacyH6P1")}</p>
+        <p>{t("apps.quill.privacyH6P3")}</p>
         <p>{t("apps.quill.privacyH6P2")}</p>
         <h2 id="export">{t("apps.quill.privacyH7")}</h2>
         <ul>
