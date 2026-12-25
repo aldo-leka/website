@@ -3,7 +3,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
     "/about",
-    "/contact",
     "/stats",
     "/count-my-shift",
     "/count-my-shift/privacy",

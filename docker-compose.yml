@@ -16,8 +16,10 @@ services:
       - ./data/apps:/app/data/apps:ro
       # The project cards' subscriber and customer counts, written daily by ops/card-stats.py (see docs/card-stats.md).
       - ./data/cards:/app/data/cards:ro
-      # Live hero radio tracks and stop-motion frames (no rebuild needed to add tracks).
-      - ./data/radio:/app/data/radio:ro
+      # The song Aldo has on right now, written every minute by the reader on Jimmy-PC (see docs/listening.md).
+      - ./data/listening:/app/data/listening:ro
+      # Aldo's activity per day for the graph on /about, written hourly on Jimmy-PC (see docs/activity.md).
+      - ./data/activity:/app/data/activity:ro
     expose:
       - "3000"
     networks:

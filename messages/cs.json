@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Přeskočit na obsah",
     "mainNavLabel": "Hlavní navigace",
-    "navApps": "Aplikace",
+    "navHome": "Domů",
     "navAbout": "O mně",
-    "navContact": "Kontakt",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Jazyk",
     "allApps": "Všechny aplikace",
@@ -85,8 +84,6 @@
     "home.description": "Nezávislé aplikace a software od vývojáře Aldo Leka. Prohlédněte si Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio a další projekty a poznejte jejich autora.",
     "about.title": "O mně - Aldo Leka",
     "about.description": "Technický spoluzakladatel. Vývoj produktů, praktická AI a automatizace.",
-    "contact.title": "Kontakt - Aldo Leka",
-    "contact.description": "Nápady, projekty, spolupráce nebo dotaz k některé z aplikací.",
     "quill.title": "Quill: Deník kalorií a maker",
     "quill.description": "Klidný deník kalorií a makroživin pro iPhone ve stylu papírového zápisníku. Zapisujte jídla vlastními slovy, hlasem, fotkou, čárovým kódem nebo zadejte hodnoty ručně.",
     "quill-privacy.title": "Quill - Zásady ochrany soukromí",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restaurace",
     "tagPhoneAi": "telefonní AI",
     "moreOnWall": "Další na nástěnce",
-    "liveFromJimmyPc": "živě z jimmy-pc",
-    "radioListenLive": "Poslouchat živě",
-    "radioListen": "Poslouchat",
-    "radioMute": "Ztlumit",
-    "radioRetry": "Zkusit znovu",
-    "radioTuningIn": "Ladím..."
+    "listeningMine": "v mých sluchátkách",
+    "listeningNow": "Právě poslouchám",
+    "listeningLast": "Naposledy hrálo {time}",
+    "listeningLastPlain": "Naposledy hrálo",
+    "listeningPlay": "Přehrát",
+    "listeningClose": "Zavřít",
+    "listeningPrivacy": "Přehrávač YouTube se načte, až když u skladby na úvodní stránce stisknete přehrát; do té doby se do YouTube ani Google nic neposílá."
   },
   "about": {
     "title": "Ahoj! Jsem <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Momentálně vyvíjím aplikaci na sledování kalorií <quill>Quill</quill>, která mi pomáhá hubnout. Dolaďuji ji s pomocí Claude, stejně jako u dalších projektů, které jsem vytvořil.",
     "p4": "Zároveň rád pročítám zprávy veřejně obchodovaných firem a snažím se najít podhodnocené příležitosti, tak jak to dělával můj vzor Warren Buffett. Baví mě počítat hodnotu společností a tvořit si představu o jejich budoucnosti. Současně rád sleduji dění ve světě byznysu, politiky, makroekonomiky a podobně. Cílem je intelektuální naplnění a proč ne: zároveň si i něco vydělat.",
     "note": "Jsem otevřený práci na dálku na softwarových projektech, takže se mi neváhejte ozvat.",
+    "activity": "příspěvky za posledních 12 měsíců: {count}",
+    "activityOne": "příspěvky: {count}",
+    "activityMany": "příspěvky: {count}",
     "letsTalk": "Pojďme si promluvit"
-  },
-  "contact": {
-    "title": "Pojďme si <u>promluvit.</u>",
-    "lead": "Máte něco v plánu? Rád si o tom poslechnu.",
-    "body": "Ohledně projektové spolupráce, partnerství nebo obecných dotazů mi pošlete e-mail. Najdete mě také na <linkedin>LinkedIn</linkedin> a <github>GitHub</github>.",
-    "noteTitle": "Potřebujete pomoct s nějakou aplikací?",
-    "noteBody": "Pošlete mi e-mail s názvem aplikace a tím, s čím potřebujete pomoct. Nasměruji vás správným směrem."
   },
   "stats": {
     "title": "Statistiky <u>webu.</u>",

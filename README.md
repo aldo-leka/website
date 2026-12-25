@@ -18,6 +18,8 @@ npm run lint
 npm run build
 npm run typecheck
 npm run test:app-stats
+npm run test:listening
+npm run test:listening-api # needs the build
 npm run start -- --hostname 127.0.0.1 --port 4173
 # In another terminal:
 npm run test:smoke -- http://127.0.0.1:4173
@@ -28,7 +30,8 @@ The smoke check requests every sitemap page, validates canonical and social meta
 ## Content and links
 
 - `/`: DineMio as the wide lead project, then Rogers Deep Value, Armrest, Count My Shift, Steady Rounds, JobAlbum and Lekasoft, with a short introduction. Desktop is a three-column grid with DineMio spanning two columns, tablet is two columns with DineMio full width, and phones show DineMio first with the other projects in a horizontal swipe row. Lekasoft, the last card (`closing-card`), spans the full row on desktop and tablet so the grid has no trailing gap; recheck that when adding a project.
-- `/about` and `/contact`: professional biography and general contact.
+- The song Aldo has on right now sits under the home headline (a strip under the hero on phones); see [What Aldo is listening to](docs/listening.md).
+- `/about`: professional biography; "Let’s talk" opens an email to hello@aldoleka.com.
 - `/count-my-shift`: app overview, with its own Privacy and Support navigation.
 - `/count-my-shift/privacy`: published privacy policy.
 - `/count-my-shift/support`: contact and frequently asked questions.
@@ -45,7 +48,7 @@ The smoke check requests every sitemap page, validates canonical and social meta
 - `/night-show/privacy`: random player ID, server-side game statistics, AI judging without names, retention, no purchases.
 - `/night-show/support`: TV screen, joining, both games, custom topics, cost (free), languages and removing players.
 
-Global navigation is Apps, About and Contact. App-specific legal and help links belong within the app pages. The previous blog, older projects and their assets were deliberately removed. Their old URLs return 404; historical content remains in Git history.
+Global navigation is Home and About. App-specific legal and help links belong within the app pages. The previous blog, older projects and their assets were deliberately removed. Their old URLs return 404; historical content remains in Git history.
 
 Set `storeUrl` in **`lib/apps.ts`** when an iPhone app has a public `https://apps.apple.com/...` listing. Until then its page says “Coming to the App Store”; home cards link to the app overview. Setting the URL enables the store buttons and removes the app’s beta label. DineMio, Lekasoft and Rogers Deep Value use their own website URLs. Never use a private App Store Connect page or TestFlight invitation as a public store URL. Armrest and Edgar Reader also have `playUrl`, their public Google Play listing, shown on their pages; their home cards show only the App Store link (Edgar Reader's card links to its page until `storeUrl` is set).
 

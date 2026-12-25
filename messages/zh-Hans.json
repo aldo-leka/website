@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "跳至正文",
     "mainNavLabel": "主导航",
-    "navApps": "应用",
+    "navHome": "首页",
     "navAbout": "关于",
-    "navContact": "联系",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "语言",
     "allApps": "全部应用",
@@ -85,8 +84,6 @@
     "home.description": "Aldo Leka 开发的独立应用与软件。探索 Armrest、Rogers Deep Value、Quill、Edgar Reader、DineMio、RingBrio 等作品，认识背后的开发者。",
     "about.title": "关于 Aldo Leka",
     "about.description": "技术联合创始人。专注于产品开发、实用 AI 与自动化。",
-    "contact.title": "联系 Aldo Leka",
-    "contact.description": "想法交流、项目合作，或有关应用的任何问题。",
     "quill.title": "Quill：卡路里与宏量营养素日记",
     "quill.description": "一款如纸质日记般宁静的 iPhone 卡路里与宏量营养素记录应用。支持用日常语言、语音、拍照或扫码记录饮食，也可以手动输入数值。",
     "quill-privacy.title": "Quill 隐私政策",
@@ -169,12 +166,13 @@
     "tagRestaurants": "餐厅管理",
     "tagPhoneAi": "电话 AI",
     "moreOnWall": "墙上更多作品",
-    "liveFromJimmyPc": "来自 jimmy-pc 的直播",
-    "radioListenLive": "收听直播",
-    "radioListen": "收听",
-    "radioMute": "静音",
-    "radioRetry": "重试",
-    "radioTuningIn": "调谐中..."
+    "listeningMine": "我的耳机里",
+    "listeningNow": "正在听",
+    "listeningLast": "上次播放 {time}",
+    "listeningLastPlain": "上次播放",
+    "listeningPlay": "播放",
+    "listeningClose": "关闭",
+    "listeningPrivacy": "点击首页歌曲的播放按钮后，才会加载 YouTube 的播放器；在此之前，不会向 YouTube 或 Google 发送任何内容。"
   },
   "about": {
     "title": "嗨！我是 <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "目前，我正在开发卡路里记录应用 <quill>Quill</quill>，用来帮助自己减重。就像我之前的其他项目一样，我也在借助 Claude 对它进行不断打磨。",
     "p4": "与此同时，我喜欢翻阅上市公司的财报，像我的偶像沃伦·巴菲特当年那样寻找被市场错估的机会。我喜欢计算企业的内在价值，并思考它们未来的走向。同时，我也喜欢紧跟商业、政治和宏观经济等领域的动态。这样做既能获得智识上的满足，何乐而不为：顺便赚点钱。",
     "note": "我欢迎远程软件项目的合作机会，如有需要请随时联系我。",
+    "activity": "过去 12 个月 {count} 次贡献",
+    "activityOne": "{count} 次贡献",
+    "activityMany": "{count} 次贡献",
     "letsTalk": "聊聊吧"
-  },
-  "contact": {
-    "title": "来<u>聊聊吧。</u>",
-    "lead": "有什么想法吗？很乐意听听看。",
-    "body": "无论是项目合作、伙伴关系还是一般咨询，都可以给我发邮件。你也可以在 <linkedin>LinkedIn</linkedin> 和 <github>GitHub</github> 上找到我。",
-    "noteTitle": "使用应用时遇到问题？",
-    "noteBody": "给我发封邮件，注明应用名称和你需要帮助的内容，我会为你指明解决方向。"
   },
   "stats": {
     "title": "网站<u>统计。</u>",

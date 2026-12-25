@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Kalo te përmbajtja",
     "mainNavLabel": "Navigimi kryesor",
-    "navApps": "Aplikacione",
+    "navHome": "Kreu",
     "navAbout": "Rreth meje",
-    "navContact": "Kontakt",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Gjuha",
     "allApps": "Të gjitha aplikacionet",
@@ -85,8 +84,6 @@
     "home.description": "Aplikacione dhe programe të pavarura nga Aldo Leka. Zbulo Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio e të tjera, dhe njihu me zhvilluesin pas tyre.",
     "about.title": "Rreth Aldo Leka",
     "about.description": "Bashkëthemelues teknik. Zhvillim produktesh, AI praktik dhe automatizim.",
-    "contact.title": "Kontakto Aldo Leka",
-    "contact.description": "Ide, projekte, bashkëpunime ose një pyetje rreth një aplikacioni.",
     "quill.title": "Quill: Ditar për kaloritë dhe makrot",
     "quill.description": "Një ditar i qetë si letër për ndjekjen e kalorive dhe makrove në iPhone. Regjistro vaktet me fjalë të thjeshta, me zë, me foto ose barkod, ose vendosi shifrat vetë.",
     "quill-privacy.title": "Politika e privatësisë për Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restorante",
     "tagPhoneAi": "AI telefoni",
     "moreOnWall": "Më shumë në mur",
-    "liveFromJimmyPc": "drejtpërdrejt nga jimmy-pc",
-    "radioListenLive": "Dëgjo live",
-    "radioListen": "Dëgjo",
-    "radioMute": "Pa zë",
-    "radioRetry": "Provo sërish",
-    "radioTuningIn": "Po sintonizohet..."
+    "listeningMine": "në kufjet e mia",
+    "listeningNow": "Po dëgjoj tani",
+    "listeningLast": "Dëgjuar {time}",
+    "listeningLastPlain": "Dëgjuar së fundi",
+    "listeningPlay": "Luaj",
+    "listeningClose": "Mbyll",
+    "listeningPrivacy": "Kur shtyp luaj te kënga në faqen kryesore, ngarkohet luajtësi i YouTube; para kësaj, asgjë nuk shkon te YouTube ose Google."
   },
   "about": {
     "title": "Përshëndetje! Unë jam <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Aktualisht po ndërtoj <quill>Quill</quill>, një aplikacion për ndjekjen e kalorive, për të më ndihmuar të humbas peshë. Po e përsos me ndihmën e Claude, ashtu siç kam bërë edhe për projekte të tjera që kam ndërtuar.",
     "p4": "Në të njëjtën kohë, më pëlqen të shfletoj raportet e kompanive publike për të gjetur mundësi të nënvlerësuara, siç bënte idhulli im Warren Buffett. Më pëlqen të llogaris vlerën e kompanive dhe të kem një ide për të ardhmen e tyre. Njëkohësisht, më pëlqen të jem i përditësuar me botën e biznesit, politikës, makroekonomisë e kështu me radhë. Qëllimi është përmbushja intelektuale dhe pse jo: edhe të fitoj disa para në të njëjtën kohë.",
     "note": "Jam i hapur për punë në distancë në projekte softuerike, ndaj mos hezito të më kontaktosh.",
+    "activity": "{count} kontribute në 12 muajt e fundit",
+    "activityOne": "{count} kontribut",
+    "activityMany": "{count} kontribute",
     "letsTalk": "Le të flasim"
-  },
-  "contact": {
-    "title": "Le të <u>flasim.</u>",
-    "lead": "Ke diçka në mendje? Do të më pëlqente ta dëgjoja.",
-    "body": "Për punë në projekte, bashkëpunime ose pyetje të përgjithshme, më dërgo një email. Gjithashtu mund të më gjesh në <linkedin>LinkedIn</linkedin> dhe <github>GitHub</github>.",
-    "noteTitle": "Të duhet ndihmë me një aplikacion?",
-    "noteBody": "Më dërgo një email me emrin e aplikacionit dhe me çfarë ke nevojë për ndihmë. Do të të drejtoj në rrugën e duhur."
   },
   "stats": {
     "title": "Statistikat e <u>faqes.</u>",

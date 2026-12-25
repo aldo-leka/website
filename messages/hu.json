@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Ugrás a tartalomhoz",
     "mainNavLabel": "Fő navigáció",
-    "navApps": "Appok",
+    "navHome": "Kezdőlap",
     "navAbout": "Rólam",
-    "navContact": "Kapcsolat",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Nyelv",
     "allApps": "Összes app",
@@ -85,8 +84,6 @@
     "home.description": "Aldo Leka független appjai és szoftverei. Fedezd fel az Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio és más projekteket, és ismerd meg a fejlesztőt.",
     "about.title": "Aldo Leka bemutatkozása",
     "about.description": "Technológiai társalapító. Termékfejlesztés, gyakorlati AI és automatizálás.",
-    "contact.title": "Kapcsolat - Aldo Leka",
-    "contact.description": "Ötletek, projektek, partnerségek vagy kérdés egy appról.",
     "quill.title": "Quill: Kalória- és makrónapló",
     "quill.description": "Nyugodt, papírnapló-hangulatú kalória- és makrókövető iPhone-ra. Rögzítsd az étkezéseket egyszerű szavakkal, hanggal, fotóval vagy vonalkóddal, vagy írd be a számokat saját magad.",
     "quill-privacy.title": "Quill Adatvédelmi irányelvek",
@@ -169,12 +166,13 @@
     "tagRestaurants": "éttermek",
     "tagPhoneAi": "telefonos AI",
     "moreOnWall": "Még a falon",
-    "liveFromJimmyPc": "élőben a jimmy-pc-ről",
-    "radioListenLive": "Hallgasd élőben",
-    "radioListen": "Hallgasd",
-    "radioMute": "Némítás",
-    "radioRetry": "Újra",
-    "radioTuningIn": "Hangolás..."
+    "listeningMine": "a fülhallgatómban",
+    "listeningNow": "Most ezt hallgatom",
+    "listeningLast": "{time} szólt",
+    "listeningLastPlain": "Utoljára ez szólt",
+    "listeningPlay": "Lejátszás",
+    "listeningClose": "Bezárás",
+    "listeningPrivacy": "A kezdőlapon lévő dal lejátszás gombja betölti a YouTube lejátszóját; előtte semmi nem jut el a YouTube-hoz vagy a Google-höz."
   },
   "about": {
     "title": "Szia! <u>Aldo</u> vagyok",
@@ -183,14 +181,10 @@
     "p3": "Jelenleg a <quill>Quill</quill> kalóriakövető appot fejlesztem, hogy segítsen a fogyásban. A Claude segítségével finomhangolom, ahogyan a többi projektemnél is tettem.",
     "p4": "Emellett szeretem átnézni a tőzsdei cégek jelentéseit, hogy félreárazott lehetőségeket találjak, ahogyan a példaképem, Warren Buffett is tette. Szeretek vállalatokat értékelni és képet alkotni a jövőjükről. Ugyanakkor szeretek naprakész maradni az üzleti élet, a politika, a makrogazdaság és hasonló témák világában is. A cél a szellemi kiteljesedés, és miért ne: közben némi pénzt is keresni.",
     "note": "Nyitott vagyok távmunkára szoftverprojektekben, szóval ne habozz felvenni velem a kapcsolatot.",
+    "activity": "{count} hozzájárulás az utolsó 12 hónapban",
+    "activityOne": "{count} hozzájárulás",
+    "activityMany": "{count} hozzájárulás",
     "letsTalk": "Beszélgessünk"
-  },
-  "contact": {
-    "title": "<u>Beszélgessünk.</u>",
-    "lead": "Van valami az eszedben? Szívesen meghallgatom.",
-    "body": "Projektmunkákkal, partnerségekkel vagy általános kérdésekkel kapcsolatban küldj nekem egy e-mailt. Megtalálsz <linkedin>LinkedIn</linkedin>-en és <github>GitHub</github>-on is.",
-    "noteTitle": "Segítségre van szükséged egy appal?",
-    "noteBody": "Küldj egy e-mailt az app nevével és azzal, miben segíthetek. Megmutatom a jó irányt."
   },
   "stats": {
     "title": "Oldal<u>statisztika.</u>",

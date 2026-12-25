@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Ga naar de inhoud",
     "mainNavLabel": "Hoofdnavigatie",
-    "navApps": "Apps",
+    "navHome": "Home",
     "navAbout": "Over mij",
-    "navContact": "Contact",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Taal",
     "allApps": "Alle apps",
@@ -85,8 +84,6 @@
     "home.description": "Onafhankelijke apps en software van Aldo Leka. Ontdek Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio en meer, en maak kennis met de ontwikkelaar erachter.",
     "about.title": "Over Aldo Leka",
     "about.description": "Technisch medeoprichter. Productontwikkeling, praktische AI en automatisering.",
-    "contact.title": "Contact opnemen met Aldo Leka",
-    "contact.description": "Ideeën, projecten, samenwerkingen of een vraag over een app.",
     "quill.title": "Quill: Calorieën- en macrodagboek",
     "quill.description": "Een rustig calorieën- en macrodagboek als op papier voor iPhone. Noteer maaltijden in gewone woorden, met je stem, een foto of barcode, of vul zelf de waarden in.",
     "quill-privacy.title": "Privacybeleid van Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restaurants",
     "tagPhoneAi": "telefoon-AI",
     "moreOnWall": "Meer op de muur",
-    "liveFromJimmyPc": "live vanaf jimmy-pc",
-    "radioListenLive": "Luister live",
-    "radioListen": "Luister",
-    "radioMute": "Dempen",
-    "radioRetry": "Opnieuw",
-    "radioTuningIn": "Afstemmen..."
+    "listeningMine": "in mijn koptelefoon",
+    "listeningNow": "Luister ik nu",
+    "listeningLast": "Gespeeld {time}",
+    "listeningLastPlain": "Laatst gespeeld",
+    "listeningPlay": "Afspelen",
+    "listeningClose": "Sluiten",
+    "listeningPrivacy": "Pas als je bij het nummer op de homepage op afspelen drukt, wordt de speler van YouTube geladen; daarvoor gaat er niets naar YouTube of Google."
   },
   "about": {
     "title": "Hoi! Ik ben <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Op dit moment bouw ik <quill>Quill</quill>, een app om calorieën bij te houden die me helpt af te vallen. Ik verfijn de app met hulp van Claude, net als bij andere projecten die ik heb gebouwd.",
     "p4": "Tegelijkertijd duik ik graag in verslagen van beursgenoteerde bedrijven om ondergewaardeerde kansen te vinden, zoals mijn idool Warren Buffett dat altijd deed. Ik bereken graag de waarde van bedrijven en vorm me een beeld van hun toekomst. Daarnaast blijf ik graag op de hoogte van het bedrijfsleven, de politiek, macro-economie en meer. Het doel is intellectuele voldoening en, waarom ook niet, er tegelijkertijd wat geld mee verdienen.",
     "note": "Ik sta open voor werk op afstand in softwareprojecten, dus neem gerust contact met me op.",
+    "activity": "{count} bijdragen in de laatste 12 maanden",
+    "activityOne": "{count} bijdrage",
+    "activityMany": "{count} bijdragen",
     "letsTalk": "Laten we praten"
-  },
-  "contact": {
-    "title": "Laten we <u>praten.</u>",
-    "lead": "Heb je iets in gedachten? Ik hoor het graag.",
-    "body": "Stuur me een e-mail voor projectwerk, samenwerkingen of algemene vragen. Je vindt me ook op <linkedin>LinkedIn</linkedin> en <github>GitHub</github>.",
-    "noteTitle": "Hulp nodig bij een app?",
-    "noteBody": "Stuur me een e-mail met de naam van de app en waar je hulp bij nodig hebt. Dan wijs ik je de juiste richting op."
   },
   "stats": {
     "title": "Site<u>statistieken.</u>",

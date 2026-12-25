@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ShaderHeroRadio } from "@/components/jimmy/ShaderHeroRadio";
+import { ListeningCard } from "@/components/ListeningCard";
 import { Arrow, LekasoftIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
 import { downloadTotal, getAppStats } from "@/lib/app-stats-server";
 import { getProjectStats } from "@/lib/project-stats-server";
-import { getRadioNow } from "@/lib/radio-server";
+import { getListeningCard } from "@/lib/listening-server";
 import { apps } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 import { websiteIdentity } from "@/lib/site-identity";
@@ -23,14 +23,14 @@ export async function generateMetadata() {
 const TILTS = ["-2deg", "1.5deg", "-1deg", "2deg", "-1.4deg", "1.2deg"];
 
 export default async function HomePage() {
-  const [{ intl, t }, armrestStats, quillStats, edgarStats, projectStats, initialRadio] = await Promise.all([
+  const [{ intl, locale, t }, armrestStats, quillStats, edgarStats, projectStats] = await Promise.all([
     getI18n(),
     getAppStats("armrest"),
     getAppStats("quill"),
     getAppStats("edgar-reader"),
     getProjectStats(),
-    getRadioNow(),
   ]);
+  const initialSong = await getListeningCard(intl);
   const armrestDownloads = downloadTotal(armrestStats);
   const quillDownloads = downloadTotal(quillStats);
   const edgarDownloads = downloadTotal(edgarStats);
@@ -63,23 +63,19 @@ export default async function HomePage() {
             })}
           </h1>
         </div>
-        <div className="cork-hero-radio-slot">
-          <ShaderHeroRadio
-            initialNow={initialRadio}
-            variant="corkboard"
-            initialShader="ink-bleed"
-            frameless
-            paperColor="#fffdf8"
-            labels={{
-              liveFrom: t("home.liveFromJimmyPc"),
-              listenLive: t("home.radioListenLive"),
-              listen: t("home.radioListen"),
-              mute: t("home.radioMute"),
-              retry: t("home.radioRetry"),
-              tuningIn: t("home.radioTuningIn"),
-            }}
-          />
-        </div>
+        <ListeningCard
+          initial={initialSong}
+          locale={locale}
+          labels={{
+            mine: t("home.listeningMine"),
+            now: t("home.listeningNow"),
+            last: t("home.listeningLast"),
+            lastPlain: t("home.listeningLastPlain"),
+            play: t("home.listeningPlay"),
+            close: t("home.listeningClose"),
+            privacy: t("home.listeningPrivacy"),
+          }}
+        />
       </section>
 
       <section
@@ -92,7 +88,6 @@ export default async function HomePage() {
             className="cork-card sage"
             style={{ "--tilt": TILTS[0] } as React.CSSProperties}
           >
-            <span className="cork-pin-tape" aria-hidden="true" />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagMostUsed")}
             </span>
@@ -140,7 +135,6 @@ export default async function HomePage() {
             className="cork-card butter"
             style={{ "--tilt": TILTS[1] } as React.CSSProperties}
           >
-            <span className="cork-pin-tape" aria-hidden="true" />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagAiAgents")}
             </span>
@@ -185,7 +179,6 @@ export default async function HomePage() {
             className="cork-card peach"
             style={{ "--tilt": TILTS[2] } as React.CSSProperties}
           >
-            <span className="cork-pin-tape" aria-hidden="true" />
             {apps.quill.storeUrl ? null : (
               <span className="handwritten cork-stamp" aria-hidden="true">
                 {apps.quill.playUrl ? t("common.googlePlay") : t("home.tagComingSoon")}
@@ -235,7 +228,6 @@ export default async function HomePage() {
             className="cork-card sage"
             style={{ "--tilt": TILTS[3] } as React.CSSProperties}
           >
-            <span className="cork-pin-tape" aria-hidden="true" />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagForInvestors")}
             </span>
@@ -283,7 +275,6 @@ export default async function HomePage() {
             className="cork-card butter"
             style={{ "--tilt": TILTS[4] } as React.CSSProperties}
           >
-            <span className="cork-pin-tape" aria-hidden="true" />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagRestaurants")}
             </span>
@@ -324,7 +315,6 @@ export default async function HomePage() {
             className="cork-card peach"
             style={{ "--tilt": TILTS[5] } as React.CSSProperties}
           >
-            <span className="cork-pin-tape" aria-hidden="true" />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagPhoneAi")}
             </span>
@@ -365,7 +355,6 @@ export default async function HomePage() {
 
       <section className="cork-bottom-row">
         <div className="cork-note-card is-left">
-          <span className="cork-pin-tape" aria-hidden="true" />
           <h3>{t("home.moreOnWall")}</h3>
           <div className="cork-others-grid">
             {others.map((item) => (
@@ -386,19 +375,12 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="cork-note-card is-right" aria-labelledby="about-heading">
-          <span className="cork-pin-tape" aria-hidden="true" />
           <h2 id="about-heading" className="cork-about-heading">{t("home.aboutHeading")}</h2>
           <p className="cork-about-body">{t("home.aboutBody")}</p>
           <div className="link-row">
             <Link className="text-link" href="/about">
               {t("home.moreAboutMe")} <Arrow diagonal />
             </Link>
-            <a
-              className="text-link"
-              href="https://www.linkedin.com/in/aldo-leka/"
-            >
-              LinkedIn <Arrow diagonal />
-            </a>
           </div>
         </div>
       </section>

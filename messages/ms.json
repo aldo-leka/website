@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Langkau ke kandungan",
     "mainNavLabel": "Navigasi utama",
-    "navApps": "Aplikasi",
+    "navHome": "Utama",
     "navAbout": "Tentang",
-    "navContact": "Hubungi",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Bahasa",
     "allApps": "Semua aplikasi",
@@ -85,8 +84,6 @@
     "home.description": "Aplikasi dan perisian bebas oleh Aldo Leka. Terokai Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio dan banyak lagi, serta kenali pembangun di sebaliknya.",
     "about.title": "Tentang Aldo Leka",
     "about.description": "Pengasas bersama teknikal. Pembangunan produk, AI praktikal dan automasi.",
-    "contact.title": "Hubungi Aldo Leka",
-    "contact.description": "Idea, projek, kerjasama atau soalan tentang aplikasi.",
     "quill.title": "Quill: Diari Kalori & Makro",
     "quill.description": "Penjejak kalori dan makro bergaya diari kertas yang tenang untuk iPhone. Catat hidangan dengan kata-kata biasa, suara, foto atau kod bar, atau masukkan angka sendiri.",
     "quill-privacy.title": "Dasar Privasi Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restoran",
     "tagPhoneAi": "AI telefon",
     "moreOnWall": "Lagi di dinding",
-    "liveFromJimmyPc": "secara langsung dari jimmy-pc",
-    "radioListenLive": "Dengar secara langsung",
-    "radioListen": "Dengar",
-    "radioMute": "Senyapkan",
-    "radioRetry": "Cuba lagi",
-    "radioTuningIn": "Menala..."
+    "listeningMine": "dalam fon kepala saya",
+    "listeningNow": "Sedang didengari",
+    "listeningLast": "Dimainkan {time}",
+    "listeningLastPlain": "Terakhir dimainkan",
+    "listeningPlay": "Main",
+    "listeningClose": "Tutup",
+    "listeningPrivacy": "Menekan main pada lagu di laman utama akan memuatkan pemain YouTube; sebelum itu, tiada apa-apa dihantar ke YouTube atau Google."
   },
   "about": {
     "title": "Hai semua! Saya <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Buat masa ini, saya sedang membina <quill>Quill</quill>, sebuah aplikasi penjejak kalori, untuk membantu saya menurunkan berat badan. Saya memperhalusinya dengan bantuan Claude sebagaimana yang saya lakukan untuk projek-projek lain yang telah saya bina.",
     "p4": "Pada masa yang sama, saya suka meneliti laporan syarikat awam untuk cuba mencari peluang pelaburan yang tersilap harga seperti yang sering dilakukan oleh idola saya, Warren Buffett. Saya suka mengira nilai syarikat dan membayangkan hala tuju masa depannya. Dalam masa yang sama, saya gemar mengikuti perkembangan terkini dunia perniagaan, politik, makroekonomi dan sebagainya. Matlamatnya adalah kepuasan intelektual, dan mengapa tidak: menjana sedikit keuntungan pada masa yang sama.",
     "note": "Saya terbuka kepada kerja jarak jauh dalam projek perisian, jadi jangan teragak-agak untuk menghubungi saya.",
+    "activity": "{count} sumbangan dalam 12 bulan terakhir",
+    "activityOne": "{count} sumbangan",
+    "activityMany": "{count} sumbangan",
     "letsTalk": "Mari berbincang"
-  },
-  "contact": {
-    "title": "Mari <u>berbincang.</u>",
-    "lead": "Ada sesuatu dalam fikiran? Saya ingin mendengarnya.",
-    "body": "Untuk kerja projek, kerjasama atau soalan umum, hantarkan e-mel kepada saya. Anda juga boleh menemui saya di <linkedin>LinkedIn</linkedin> dan <github>GitHub</github>.",
-    "noteTitle": "Perlukan bantuan dengan aplikasi?",
-    "noteBody": "Hantarkan e-mel kepada saya berserta nama aplikasi dan perkara yang anda perlukan bantuan. Saya akan tunjukkan arah yang betul."
   },
   "stats": {
     "title": "Statistik <u>laman.</u>",

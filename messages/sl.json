@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Preskoči na vsebino",
     "mainNavLabel": "Glavna navigacija",
-    "navApps": "Aplikacije",
+    "navHome": "Domov",
     "navAbout": "O meni",
-    "navContact": "Kontakt",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Jezik",
     "allApps": "Vse aplikacije",
@@ -85,8 +84,6 @@
     "home.description": "Neodvisne aplikacije in programska oprema, ki jih ustvarja Aldo Leka. Razišči Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio in še več ter spoznaj razvijalca za njimi.",
     "about.title": "O avtorju: Aldo Leka",
     "about.description": "Tehnični soustanovitelj. Razvoj izdelkov, praktična AI in avtomatizacija.",
-    "contact.title": "Kontakt: Aldo Leka",
-    "contact.description": "Ideje, projekti, partnerstva ali vprašanje o aplikaciji.",
     "quill.title": "Quill: Dnevnik kalorij in makrohranil",
     "quill.description": "Miren dnevnik kalorij in makrohranil v slogu papirnatega zvezka za iPhone. Obroke vpiši z navadnimi besedami, glasom, fotografijo ali črtno kodo oziroma vnesi številke ročno.",
     "quill-privacy.title": "Quill: Pravilnik o zasebnosti",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restavracije",
     "tagPhoneAi": "telefonska AI",
     "moreOnWall": "Več na steni",
-    "liveFromJimmyPc": "v živo z jimmy-pc",
-    "radioListenLive": "Poslušaj v živo",
-    "radioListen": "Poslušaj",
-    "radioMute": "Utišaj",
-    "radioRetry": "Poskusi znova",
-    "radioTuningIn": "Uglašujem..."
+    "listeningMine": "v mojih slušalkah",
+    "listeningNow": "Zdaj poslušam",
+    "listeningLast": "Predvajano {time}",
+    "listeningLastPlain": "Nazadnje predvajano",
+    "listeningPlay": "Predvajaj",
+    "listeningClose": "Zapri",
+    "listeningPrivacy": "Ko pri skladbi na domači strani pritisnete predvajanje, se naloži YouTubov predvajalnik; pred tem se v YouTube ali Google ne pošlje nič."
   },
   "about": {
     "title": "Živijo! Sem <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Trenutno ustvarjam aplikacijo za sledenje kalorijam <quill>Quill</quill>, ki mi pomaga pri hujšanju. Izpopolnjujem jo s pomočjo orodja Claude, tako kot pri drugih projektih, ki sem jih zgradil.",
     "p4": "Hkrati rad pregledujem poročila javnih podjetij in poskušam najti podcenjene priložnosti, kot je to počel moj vzornik Warren Buffett. Rad izračunavam vrednost podjetij in si ustvarim predstavo o njihovi prihodnosti. Obenem rad spremljam dogajanje v svetu poslovanja, politike, makroekonomije ipd. Cilj je intelektualna izpolnitev in zakaj ne: obenem tudi nekaj zaslužiti.",
     "note": "Odprt sem za delo na daljavo pri programskih projektih, zato mi kar piši.",
+    "activity": "prispevki v zadnjih 12 mesecih: {count}",
+    "activityOne": "prispevki: {count}",
+    "activityMany": "prispevki: {count}",
     "letsTalk": "Pogovoriva se"
-  },
-  "contact": {
-    "title": "Pogovoriva <u>se.</u>",
-    "lead": "Imaš kaj v mislih? Z veseljem ti prisluhnem.",
-    "body": "Za projektno delo, partnerstva ali splošna vprašanja mi pošlji e-pošto. Najdeš me tudi na omrežjih <linkedin>LinkedIn</linkedin> in <github>GitHub</github>.",
-    "noteTitle": "Potrebuješ pomoč z aplikacijo?",
-    "noteBody": "Pošlji mi e-pošto z imenom aplikacije in opisom težave. Usmeril te bom v pravo smer."
   },
   "stats": {
     "title": "Statistika <u>strani.</u>",

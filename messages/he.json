@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "דילוג לתוכן",
     "mainNavLabel": "ניווט ראשי",
-    "navApps": "אפליקציות",
+    "navHome": "דף הבית",
     "navAbout": "אודות",
-    "navContact": "יצירת קשר",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "שפה",
     "allApps": "כל האפליקציות",
@@ -85,8 +84,6 @@
     "home.description": "אפליקציות ותוכנות עצמאיות מאת Aldo Leka. הכירו את Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio ועוד, ואת המפתח שמאחוריהן.",
     "about.title": "אודות Aldo Leka",
     "about.description": "מייסד-שותף טכנולוגי. פיתוח מוצר, AI מעשי ואוטומציה.",
-    "contact.title": "יצירת קשר עם Aldo Leka",
-    "contact.description": "רעיונות, פרויקטים, שיתופי פעולה או שאלה על אפליקציה.",
     "quill.title": "Quill: יומן קלוריות ומאקרו",
     "quill.description": "מעקב קלוריות ומאקרו רגוע בסגנון יומן נייר ל-iPhone. תעדו ארוחות במילים פשוטות, בדיבור, בצילום או בסריקת ברקוד, או הזינו מספרים בעצמכם.",
     "quill-privacy.title": "מדיניות הפרטיות של Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "מסעדות",
     "tagPhoneAi": "AI לטלפון",
     "moreOnWall": "עוד על הקיר",
-    "liveFromJimmyPc": "שידור חי מ-jimmy-pc",
-    "radioListenLive": "האזן בשידור חי",
-    "radioListen": "האזן",
-    "radioMute": "השתק",
-    "radioRetry": "נסה שוב",
-    "radioTuningIn": "מתכוונן..."
+    "listeningMine": "באוזניות שלי",
+    "listeningNow": "מאזין עכשיו",
+    "listeningLast": "נוגן לאחרונה {time}",
+    "listeningLastPlain": "נוגן לאחרונה",
+    "listeningPlay": "נגן",
+    "listeningClose": "סגור",
+    "listeningPrivacy": "לחיצה על ניגון בשיר שבדף הבית טוענת את הנגן של YouTube; לפני כן שום דבר לא נשלח אל YouTube או אל Google."
   },
   "about": {
     "title": "שלום! אני <u>אלדו</u>",
@@ -183,14 +181,10 @@
     "p3": "כרגע אני בונה את <quill>Quill</quill>, אפליקציה למעקב קלוריות, כדי לעזור לעצמי לרדת במשקל. אני מלטש אותה בעזרת Claude, כמו שעשיתי בפרויקטים אחרים שבניתי.",
     "p4": "במקביל, אני אוהב לעבור על דוחות של חברות ציבוריות כדי לנסות למצוא הזדמנויות מתומחרות בחסר, כמו שהמודל שלי וורן באפט נהג לעשות. אני אוהב לחשב את השווי של חברות ולגבש תמונה לגבי העתיד שלהן. יחד עם זאת, אני אוהב להישאר מעודכן בעולם העסקים, הפוליטיקה, המקרו וכן הלאה. המטרה היא סיפוק אינטלקטואלי, ולמה לא: גם להרוויח קצת כסף על הדרך.",
     "note": "אני פתוח לעבודה מרחוק בפרויקטי תוכנה, אז אל תהססו ליצור איתי קשר.",
+    "activity": "{count} תרומות ב-12 החודשים האחרונים",
+    "activityOne": "{count} תרומה",
+    "activityMany": "{count} תרומות",
     "letsTalk": "בואו נדבר"
-  },
-  "contact": {
-    "title": "בואו <u>נדבר.</u>",
-    "lead": "יש לכם משהו בראש? אשמח לשמוע על כך.",
-    "body": "לפרויקטים, שיתופי פעולה או שאלות כלליות, שלחו לי אימייל. אפשר למצוא אותי גם ב-<linkedin>LinkedIn</linkedin> וב-<github>GitHub</github>.",
-    "noteTitle": "צריכים עזרה עם אפליקציה?",
-    "noteBody": "שלחו לי אימייל עם שם האפליקציה ובמה אתם צריכים עזרה. אכוון אתכם למקום הנכון."
   },
   "stats": {
     "title": "נתוני <u>האתר.</u>",

@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { ActivityGraph } from "@/components/ActivityGraph";
 import { Arrow, Asterisk } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
+import { getActivity } from "@/lib/activity-server";
+import { contactEmail } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
-import { profileIdentity } from "@/lib/site-identity";
+import { githubUrl, profileIdentity } from "@/lib/site-identity";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +15,7 @@ export async function generateMetadata() {
 }
 
 export default async function AboutPage() {
-  const { t } = await getI18n();
+  const [{ intl, t }, activity] = await Promise.all([getI18n(), getActivity()]);
   return (
     <div className="reading-page cork-reading-page wrap">
       <StructuredData data={profileIdentity} />
@@ -22,8 +25,6 @@ export default async function AboutPage() {
         })}
       </h1>
       <article className="cork-sheet is-letter">
-        <span className="jr-tape jr-tape-left" aria-hidden="true" />
-        <span className="jr-tape jr-tape-right" aria-hidden="true" />
         <div className="prose">
           <p>{t("about.p1")}</p>
           <p>{t("about.p2")}</p>
@@ -34,20 +35,17 @@ export default async function AboutPage() {
           </p>
           <p>{t("about.p4")}</p>
         </div>
+        {activity ? <ActivityGraph days={activity} href={githubUrl} intl={intl} t={t} /> : null}
         <div className="link-row cork-sheet-links">
-          <Link href="/contact" className="text-link">
+          <a href={`mailto:${contactEmail}`} className="text-link">
             {t("about.letsTalk")} <Arrow diagonal />
-          </Link>
+          </a>
           <a href="https://www.linkedin.com/in/aldo-leka/" className="text-link">
             LinkedIn <Arrow diagonal />
-          </a>
-          <a href="https://github.com/aldo-leka" className="text-link">
-            GitHub <Arrow diagonal />
           </a>
         </div>
       </article>
       <div className="cork-sticky is-butter">
-        <span className="cork-pin-tape" aria-hidden="true" />
         <Asterisk />
         <p>{t("about.note")}</p>
       </div>

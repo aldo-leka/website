@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Chuyển đến nội dung",
     "mainNavLabel": "Điều hướng chính",
-    "navApps": "Ứng dụng",
+    "navHome": "Trang chủ",
     "navAbout": "Giới thiệu",
-    "navContact": "Liên hệ",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Ngôn ngữ",
     "allApps": "Tất cả ứng dụng",
@@ -85,8 +84,6 @@
     "home.description": "Các ứng dụng và phần mềm độc lập của Aldo Leka. Khám phá Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio cùng nhiều sản phẩm khác, và làm quen với nhà phát triển đứng sau chúng.",
     "about.title": "Giới thiệu về Aldo Leka",
     "about.description": "Đồng sáng lập kỹ thuật. Phát triển sản phẩm, AI ứng dụng thực tế và tự động hóa.",
-    "contact.title": "Liên hệ Aldo Leka",
-    "contact.description": "Ý tưởng, dự án, hợp tác hoặc câu hỏi về một ứng dụng.",
     "quill.title": "Quill: Nhật ký Calo & Macro",
     "quill.description": "Ứng dụng theo dõi calo và macro trên iPhone mang phong cách sổ tay giấy nhẹ nhàng. Ghi lại bữa ăn bằng lời nói tự nhiên, giọng nói, ảnh chụp, mã vạch hoặc tự nhập số liệu.",
     "quill-privacy.title": "Chính sách quyền riêng tư của Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "nhà hàng",
     "tagPhoneAi": "AI điện thoại",
     "moreOnWall": "Thêm trên tường",
-    "liveFromJimmyPc": "trực tiếp từ jimmy-pc",
-    "radioListenLive": "Nghe trực tiếp",
-    "radioListen": "Nghe",
-    "radioMute": "Tắt tiếng",
-    "radioRetry": "Thử lại",
-    "radioTuningIn": "Đang dò sóng..."
+    "listeningMine": "trong tai nghe của tôi",
+    "listeningNow": "Đang nghe",
+    "listeningLast": "Nghe lần cuối {time}",
+    "listeningLastPlain": "Nghe lần cuối",
+    "listeningPlay": "Phát",
+    "listeningClose": "Đóng",
+    "listeningPrivacy": "Khi bạn nhấn phát bài hát trên trang chủ, trình phát của YouTube mới được tải; trước đó, không có gì được gửi đến YouTube hay Google."
   },
   "about": {
     "title": "Chào bạn! Tôi là <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Hiện tại, tôi đang xây dựng <quill>Quill</quill>, một ứng dụng theo dõi calo, để giúp mình giảm cân. Tôi đang tinh chỉnh ứng dụng với sự trợ giúp của Claude giống như cách tôi đã làm cho các dự án khác.",
     "p4": "Đồng thời, tôi thích đọc báo cáo của các công ty đại chúng để thử tìm những cơ hội bị định giá sai như thần tượng Warren Buffett của tôi từng làm. Tôi thích tính toán giá trị doanh nghiệp và hình dung về tương lai của chúng. Song song đó, tôi thích cập nhật tình hình kinh doanh, chính trị, kinh tế vĩ mô, v.v. Mục tiêu là sự thỏa mãn về mặt trí tuệ và tại sao không: kiếm thêm một chút thu nhập cùng lúc.",
     "note": "Tôi sẵn sàng nhận làm việc từ xa cho các dự án phần mềm, nên đừng ngần ngại liên hệ với tôi.",
+    "activity": "{count} đóng góp trong 12 tháng qua",
+    "activityOne": "{count} đóng góp",
+    "activityMany": "{count} đóng góp",
     "letsTalk": "Hãy trò chuyện"
-  },
-  "contact": {
-    "title": "Hãy <u>trò chuyện.</u>",
-    "lead": "Bạn đang ấp ủ điều gì? Tôi rất sẵn lòng lắng nghe.",
-    "body": "Nếu bạn muốn trao đổi về dự án, hợp tác hoặc có câu hỏi chung, hãy gửi email cho tôi. Bạn cũng có thể tìm thấy tôi trên <linkedin>LinkedIn</linkedin> và <github>GitHub</github>.",
-    "noteTitle": "Cần trợ giúp với một ứng dụng?",
-    "noteBody": "Hãy gửi email cho tôi kèm tên ứng dụng và vấn đề bạn cần hỗ trợ. Tôi sẽ hướng dẫn bạn cách xử lý."
   },
   "stats": {
     "title": "Thống kê <u>trang web.</u>",

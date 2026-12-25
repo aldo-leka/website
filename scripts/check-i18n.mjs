@@ -83,6 +83,7 @@ const MUST_PRESERVE = [
   "Quill",
   "Anthropic",
   "Google",
+  "YouTube",
   "Apple",
   "Frankfurter",
   "Mixpanel",

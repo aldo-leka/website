@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "コンテンツへスキップ",
     "mainNavLabel": "メインナビゲーション",
-    "navApps": "アプリ",
+    "navHome": "ホーム",
     "navAbout": "プロフィール",
-    "navContact": "お問い合わせ",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "言語",
     "allApps": "すべてのアプリ",
@@ -85,8 +84,6 @@
     "home.description": "Aldo Leka が手がける個人開発アプリとソフトウェア。Armrest、Rogers Deep Value、Quill、Edgar Reader、DineMio、RingBrio などのプロジェクトと開発者についてご紹介します。",
     "about.title": "Aldo Leka について",
     "about.description": "技術共同創業者。プロダクト開発、実践的なAI活用、自動化に取り組んでいます。",
-    "contact.title": "Aldo Leka へのお問い合わせ",
-    "contact.description": "アイデアのご相談、プロジェクト、パートナーシップ、アプリに関するご質問はこちらからどうぞ。",
     "quill.title": "Quill：カロリー＆マクロ栄養素日記",
     "quill.description": "紙の日記のような落ち着いた使い心地の iPhone 用カロリー・マクロ栄養素記録アプリ。普段の言葉や音声、写真、バーコード、または直接数値入力で食事を記録できます。",
     "quill-privacy.title": "Quill プライバシーポリシー",
@@ -169,12 +166,13 @@
     "tagRestaurants": "飲食店向け",
     "tagPhoneAi": "電話AI",
     "moreOnWall": "壁のその他の作品",
-    "liveFromJimmyPc": "jimmy-pcから配信中",
-    "radioListenLive": "ライブで聴く",
-    "radioListen": "聴く",
-    "radioMute": "ミュート",
-    "radioRetry": "再試行",
-    "radioTuningIn": "チューニング中..."
+    "listeningMine": "ヘッドホンの中",
+    "listeningNow": "いま聴いています",
+    "listeningLast": "最後に聴いたのは{time}",
+    "listeningLastPlain": "最後に聴いた曲",
+    "listeningPlay": "再生",
+    "listeningClose": "閉じる",
+    "listeningPrivacy": "ホームページの曲の再生ボタンを押すと、YouTubeのプレーヤーが読み込まれます。それまでは、YouTubeやGoogleには何も送信されません。"
   },
   "about": {
     "title": "こんにちは！<u>Aldo</u> です",
@@ -183,14 +181,10 @@
     "p3": "現在は自分の減量のために、カロリー記録アプリ <quill>Quill</quill> を作っています。これまで手がけた他のプロジェクトと同じように、Claude の力を借りながら細部を磨き上げています。",
     "p4": "同時に、私が敬愛するウォーレン・バフェットがかつてしていたように、上場企業の報告書を読み込んで割安に放置された投資機会を探すのも好きです。企業価値を計算し、その将来像を描くことにワクワクします。また、ビジネス、政治、マクロ経済などの最新動向を追うのも日課です。目的は知的な充実感ですが、それと同時に収益を上げることももちろん目指しています。",
     "note": "ソフトウェアプロジェクトのリモートワークのご相談も受け付けていますので、どうぞお気軽にご連絡ください。",
+    "activity": "この12か月のコントリビューション：{count}",
+    "activityOne": "コントリビューション：{count}",
+    "activityMany": "コントリビューション：{count}",
     "letsTalk": "お問い合わせ"
-  },
-  "contact": {
-    "title": "お話し<u>しましょう。</u>",
-    "lead": "何かお考えのことがありますか？ぜひお聞かせください。",
-    "body": "プロジェクトのご相談、パートナーシップ、一般的なご質問はメールでお送りください。<linkedin>LinkedIn</linkedin> や <github>GitHub</github> でもつながれます。",
-    "noteTitle": "アプリについてお困りですか？",
-    "noteBody": "アプリ名とお困りの内容をメールでお送りください。適切な解決方法をご案内します。"
   },
   "stats": {
     "title": "サイト<u>統計。</u>",

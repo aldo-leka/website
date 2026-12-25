@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Skip to content",
     "mainNavLabel": "Main navigation",
-    "navApps": "Apps",
+    "navHome": "Home",
     "navAbout": "About",
-    "navContact": "Contact",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Language",
     "allApps": "All apps",
@@ -85,8 +84,6 @@
     "home.description": "Independent apps and software by Aldo Leka. Explore Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio and more, and meet the developer behind them.",
     "about.title": "About Aldo Leka",
     "about.description": "Technical co-founder. Product development, practical AI and automation.",
-    "contact.title": "Contact Aldo Leka",
-    "contact.description": "Ideas, projects, partnerships or a question about an app.",
     "quill.title": "Quill: Calorie & Macro Diary",
     "quill.description": "A calm paper-diary calorie and macro tracker for iPhone. Log meals in plain words, by voice, with a photo or barcode, or enter numbers yourself.",
     "quill-privacy.title": "Quill Privacy Policy",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restaurants",
     "tagPhoneAi": "phone AI",
     "moreOnWall": "More on the wall",
-    "liveFromJimmyPc": "live from jimmy-pc",
-    "radioListenLive": "Listen live",
-    "radioListen": "Listen",
-    "radioMute": "Mute",
-    "radioRetry": "Retry",
-    "radioTuningIn": "Tuning in..."
+    "listeningMine": "in my headphones",
+    "listeningNow": "Listening now",
+    "listeningLast": "Last played {time}",
+    "listeningLastPlain": "Last played",
+    "listeningPlay": "Play",
+    "listeningClose": "Close",
+    "listeningPrivacy": "Pressing play on the song on the home page loads YouTube’s player; before that, nothing goes to YouTube or Google."
   },
   "about": {
     "title": "Hey there! I am <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Currently, I am building <quill>Quill</quill>, a calorie tracker app, to help me lose weight. I am fine-tuning it with the help of Claude like I did for other projects that I built.",
     "p4": "At the same time, I like to go through reports of public companies to try and find mispriced bets like my idol Warren Buffett used to do. I like calculating the value of companies and having an idea for their future. Simultaneously, I like being up-to-date with the world of business, politics, macro etc. The goal is intellectual fulfillment and why not: to make some money at the same time.",
     "note": "I am open to remote work in software projects so don’t hesitate to contact me.",
+    "activity": "{count} contributions in the last 12 months",
+    "activityOne": "{count} contribution",
+    "activityMany": "{count} contributions",
     "letsTalk": "Let’s talk"
-  },
-  "contact": {
-    "title": "Let’s <u>talk.</u>",
-    "lead": "Have something in mind? I’d love to hear about it.",
-    "body": "For project work, partnerships or general questions, send me an email. You can also find me on <linkedin>LinkedIn</linkedin> and <github>GitHub</github>.",
-    "noteTitle": "Need a hand with an app?",
-    "noteBody": "Send me an email with the app name and what you need help with. I’ll point you in the right direction."
   },
   "stats": {
     "title": "Site <u>stats.</u>",

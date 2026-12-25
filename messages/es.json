@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Saltar al contenido",
     "mainNavLabel": "Navegación principal",
-    "navApps": "Apps",
+    "navHome": "Inicio",
     "navAbout": "Sobre mí",
-    "navContact": "Contacto",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Idioma",
     "allApps": "Todas las apps",
@@ -85,8 +84,6 @@
     "home.description": "Apps y software independientes de Aldo Leka. Explora Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio y más, y conoce al desarrollador que hay detrás.",
     "about.title": "Sobre Aldo Leka",
     "about.description": "Cofundador técnico. Desarrollo de producto, AI práctica y automatización.",
-    "contact.title": "Contactar con Aldo Leka",
-    "contact.description": "Ideas, proyectos, colaboraciones o una duda sobre una app.",
     "quill.title": "Quill: Diario de calorías y macros",
     "quill.description": "Un tranquilo diario en papel para controlar calorías y macros en iPhone. Registra tus comidas con tus propias palabras, por voz, con una foto o un código de barras, o introduce los números tú mismo.",
     "quill-privacy.title": "Política de privacidad de Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restaurantes",
     "tagPhoneAi": "IA telefónica",
     "moreOnWall": "Más en el tablón",
-    "liveFromJimmyPc": "en directo desde jimmy-pc",
-    "radioListenLive": "Escuchar en vivo",
-    "radioListen": "Escuchar",
-    "radioMute": "Silenciar",
-    "radioRetry": "Reintentar",
-    "radioTuningIn": "Sintonizando..."
+    "listeningMine": "en mis auriculares",
+    "listeningNow": "Escuchando ahora",
+    "listeningLast": "Última escucha {time}",
+    "listeningLastPlain": "Última escucha",
+    "listeningPlay": "Reproducir",
+    "listeningClose": "Cerrar",
+    "listeningPrivacy": "Al pulsar reproducir en la canción de la página de inicio se carga el reproductor de YouTube; antes de eso, no se envía nada a YouTube ni a Google."
   },
   "about": {
     "title": "¡Hola! Soy <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Actualmente estoy creando <quill>Quill</quill>, una app para controlar calorías que me ayuda a perder peso. La estoy afinando con la ayuda de Claude, igual que hice con otros proyectos que he desarrollado.",
     "p4": "Al mismo tiempo, me gusta revisar informes de empresas cotizadas para intentar encontrar oportunidades mal valoradas, como solía hacer mi ídolo Warren Buffett. Disfruto calculando el valor de las compañías y haciéndome una idea de su futuro. A la vez, me gusta estar al día con el mundo de los negocios, la política, la macroeconomía, etc. El objetivo es la satisfacción intelectual y, por qué no, ganar algo de dinero al mismo tiempo.",
     "note": "Estoy abierto a trabajar en remoto en proyectos de software, así que no dudes en escribirme.",
+    "activity": "{count} contribuciones en los últimos 12 meses",
+    "activityOne": "{count} contribución",
+    "activityMany": "{count} contribuciones",
     "letsTalk": "Hablemos"
-  },
-  "contact": {
-    "title": "<u>Hablemos.</u>",
-    "lead": "¿Tienes algo en mente? Me encantará escucharlo.",
-    "body": "Para proyectos, colaboraciones o consultas generales, envíame un correo electrónico. También puedes encontrarme en <linkedin>LinkedIn</linkedin> y <github>GitHub</github>.",
-    "noteTitle": "¿Necesitas una mano con alguna app?",
-    "noteBody": "Envíame un correo indicando el nombre de la app y en qué necesitas ayuda. Te orientaré en la dirección correcta."
   },
   "stats": {
     "title": "Estadísticas del <u>sitio.</u>",

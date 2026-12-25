@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Vai al contenuto",
     "mainNavLabel": "Navigazione principale",
-    "navApps": "App",
+    "navHome": "Home",
     "navAbout": "Chi sono",
-    "navContact": "Contatti",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Lingua",
     "allApps": "Tutte le app",
@@ -85,8 +84,6 @@
     "home.description": "App e software indipendenti di Aldo Leka. Scopri Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio e altro, e conosci lo sviluppatore che c’è dietro.",
     "about.title": "Chi è Aldo Leka",
     "about.description": "Co-fondatore tecnico. Sviluppo prodotto, AI pratica e automazione.",
-    "contact.title": "Contatta Aldo Leka",
-    "contact.description": "Idee, progetti, collaborazioni o una domanda su un’app.",
     "quill.title": "Quill: Diario Calorie e Macro",
     "quill.description": "Un tracker di calorie e macro per iPhone dal ritmo calmo, come un diario di carta. Registra i pasti a parole, a voce, con una foto o un codice a barre, oppure inserisci i numeri a mano.",
     "quill-privacy.title": "Informativa sulla privacy di Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "ristoranti",
     "tagPhoneAi": "IA telefonica",
     "moreOnWall": "Altro sul muro",
-    "liveFromJimmyPc": "in diretta da jimmy-pc",
-    "radioListenLive": "Ascolta dal vivo",
-    "radioListen": "Ascolta",
-    "radioMute": "Muto",
-    "radioRetry": "Riprova",
-    "radioTuningIn": "Sintonizzazione..."
+    "listeningMine": "nelle mie cuffie",
+    "listeningNow": "In ascolto ora",
+    "listeningLast": "Ultimo ascolto {time}",
+    "listeningLastPlain": "Ultimo ascolto",
+    "listeningPlay": "Riproduci",
+    "listeningClose": "Chiudi",
+    "listeningPrivacy": "Premendo play sulla canzone nella home page si carica il player di YouTube; prima di allora, nulla viene inviato a YouTube o a Google."
   },
   "about": {
     "title": "Ciao! Sono <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Al momento sto sviluppando <quill>Quill</quill>, un’app per tenere traccia delle calorie che mi aiuta a perdere peso. La sto rifinendo con l’aiuto di Claude, come ho fatto per altri progetti che ho realizzato.",
     "p4": "Allo stesso tempo, mi piace leggere i bilanci delle società quotate per cercare occasioni sottovalutate dal mercato, come faceva il mio idolo Warren Buffett. Mi piace stimare il valore delle aziende e farmi un’idea del loro futuro. Inoltre, mi piace restare aggiornato sul mondo del business, della politica, della macroeconomia e così via. L’obiettivo è la soddisfazione intellettuale e, perché no, anche guadagnare qualcosa nel frattempo.",
     "note": "Sono disponibile per collaborazioni da remoto su progetti software, quindi non esitare a contattarmi.",
+    "activity": "{count} contributi negli ultimi 12 mesi",
+    "activityOne": "{count} contributo",
+    "activityMany": "{count} contributi",
     "letsTalk": "Parliamone"
-  },
-  "contact": {
-    "title": "<u>Parliamone.</u>",
-    "lead": "Hai qualcosa in mente? Mi piacerebbe ascoltarlo.",
-    "body": "Per progetti, collaborazioni o domande generali, mandami un’email. Mi trovi anche su <linkedin>LinkedIn</linkedin> e <github>GitHub</github>.",
-    "noteTitle": "Ti serve una mano con un’app?",
-    "noteBody": "Mandami un’email indicando il nome dell’app e in cosa ti serve aiuto. Ti indirizzerò nella giusta direzione."
   },
   "stats": {
     "title": "Statistiche del <u>sito.</u>",

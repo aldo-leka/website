@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Siirry sisältöön",
     "mainNavLabel": "Päävalikko",
-    "navApps": "Sovellukset",
+    "navHome": "Etusivu",
     "navAbout": "Tietoa",
-    "navContact": "Ota yhteyttä",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Kieli",
     "allApps": "Kaikki sovellukset",
@@ -85,8 +84,6 @@
     "home.description": "Aldo Lekan itsenäisiä sovelluksia ja ohjelmistoja. Tutustu muun muassa projekteihin Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio ja RingBrio sekä niiden tekijään.",
     "about.title": "Tietoa Aldo Lekasta",
     "about.description": "Tekninen perustajaosakas. Tuotekehitystä, käytännönläheistä AI:ta ja automaatiota.",
-    "contact.title": "Ota yhteyttä Aldo Lekaan",
-    "contact.description": "Ideoita, projekteja, kumppanuuksia tai kysymys sovelluksesta.",
     "quill.title": "Quill: Kalori- ja makropäiväkirja",
     "quill.description": "Rauhallinen paperipäiväkirjan tuntuinen kalori- ja makroseuranta iPhonelle. Kirjaa ateriat omin sanoin, äänellä, kuvalla tai viivakoodilla tai syötä luvut itse.",
     "quill-privacy.title": "Quill-tietosuojaseloste",
@@ -169,12 +166,13 @@
     "tagRestaurants": "ravintolat",
     "tagPhoneAi": "puhelin-AI",
     "moreOnWall": "Lisää seinällä",
-    "liveFromJimmyPc": "suorana jimmy-pc:ltä",
-    "radioListenLive": "Kuuntele livenä",
-    "radioListen": "Kuuntele",
-    "radioMute": "Mykistä",
-    "radioRetry": "Yritä uudelleen",
-    "radioTuningIn": "Viritetään..."
+    "listeningMine": "kuulokkeissani",
+    "listeningNow": "Kuuntelen nyt",
+    "listeningLast": "Viimeksi soinut {time}",
+    "listeningLastPlain": "Viimeksi soinut",
+    "listeningPlay": "Toista",
+    "listeningClose": "Sulje",
+    "listeningPrivacy": "YouTuben soitin latautuu vasta, kun painat etusivun kappaleen toistopainiketta; sitä ennen YouTubelle tai Googlelle ei lähetetä mitään."
   },
   "about": {
     "title": "Hei! Olen <u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Tällä hetkellä rakennan <quill>Quill</quill>-kaloriseurantasovellusta painonpudotuksen tueksi. Hion sitä kuntoon Clauden avulla, kuten olen tehnyt muissakin projekteissani.",
     "p4": "Samalla käyn mielelläni läpi pörssiyhtiöiden raportteja ja yritän löytää väärin hinnoiteltuja kohteita, aivan kuten esikuvani Warren Buffett tapasi tehdä. Pidän yhtiöiden arvon laskemisesta ja näkemyksen muodostamisesta niiden tulevaisuudesta. Lisäksi seuraan aktiivisesti liike-elämää, politiikkaa, makrotaloutta ja muita ilmiöitä. Tavoitteena on älyllinen täyttymys, ja miksei siinä sivussa myös rahan tekeminen.",
     "note": "Olen avoin etätyölle ohjelmistoprojekteissa, joten ota rohkeasti yhteyttä.",
+    "activity": "{count} kontribuutiota viimeisten 12 kuukauden aikana",
+    "activityOne": "{count} kontribuutio",
+    "activityMany": "{count} kontribuutiota",
     "letsTalk": "Jutellaan"
-  },
-  "contact": {
-    "title": "<u>Jutellaan.</u>",
-    "lead": "Onko sinulla jokin ajatus mielessä? Kuulen siitä mielelläni.",
-    "body": "Projektityöt, kumppanuudet tai yleiset kysymykset voi lähettää minulle sähköpostilla. Löydät minut myös palveluista <linkedin>LinkedIn</linkedin> ja <github>GitHub</github>.",
-    "noteTitle": "Tarvitsetko apua jonkin sovelluksen kanssa?",
-    "noteBody": "Lähetä minulle sähköpostia, jossa kerrot sovelluksen nimen ja mihin tarvitset apua. Neuvon sinut oikeaan suuntaan."
   },
   "stats": {
     "title": "Sivuston <u>tilastot.</u>",

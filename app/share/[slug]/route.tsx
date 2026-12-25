@@ -17,7 +17,6 @@ const labels: Record<PageKey, [string, string]> = {
   stats: ["Site stats.", "Visits, countries & a little curiosity"],
   home: ["Aldo Leka.", "Apps for real life"],
   about: ["About Aldo", "The person behind the apps"],
-  contact: ["Let’s talk.", "Ideas, projects & a hello"],
   "count-my-shift": ["Count My Shift", "Tip Tracker · For iPhone"],
   "count-my-shift-privacy": ["Privacy", "Count My Shift"],
   "count-my-shift-support": ["Support", "Count My Shift"],

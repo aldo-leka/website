@@ -2,9 +2,8 @@
   "common": {
     "skipToContent": "Vés al contingut",
     "mainNavLabel": "Navegació principal",
-    "navApps": "Aplicacions",
+    "navHome": "Inici",
     "navAbout": "Sobre mi",
-    "navContact": "Contacte",
     "copyright": "© {year} Aldo Leka",
     "languageLabel": "Idioma",
     "allApps": "Totes les aplicacions",
@@ -85,8 +84,6 @@
     "home.description": "Aplicacions i programari independents d'Aldo Leka. Explora Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio i més, i coneix el desenvolupador que hi ha al darrere.",
     "about.title": "Sobre Aldo Leka",
     "about.description": "Cofundador tècnic. Desenvolupament de producte, AI pràctica i automatització.",
-    "contact.title": "Contacta amb Aldo Leka",
-    "contact.description": "Idees, projectes, col·laboracions o qualsevol pregunta sobre una aplicació.",
     "quill.title": "Quill: Diari de calories i macros",
     "quill.description": "Un registre de calories i macros tranquil com un diari en paper per a iPhone. Apunta els àpats amb paraules senzilles, per veu, amb una foto o codi de barres, o introdueix les xifres tu mateix.",
     "quill-privacy.title": "Política de privadesa de Quill",
@@ -169,12 +166,13 @@
     "tagRestaurants": "restaurants",
     "tagPhoneAi": "IA telefònica",
     "moreOnWall": "Més al mur",
-    "liveFromJimmyPc": "en directe des de jimmy-pc",
-    "radioListenLive": "Escolta en directe",
-    "radioListen": "Escolta",
-    "radioMute": "Silencia",
-    "radioRetry": "Reintenta",
-    "radioTuningIn": "Sintonitzant..."
+    "listeningMine": "als meus auriculars",
+    "listeningNow": "Escoltant ara",
+    "listeningLast": "Última escolta {time}",
+    "listeningLastPlain": "Última escolta",
+    "listeningPlay": "Reprodueix",
+    "listeningClose": "Tanca",
+    "listeningPrivacy": "En prémer reproduir a la cançó de la pàgina d’inici es carrega el reproductor de YouTube; abans d’això, no s’envia res a YouTube ni a Google."
   },
   "about": {
     "title": "Hola! Soc l'<u>Aldo</u>",
@@ -183,14 +181,10 @@
     "p3": "Actualment estic creant <quill>Quill</quill>, una aplicació de registre de calories, per ajudar-me a perdre pes. L'estic afinant amb l'ajuda de Claude, tal com vaig fer amb altres projectes que he construït.",
     "p4": "Al mateix temps, m'agrada revisar informes d'empreses cotitzades per intentar trobar oportunitats mal valorades, tal com solia fer el meu ídol Warren Buffett. M'agrada calcular el valor de les empreses i fer-me una idea del seu futur. Paral·lelament, m'agrada estar al dia del món dels negocis, la política, la macroeconomia, etc. L'objectiu és la satisfacció intel·lectual i, per què no, guanyar alguns diners alhora.",
     "note": "Estic obert a treballar en remot en projectes de programari, així que no dubtis a contactar amb mi.",
+    "activity": "{count} contribucions en els últims 12 mesos",
+    "activityOne": "{count} contribució",
+    "activityMany": "{count} contribucions",
     "letsTalk": "Parlem-ne"
-  },
-  "contact": {
-    "title": "<u>Parlem-ne.</u>",
-    "lead": "Tens alguna cosa al cap? M'encantarà escoltar-la.",
-    "body": "Per a projectes, col·laboracions o preguntes generals, envia'm un correu electrònic. També em pots trobar a <linkedin>LinkedIn</linkedin> i <github>GitHub</github>.",
-    "noteTitle": "Necessites un cop de mà amb una aplicació?",
-    "noteBody": "Envia'm un correu amb el nom de l'aplicació i amb què necessites ajuda. T'indicaré el camí correcte."
   },
   "stats": {
     "title": "Estadístiques del <u>lloc.</u>",
