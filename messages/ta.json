@@ -171,8 +171,7 @@
     "listeningLast": "கேட்டது {time}",
     "listeningLastPlain": "கடைசியாகக் கேட்டது",
     "listeningPlay": "இயக்கு",
-    "listeningClose": "மூடு",
-    "listeningPrivacy": "முகப்புப் பக்கத்தில் உள்ள பாடலின் இயக்கு பொத்தானை அழுத்தினால் YouTube-இன் பிளேயர் ஏற்றப்படும்; அதற்கு முன் YouTube-க்கோ Google-க்கோ எதுவும் செல்லாது."
+    "listeningClose": "மூடு"
   },
   "about": {
     "title": "வணக்கம்! நான் <u>Aldo</u>",

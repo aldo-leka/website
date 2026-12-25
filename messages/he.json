@@ -171,8 +171,7 @@
     "listeningLast": "נוגן לאחרונה {time}",
     "listeningLastPlain": "נוגן לאחרונה",
     "listeningPlay": "נגן",
-    "listeningClose": "סגור",
-    "listeningPrivacy": "לחיצה על ניגון בשיר שבדף הבית טוענת את הנגן של YouTube; לפני כן שום דבר לא נשלח אל YouTube או אל Google."
+    "listeningClose": "סגור"
   },
   "about": {
     "title": "שלום! אני <u>אלדו</u>",

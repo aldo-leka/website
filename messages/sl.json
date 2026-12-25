@@ -171,8 +171,7 @@
     "listeningLast": "Predvajano {time}",
     "listeningLastPlain": "Nazadnje predvajano",
     "listeningPlay": "Predvajaj",
-    "listeningClose": "Zapri",
-    "listeningPrivacy": "Ko pri skladbi na domači strani pritisnete predvajanje, se naloži YouTubov predvajalnik; pred tem se v YouTube ali Google ne pošlje nič."
+    "listeningClose": "Zapri"
   },
   "about": {
     "title": "Živijo! Sem <u>Aldo</u>",

@@ -171,8 +171,7 @@
     "listeningLast": "Dëgjuar {time}",
     "listeningLastPlain": "Dëgjuar së fundi",
     "listeningPlay": "Luaj",
-    "listeningClose": "Mbyll",
-    "listeningPrivacy": "Kur shtyp luaj te kënga në faqen kryesore, ngarkohet luajtësi i YouTube; para kësaj, asgjë nuk shkon te YouTube ose Google."
+    "listeningClose": "Mbyll"
   },
   "about": {
     "title": "Përshëndetje! Unë jam <u>Aldo</u>",

@@ -171,8 +171,7 @@
     "listeningLast": "Last played {time}",
     "listeningLastPlain": "Last played",
     "listeningPlay": "Play",
-    "listeningClose": "Close",
-    "listeningPrivacy": "Pressing play on the song on the home page loads YouTube’s player; before that, nothing goes to YouTube or Google."
+    "listeningClose": "Close"
   },
   "about": {
     "title": "Hey there! I am <u>Aldo</u>",

@@ -171,8 +171,7 @@
     "listeningLast": "Sidst spillet {time}",
     "listeningLastPlain": "Sidst spillet",
     "listeningPlay": "Afspil",
-    "listeningClose": "Luk",
-    "listeningPrivacy": "Når du trykker på afspil ved sangen på forsiden, indlæses YouTubes afspiller; før det sendes der intet til YouTube eller Google."
+    "listeningClose": "Luk"
   },
   "about": {
     "title": "Hej med dig! Jeg er <u>Aldo</u>",

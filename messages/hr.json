@@ -171,8 +171,7 @@
     "listeningLast": "Zadnje slušano {time}",
     "listeningLastPlain": "Zadnje slušano",
     "listeningPlay": "Reproduciraj",
-    "listeningClose": "Zatvori",
-    "listeningPrivacy": "Pritiskom na reprodukciju pjesme na početnoj stranici učitava se YouTubeov player; prije toga se ništa ne šalje YouTubeu ni Googleu."
+    "listeningClose": "Zatvori"
   },
   "about": {
     "title": "Pozdrav! Ja sam <u>Aldo</u>",

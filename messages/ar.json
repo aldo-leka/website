@@ -171,8 +171,7 @@
     "listeningLast": "آخر استماع {time}",
     "listeningLastPlain": "آخر استماع",
     "listeningPlay": "تشغيل",
-    "listeningClose": "إغلاق",
-    "listeningPrivacy": "الضغط على زر التشغيل للأغنية في الصفحة الرئيسية يحمّل مشغّل YouTube؛ وقبل ذلك لا يُرسَل أي شيء إلى YouTube أو Google."
+    "listeningClose": "إغلاق"
   },
   "about": {
     "title": "مرحبًا! أنا <u>Aldo</u>",

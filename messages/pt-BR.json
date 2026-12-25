@@ -171,8 +171,7 @@
     "listeningLast": "Tocou por último {time}",
     "listeningLastPlain": "Tocou por último",
     "listeningPlay": "Tocar",
-    "listeningClose": "Fechar",
-    "listeningPrivacy": "Ao tocar a música da página inicial, o player do YouTube é carregado; antes disso, nada é enviado ao YouTube ou ao Google."
+    "listeningClose": "Fechar"
   },
   "about": {
     "title": "Oi! Eu sou o <u>Aldo</u>",

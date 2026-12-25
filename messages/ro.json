@@ -171,8 +171,7 @@
     "listeningLast": "Ascultat {time}",
     "listeningLastPlain": "Ultima ascultare",
     "listeningPlay": "Redă",
-    "listeningClose": "Închide",
-    "listeningPrivacy": "Când apeși pe redare la melodia de pe pagina principală se încarcă playerul YouTube; înainte de asta, nu se trimite nimic către YouTube sau Google."
+    "listeningClose": "Închide"
   },
   "about": {
     "title": "Salut! Sunt <u>Aldo</u>",

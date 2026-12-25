@@ -171,8 +171,7 @@
     "listeningLast": "En son {time} çaldı",
     "listeningLastPlain": "En son çalan",
     "listeningPlay": "Çal",
-    "listeningClose": "Kapat",
-    "listeningPrivacy": "Ana sayfadaki şarkıda oynat düğmesine basınca YouTube’un oynatıcısı yüklenir; öncesinde YouTube’a veya Google’a hiçbir şey gitmez."
+    "listeningClose": "Kapat"
   },
   "about": {
     "title": "Selam! Ben <u>Aldo</u>",

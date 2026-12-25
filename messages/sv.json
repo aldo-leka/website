@@ -171,8 +171,7 @@
     "listeningLast": "Spelades {time}",
     "listeningLastPlain": "Spelades senast",
     "listeningPlay": "Spela",
-    "listeningClose": "Stäng",
-    "listeningPrivacy": "När du trycker på spela vid låten på startsidan laddas YouTubes spelare; innan dess skickas ingenting till YouTube eller Google."
+    "listeningClose": "Stäng"
   },
   "about": {
     "title": "Hej där! Jag är <u>Aldo</u>",

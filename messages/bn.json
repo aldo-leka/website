@@ -171,8 +171,7 @@
     "listeningLast": "শেষ শুনেছি {time}",
     "listeningLastPlain": "শেষ শুনেছি",
     "listeningPlay": "চালান",
-    "listeningClose": "বন্ধ করুন",
-    "listeningPrivacy": "হোম পেজের গানটিতে প্লে চাপলে YouTube-এর প্লেয়ার লোড হয়; তার আগে YouTube বা Google-এ কিছুই যায় না।"
+    "listeningClose": "বন্ধ করুন"
   },
   "about": {
     "title": "হ্যালো! আমি <u>আলডো</u>",

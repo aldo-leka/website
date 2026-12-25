@@ -22,7 +22,6 @@
 .stats-tile > strong { display: block; font-size: clamp(36px, 4.5vw, 60px); letter-spacing: -.06em; line-height: 1.2; margin: 10px 0; overflow-wrap: anywhere; }
 .stats-tile > .stats-source { font-size: clamp(29px, 3.5vw, 46px); min-height: 72px; display: flex; align-items: center; }
 .stats-tile > span { color: var(--muted); font-size: 12px; }
-.stats-song-privacy { margin-top: 32px; color: var(--muted); font-size: 13px; }
 .stats-notice { margin-top: 24px; padding: 20px 24px; border: 1px dashed #c9c4b8; border-radius: 16px; }
 .stats-notice p { margin-top: 5px; font-size: 15px; color: var(--muted); }
 .stats-notice button { margin-top: 12px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }

@@ -171,8 +171,7 @@
     "listeningLast": "最後に聴いたのは{time}",
     "listeningLastPlain": "最後に聴いた曲",
     "listeningPlay": "再生",
-    "listeningClose": "閉じる",
-    "listeningPrivacy": "ホームページの曲の再生ボタンを押すと、YouTubeのプレーヤーが読み込まれます。それまでは、YouTubeやGoogleには何も送信されません。"
+    "listeningClose": "閉じる"
   },
   "about": {
     "title": "こんにちは！<u>Aldo</u> です",

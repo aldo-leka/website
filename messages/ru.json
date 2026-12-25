@@ -171,8 +171,7 @@
     "listeningLast": "Играло {time}",
     "listeningLastPlain": "Играло последним",
     "listeningPlay": "Слушать",
-    "listeningClose": "Закрыть",
-    "listeningPrivacy": "Плеер YouTube загружается, только когда вы нажимаете кнопку воспроизведения у песни на главной странице; до этого в YouTube и Google ничего не отправляется."
+    "listeningClose": "Закрыть"
   },
   "about": {
     "title": "Привет! Я <u>Альдо</u>",

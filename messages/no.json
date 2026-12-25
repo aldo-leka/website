@@ -171,8 +171,7 @@
     "listeningLast": "Sist spilt {time}",
     "listeningLastPlain": "Sist spilt",
     "listeningPlay": "Spill av",
-    "listeningClose": "Lukk",
-    "listeningPrivacy": "Når du trykker på spill av ved sangen på forsiden, lastes YouTubes avspiller; før det sendes ingenting til YouTube eller Google."
+    "listeningClose": "Lukk"
   },
   "about": {
     "title": "Hei der! Jeg er <u>Aldo</u>",

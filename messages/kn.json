@@ -171,8 +171,7 @@
     "listeningLast": "ಕೇಳಿದ್ದು {time}",
     "listeningLastPlain": "ಕೊನೆಯದಾಗಿ ಕೇಳಿದ್ದು",
     "listeningPlay": "ಪ್ಲೇ ಮಾಡಿ",
-    "listeningClose": "ಮುಚ್ಚಿ",
-    "listeningPrivacy": "ಮುಖಪುಟದಲ್ಲಿರುವ ಹಾಡಿನ ಪ್ಲೇ ಒತ್ತಿದಾಗ YouTube ನ ಪ್ಲೇಯರ್ ಲೋಡ್ ಆಗುತ್ತದೆ; ಅದಕ್ಕೂ ಮೊದಲು YouTube ಅಥವಾ Google ಗೆ ಏನೂ ಹೋಗುವುದಿಲ್ಲ."
+    "listeningClose": "ಮುಚ್ಚಿ"
   },
   "about": {
     "title": "ನಮಸ್ಕಾರ! ನಾನು <u>Aldo</u>",

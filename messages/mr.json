@@ -171,8 +171,7 @@
     "listeningLast": "{time} ऐकले",
     "listeningLastPlain": "शेवटचे ऐकले",
     "listeningPlay": "प्ले करा",
-    "listeningClose": "बंद करा",
-    "listeningPrivacy": "मुख्यपृष्ठावरील गाण्यावर प्ले दाबल्यावर YouTube चा प्लेअर लोड होतो; त्यापूर्वी YouTube किंवा Google कडे काहीही जात नाही."
+    "listeningClose": "बंद करा"
   },
   "about": {
     "title": "नमस्कार! मी <u>Aldo</u>",

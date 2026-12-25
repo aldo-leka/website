@@ -171,8 +171,7 @@
     "listeningLast": "Naposledy hrálo {time}",
     "listeningLastPlain": "Naposledy hrálo",
     "listeningPlay": "Přehrát",
-    "listeningClose": "Zavřít",
-    "listeningPrivacy": "Přehrávač YouTube se načte, až když u skladby na úvodní stránce stisknete přehrát; do té doby se do YouTube ani Google nic neposílá."
+    "listeningClose": "Zavřít"
   },
   "about": {
     "title": "Ahoj! Jsem <u>Aldo</u>",

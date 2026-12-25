@@ -171,8 +171,7 @@
     "listeningLast": "Nghe lần cuối {time}",
     "listeningLastPlain": "Nghe lần cuối",
     "listeningPlay": "Phát",
-    "listeningClose": "Đóng",
-    "listeningPrivacy": "Khi bạn nhấn phát bài hát trên trang chủ, trình phát của YouTube mới được tải; trước đó, không có gì được gửi đến YouTube hay Google."
+    "listeningClose": "Đóng"
   },
   "about": {
     "title": "Chào bạn! Tôi là <u>Aldo</u>",

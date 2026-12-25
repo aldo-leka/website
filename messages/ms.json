@@ -171,8 +171,7 @@
     "listeningLast": "Dimainkan {time}",
     "listeningLastPlain": "Terakhir dimainkan",
     "listeningPlay": "Main",
-    "listeningClose": "Tutup",
-    "listeningPrivacy": "Menekan main pada lagu di laman utama akan memuatkan pemain YouTube; sebelum itu, tiada apa-apa dihantar ke YouTube atau Google."
+    "listeningClose": "Tutup"
   },
   "about": {
     "title": "Hai semua! Saya <u>Aldo</u>",

@@ -171,8 +171,7 @@
     "listeningLast": "마지막 재생 {time}",
     "listeningLastPlain": "마지막 재생",
     "listeningPlay": "재생",
-    "listeningClose": "닫기",
-    "listeningPrivacy": "홈 페이지의 노래에서 재생을 누르면 YouTube 플레이어가 로드됩니다. 그 전에는 YouTube나 Google로 아무것도 전송되지 않습니다."
+    "listeningClose": "닫기"
   },
   "about": {
     "title": "안녕하세요! 저는 <u>Aldo</u>입니다",

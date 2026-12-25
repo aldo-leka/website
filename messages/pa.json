@@ -171,8 +171,7 @@
     "listeningLast": "{time} ਸੁਣਿਆ",
     "listeningLastPlain": "ਆਖ਼ਰੀ ਵਾਰ ਸੁਣਿਆ",
     "listeningPlay": "ਚਲਾਓ",
-    "listeningClose": "ਬੰਦ ਕਰੋ",
-    "listeningPrivacy": "ਹੋਮ ਪੇਜ ਦੇ ਗੀਤ ’ਤੇ ਪਲੇ ਦਬਾਉਣ ਨਾਲ YouTube ਦਾ ਪਲੇਅਰ ਲੋਡ ਹੁੰਦਾ ਹੈ; ਉਸ ਤੋਂ ਪਹਿਲਾਂ YouTube ਜਾਂ Google ਨੂੰ ਕੁਝ ਨਹੀਂ ਜਾਂਦਾ।"
+    "listeningClose": "ਬੰਦ ਕਰੋ"
   },
   "about": {
     "title": "ਹੈਲੋ! ਮੈਂ <u>Aldo</u> ਹਾਂ",

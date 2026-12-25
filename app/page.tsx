@@ -73,7 +73,6 @@ export default async function HomePage() {
             lastPlain: t("home.listeningLastPlain"),
             play: t("home.listeningPlay"),
             close: t("home.listeningClose"),
-            privacy: t("home.listeningPrivacy"),
           }}
         />
       </section>

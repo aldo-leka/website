@@ -171,8 +171,7 @@
     "listeningLast": "Gespeeld {time}",
     "listeningLastPlain": "Laatst gespeeld",
     "listeningPlay": "Afspelen",
-    "listeningClose": "Sluiten",
-    "listeningPrivacy": "Pas als je bij het nummer op de homepage op afspelen drukt, wordt de speler van YouTube geladen; daarvoor gaat er niets naar YouTube of Google."
+    "listeningClose": "Sluiten"
   },
   "about": {
     "title": "Hoi! Ik ben <u>Aldo</u>",

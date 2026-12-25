@@ -171,8 +171,7 @@
     "listeningLast": "上次播放 {time}",
     "listeningLastPlain": "上次播放",
     "listeningPlay": "播放",
-    "listeningClose": "關閉",
-    "listeningPrivacy": "按下首頁歌曲的播放鍵後，才會載入 YouTube 的播放器；在此之前，不會向 YouTube 或 Google 傳送任何內容。"
+    "listeningClose": "關閉"
   },
   "about": {
     "title": "嗨！我是 <u>Aldo</u>",

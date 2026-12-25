@@ -171,8 +171,7 @@
     "listeningLast": "Έπαιζε {time}",
     "listeningLastPlain": "Τελευταία ακρόαση",
     "listeningPlay": "Αναπαραγωγή",
-    "listeningClose": "Κλείσιμο",
-    "listeningPrivacy": "Όταν πατάτε αναπαραγωγή στο τραγούδι της αρχικής σελίδας, φορτώνεται το πρόγραμμα αναπαραγωγής του YouTube· πριν από αυτό, τίποτα δεν στέλνεται στο YouTube ή στην Google."
+    "listeningClose": "Κλείσιμο"
   },
   "about": {
     "title": "Γεια σας! Είμαι ο <u>Aldo</u>",

@@ -171,8 +171,7 @@
     "listeningLast": "Terakhir diputar {time}",
     "listeningLastPlain": "Terakhir diputar",
     "listeningPlay": "Putar",
-    "listeningClose": "Tutup",
-    "listeningPrivacy": "Menekan putar pada lagu di beranda akan memuat pemutar YouTube; sebelum itu, tidak ada yang dikirim ke YouTube atau Google."
+    "listeningClose": "Tutup"
   },
   "about": {
     "title": "Halo! Saya <u>Aldo</u>",

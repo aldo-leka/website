@@ -171,8 +171,7 @@
     "listeningLast": "ଶୁଣିଥିଲି {time}",
     "listeningLastPlain": "ଶେଷଥର ଶୁଣିଥିଲି",
     "listeningPlay": "ଚଲାନ୍ତୁ",
-    "listeningClose": "ବନ୍ଦ କରନ୍ତୁ",
-    "listeningPrivacy": "ମୁଖ୍ୟ ପୃଷ୍ଠାର ଗୀତରେ ପ୍ଲେ ଦବାଇଲେ YouTubeର ପ୍ଲେୟାର ଲୋଡ୍ ହୁଏ; ତା’ ପୂର୍ବରୁ YouTube କିମ୍ବା Googleକୁ କିଛି ଯାଏ ନାହିଁ।"
+    "listeningClose": "ବନ୍ଦ କରନ୍ତୁ"
   },
   "about": {
     "title": "ନମସ୍କାର! ମୁଁ <u>Aldo</u>",

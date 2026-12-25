@@ -171,8 +171,7 @@
     "listeningLast": "Viimeksi soinut {time}",
     "listeningLastPlain": "Viimeksi soinut",
     "listeningPlay": "Toista",
-    "listeningClose": "Sulje",
-    "listeningPrivacy": "YouTuben soitin latautuu vasta, kun painat etusivun kappaleen toistopainiketta; sitä ennen YouTubelle tai Googlelle ei lähetetä mitään."
+    "listeningClose": "Sulje"
   },
   "about": {
     "title": "Hei! Olen <u>Aldo</u>",

@@ -171,8 +171,7 @@
     "listeningLast": "Última audição {time}",
     "listeningLastPlain": "Última audição",
     "listeningPlay": "Reproduzir",
-    "listeningClose": "Fechar",
-    "listeningPrivacy": "Ao reproduzir a música da página inicial, o leitor do YouTube é carregado; antes disso, nada é enviado para o YouTube nem para a Google."
+    "listeningClose": "Fechar"
   },
   "about": {
     "title": "Olá! Sou o <u>Aldo</u>",

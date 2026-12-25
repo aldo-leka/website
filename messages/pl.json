@@ -171,8 +171,7 @@
     "listeningLast": "Ostatnio grane {time}",
     "listeningLastPlain": "Ostatnio grane",
     "listeningPlay": "Odtwórz",
-    "listeningClose": "Zamknij",
-    "listeningPrivacy": "Naciśnięcie odtwarzania przy utworze na stronie głównej wczytuje odtwarzacz YouTube; wcześniej nic nie trafia do YouTube ani Google."
+    "listeningClose": "Zamknij"
   },
   "about": {
     "title": "Cześć! Jestem <u>Aldo</u>",

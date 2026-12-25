@@ -171,8 +171,7 @@
     "listeningLast": "{time} सुना",
     "listeningLastPlain": "आख़िरी बार सुना",
     "listeningPlay": "चलाएँ",
-    "listeningClose": "बंद करें",
-    "listeningPrivacy": "होम पेज के गाने पर प्ले दबाने से YouTube का प्लेयर लोड होता है; उससे पहले YouTube या Google को कुछ नहीं जाता।"
+    "listeningClose": "बंद करें"
   },
   "about": {
     "title": "नमस्ते! मैं <u>Aldo</u> हूँ",

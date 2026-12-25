@@ -171,8 +171,7 @@
     "listeningLast": "Última escucha {time}",
     "listeningLastPlain": "Última escucha",
     "listeningPlay": "Reproducir",
-    "listeningClose": "Cerrar",
-    "listeningPrivacy": "Al pulsar reproducir en la canción de la página de inicio se carga el reproductor de YouTube; antes de eso, no se envía nada a YouTube ni a Google."
+    "listeningClose": "Cerrar"
   },
   "about": {
     "title": "¡Hola! Soy <u>Aldo</u>",

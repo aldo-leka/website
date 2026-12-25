@@ -171,8 +171,7 @@
     "listeningLast": "Zuletzt gehört {time}",
     "listeningLastPlain": "Zuletzt gehört",
     "listeningPlay": "Abspielen",
-    "listeningClose": "Schließen",
-    "listeningPrivacy": "Erst wenn du beim Song auf der Startseite auf Abspielen drückst, wird der Player von YouTube geladen; vorher geht nichts an YouTube oder Google."
+    "listeningClose": "Schließen"
   },
   "about": {
     "title": "Hallo! Ich bin <u>Aldo</u>",
