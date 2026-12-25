@@ -13,7 +13,6 @@ export interface ListeningLabels {
   lastPlain: string;
   play: string;
   close: string;
-  privacy: string;
 }
 
 const songName = (song: ListeningCardData) => [song.title, song.artists].filter(Boolean).join(" – ");
@@ -168,7 +167,7 @@ export function ListeningCard({
           className="listening-button"
           onClick={toggle}
           aria-label={playing ? labels.close : `${labels.play}, ${songName(song)}`}
-          title={playing ? labels.close : labels.privacy}
+          title={playing ? labels.close : labels.play}
         >
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             {playing ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" />}
