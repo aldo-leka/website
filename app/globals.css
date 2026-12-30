@@ -226,13 +226,23 @@ body {
 .footer-bottom {
   text-shadow: var(--halo);
 }
-/* The smallest links, red or with a thin arrow, need more of it. */
+/* The smallest text and the red links need more of it. */
 .app-navigation,
+.eyebrow,
+.footer-bottom,
 .reading-page > .prose a {
   text-shadow: var(--halo), var(--halo);
 }
+/* A name and its subtitle stand close together: a narrow edge, or the second one pales the first one's last letter. */
+.product-name {
+  text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper);
+}
+/* The arrow is too thin for a soft edge of its own: a soft spot on the wall. */
 .back-arrow {
-  text-shadow: var(--halo), var(--halo), var(--halo), var(--halo);
+  background: var(--paper);
+  border-radius: 50%;
+  box-shadow: 0 0 6px 3px var(--paper);
+  text-shadow: none;
 }
 .plus-section,
 .cork-sheet,
@@ -2071,6 +2081,20 @@ html[dir="rtl"] .product-note {
 @media (min-width: 1051px) {
   html[dir="rtl"] .edgar-product-visual .product-note,
   html[dir="rtl"] .rounds-product-visual .product-note {
+    right: auto;
+    left: 24px;
+  }
+}
+/* This note lies over the phone's white screen: dark ink can be read there, light ink cannot. */
+@media screen and (min-width: 1051px) and (prefers-color-scheme: dark) {
+  .shift-product-visual {
+    padding-bottom: 80px;
+  }
+  .shift-product-visual .product-note {
+    right: 24px;
+    bottom: 12px;
+  }
+  html[dir="rtl"] .shift-product-visual .product-note {
     right: auto;
     left: 24px;
   }
