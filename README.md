@@ -31,6 +31,7 @@ The smoke check requests every sitemap page, validates canonical and social meta
 
 - `/`: DineMio as the wide lead project, then Rogers Deep Value, Armrest, Count My Shift, Steady Rounds, JobAlbum and Lekasoft, with a short introduction. Desktop is a three-column grid with DineMio spanning two columns, tablet is two columns with DineMio full width, and phones show DineMio first with the other projects in a horizontal swipe row. Lekasoft, the last card (`closing-card`), spans the full row on desktop and tablet so the grid has no trailing gap; recheck that when adding a project.
 - The song Aldo has on right now sits under the home headline (a strip under the hero on phones); see [What Aldo is listening to](docs/listening.md).
+- Three drawings behind every page, and dark mode as the visitor’s device has it: see [The wall](docs/wallpaper.md).
 - `/about`: professional biography; "Let’s talk" opens an email to hello@aldoleka.com.
 - `/count-my-shift`: app overview, with its own Privacy and Support navigation.
 - `/count-my-shift/privacy`: published privacy policy.
@@ -80,7 +81,7 @@ The published **two-year event retention** matches Mixpanel’s default for proj
 
 ## Assets
 
-`public/art/` contains original AI-generated Amsterdam, stopwatch and restaurant illustrations made for this design, optimized to WebP. The latter two are decorative artwork, not official app logos or product screenshots. `public/apps/count-my-shift/` contains the app’s own icon and an actual screenshot with example records. `public/apps/steady-rounds/` contains its actual boxing-bell icon and a real timer screenshot, optimized from the app repository. `public/apps/rogers-deep-value/` contains the Substack publication’s own avatar, resized to WebP. `public/apps/armrest/` contains its icon, a remote screen cropped from its own App Store screenshot, and a dotted world map generated from Natural Earth (public domain) by `scripts/world-map.mjs`. DM Sans and Caveat are self-hosted through their Fontsource packages; their font licenses are also distributed in `public/licenses/`. Do not add the CV, credentials, private app data or raw research documents to the repository.
+`public/art/wallpaper/` holds the drawings behind the pages (docs/wallpaper.md). `public/art/` contains original AI-generated Amsterdam, stopwatch and restaurant illustrations made for this design, optimized to WebP. The latter two are decorative artwork, not official app logos or product screenshots. `public/apps/count-my-shift/` contains the app’s own icon and an actual screenshot with example records. `public/apps/steady-rounds/` contains its actual boxing-bell icon and a real timer screenshot, optimized from the app repository. `public/apps/rogers-deep-value/` contains the Substack publication’s own avatar, resized to WebP. `public/apps/armrest/` contains its icon, a remote screen cropped from its own App Store screenshot, and a dotted world map generated from Natural Earth (public domain) by `scripts/world-map.mjs`. DM Sans and Caveat are self-hosted through their Fontsource packages; their font licenses are also distributed in `public/licenses/`. Do not add the CV, credentials, private app data or raw research documents to the repository.
 
 ## Deployment
 
