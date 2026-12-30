@@ -86,6 +86,8 @@ export class LivingBody {
   private tired = 0;
   /** What the drawings on the wall do: 0 everything, 1 nothing by themselves, 2 no tricks, only the push of a wave. */
   private spared = 0;
+  private steady = 0;
+  private pardons = 2;
   private dirty = true;
   private measure = true;
   private seen = "";
@@ -308,8 +310,17 @@ export class LivingBody {
     const late = gap - Math.max(pace, 1000 / 60);
     if (performance.now() - this.started < 1200) return;
     this.heavy = late > 28 ? this.heavy + (late > 150 ? 4 : late > 75 ? 2 : 1) : Math.max(0, this.heavy - 0.5);
-    if (this.heavy < 24) return;
-    this.heavy = 0;
+    if (this.heavy < 24) {
+      // It was only a hiccup: after some hundred pictures in time the drawings may play again, twice at most.
+      this.steady = late > 8 ? 0 : this.steady + 1;
+      if (this.steady > 240 && this.spared && this.pardons && this.quality === 1 && !this.tired) {
+        this.steady = 0;
+        this.pardons -= 1;
+        this.spared = this.measured.spared = 0;
+      }
+      return;
+    }
+    this.heavy = this.steady = 0;
     if (this.spared < 2) this.spared += 1;
     else if (this.quality > 0.36) {
       this.quality *= 0.7;
