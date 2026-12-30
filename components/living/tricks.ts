@@ -451,7 +451,7 @@ export const TRICKS: Record<string, Trick> = {
     if (rig.line) pose.parts[0].set(0, 0, 0, 1 - 0.12 * up);
     else pose.parts[0].set(26 * up, -10 * up, 0.5 * up * much, 1 + 0.08 * up);
     pose.high *= 1 - 0.14 * spring(t - 1.35, 26, 8);
-    pose.extras[1].set(COIN, t, [rig.spot![0], rig.spot![1] - 118 * up * much], Math.PI * 5 * smooth(t / 1.35), 44, during(t, 0, 1.4, 0.07));
+    pose.extras[1].set(COIN, t, [rig.spot![0], rig.spot![1] - (118 * up * much) / (pose.high * pose.high)], Math.PI * 5 * smooth(t / 1.35), 44, during(t, 0, 1.4, 0.07));
   } },
   robot: { time: 1.6, play(pose, t, much) {
     const on = during(t, 0, 1.55, 0.18);

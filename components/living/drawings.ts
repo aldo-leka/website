@@ -16,7 +16,9 @@ const APART_PX = 240;
 /** The mouse goes from one to the other. */
 const TOUCH_MS = 260;
 /** Nobody plays by itself again before so long. */
-const AGAIN_MS = 14_000;
+const AGAIN_MS = 9_000;
+/** With so much of it behind words or numbers a drawing is only pushed a little: no trick, no light, not larger (Jimmy, 30 December 2026). */
+const IN_FRONT = 0.14;
 /** By itself it is softer than when a wave comes by. */
 const SOFT = 0.45;
 
@@ -43,6 +45,7 @@ export interface Scene {
   covered: (x: number, y: number, half: number) => number;
 }
 interface Piece { x: number; y: number; id: number; rig: Rig; trick: Trick; side: number }
+interface Free { key: string; x: number; y: number; words: number }
 interface Sheet { units: readonly [number, number]; pieces: Piece[] }
 
 /** What the picture needs to find a drawing in the table: units across and down, repeats beside each other, first row; first repeat. */
@@ -143,12 +146,12 @@ export class Drawings {
   }
 
   /** One drawing plays without a wave: when the page has stood still for a while, when enough of it has gone by, or under the mouse. */
-  private invite(free: { key: string; x: number; y: number }[], scene: Scene) {
-    const { now, alone, scroll, mouse, covered } = scene;
+  private invite(free: Free[], scene: Scene) {
+    const { now, alone, scroll, mouse } = scene;
     const fresh = free.filter((one) => !this.solo.has(one.key));
     if (mouse && now - this.touchedAt > TOUCH_MS) {
       const under = fresh.find((one) => Math.hypot(one.x - mouse.x, one.y - mouse.y) < 46);
-      if (under && covered(under.x, under.y, 40) < 0.3) {
+      if (under && under.words <= IN_FRONT) {
         this.solo.set(under.key, now);
         this.touchedAt = now;
       }
@@ -157,13 +160,15 @@ export class Drawings {
     if (!(gone > APART_PX || (alone > ALONE_MS && now > this.soloAt))) return;
     this.soloScroll = scroll;
     this.soloAt = now + APART_MS[free.length > 20 ? 1 : 0] * (1 + this.chance());
-    // Not behind words, not half off the screen.
-    for (let tries = 0; tries < 6 && fresh.length; tries++) {
+    // Not behind words: of a few, the one that hangs most freely.
+    let best: string | null = null, least = IN_FRONT;
+    for (let tries = 0; tries < 5 && fresh.length; tries++) {
       const [one] = fresh.splice(Math.floor(this.chance() * fresh.length), 1);
-      if (covered(one.x, one.y, 40) > 0.12) continue;
-      this.solo.set(one.key, now);
-      return;
+      if (one.words > least) continue;
+      least = one.words;
+      best = one.key;
     }
+    if (best) this.solo.set(best, now);
   }
 
   /** Every drawing between the top and the bottom of the canvas. `size`: the width of one repeat of the wallpaper. */
@@ -185,7 +190,7 @@ export class Drawings {
     const c = Math.cos(light.turn), s = Math.sin(light.turn);
     const room = 130 * scale + 60;
     // Those that wait for the end of their own trick or of a wave are not asked.
-    const free: { key: string; x: number; y: number }[] | null = scene.lively && !streaks && start === 0 && !this.hits.some((one) => now - one.since < one.lasts) ? [] : null;
+    const free: Free[] | null = scene.lively && !streaks && start === 0 && !this.hits.some((one) => now - one.since < one.lasts) ? [] : null;
     for (let j = 0; j < down; j++) for (let i = 0; i < across; i++) for (const piece of pieces) {
       const x = (firstX + i) * size + piece.x * scale;
       const y = (firstY + j) * tall + piece.y * scale;
@@ -203,12 +208,12 @@ export class Drawings {
       pose.glow = Math.exp((-side * side) / 70000 - (streaks ? 0 : (v * v) / 900000));
       const id = piece.id - 1;
       // Never quite still; behind words nearly.
-      const words = streaks ? 1 : covered(x, y, 75 * scale);
+      const words = streaks ? 1 : covered(x, y, (scale < 0.4 ? 100 : 85) * scale);
       const loose = (0.45 + 0.55 * Math.abs(Math.sin(id * 2.4))) * (1 - 0.8 * words);
       pose.lean = (0.018 + 0.03 * loose) * Math.sin(time * (0.55 + 0.5 * loose) + id) + 0.1 * pose.glow * Math.sin(id * 3.1 + time * 0.4);
       pose.wide = pose.high = 1 + 0.05 * pose.glow;
       const key = `${name} ${firstX + i} ${firstY + j} ${piece.id}`;
-      if (free && x > 12 && x < page - 12 && y > scroll + 30 && y < scroll + view - 30) free.push({ key, x, y });
+      if (free && x > 12 && x < page - 12 && y > scroll + 30 && y < scroll + view - 30) free.push({ key, x, y, words });
       const { y: lag } = this.lag;
       if (lag) {
         // Paper on a pin: the light ones swing further than the heavy ones.
@@ -266,15 +271,15 @@ export class Drawings {
     }
     if (!any && now - begun > length) return;
     // Behind words: a small push, and no trick. Between the cards and at the edges: the strongest.
-    const soft = 1 - 0.72 * words;
-    const free = Math.max(0, 1 - words * 3);
+    const soft = words > IN_FRONT ? 0.34 : 1;
+    const free = Math.max(0, 1 - words / IN_FRONT);
     // On a phone the drawings are small and little of the wall is free: everything a third bigger (Jimmy, 30 December 2026).
     const small = scale < 0.4;
-    const reach = (small ? 61 : 46) * (1 + 0.15 * free);
+    const reach = (small && words <= IN_FRONT ? 61 : 46) * (1 + 0.15 * free);
     pose.x += reach * Math.tanh(pushX) * soft;
     pose.y += reach * Math.tanh(pushY) * soft;
     pose.lean += (small ? 0.5 : 0.42) * Math.tanh(tilt) * soft;
-    if (words > 0.5) return;
+    if (words > IN_FRONT) return;
     const t = (now - begun) / 1000;
     if (t >= piece.trick.time) return;
     const { foot } = piece.rig;
@@ -359,7 +364,7 @@ vec4 extra(vec4 a, vec4 b, vec2 q) {
     is = smoothstep(1.0, 0.94, far);
     tone = mix(vec3(0.96, 0.8, 0.42), vec3(0.6, 0.42, 0.16), max(smoothstep(0.86, 0.93, far), smoothstep(0.05, 0.02, abs(far - 0.66)) * 0.6));
     tone += 0.25 * smoothstep(0.35, 0.0, abs(e.x + e.y - 1.2 * sin(b.x))) * step(far, 0.86);
-    return vec4(tone, is * much);
+    return vec4(tone * mix(1.0, 0.72, uDark), is * much);
   } else if (kind == ${EYES}) {
     vec2 d = vec2(abs(e.x) - 1.0, e.y);
     float white = length(d / vec2(0.5, 0.56));
@@ -383,6 +388,13 @@ vec4 piece(sampler2D sheet, sampler2D pieces, sampler2D parts, int id, vec2 p, v
   vec4 b = told(id, row, 1);
   if (b.w < 0.5 && !always) return vec4(uPaper, 0.0);
   vec4 a = told(id, row, 0);
+  // What comes before words on its way is only a shadow of itself.
+  float hush = 1.0;
+  if (a.w > 0.0) {
+    vec2 words = texture(uCalm, p / uPage).rg;
+    hush = 1.0 - max(words.r, words.g);
+    a.w *= hush;
+  }
   vec2 middle = (tile + home) * tall;
   vec2 q = turned((p - middle + bend) * wall.x / size - a.xy, -a.z) / b.xy;
   bool busy = b.w > 1.5;
@@ -407,7 +419,7 @@ vec4 piece(sampler2D sheet, sampler2D pieces, sampler2D parts, int id, vec2 p, v
       c = mix(c, fill.z > 0.5 ? mix(uPaper, left, cut.b) : left, gone);
     }
     vec4 more = extra(told(id, row, 12), told(id, row, 13), q);
-    c = mix(c, more.rgb, more.a);
+    c = mix(c, more.rgb, more.a * (0.2 + 0.8 * hush));
     for (int i = 0; i < 3; i++) {
       vec4 f = told(id, row, 4 + i * 3);
       if (f.w < 0.5 || f.z <= 0.0) continue;
@@ -422,7 +434,7 @@ vec4 piece(sampler2D sheet, sampler2D pieces, sampler2D parts, int id, vec2 p, v
       c = mix(c, uPaper + (part - uPaper) * wake, is);
     }
     more = extra(told(id, row, 14), told(id, row, 15), q);
-    c = mix(c, more.rgb, more.a);
+    c = mix(c, more.rgb, more.a * (0.2 + 0.8 * hush));
   }
   c = clamp(c, 0.0, 1.0);
   // One that hangs before a map or a graph is not there at all; half a drawing would be a stain.
