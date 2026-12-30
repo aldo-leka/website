@@ -265,6 +265,7 @@ class Runner {
       this.calm = window.matchMedia("(prefers-reduced-motion: reduce)");
       this.calm.addEventListener("change", () => this.wake());
       window.addEventListener("resize", () => this.wake());
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => this.wake());
       this.watcher = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
