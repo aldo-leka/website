@@ -1,5 +1,5 @@
 /** Calm water that repeats: its slope in two directions, how it gathers the light, and its height. */
-const SIZE = 128;
+const SIZE = 64;
 let known: Uint8Array | null = null;
 
 /** Puts it in the texture that is bound now. */

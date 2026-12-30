@@ -181,7 +181,7 @@ export class CardPicture {
       progress: this.song,
       change: mix,
       // In the living page the foil runs in the same light as everything else.
-      view: still ? 0 : window.livingBody && "living" in document.documentElement.dataset ? window.livingBody.farFrom(place.left + place.width / 2, place.top + place.height / 2) : 1 - (2 * (place.top + place.height / 2)) / Math.max(1, window.innerHeight),
+      view: still ? 0 : window.livingBody && document.documentElement.dataset.living === "lit" ? window.livingBody.farFrom(place.left + place.width / 2, place.top + place.height / 2) : 1 - (2 * (place.top + place.height / 2)) / Math.max(1, window.innerHeight),
       seed: this.seed,
       dir: style.direction === "rtl" ? -1 : 1,
       // The card is a sheet on the wall: in the dark the two are not the same colour.

@@ -42,6 +42,8 @@ const ease = (x: number) => x * x * (3 - 2 * x);
 /** The way from the nearest of many streaks that lie so far apart. */
 const wrap = (x: number, apart: number) => x - apart * Math.round(x / apart);
 const nextPicture = () => new Promise<void>((done) => requestAnimationFrame(() => done()));
+/** Lets the page go first: whatever the visitor does now comes before the next step. */
+const yieldToPage = () => new Promise<void>((done) => window.setTimeout(done, 0));
 
 export class LivingBody {
   /** For measuring. */
@@ -111,10 +113,10 @@ export class LivingBody {
     if (!gl) throw new Error("no WebGL2");
     this.gl = gl;
     this.wall = new Wall(gl, () => this.now(), () => this.darkQuery.matches, () => this.view.w <= 640);
-    this.set();
-    this.over = Over.create(over);
     this.listen();
-    void this.start();
+    const start = () => { if (!this.gone) void this.start(); };
+    if ("requestIdleCallback" in window) window.requestIdleCallback(start, { timeout: 1200 });
+    else setTimeout(start, 120);
   }
 
   /** Nothing moves by itself: the visitor asked for that, or this computer cannot keep up. */
@@ -122,11 +124,15 @@ export class LivingBody {
     return this.calmQuery.matches || this.tired > 1;
   }
 
-  private set() {
+  /** Everything that is made once, in small steps. */
+  private async set() {
     const { gl } = this;
     if (!gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) throw new Error("no fine colours");
     this.shape = new Program(gl, CORNERS, SHAPE);
     this.light = new Program(gl, CORNERS, LIGHT);
+    await yieldToPage();
+    this.over ??= Over.create(this.overCanvas);
+    await yieldToPage();
     gl.bindVertexArray(gl.createVertexArray());
     this.frameBuffer = gl.createFramebuffer();
     this.targets = [];
@@ -134,6 +140,7 @@ export class LivingBody {
     calmWater(gl);
     this.calm = texture(gl, gl.LINEAR, gl.CLAMP_TO_EDGE);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0]));
+    await yieldToPage();
   }
 
   private now() {
@@ -141,21 +148,24 @@ export class LivingBody {
   }
 
   private async start() {
-    this.look();
-    const there = await this.wall.ready();
-    if (this.gone) return;
-    if (!there) return this.fail();
-    while (!(this.shape.ready && this.light.ready)) {
-      await nextPicture();
-      if (this.gone) return;
-    }
     try {
+      this.view = { w: document.documentElement.clientWidth, h: window.innerHeight };
+      const wall = this.wall.ready();
+      await this.set();
+      if (!(await wall)) throw new Error("no drawing");
+      while (!(this.shape.ready && this.light.ready)) await nextPicture();
+      if (this.gone) return;
       this.shape.check();
       this.light.check();
+      this.look();
+      this.measure = false;
+      await yieldToPage();
     } catch (reason) {
-      console.warn("The living page stays still:", reason);
+      if (this.gone || this.gl.isContextLost()) return;
+      console.warn("The page goes on without the light:", reason);
       return this.fail();
     }
+    if (this.gone) return;
     this.started = this.touchedAt = this.now();
     this.wake();
   }
@@ -205,9 +215,7 @@ export class LivingBody {
     on(this.canvas, "webglcontextrestored", () => {
       this.wall.lost();
       this.seen = "";
-      this.set();
       this.height = 0;
-      this.changed(50);
       void this.start();
     });
     on(this.overCanvas, "webglcontextlost", (event: Event) => { event.preventDefault(); this.over = null; });
@@ -231,7 +239,7 @@ export class LivingBody {
 
   /** Another page: the body takes its new form. */
   turnPage() {
-    this.started = this.now();
+    if (this.started) this.started = this.now();
     this.changed(700);
   }
 
@@ -574,6 +582,7 @@ export class LivingBody {
     const { lamp, size } = this;
     this.waves = this.waves.filter((wave) => now - wave.since < wave.lasts);
     const waves = forShaders(this.waves, now);
+    const comes = still ? 1 : ease(clamp((now - this.started) / 1100));
     // A still light lies on the page, so for it the screen starts where the page starts.
     const shown = still ? 0 : scroll;
     gl.uniform4f(at("uFrame"), 0, this.origin, this.canvas.height, this.ratio);
@@ -583,7 +592,7 @@ export class LivingBody {
     gl.uniform1f(at("uStill"), still ? 1 : 0);
     gl.uniform3fv(at("uPaper"), mode === "dark" ? [22 / 255, 23 / 255, 29 / 255] : [254 / 255, 253 / 255, 250 / 255]);
     gl.uniform1f(at("uDark"), mode === "dark" ? 1 : 0);
-    gl.uniform1f(at("uRise"), still ? 1 : 0.25 + 0.75 * ease(clamp((now - this.started) / 900)));
+    gl.uniform1f(at("uRise"), 0.25 + 0.75 * comes);
     gl.uniform4f(at("uLight"), lamp.x, lamp.y, Math.cos(lamp.turn), Math.sin(lamp.turn));
     gl.uniform1f(at("uSize"), size);
     gl.uniform1f(at("uTime"), time);
@@ -603,12 +612,12 @@ export class LivingBody {
     // The letters of the headline take the same light, at the same place.
     for (const { element, x, y, h } of this.title) {
       if (y + h < from || y - h > to) continue;
-      const far = -this.across(x, y - shown);
+      const far = -this.across(x, y - shown) - (1 - comes) * 900;
       element.style.setProperty("--lamp-far", `${far.toFixed(1)}px`);
       element.style.setProperty("--lamp-turn", `${(lamp.turn + Math.PI / 2).toFixed(4)}rad`);
       element.style.setProperty("--lamp-size", size.toFixed(3));
     }
-    this.canvas.dataset.on = "";
+    if (!this.drawn) document.documentElement.dataset.living = "lit";
     this.drawn = true;
     this.measured.paint = performance.now() - before;
     this.measured.frames += 1;
@@ -637,7 +646,6 @@ export class LivingBody {
     window.clearTimeout(this.nap);
     this.cleanups.forEach((run) => run());
     for (const one of this.riders) one.element.style.translate = "";
-    delete this.canvas.dataset.on;
   }
 
   /** For the music card: how far the light is from a place on the screen, in widths of the light. */

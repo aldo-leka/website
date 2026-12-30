@@ -63,6 +63,7 @@ export class Wall {
     try {
       const [drawing, map] = await Promise.all([load(file), load(`/art/pieces/${name}.png`)]);
       const { gl } = this;
+      if (gl.isContextLost()) return null;
       const picture = texture(gl, gl.LINEAR_MIPMAP_LINEAR, gl.REPEAT);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, drawing);

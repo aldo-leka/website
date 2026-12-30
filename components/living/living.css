@@ -1,4 +1,7 @@
-/* The page as one body of glass (docs/living.md). Everything counts only with data-living on <html>: the browser can draw it. */
+/*
+ * The page as one body of glass (docs/living.md). data-living on <html>: the browser can draw it, and everything lies where it will
+ * lie. Until the first picture is there the page has its ordinary wall and cards; data-living="lit" lets the light come up over them.
+ */
 .living {
   position: absolute;
   inset: 0;
@@ -19,16 +22,17 @@
 .living.is-over {
   z-index: 4;
 }
-.living.is-over canvas,
-.living canvas[data-on] {
+html[data-living="lit"] .living canvas {
   opacity: 1;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.8s ease;
 }
 @media screen {
   html[data-living] {
-    --paper-rgb: var(--light, 244, 243, 241) var(--dark, 13, 14, 19);
     --corner: 28px;
     --corner-inside: 18px;
+  }
+  html[data-living="lit"] {
+    --paper-rgb: var(--light, 244, 243, 241) var(--dark, 13, 14, 19);
     --shadow: none;
     --shadow-up: none;
     --shadow-small: none;
@@ -39,37 +43,50 @@
   html[data-living] .living {
     display: block;
   }
-  html[data-living] .wallpaper,
-  html[data-living] .film,
-  html[data-living] .listening-gleam {
+  /* The light comes up over the ordinary wall, and the ordinary cards, which lie above it, go. */
+  html[data-living="lit"] .wallpaper {
     display: none !important;
+    transition: display 0.8s allow-discrete;
   }
-html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-counter, .stats-periods, .cork-card-art, .policy-intro) {
+  html[data-living="lit"] .film,
+  html[data-living="lit"] .listening-gleam {
+    display: none !important;
+    opacity: 0;
+    transition:
+      opacity 0.8s ease,
+      display 0.8s allow-discrete;
+  }
+  html[data-living="lit"] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-counter, .stats-periods, .cork-card-art, .policy-intro) {
     background: none;
     border-color: transparent;
     box-shadow: none;
+    transition:
+      background-color 0.8s ease,
+      border-color 0.8s ease,
+      box-shadow 0.8s ease,
+      scale 0.2s ease;
   }
-  html[data-living] .product-name {
+  html[data-living="lit"] .product-name {
     text-shadow: none;
   }
-  html[data-living] .cork-stamp {
+  html[data-living="lit"] .cork-stamp {
     text-shadow: 0 0 3px rgba(var(--paper-rgb), 0.9), 0 0 6px rgba(var(--paper-rgb), 0.8);
   }
-  html[data-living] .back-arrow {
+  html[data-living="lit"] .back-arrow {
     background: none;
     box-shadow: none;
   }
   /* The light and the wave answer, not each card for itself. */
-  html[data-living] .cork-card:hover {
+  html[data-living="lit"] .cork-card:hover {
     transform: rotate(var(--tilt, 0deg));
   }
-  html[data-living] .cork-note-card.is-left:hover {
+  html[data-living="lit"] .cork-note-card.is-left:hover {
     transform: rotate(-1deg);
   }
-  html[data-living] .cork-note-card.is-right:hover {
+  html[data-living="lit"] .cork-note-card.is-right:hover {
     transform: rotate(1.2deg);
   }
-  html[data-living] :is(.button, .cork-mini-chip):is(:hover, :active) {
+  html[data-living="lit"] :is(.button, .cork-mini-chip):is(:hover, :active) {
     transform: none;
   }
   html[data-living] .cork-card {
@@ -106,16 +123,16 @@ html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-
   html[data-living] main h1 .underlined::after {
     bottom: calc(0.16em - 8px);
   }
-  html[data-living] .stats-chart-empty {
+  html[data-living="lit"] .stats-chart-empty {
     background: none;
   }
-  html[data-living] .stats-chart-empty span {
+  html[data-living="lit"] .stats-chart-empty span {
     background: none;
   }
 
   /* The headline: letters of dark glass (of light glass in the dark), and the light runs through them. */
-  html[data-living] main h1,
-  html[data-living] main h1 .underlined {
+  html[data-living="lit"] main h1,
+  html[data-living="lit"] main h1 .underlined {
     --at: calc(50% + var(--lamp-far, -9999px));
     --far: calc(var(--lamp-size, 1) * 1px);
     color: transparent;

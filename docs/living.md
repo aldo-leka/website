@@ -37,7 +37,7 @@ The lamp hangs in one place on the screen. Scrolling moves the page through its 
 - 30 pictures a second at rest, 20 after twelve seconds without a touch. After a minute only the change of drawings is still drawn, after three minutes nothing. While something moves: every picture the screen shows. In a hidden tab nothing.
 - At most 2.0 million pixels on a phone, 4.2 million on a computer.
 - **Too slow**, it turns itself down step by step (`weigh`): fewer pixels four times over, then 30 pictures a second and 11 at rest, then one still picture. In the still picture the light lies on the page as streaks, one after the other, so nothing has to be drawn while it scrolls. Reduced motion is the same still picture.
-- The page never waits for it: words and pictures are there first, the shaders are worked out beside the page, and the glass comes up softly.
+- The page never waits for it. `<html data-living>` says that it will come: everything already lies in its place, on the ordinary wall and the ordinary cards. The shaders are worked out beside the page. With the first picture it becomes `data-living="lit"`, and the light comes up over them in 0.8 seconds.
 - **A lost graphics card** gets three seconds to come back; after that the page goes on without the light.
 
 ## For tests

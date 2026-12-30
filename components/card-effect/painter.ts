@@ -242,7 +242,7 @@ export class Painter {
     gl.uniform3f(at.uInk, ...turned(look.ink));
     gl.uniform3f(at.uEdge, ...turned(look.edge));
     gl.uniform1f(at.uDark, Number(dark));
-    gl.uniform1f(at.uLiving, document.documentElement.dataset.living === undefined ? 0 : 1);
+    gl.uniform1f(at.uLiving, document.documentElement.dataset.living === "lit" ? 1 : 0);
     gl.uniform1f(at.uNegative, Number(negative));
     gl.uniform3fv(at.uPal, negative ? negativeOf(look.colours) : look.colours, 0, COLOURS * 3);
     for (const name of FLOATS) gl.uniform1f(at[name], look[(name[1].toLowerCase() + name.slice(2)) as keyof Look] as number);
