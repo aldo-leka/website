@@ -156,6 +156,7 @@
     "subscriberOther": "{count} సబ్‌స్క్రైబర్‌లు",
     "customerOne": "{count} కస్టమర్",
     "customerOther": "{count} కస్టమర్‌లు",
+    "customerNone": "ఇంకా కస్టమర్‌లు లేరు",
     "cardDownloadOne": "{count} డౌన్‌లోడ్",
     "cardDownloadOther": "{count} డౌన్‌లోడ్‌లు",
     "cardComingSoon": "త్వరలో వస్తోంది",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "చివరిగా విన్నది",
     "listeningPlay": "ప్లే చేయండి",
     "listeningPause": "పాజ్",
-    "listeningClose": "మూసివేయండి",
+    "listeningOn": "ఇప్పుడు ప్లే అవుతోంది",
     "listeningWaiting": "నా తర్వాతి పాట కోసం వేచి ఉంది",
     "listeningStopped": "నేను వినడం ఆపేశాను",
     "listeningRefused": "ఈ పాట ఇక్కడ ప్లే కాదు"

@@ -156,6 +156,7 @@
     "subscriberOther": "Odberatelia: {count}",
     "customerOne": "{count} zákazník",
     "customerOther": "Zákazníci: {count}",
+    "customerNone": "Zatiaľ bez zákazníkov",
     "cardDownloadOne": "{count} stiahnutie",
     "cardDownloadOther": "{count} stiahnutí",
     "cardComingSoon": "Už čoskoro",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Naposledy hralo",
     "listeningPlay": "Prehrať",
     "listeningPause": "Pozastaviť",
-    "listeningClose": "Zavrieť",
+    "listeningOn": "Práve hrá",
     "listeningWaiting": "Čaká sa na moju ďalšiu skladbu",
     "listeningStopped": "Prestal som počúvať",
     "listeningRefused": "Táto skladba sa tu nedá prehrať"

@@ -85,6 +85,7 @@
 .downloads-row.single { grid-template-columns: minmax(0, 560px); }
 .downloads-map { margin: 22px 0 6px; align-self: start; position: sticky; top: 24px; }
 .downloads-map svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.downloads-map path { stroke-width: 2.9px; }
 /* The land without downloads is a picture of its own, in light sand. */
 .downloads-land { opacity: var(--light, 1) var(--dark, 0.24); }
 .downloads-hit { pointer-events: stroke; cursor: pointer; }
@@ -118,6 +119,7 @@
 @media (max-width: 900px) {
   .downloads-world-grid, .downloads-row { grid-template-columns: 1fr; gap: 24px; }
   .downloads-map { position: relative; top: 0; }
+  .downloads-map path { stroke-width: 3.4px; }
 }
 @media (max-width: 760px) {
   .downloads-heading { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -145,19 +147,21 @@
 
   /* Text */
   --ink: var(--light, #202126) var(--dark, #f1ece1);
-  --muted: var(--light, #50525d) var(--dark, #b9b3a8);
+  --muted: var(--light, #50525d) var(--dark, #cdc7bc);
   --text: var(--light, #3c3d44) var(--dark, #d5cfc4);
   --prose: var(--light, #46484e) var(--dark, #d5cfc4);
   --on-ink: var(--light, #fff) var(--dark, #16171d);
 
   /* One accent, a coral out of the hologram film (docs/look.md): --accent for the handwriting and small marks, --coral
      where it fills. Links are ink with a line of foil, buttons are ink with film on them. */
-  --accent: var(--light, #bb3350) var(--dark, #ff9fae);
-  --accent-rgb: var(--light, 187, 51, 80) var(--dark, 255, 159, 174);
+  --accent: var(--light, #ad2b49) var(--dark, #ff9fae);
+  --accent-rgb: var(--light, 173, 43, 73) var(--dark, 255, 159, 174);
   --coral: var(--light, #ff8f9c) var(--dark, #e5707f);
   --foil: linear-gradient(90deg, var(--light, #d9517b, #cf8730 24%, #36a274 47%, #2f8fc4 70%, #8a69dc) var(--dark, #ff9dbb, #ffd08c 24%, #9beab8 47%, #8fd8f6 70%, #c5a6ff));
   /* Graphs: the cool side of the same film, deep enough to stand on it */
   --bar: var(--light, #6a55c6) var(--dark, #a795f2);
+  /* The small dots of a map. */
+  --bar-dots: var(--light, #5540b8) var(--dark, #cabfff);
   --bar-foil: linear-gradient(90deg, var(--light, #1f719f, #6a55c6) var(--dark, #6fc0ea, #b39df8));
 
   /* Two corners: every sheet has the first, a thing that lies in a sheet the second. What you press is round. */
@@ -1361,7 +1365,7 @@ svg {
 .policy-intro {
   padding: 24px 28px;
   background: var(--card-sage);
-  border-radius: 18px;
+  border-radius: var(--corner);
   margin: 25px 0 36px;
 }
 .policy-intro p {
@@ -2254,38 +2258,96 @@ html[dir="rtl"] .plus-doodle {
 
 /* What Aldo has on: a record in its sleeve on a note pinned beside the headline (docs/listening.md).
    Every line has a fixed height, so a new song never moves the page. */
+/* One size, playing or not. The whole card is the button (.listening-press). */
 .listening-card {
+  /* The sleeve's size in pixels, and how far the record is out of it. */
+  --sleeve: 86;
+  --out: 24px;
   position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "stage text";
   align-items: center;
-  column-gap: 14px;
+  column-gap: 12px;
   justify-self: end;
   width: 100%;
   max-width: 440px;
-  padding: 12px 16px 12px 12px;
+  padding: 12px 18px 12px 12px;
+  padding-inline: 12px 18px;
   background: var(--sheet);
   border: 1px solid var(--line);
   border-radius: var(--corner);
   box-shadow: var(--shadow);
   transform: rotate(0.9deg);
+  transition: scale 0.2s ease;
+}
+.listening-card.is-running {
+  --out: 42px;
+}
+.listening-press {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.listening-press:focus-visible {
+  outline-offset: 4px;
+  border-radius: inherit;
+}
+.listening-card:has(.listening-press:active) {
+  scale: 0.985;
+}
+@media (hover: hover) {
+  .listening-card:not(.is-running):has(.listening-press:hover) {
+    --out: 32px;
+  }
+}
+/* The song runs: every few seconds a bar of light goes over the film. */
+.listening-gleam {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.listening-gleam > i {
+  position: absolute;
+  inset-block: -20%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, var(--light, rgba(255, 255, 255, 0.85)) var(--dark, rgba(214, 222, 255, 0.17)) 45% 60%, transparent);
+  transform: translateX(-130%) skewX(-22deg);
+  animation: listening-gleam 6s ease-in-out infinite;
+}
+@keyframes listening-gleam {
+  32%,
+  100% {
+    transform: translateX(330%) skewX(-22deg);
+  }
 }
 .listening-card .cork-stamp {
-  top: -19px;
+  top: -28px;
 }
+/* Above the button, but only YouTube's own picture takes a tap itself: pause and play there work as well. */
 .listening-stage {
-  grid-area: stage;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
 }
-.listening-card.is-open .listening-cover {
+.listening-card.is-clear .listening-screen {
+  pointer-events: auto;
+}
+.listening-card.is-clear .listening-cover {
   background: #17181b;
 }
-/* It plays: the record comes out a little further. */
-.listening-card.is-open .listening-disc {
-  inset-inline-end: -32px;
-}
 /* The label turns, the light on the grooves stays where it is. */
-.listening-card.is-open .listening-disc::after {
+.listening-disc::after {
   position: absolute;
   inset: 31%;
   border-radius: 50%;
@@ -2293,7 +2355,7 @@ html[dir="rtl"] .plus-doodle {
   content: "";
   animation: listening-turn 3.6s linear infinite paused;
 }
-.listening-card.is-open .listening-disc.is-turning::after {
+.listening-disc.is-turning::after {
   animation-play-state: running;
 }
 @keyframes listening-turn {
@@ -2307,44 +2369,13 @@ html[dir="rtl"] .plus-doodle {
   inset: 0;
   display: block;
 }
-/* YouTube wants its picture 200 pixels wide and high at least: the player is that large, and shown smaller (Aldo, 30 Dec 2026). */
+/* YouTube's player keeps the size YouTube asks for, at least 200 by 200 pixels, and is shown smaller. */
 .listening-screen {
   inset: 0 auto auto 0;
   width: 212px;
   height: 212px;
-  transform: scale(0.4057);
+  transform: scale(calc(var(--sleeve) / 212));
   transform-origin: 0 0;
-}
-.listening-press {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  border-radius: inherit;
-  background: none;
-  cursor: pointer;
-}
-.listening-press:focus-visible {
-  border-radius: inherit;
-}
-.listening-sleeve.is-clear .listening-cover {
-  z-index: 2;
-}
-.listening-join {
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-decoration: underline;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  cursor: pointer;
 }
 .listening-screen iframe {
   display: block;
@@ -2358,21 +2389,21 @@ html[dir="rtl"] .plus-doodle {
 .listening-art {
   background: var(--peach);
 }
-.listening-card.is-open .listening-art {
+.listening-card.is-running .listening-art {
   transition:
     opacity 0.9s ease,
     visibility 0s;
 }
-.listening-card.is-open .listening-art.is-away {
+.listening-art.is-away {
   opacity: 0;
   visibility: hidden;
   transition-delay: 0s, 0.9s;
 }
+/* On the lower foil line of the card, so nothing has to move for it. */
 .listening-line {
   position: absolute;
-  inset-inline: 30px;
-  bottom: 5px;
-  display: block;
+  inset-inline: 14px;
+  bottom: 4px;
   height: 3px;
   overflow: hidden;
   border-radius: 2px;
@@ -2402,12 +2433,10 @@ html[dir="rtl"] .listening-line > span {
 .listening-sleeve {
   position: relative;
   display: block;
-  width: 86px;
-  height: 86px;
-  margin-inline-end: 24px;
-}
-.listening-sleeve.can-play {
-  cursor: pointer;
+  width: calc(var(--sleeve) * 1px);
+  height: calc(var(--sleeve) * 1px);
+  /* Room for the record at its furthest. */
+  margin-inline-end: 42px;
 }
 .listening-cover {
   position: absolute;
@@ -2426,20 +2455,18 @@ html[dir="rtl"] .listening-line > span {
 .listening-disc {
   position: absolute;
   inset-block: 3px;
-  inset-inline-end: -24px;
+  inset-inline-end: calc(-1 * var(--out));
   aspect-ratio: 1;
   border-radius: 50%;
   transition: inset-inline-end 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   background:
-    radial-gradient(circle, var(--sheet) 0 4%, var(--coral) 5% 18%, transparent 19%),
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, 0.13) 13%, transparent 19% 58%, rgba(255, 255, 255, 0.1) 63%, transparent 69%),
     repeating-radial-gradient(circle, var(--light, #26272c) var(--dark, #0d0d10) 0 2px, var(--light, #35363c) var(--dark, #2b2b31) 2px 3.5px);
 }
 .listening-text {
-  grid-area: text;
   min-width: 0;
 }
-.listening-text p,
-.listening-on-now {
+.listening-text p {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2506,67 +2533,20 @@ html[dir="rtl"] .listening-line > span {
   font-size: 14px;
   line-height: 20px;
 }
-.listening-button {
+/* Aldo has another song on than the visitor: a tap here goes to him. Taller than the line it stands in, for a finger. */
+.listening-state:has(> .listening-join) {
+  overflow: visible;
+}
+.listening-join {
   position: relative;
-  grid-area: button;
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--on-ink);
-  box-shadow: var(--shadow-small);
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-.listening-button:hover {
-  transform: scale(1.06);
-}
-.listening-button:active {
-  transform: scale(0.96);
-}
-.listening-button:focus-visible,
-.listening-close:focus-visible {
-  border-radius: 50%;
-}
-/* In the corner beside the record, never over the picture. */
-.listening-close {
-  position: absolute;
-  top: 2px;
-  inset-inline-end: 2px;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--muted);
-  cursor: pointer;
-}
-.listening-close:hover {
-  color: var(--ink);
-}
-.listening-on-now {
-  grid-area: now;
-  height: 20px;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 12.5px;
-  line-height: 20px;
-}
-.listening-on-now button {
-  display: block;
+  z-index: 2;
   max-width: 100%;
-  padding: 0;
+  padding: 8px 0;
+  margin: -8px 0;
   overflow: hidden;
   border: 0;
   color: var(--ink);
-  background: var(--foil) 0 100% / 100% 1.5px no-repeat;
+  background: var(--foil) 0 calc(100% - 7px) / 100% 1.5px no-repeat;
   font: inherit;
   font-weight: 650;
   text-align: start;
@@ -2898,16 +2878,16 @@ html[dir="rtl"] .listening-line > span {
   fill: var(--light, rgba(32, 33, 38, 0.07)) var(--dark, rgba(255, 241, 220, 0.09));
 }
 .activity .level-1 {
-  fill: var(--light, #f0a9c1) var(--dark, #65425b);
+  fill: var(--light, #f0a9c1) var(--dark, #71496a);
 }
 .activity .level-2 {
-  fill: var(--light, #c9568a) var(--dark, #a5619a);
+  fill: var(--light, #c9568a) var(--dark, #bd78b2);
 }
 .activity .level-3 {
-  fill: var(--light, #8f45a8) var(--dark, #d392d8);
+  fill: var(--light, #8f45a8) var(--dark, #dda4e2);
 }
 .activity .level-4 {
-  fill: var(--light, #54329a) var(--dark, #fbd3fb);
+  fill: var(--light, #54329a) var(--dark, #ffe1ff);
 }
 .cork-sheet-links {
   margin-top: 28px;
@@ -3182,13 +3162,19 @@ html[data-script="non-latin"] .cork-stamp {
   }
   /* The song: a slim strip right under the headline */
   .listening-card {
+    --sleeve: 70;
+    --out: 14px;
     column-gap: 10px;
     max-width: none;
     padding: 9px;
+    padding-inline: 9px 14px;
     transform: none;
   }
+  .listening-card.is-running {
+    --out: 32px;
+  }
   .listening-card .cork-stamp {
-    top: -17px;
+    top: -25px;
     font-size: 21px;
     transform: rotate(-3deg);
   }
@@ -3196,18 +3182,7 @@ html[data-script="non-latin"] .cork-stamp {
     transform: rotate(3deg);
   }
   .listening-sleeve {
-    width: 70px;
-    height: 70px;
-    margin-inline-end: 12px;
-  }
-  .listening-disc {
-    inset-inline-end: -12px;
-  }
-  .listening-card.is-open .listening-disc {
-    inset-inline-end: -19px;
-  }
-  .listening-screen {
-    transform: scale(0.3302);
+    margin-inline-end: 32px;
   }
   .listening-state {
     height: 17px;
@@ -3222,10 +3197,6 @@ html[data-script="non-latin"] .cork-stamp {
     height: 18px;
     font-size: 13px;
     line-height: 18px;
-  }
-  .listening-button {
-    width: 44px;
-    height: 44px;
   }
 
   /* Straighten tilted inner sheets, cards & notes cleanly on phones */
@@ -3316,20 +3287,18 @@ html[data-script="non-latin"] .cork-stamp {
 @media (prefers-reduced-motion: reduce) {
   .listening-art.is-new,
   .listening-text.is-new,
-  .listening-card.is-open .listening-disc::after,
+  .listening-disc::after,
   .listening-bars i {
     animation: none;
   }
+  .listening-gleam {
+    display: none;
+  }
+  .listening-card,
   .listening-disc,
   .listening-line > span,
-  .listening-card.is-open .listening-art {
+  .listening-card.is-running .listening-art {
     transition: none;
-  }
-  .listening-button {
-    transition: none;
-  }
-  .listening-button:hover {
-    transform: none;
   }
   .cork-card,
   .cork-note-card,

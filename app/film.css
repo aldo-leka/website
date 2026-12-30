@@ -32,7 +32,7 @@
   :has(> .film) {
     isolation: isolate;
   }
-  html[data-film] body :has(> .film):not(.button, .listening-button) {
+  html[data-film] body :has(> .film):not(.button) {
     position: relative;
     background: none;
     border-color: transparent;
@@ -97,7 +97,7 @@
     border-radius: inherit;
     background:
       linear-gradient(transparent var(--film-from), rgba(var(--film-tint), var(--light, 0.1) var(--dark, 0.05)) calc(var(--film-from) + 44px)),
-      linear-gradient(rgba(var(--sheet-rgb), 0) var(--film-from), rgba(var(--sheet-rgb), var(--film-veil)) calc(var(--film-from) + 44px));
+      linear-gradient(rgba(var(--sheet-rgb), 0) var(--film-from), rgba(var(--sheet-rgb), calc(var(--film-veil) + var(--light, 0) var(--dark, 0.07))) calc(var(--film-from) + 44px));
     outline: 1px solid rgba(255, 255, 255, var(--light, 0.55) var(--dark, 0.07));
     outline-offset: -6px;
   }
@@ -157,33 +157,25 @@
 
   /* Buttons: the same film on ink. On the dark bead of a light page it gives light, on the light one of a dark page it is
      clear ink, just the other way round from the cards. */
-  html[data-film] :is(.button, .listening-button) {
+  html[data-film] .button {
     --film-over: 0px;
     --film-veil: 0;
-    --film-rose: var(--light, rgba(255, 110, 168, 0.5)) var(--dark, rgba(255, 56, 122, 0.3));
-    --film-amber: var(--light, rgba(255, 184, 110, 0.42)) var(--dark, rgba(255, 158, 32, 0.3));
+    --film-rose: var(--light, rgba(255, 110, 168, 0.36)) var(--dark, rgba(255, 56, 122, 0.3));
+    --film-amber: var(--light, rgba(255, 184, 110, 0.34)) var(--dark, rgba(255, 158, 32, 0.3));
     --film-lemon: var(--light, rgba(250, 232, 140, 0.26)) var(--dark, rgba(236, 216, 24, 0.24));
     --film-mint: var(--light, rgba(96, 232, 180, 0.34)) var(--dark, rgba(32, 204, 112, 0.24));
     --film-aqua: var(--light, rgba(84, 190, 255, 0.46)) var(--dark, rgba(16, 168, 240, 0.28));
-    --film-violet: var(--light, rgba(166, 116, 255, 0.55)) var(--dark, rgba(146, 78, 255, 0.3));
+    --film-violet: var(--light, rgba(166, 116, 255, 0.42)) var(--dark, rgba(146, 78, 255, 0.3));
     --film-gloss: var(--light, rgba(255, 255, 255, 0.3)) var(--dark, rgba(255, 255, 255, 0.75));
   }
-  :is(.button, .listening-button) > .film {
+  .button > .film {
     background: none;
   }
-  :is(.button, .listening-button) > .film::before {
+  .button > .film::before {
     outline: 0;
     /* A bead: lit from above, darker below. */
-    background: linear-gradient(rgba(255, 255, 255, var(--light, 0.2) var(--dark, 0.5)), transparent 46%, rgba(0, 0, 0, var(--light, 0.22) var(--dark, 0.1)));
+    background: linear-gradient(rgba(255, 255, 255, var(--light, 0.13) var(--dark, 0.5)), transparent 46%, rgba(0, 0, 0, var(--light, 0.22) var(--dark, 0.1)));
   }
-  /* The song is on its way: the light goes round. */
-  .listening-button.is-waiting > .film > b:last-child {
-    opacity: 1;
-    background: conic-gradient(transparent 15%, var(--light, #fff) var(--dark, #7f6cd3));
-    animation: film-turn 1.1s linear infinite;
-    animation-timeline: auto;
-  }
-
   /* How dense */
   html[data-film] .sage {
     --film-tint: var(--light, 176, 216, 158) var(--dark, 126, 196, 146);
@@ -216,6 +208,11 @@
   html[data-film] .cork-sheet {
     --film-veil: 0.76;
     --film-room: 24%;
+  }
+  /* The short version on top of a policy: a breath of green in the same sheet. */
+  html[data-film] .policy-intro {
+    background: var(--light, rgba(96, 190, 130, 0.13)) var(--dark, rgba(120, 220, 160, 0.09));
+    box-shadow: inset 0 0 0 1px var(--light, rgba(96, 170, 124, 0.24)) var(--dark, rgba(150, 230, 180, 0.16));
   }
   html[data-film] .reading-page:has(.policy-intro) {
     --film-veil: 0.82;
@@ -254,10 +251,5 @@
   }
   50% {
     opacity: 1;
-  }
-}
-@keyframes film-turn {
-  to {
-    transform: rotate(1turn);
   }
 }

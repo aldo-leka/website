@@ -40,10 +40,11 @@
     display: block;
   }
   html[data-living] .wallpaper,
-  html[data-living] .film {
+  html[data-living] .film,
+  html[data-living] .listening-gleam {
     display: none !important;
   }
-html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-counter, .stats-periods, .cork-card-art) {
+html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-counter, .stats-periods, .cork-card-art, .policy-intro) {
     background: none;
     border-color: transparent;
     box-shadow: none;
@@ -68,7 +69,7 @@ html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-
   html[data-living] .cork-note-card.is-right:hover {
     transform: rotate(1.2deg);
   }
-  html[data-living] :is(.button, .listening-button, .cork-mini-chip):is(:hover, :active) {
+  html[data-living] :is(.button, .cork-mini-chip):is(:hover, :active) {
     transform: none;
   }
   html[data-living] .cork-card {

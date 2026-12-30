@@ -156,6 +156,7 @@
     "subscriberOther": "Підписників: {count}",
     "customerOne": "{count} клієнт",
     "customerOther": "Клієнтів: {count}",
+    "customerNone": "Клієнтів поки немає",
     "cardDownloadOne": "{count} завантаження",
     "cardDownloadOther": "{count} завантажень",
     "cardComingSoon": "Незабаром",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Востаннє грало",
     "listeningPlay": "Слухати",
     "listeningPause": "Пауза",
-    "listeningClose": "Закрити",
+    "listeningOn": "Зараз грає",
     "listeningWaiting": "Чекаємо на мою наступну пісню",
     "listeningStopped": "Я більше не слухаю",
     "listeningRefused": "Ця пісня тут не грає"

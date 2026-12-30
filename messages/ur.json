@@ -156,6 +156,7 @@
     "subscriberOther": "{count} سبسکرائبرز",
     "customerOne": "{count} گاہک",
     "customerOther": "{count} گاہک",
+    "customerNone": "ابھی کوئی گاہک نہیں",
     "cardDownloadOne": "{count} ڈاؤن لوڈ",
     "cardDownloadOther": "{count} ڈاؤن لوڈز",
     "cardComingSoon": "جلد آ رہا ہے",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "آخری بار سنا",
     "listeningPlay": "چلائیں",
     "listeningPause": "روکیں",
-    "listeningClose": "بند کریں",
+    "listeningOn": "ابھی چل رہا ہے",
     "listeningWaiting": "میرے اگلے گانے کا انتظار ہے",
     "listeningStopped": "میں نے سننا بند کر دیا ہے",
     "listeningRefused": "یہ گانا یہاں نہیں چلتا"

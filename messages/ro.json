@@ -156,6 +156,7 @@
     "subscriberOther": "{count} abonați",
     "customerOne": "{count} client",
     "customerOther": "{count} clienți",
+    "customerNone": "Încă fără clienți",
     "cardDownloadOne": "{count} descărcare",
     "cardDownloadOther": "{count} descărcări",
     "cardComingSoon": "În curând",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Ultima ascultare",
     "listeningPlay": "Redă",
     "listeningPause": "Pauză",
-    "listeningClose": "Închide",
+    "listeningOn": "Se redă acum",
     "listeningWaiting": "Se așteaptă următoarea mea melodie",
     "listeningStopped": "Am încetat să ascult",
     "listeningRefused": "Melodia asta nu merge aici"

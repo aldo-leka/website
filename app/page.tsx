@@ -48,6 +48,8 @@ export default async function HomePage() {
     renderRich(t(n === 1 ? one : other, { count: `<n>${formatCount(n, intl)}</n>` }), {
       n: (c) => <strong>{c}</strong>,
     });
+  const customers = (n: number) =>
+    n === 0 ? t("home.customerNone") : countLabel(n, "home.customerOne", "home.customerOther");
   const downloadsLabel = (n: number) => countLabel(n, "home.cardDownloadOne", "home.cardDownloadOther");
   const { rdvSubscribers, dineMioCustomers, ringBrioCustomers } = projectStats;
   // Keep link + stat on one clean line: long labels gracefully truncate with an ellipsis.
@@ -74,7 +76,7 @@ export default async function HomePage() {
             lastPlain: t("home.listeningLastPlain"),
             play: t("home.listeningPlay"),
             pause: t("home.listeningPause"),
-            close: t("home.listeningClose"),
+            on: t("home.listeningOn"),
             waiting: t("home.listeningWaiting"),
             stopped: t("home.listeningStopped"),
             refused: t("home.listeningRefused"),
@@ -313,7 +315,7 @@ export default async function HomePage() {
                 </a>
                 {dineMioCustomers !== null ? (
                   <span className="app-count">
-                    {countLabel(dineMioCustomers, "home.customerOne", "home.customerOther")}
+                    {customers(dineMioCustomers)}
                   </span>
                 ) : null}
               </div>
@@ -354,7 +356,7 @@ export default async function HomePage() {
                 </a>
                 {ringBrioCustomers !== null ? (
                   <span className="app-count">
-                    {countLabel(ringBrioCustomers, "home.customerOne", "home.customerOther")}
+                    {customers(ringBrioCustomers)}
                   </span>
                 ) : null}
               </div>

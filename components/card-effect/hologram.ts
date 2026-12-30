@@ -13,7 +13,7 @@ float tilt() { return uView * 1.1 + 0.32 * sin(uTime * 0.4 + uSeed) + 0.2 * sin(
 
 // Pressed with a pattern of small facets: each has its own direction and lights up at its own moment.
 vec3 foil(vec2 p, float grain) {
-  float size = mix(5.0, 9.0, uOpen);
+  float size = 5.0;
   vec2 g = turn(0.785) * p / size;
   vec2 at = floor(g), f = fract(g) - 0.5;
   float id = hash(at);
@@ -56,7 +56,7 @@ vec4 back(vec2 p) {
   if (inside > 0.0) return vec4(0.0);
   vec3 f = foil(p, 1.0);
   // The card itself is the film of every other card (film.css); the foil only throws its colours around the sleeve.
-  float near = exp(-max(sleeveEdge(p), 0.0) / mix(18.0, 40.0, uOpen));
+  float near = exp(-max(sleeveEdge(p), 0.0) / 18.0);
   vec4 c = vec4(rainbow(p.x * 0.004 + p.y * 0.006 + tilt() * 0.8), 0.24 * near * mix(1.0, 0.55, uDark) * (1.0 - uLiving));
   c = over(shadow(sleeveEdge(p - vec2(0.0, 3.0)), 6.0, 0.24), c);
   vec2 q = p - uDisc.xy;

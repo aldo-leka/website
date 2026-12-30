@@ -156,6 +156,7 @@
     "subscriberOther": "{count} abonnenter",
     "customerOne": "{count} kunde",
     "customerOther": "{count} kunder",
+    "customerNone": "Ingen kunder ennå",
     "cardDownloadOne": "{count} nedlasting",
     "cardDownloadOther": "{count} nedlastinger",
     "cardComingSoon": "Kommer snart",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Sist spilt",
     "listeningPlay": "Spill av",
     "listeningPause": "Pause",
-    "listeningClose": "Lukk",
+    "listeningOn": "Spilles nå",
     "listeningWaiting": "Venter på min neste sang",
     "listeningStopped": "Jeg har sluttet å lytte",
     "listeningRefused": "Denne sangen kan ikke spilles her"

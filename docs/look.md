@@ -5,9 +5,9 @@ Everything on the site is made of the same few things (Aldo, 30 Dec 2026: the el
 ## The parts
 
 - **Film.** Every card, tile, panel and sheet is see-through hologram film, like a clear holographic sticker: the drawings on the wall shine through it, colours lie along its edges and run when the page scrolls, very slowly by themselves as well. The middle stays clear, and there is calm paper in the film under the words.
-- **Buttons** are small jewels of the same film on ink: dark beads on the light page, pearls on the dark one. The play button on the music card is the smallest, the store buttons are its big brothers.
+- **Buttons** are small jewels of the same film on ink: dark beads on the light page, pearls on the dark one: the store buttons. The music card has no button on it, it is one (docs/listening.md).
 - **Links** are ink with a thin line of foil under them, thicker under the mouse.
-- **One accent**, a coral out of the film (`--accent`, and `--coral` where it fills): the brush line under a headline, the handwriting, "Listening now", the map. Not for links, not for buttons.
+- **One accent**, a coral out of the film (`--accent`, and `--coral` where it fills): the brush line under a headline, the handwriting, the small moving bars of "Listening now", the pulse on a map, the newest bar of a graph. Not for links, not for buttons.
 - **Graphs** take the cool side of the film (`--bar`, `--bar-foil`).
 - **Quiet things to press** (names of other apps, visits, language, periods) are clear paper with a thin line (`--chip`). They do not shine: when everything shines, nothing does.
 - **Two corners**: `--corner` for sheets, `--corner-inside` for what lies in them. What you press is round.

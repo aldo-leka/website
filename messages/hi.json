@@ -156,6 +156,7 @@
     "subscriberOther": "{count} सब्सक्राइबर",
     "customerOne": "{count} ग्राहक",
     "customerOther": "{count} ग्राहक",
+    "customerNone": "अभी कोई ग्राहक नहीं",
     "cardDownloadOne": "{count} डाउनलोड",
     "cardDownloadOther": "{count} डाउनलोड",
     "cardComingSoon": "जल्द आ रहा है",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "आख़िरी बार सुना",
     "listeningPlay": "चलाएँ",
     "listeningPause": "रोकें",
-    "listeningClose": "बंद करें",
+    "listeningOn": "अभी बज रहा है",
     "listeningWaiting": "मेरे अगले गाने का इंतज़ार",
     "listeningStopped": "मैंने सुनना बंद कर दिया है",
     "listeningRefused": "यह गाना यहाँ नहीं चलता"

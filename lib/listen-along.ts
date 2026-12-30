@@ -45,7 +45,7 @@ export type Phase = "closed" | "starting" | "playing" | "paused" | "waiting" | "
 
 export interface AlongView {
   phase: Phase;
-  /** The song the visitor is on; null while the card is closed. */
+  /** The song the visitor is on; null while he has none on. */
   song: ListeningCardData | null;
   /** The card goes with Aldo, like a radio. */
   following: boolean;
@@ -83,6 +83,11 @@ export function isNewPlay(
 export function askAgainMs(phase: Phase, following: boolean, place: number | null, joinUntilSec: number): number {
   const hisSongIsOver = following && phase === "playing" && place !== null && joinUntilSec > 0 && place >= songEnd(joinUntilSec);
   return phase === "waiting" || hisSongIsOver ? ASK_SOON_MS : LISTENING_POLL_MS;
+}
+
+/** The song on the card: the visitor's own while he has one on, otherwise Aldo's. One that is over makes room for Aldo's next. */
+export function songOnCard(view: Pick<AlongView, "phase" | "song">, latest: ListeningCardData | null): ListeningCardData | null {
+  return view.phase === "over" ? (latest ?? view.song) : (view.song ?? latest);
 }
 
 /** One visitor. The card tells it what is pressed and answered, and shows its view. */
@@ -161,7 +166,16 @@ export class ListenAlong {
     this.start(card, card.status === "now", true);
   }
 
-  /** The visitor's own button: pause, and play again. */
+  /** The whole card is one button: a tap plays the song on it, the next one pauses it. */
+  tap(latest: ListeningCardData | null) {
+    const card = songOnCard(this.view, latest);
+    if (!card) return;
+    const another = this.phase === "over" && card.videoId !== this.song?.videoId;
+    if (this.phase === "closed" || another) this.press(card);
+    else this.toggle();
+  }
+
+  /** Pause, and play again. */
   toggle() {
     if (this.phase === "starting" || this.phase === "playing") {
       this.pausedAt = this.now();
@@ -198,7 +212,7 @@ export class ListenAlong {
     this.goWithHim();
   }
 
-  /** YouTube refuses this song. Before a press that only takes the play button away. */
+  /** YouTube refuses this song. Before a press that only means that the card cannot be played. */
   error(videoId: string) {
     this.blocked.add(videoId);
     const isOn = this.phase === "starting" || this.phase === "playing" || this.phase === "paused";

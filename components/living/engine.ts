@@ -3,9 +3,9 @@ import { CORNERS, LIGHT, MOST, PLATE, PLATE_CORNERS, SHAPE, WAVES } from "./shad
 
 const DRAWINGS = ["watercolour", "cross-stitch", "constellations"] as const;
 /** Everything that is a swelling of the wall, and everything that is a bead. */
-const PLATES = ":has(> .film):not(.button, .listening-button), .cork-sticky";
-const BEADS = ".cork-mini-chip, .visit-counter, .listening-button, .button, .stats-periods";
-const DARK_BEADS = ".listening-button, .button";
+const PLATES = ":has(> .film):not(.button), .cork-sticky, .policy-intro";
+const BEADS = ".cork-mini-chip, .visit-counter, .button, .stats-periods";
+const DARK_BEADS = ".button";
 /** These are pushed along by a wave, in one piece. */
 const RIDERS = ".cork-hero-copy, .site-header nav, .visit-counter, .button, :has(> .film):not(.reading-page)";
 
@@ -23,7 +23,7 @@ const WAVE_MS = 2_600;
 
 type Place = { x: number; y: number; w: number; h: number; turn: number };
 type Body = Place & { corner: number; edge: number; level: number; steep: number; stuff: [number, number, number, number] };
-type Photo = Place & { corner: number; edge: number; cut: Place; rider: HTMLElement | null };
+type Photo = Place & { picture: HTMLImageElement | null; corner: number; edge: number; cut: Place; rider: HTMLElement | null };
 type Wave = { x: number; y: number; since: number; strong: number };
 type Sheet = { texture: WebGLTexture; pieces: WebGLTexture; width: number; point: number };
 
@@ -58,13 +58,14 @@ export class LivingBody {
   private standSince = 0;
   private bodies: Body[] = [];
   private photos: Photo[] = [];
-  private title: { element: HTMLElement; x: number; y: number }[] = [];
+  private title: (Place & { element: HTMLElement })[] = [];
   private over: Over | null = null;
   private riders: { element: HTMLElement; x: number; y: number; pushX: number; pushY: number; moved: boolean }[] = [];
   private waves: Wave[] = [];
   private page = { w: 1, h: 1 };
   private view = { w: 1, h: 1 };
   private origin = 0;
+  private scrolled = { y: 0, at: 0, speed: 0 };
   private height = 0;
   private ratio = 1;
   private quality = 1;
@@ -81,6 +82,7 @@ export class LivingBody {
   private pointer: { x: number; y: number; at: number; strong: number } | null = null;
   private lean = 0;
   private beat = 0;
+  private plays = false;
   private gone = false;
   private cleanups: (() => void)[] = [];
 
@@ -237,7 +239,7 @@ export class LivingBody {
     sizes.observe(document.body);
     const card = new MutationObserver(() => this.changed(1100));
     const main = document.querySelector("main");
-    if (main) card.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "open"] });
+    if (main) card.observe(main, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "open", "data-plays"] });
     this.cleanups.push(() => sizes.disconnect(), () => card.disconnect());
     void document.fonts?.ready.then(() => this.changed(50));
   }
@@ -280,7 +282,9 @@ export class LivingBody {
     const still = this.calmQuery.matches;
     const gap = this.last ? now - this.last : REST_MS;
     const busy = now < this.busyUntil || now < this.measureUntil;
-    if (!busy && !still && gap < REST_MS - 3) {
+    // Nobody has touched it for a while: the light moves so slowly then that twenty pictures a second are the same.
+    const rest = now - this.busyUntil > 12_000 ? 50 : REST_MS;
+    if (!busy && !still && gap < rest - 3) {
       this.raf = requestAnimationFrame(this.frame);
       return;
     }
@@ -295,7 +299,7 @@ export class LivingBody {
   /** Too slow: fewer pixels. */
   private weigh(gap: number, busy: boolean) {
     if (document.hidden) return;
-    this.heavy = gap > (busy ? 46 : 60) ? this.heavy + 1 : Math.max(0, this.heavy - 0.5);
+    this.heavy = gap > (busy ? 46 : 75) ? this.heavy + 1 : Math.max(0, this.heavy - 0.5);
     if (this.heavy < 24) return;
     this.heavy = 0;
     if (this.quality <= 0.3) return this.fail();
@@ -340,6 +344,13 @@ export class LivingBody {
         stuff: strong ? (dark ? [0.93, 0.91, 0.88, 1] : [0.1, 0.1, 0.13, 1]) : [0, 0, 0, 0],
       });
     }
+    // The music begins: the wave starts at its card.
+    const music = document.querySelector<HTMLElement>(".listening-card[data-plays]");
+    if (music && !this.plays && !this.calmQuery.matches) {
+      const { x, y } = placeOf(music);
+      this.touch(x, y, 1.25);
+    }
+    this.plays = !!music;
     this.riders = [...document.querySelectorAll<HTMLElement>(RIDERS)]
       .filter((element) => !element.parentElement?.closest(RIDERS))
       .map((element) => {
@@ -350,7 +361,7 @@ export class LivingBody {
       const place = placeOf(element);
       const room = element.closest<HTMLElement>(PHOTO_ROOM);
       const corner = Math.min(parseFloat(getComputedStyle(element).borderTopLeftRadius) * (getComputedStyle(element).borderTopLeftRadius.endsWith("%") ? place.w / 100 : 1) || 0, place.w / 2, place.h / 2);
-      return { ...place, corner, edge: Math.min(18, place.w / 5), cut: room ? placeOf(room) : { ...place, w: place.w * 2, h: place.h * 2 }, rider: element.closest<HTMLElement>(RIDERS) };
+      return { ...place, picture: element instanceof HTMLImageElement ? element : element.querySelector("img"), corner, edge: Math.min(18, place.w / 5), cut: room ? placeOf(room) : { ...place, w: place.w * 2, h: place.h * 2 }, rider: element.closest<HTMLElement>(RIDERS) };
     }).filter((one) => one.w && one.h);
     // Safari paints the underlined words by themselves, so they get their own light, at the same place.
     this.title = [...document.querySelectorAll<HTMLElement>("main h1, main h1 .underlined")].map((element) => ({ element, ...placeOf(element) }));
@@ -417,9 +428,16 @@ export class LivingBody {
       this.fields();
       this.origin = -1e6;
     }
-    const spare = Math.min(scroll - this.origin, this.origin + this.height - scroll - view.h);
-    const wanted = clamp(scroll - (this.height - view.h) / 2, 0, page.h - this.height);
-    if (spare < room * 0.45 && Math.abs(wanted - this.origin) > 1) {
+    // A fast scroll: the canvas runs ahead of it, or the page would be bare for a moment on that side.
+    const now = performance.now();
+    const speed = clamp((scroll - this.scrolled.y) / Math.max(4, now - this.scrolled.at), -12, 12);
+    this.scrolled = { y: scroll, at: now, speed: speed || this.scrolled.speed * 0.7 };
+    const ahead = clamp(this.scrolled.speed * 150, -room * 0.9, room * 0.9);
+    const above = scroll - this.origin;
+    const below = this.origin + this.height - scroll - view.h;
+    const wanted = clamp(scroll - (this.height - view.h) / 2 + ahead, 0, page.h - this.height);
+    const short = above < room * 0.4 + Math.max(0, -ahead) * 0.7 || below < room * 0.4 + Math.max(0, ahead) * 0.7;
+    if (short && Math.abs(wanted - this.origin) > 1) {
       this.origin = Math.round(wanted);
       canvas.style.transform = this.overCanvas.style.transform = `translate3d(0, ${this.origin}px, 0)`;
       this.dirty = true;
@@ -500,7 +518,7 @@ export class LivingBody {
     if (this.dirty) this.form();
     this.hang(time, ms, scroll, still);
     this.ride(now);
-    const plays = !still && !!document.querySelector(".listening-disc.is-turning");
+    const plays = !still && this.plays;
     const pulse = plays ? Math.exp(-((now % 1250) / 1250) * 3.2) : 0;
     this.beat += (pulse - this.beat) * (1 - Math.exp(-ms / 90));
     const fade = this.fade(now, still);
@@ -546,13 +564,14 @@ export class LivingBody {
     this.over?.paint({
       origin: this.origin, width: this.page.w, height: this.height, ratio: Math.min(this.ratio, 1.25), scroll, time, beat: this.beat, dark: mode === "dark",
       light: [lamp.x, lamp.y, Math.cos(lamp.turn), Math.sin(lamp.turn)], size, waves: flat,
-      photos: this.photos.filter((one) => one.y + one.h > scroll - 60 && one.y - one.h < scroll + view.h + 60).map((one) => {
+      photos: this.photos.filter((one) => one.picture?.naturalWidth !== 0 && one.y + one.h > scroll - 60 && one.y - one.h < scroll + view.h + 60).map((one) => {
         const rider = this.riders.find(({ element }) => element === one.rider);
         return { one, x: rider?.pushX ?? 0, y: rider?.pushY ?? 0 };
       }),
     });
     // The letters of the headline take the same light, at the same place.
-    for (const { element, x, y } of this.title) {
+    for (const { element, x, y, h } of this.title) {
+      if (y + h < scroll || y - h > scroll + view.h) continue;
       const far = (lamp.x - x) * Math.cos(lamp.turn) + (lamp.y - (y - scroll)) * Math.sin(lamp.turn);
       element.style.setProperty("--lamp-far", `${far.toFixed(1)}px`);
       element.style.setProperty("--lamp-turn", `${(lamp.turn + Math.PI / 2).toFixed(4)}rad`);
@@ -660,6 +679,7 @@ class Over {
     private readonly gl: WebGL2RenderingContext,
     private readonly program: WebGLProgram,
     private readonly noise: WebGLTexture,
+    private readonly places = new Map<string, WebGLUniformLocation | null>(),
   ) {}
 
   static create(canvas: HTMLCanvasElement) {
@@ -694,7 +714,10 @@ class Over {
       canvas.style.width = `${shown.width}px`;
       canvas.style.height = `${shown.height}px`;
     }
-    const at = (name: string) => gl.getUniformLocation(program, name);
+    const at = (name: string) => {
+      if (!this.places.has(name)) this.places.set(name, gl.getUniformLocation(program, name));
+      return this.places.get(name)!;
+    };
     gl.viewport(0, 0, width, height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);

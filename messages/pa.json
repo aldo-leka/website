@@ -156,6 +156,7 @@
     "subscriberOther": "{count} ਸਬਸਕ੍ਰਾਈਬਰ",
     "customerOne": "{count} ਗਾਹਕ",
     "customerOther": "{count} ਗਾਹਕ",
+    "customerNone": "ਅਜੇ ਕੋਈ ਗਾਹਕ ਨਹੀਂ",
     "cardDownloadOne": "{count} ਡਾਊਨਲੋਡ",
     "cardDownloadOther": "{count} ਡਾਊਨਲੋਡ",
     "cardComingSoon": "ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "ਆਖ਼ਰੀ ਵਾਰ ਸੁਣਿਆ",
     "listeningPlay": "ਚਲਾਓ",
     "listeningPause": "ਰੋਕੋ",
-    "listeningClose": "ਬੰਦ ਕਰੋ",
+    "listeningOn": "ਹੁਣ ਚੱਲ ਰਿਹਾ ਹੈ",
     "listeningWaiting": "ਮੇਰੇ ਅਗਲੇ ਗੀਤ ਦੀ ਉਡੀਕ",
     "listeningStopped": "ਮੈਂ ਸੁਣਨਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ",
     "listeningRefused": "ਇਹ ਗੀਤ ਇੱਥੇ ਨਹੀਂ ਚੱਲਦਾ"

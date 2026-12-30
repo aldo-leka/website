@@ -34,15 +34,13 @@ export interface Look {
   sleeve: [number, number, number, number];
   /** Middle and radius of the record. */
   disc: [number, number, number];
-  /** The line of the song; no width while the card is closed. */
+  /** The line of the song; no width while there is no song on. */
   line: [number, number, number, number];
   text: [number, number, number, number];
   /** The handwritten label over the upper edge. */
   stamp: [number, number, number, number];
   time: number;
-  /** 0 closed, 1 open. */
-  open: number;
-  /** 0 to 1 after every opening and closing. */
+  /** 0 to 1 after every time the song starts to run. */
   tap: number;
   /** 0 the cover is there, 1 it has made room for YouTube's picture. */
   away: number;
@@ -79,7 +77,7 @@ uniform int uLayer;
 uniform vec2 uCard;
 uniform vec4 uSleeve, uLine, uText, uStamp;
 uniform vec3 uDisc;
-uniform float uTime, uOpen, uTap, uAway, uPlay, uSpin, uProgress, uChange, uView, uSeed, uDir;
+uniform float uTime, uTap, uAway, uPlay, uSpin, uProgress, uChange, uView, uSeed, uDir;
 uniform vec3 uPal[${COLOURS}], uPaper, uInk, uEdge;
 uniform float uLiving;              // 1 when the card lies in the living page (components/living)
 uniform float uDark, uNegative;     // 1 on a dark card; 1 when everything is drawn as its negative

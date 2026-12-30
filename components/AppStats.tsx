@@ -41,8 +41,8 @@ function WorldMap({
   return <MapTip countLabels={countLabels}>
     <svg viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} role="img" aria-label={ariaLabel}>
       <image className="downloads-land" href="/apps/armrest/world-dots.svg" width={worldMap.width} height={worldMap.height} />
-      {shown.map(c => <path key={c.code} d={countryDots[c.code]} stroke="var(--accent)" strokeWidth={worldMap.dot}
-        strokeLinecap="round" strokeOpacity={(0.86 + 0.14 * Math.sqrt(c.count / max)).toFixed(2)} />)}
+      {shown.map(c => <path key={c.code} d={countryDots[c.code]} stroke="var(--bar-dots)" strokeWidth={worldMap.dot}
+        strokeLinecap="round" strokeOpacity={(0.92 + 0.08 * Math.sqrt(c.count / max)).toFixed(2)} />)}
       {leaders.map((c, i) => {
         const { x, y } = dotCenter(countryDots[c.code]);
         return <g key={c.code} className="downloads-pulse" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true">
