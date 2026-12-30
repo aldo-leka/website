@@ -6,6 +6,22 @@ const SIZE = 320;
 /** The grid lies from -REACH to 1 + REACH of the cover. */
 const REACH = 0.4;
 
+/** One walk over the whole sheet: is it quicker to come from the neighbours that were already seen? */
+function sweep(time: Float32Array, cost: Float32Array, round: number) {
+  const down = round % 2 ? -SIZE : SIZE;
+  const side = round % 4 < 2 ? 1 : -1;
+  let line = (round % 2 ? SIZE - 2 : 1) * SIZE + (side > 0 ? 1 : SIZE - 2);
+  for (let j = 2; j < SIZE; j++, line += down) {
+    for (let i = 2, at = line; i < SIZE; i++, at += side) {
+      const near = cost[at];
+      const far = near * Math.SQRT2;
+      const beside = Math.min(time[at - side], time[at - down]) + near;
+      const corner = Math.min(time[at - down - side], time[at - down + side]) + far;
+      time[at] = Math.min(time[at], beside, corner);
+    }
+  }
+}
+
 function* soak(): Generator<void, Float32Array> {
   let seed = 7;
   const random = () => {
@@ -49,48 +65,44 @@ function* soak(): Generator<void, Float32Array> {
     }
   }
 
-  /** The earliest arrival from the starting places: every round sweeps the sheet from another corner. */
-  function* arrive(from: (x: number, y: number) => number): Generator<void, Float32Array> {
-    const time = new Float32Array(cells);
-    for (let y = 0; y < SIZE; y++) {
-      if (y % 40 === 39) yield;
-      for (let x = 0; x < SIZE; x++) time[y * SIZE + x] = from(x, y);
-    }
+  /** The earliest arrival everywhere, when only the starting places are filled in: every round sweeps from another corner. */
+  function* arrive(time: Float32Array): Generator<void, Float32Array> {
     for (let round = 0; round < 8; round++) {
-      const down = round % 2 ? -SIZE : SIZE;
-      const side = round % 4 < 2 ? 1 : -1;
-      let line = (round % 2 ? SIZE - 2 : 1) * SIZE + (side > 0 ? 1 : SIZE - 2);
-      for (let j = 2; j < SIZE; j++, line += down) {
-        if (j % 80 === 79) yield;
-        for (let i = 2, at = line; i < SIZE; i++, at += side) {
-          const near = cost[at];
-          const far = near * Math.SQRT2;
-          let best = time[at];
-          best = Math.min(best, time[at - side] + near, time[at - down] + near, time[at - down - side] + far, time[at - down + side] + far);
-          time[at] = best;
-        }
-      }
+      yield;
+      sweep(time, cost, round);
     }
     return time;
   }
 
-  const place = (i: number) => ((i + 0.5) / SIZE) * (1 + 2 * REACH) - REACH;
+  const cell = (1 + 2 * REACH) / SIZE;
+  const place = (i: number) => (i + 0.5) * cell - REACH;
   const drops = Array.from({ length: 11 }, (_, i) => [
     0.12 + 0.76 * ((i * 0.618 + 0.1) % 1),
     0.1 + 0.8 * ((i * 0.381 + random() * 0.25) % 1),
     i * 5.5,
   ]);
-  const cell = (1 + 2 * REACH) / SIZE;
-  const wetAt = (x: number, y: number, dx: number, dy: number) => (place(x) - dx) ** 2 + (place(y) - dy) ** 2 < (cell * 2.5) ** 2;
-  const picture = yield* arrive((x, y) => {
-    for (const [dx, dy, late] of drops) if (wetAt(x, y, dx, dy)) return late;
-    return 1e6;
-  });
-  const holes = yield* arrive((x, y) => {
-    for (const [dx, dy, late] of drops) if (wetAt(x, y, 1 - dy, dx)) return late * 0.8;
-    return 1e6;
-  });
-  const edge = yield* arrive((x, y) => (Math.max(Math.abs(place(x) - 0.5), Math.abs(place(y) - 0.5)) < 0.485 ? 0 : 1e6));
+  /** A sheet with only the drops on it. Where two of them touch, the first one counts. */
+  const dripped = (where: (drop: number[]) => number[]) => {
+    const time = new Float32Array(cells).fill(1e6);
+    for (const drop of [...drops].reverse()) {
+      const [dx, dy, late] = where(drop);
+      const row = Math.floor((dy + REACH) / cell);
+      const column = Math.floor((dx + REACH) / cell);
+      for (let y = row - 3; y <= row + 3; y++) {
+        for (let x = column - 3; x <= column + 3; x++) {
+          if ((place(x) - dx) ** 2 + (place(y) - dy) ** 2 < (cell * 2.5) ** 2) time[y * SIZE + x] = late;
+        }
+      }
+    }
+    return time;
+  };
+  const picture = yield* arrive(dripped((drop) => drop));
+  const holes = yield* arrive(dripped(([dx, dy, late]) => [1 - dy, dx, late * 0.8]));
+  const outside = new Float32Array(cells);
+  for (let i = 0; i < cells; i++) {
+    outside[i] = Math.max(Math.abs(place(i % SIZE) - 0.5), Math.abs(place(Math.floor(i / SIZE)) - 0.5)) < 0.485 ? 0 : 1e6;
+  }
+  const edge = yield* arrive(outside);
 
   yield;
   let last = 0;

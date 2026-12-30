@@ -153,7 +153,7 @@ export class Painter {
     if (!map || this.maps.has(id)) return true;
     const making = this.making.get(id) ?? map.make();
     this.making.set(id, making);
-    const until = performance.now() + 6;
+    const until = performance.now() + 10;
     let step = making.next();
     while (!step.done && performance.now() < until) step = making.next();
     if (!step.done) return false;
