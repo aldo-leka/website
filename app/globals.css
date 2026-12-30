@@ -2143,10 +2143,12 @@ html[data-script="non-latin"] h3 {
 }
 /* Words that are longer than a phone is wide. */
 @media (max-width: 640px) {
-  html:is([lang="ml"], [lang="ta"]) main h1 {
-    font-size: 36px;
+  html:is([lang="ml"], [lang="ta"]) main {
     overflow-wrap: anywhere;
     hyphens: auto;
+  }
+  html:is([lang="ml"], [lang="ta"]) main h1 {
+    font-size: 36px;
   }
 }
 html[data-script="non-latin"] .eyebrow {
