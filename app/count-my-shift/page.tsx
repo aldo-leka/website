@@ -52,7 +52,7 @@ export default async function ShiftPage() {
             labels={storeLinkLabels(t)}
           />
         </div>
-        <div className="product-visual peach">
+        <div className="product-visual shift-product-visual peach">
           <Phone alt={t("common.phoneAltCountMyShift")} />
           <span className="handwritten product-note" aria-hidden="true">
             {renderRich(t("apps.countMyShift.heroNote"))}
