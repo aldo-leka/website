@@ -4,8 +4,8 @@
     python3 scripts/wall-pieces.py          (needs numpy, scipy and Pillow)
 
 Reads scripts/wall-pieces.json: where the middle of every drawing is, and the outline of the parts of it that move.
-Writes for every wallpaper public/art/pieces/<name>.png (red: the number of the nearest drawing, green: of the second
-nearest, 0 is a border or a loose star) and <name>-parts.png (one colour for each moving part), and
+Writes for every wallpaper public/art/pieces/<name>.png (red and green: the way to the middle of the nearest drawing, blue:
+its number, 0 is a border or a loose star) and <name>-parts.png (one colour for each moving part), and
 components/living/places.ts. Run it again after a change to the wallpapers or to the outlines.
 """
 import json
@@ -19,6 +19,7 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parent.parent
 data = json.loads((ROOT / "scripts/wall-pieces.json").read_text())
 CELL = 3          # css pixels for one point of the map
+FAR = 256         # so many units of the wallpaper are 127 steps of red and green (wall.ts)
 places = {}
 
 for name, wall in data["drawings"].items():
@@ -49,10 +50,19 @@ for name, wall in data["drawings"].items():
         away.append(d[down:2 * down, across:2 * across])
     away = np.array(away)
     first = away.argmin(0)
-    np.put_along_axis(away, first[None], 1e9, 0)
-    away[0] = 1e9
-    second = away.argmin(0)
-    Image.fromarray(np.dstack([first, second, first * 0]).astype("uint8")).save(ROOT / f"public/art/pieces/{name}.png", optimize=True)
+    middles = np.array([(0, 0)] + [(p[1], p[2]) for p in pieces], float)[first]
+    here = np.stack(np.meshgrid((np.arange(across) + 0.5) * wide / across, (np.arange(down) + 0.5) * high / down), -1)
+    way = middles - here
+    size = np.array((wide, high))
+    way = (way + size / 2) % size - size / 2
+    # So far from its middle a drawing has nothing any more: plain wall.
+    lost = np.abs(way).max(2) >= FAR
+    assert not (lost & (mine[down:2 * down, across:2 * across] > 0)).any(), "a drawing is larger than the map can tell"
+    first[lost] = 0
+    way[first == 0] = 0
+    assert all(2 < p[1] < wide - 2 and 2 < p[2] < high - 2 for p in pieces), "a middle on the seam"
+    red, green = np.moveaxis(np.round(way / FAR * 127 + 128), -1, 0)
+    Image.fromarray(np.dstack([red, green, first]).astype("uint8")).save(ROOT / f"public/art/pieces/{name}.png", optimize=True)
 
     # The moving parts, four times too fine and then softened.
     kind = "paint" if name == "watercolour" else "line"

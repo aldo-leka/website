@@ -460,6 +460,13 @@ export class LivingBody {
     return sum / 25 / 255;
   };
 
+  /** Is there a map, a graph or a number at this place? */
+  private readonly cleared = (x: number, y: number) => {
+    const { quiet, page } = this;
+    if (!quiet || x < 0 || y < 0 || x >= page.w || y >= page.h) return false;
+    return quiet.data[(Math.floor((y / page.h) * quiet.h) * quiet.w + Math.floor((x / page.w) * quiet.w)) * 4 + 1] > 44;
+  };
+
   /** The canvas lies in the page and goes with it. It is moved along in steps, and only then the surface is worked out again. */
   private place(scroll: number) {
     const { view, page, canvas } = this;
@@ -594,20 +601,26 @@ export class LivingBody {
     this.beat += (pulse - this.beat) * (1 - Math.exp(-ms / 90));
     const mode = this.darkQuery.matches ? "dark" : "light";
 
+    const { lamp, size, pointer } = this;
+    // A still light lies on the page, so for it the screen starts where the page starts.
+    const shown = still ? 0 : scroll;
+    const comes = still ? 1 : ease(clamp((now - this.started) / 1100));
+    const paper = mode === "dark" ? [22 / 255, 23 / 255, 29 / 255] : [254 / 255, 253 / 255, 250 / 255];
+    const hung = this.wall.hang(this.wall.turn(now, still), {
+      page: this.page.w, top: this.origin, bottom: this.origin + this.height, scroll: shown, time, now,
+      light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, covered: this.covered, cleared: this.cleared,
+      view: view.h, alone: now - this.touchedAt, lively: !this.tired && now - this.started > 1500 && now - this.touchedAt < SLEEP_AFTER,
+      mouse: pointer && pointer.strong === 1 && now - pointer.at < 200 ? { x: pointer.x, y: pointer.y + scroll } : null,
+    }, {
+      shape: this.targets[0], calm: this.calm, origin: this.origin, width: this.page.w, height: this.height,
+      pixels: [this.canvas.width, this.canvas.height], page: [this.page.w, this.page.h], paper, dark: mode === "dark", rise: 0.25 + 0.75 * comes,
+    });
+    if (!hung) return;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     light.use();
     const { at } = light;
-    const { lamp, size, pointer } = this;
-    // A still light lies on the page, so for it the screen starts where the page starts.
-    const shown = still ? 0 : scroll;
-    const hung = this.wall.use(at, 4, this.wall.turn(now, still), {
-      page: this.page.w, top: this.origin, bottom: this.origin + this.height, scroll: shown, time, now,
-      light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, covered: this.covered,
-      view: view.h, alone: now - this.touchedAt, lively: !this.tired && now - this.started > 1500 && now - this.touchedAt < SLEEP_AFTER,
-      mouse: pointer && pointer.strong === 1 && now - pointer.at < 200 ? { x: pointer.x, y: pointer.y + scroll } : null,
-    });
-    if (!hung) return;
+    this.wall.use(at, 4);
     ([["uShape", this.targets[0]], ["uStuff", this.targets[1]], ["uNoise", this.noise], ["uCalm", this.calm]] as const).forEach(([name, one], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, one);
@@ -616,13 +629,12 @@ export class LivingBody {
     gl.activeTexture(gl.TEXTURE0);
     this.waves = this.waves.filter((wave) => now - wave.since < wave.lasts);
     const waves = forShaders(this.waves, now);
-    const comes = still ? 1 : ease(clamp((now - this.started) / 1100));
     gl.uniform4f(at("uFrame"), 0, this.origin, this.canvas.height, this.ratio);
     gl.uniform2f(at("uCanvas"), this.page.w, this.height);
     gl.uniform2f(at("uPage"), this.page.w, this.page.h);
     gl.uniform1f(at("uScroll"), shown);
     gl.uniform1f(at("uStill"), still ? 1 : 0);
-    gl.uniform3fv(at("uPaper"), mode === "dark" ? [22 / 255, 23 / 255, 29 / 255] : [254 / 255, 253 / 255, 250 / 255]);
+    gl.uniform3fv(at("uPaper"), paper);
     gl.uniform1f(at("uDark"), mode === "dark" ? 1 : 0);
     gl.uniform1f(at("uRise"), 0.25 + 0.75 * comes);
     gl.uniform4f(at("uLight"), lamp.x, lamp.y, Math.cos(lamp.turn), Math.sin(lamp.turn));

@@ -40,7 +40,7 @@ export const PLACES: Record<string, { units: readonly [number, number]; pieces: 
     ["guitar", 152, 1995, 1, 0],
     ["pickaxe", 501, 1964, 1, 0],
     ["gamepad", 862, 1967, 1, 0],
-    ["speaker", 1043, 2279, 1, 0],
+    ["speaker", 1043, 2277, 1, 0],
     ["buffett", 1415, 2271, 1, 0],
     ["moto", 1796, 2275, 1, 0],
     ["helmet", 2171, 2249, 1, 0],

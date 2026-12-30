@@ -2,8 +2,8 @@
 // parts that turn, grow or fly off, and up to two things that are drawn with it (light, rings of sound, stars).
 // Lengths are in the drawing's own units, about 170 for a whole drawing. Outlines: scripts/wall-pieces.json.
 
-/** How a trick is told to the picture: see `piece()` in drawings.ts. */
-export const BITS = 16;
+/** How a trick is told to the picture, in so many times four numbers: see stage.ts. */
+export const BITS = 19;
 export const BEAM = 1, RINGS = 2, STARS = 3, PUFFS = 4, NOTES = 5, POP = 6, EYES = 7, COIN = 8;
 
 const TAU = Math.PI * 2;
@@ -35,52 +35,48 @@ export class Pose {
     for (const extra of this.extras) extra.clear();
   }
 
-  write(to: Float32Array, at: number, rig: Rig) {
+  /** Is it up to something, or does it only hang there? */
+  get acts() {
+    return this.awake > 0 || Math.abs(this.x) + Math.abs(this.y) > 6 || this.bend !== 0 || this.parts.some((part) => part.moved) || this.extras.some((extra) => extra.kind);
+  }
+
+  /** x, y: its middle on the page; u, v: on the wallpaper; id: its number there. */
+  write(to: Float32Array, at: number, rig: Rig, x: number, y: number, u: number, v: number, id: number) {
     const c = Math.cos(this.lean), s = Math.sin(this.lean);
     const [fx, fy] = this.foot;
-    const x = fx * this.wide, y = fy * this.high;
-    const busy = this.bend !== 0 || this.parts.some((part) => part.moved) || this.extras.some((extra) => extra.kind);
-    to[at] = this.x + fx - (c * x - s * y);
-    to[at + 1] = this.y + fy - (s * x + c * y);
-    to[at + 2] = this.lean;
-    to[at + 3] = this.awake;
-    to[at + 4] = this.wide;
-    to[at + 5] = this.high;
-    to[at + 6] = this.glow;
-    to[at + 7] = busy ? 2 : this.awake || Math.abs(this.x) + Math.abs(this.y) > 6 ? 1 : 0;
-    if (!busy) return;
-    to[at + 8] = this.bendWay;
-    to[at + 9] = this.bend;
-    to[at + 10] = 0.05;
-    to[at + 11] = this.bendAt;
+    const footX = fx * this.wide, footY = fy * this.high;
+    // The patch it needs, with everything that flies off it.
+    const patch = [-REACH, -REACH, REACH, REACH];
+    const also = (px: number, py: number, far: number) => {
+      patch[0] = Math.min(patch[0], px - far);
+      patch[1] = Math.min(patch[1], py - far);
+      patch[2] = Math.max(patch[2], px + far);
+      patch[3] = Math.max(patch[3], py + far);
+    };
     this.parts.forEach((part, i) => {
-      const o = at + 12 + i * 12, own = rig.parts[i];
-      to[o] = own?.at[0] ?? 0;
-      to[o + 1] = own?.at[1] ?? 0;
-      to[o + 2] = part.dx;
-      to[o + 3] = part.dy;
-      to[o + 4] = part.turn;
-      to[o + 5] = part.grow;
-      to[o + 6] = part.show;
-      to[o + 7] = part.moved && own ? 1 : 0;
-      to[o + 8] = own?.fill?.[0] ?? 1e4;
-      to[o + 9] = own?.fill?.[1] ?? 0;
-      to[o + 10] = own?.under ? 1 : own?.over ? 2 : 0;
-      to[o + 11] = own?.solid ? 1 : 0;
+      const own = rig.parts[i];
+      if (!part.moved || !own || part.show <= 0) return;
+      if (Math.abs(part.turn) < 0.35) also(part.dx, part.dy, REACH * (Math.max(1, part.grow) + Math.abs(part.turn)));
+      else also(own.at[0] + part.dx, own.at[1] + part.dy, 1.45 * REACH * part.grow);
     });
-    this.extras.forEach((extra, i) => {
-      const o = at + 48 + i * 8;
-      to[o] = extra.kind;
-      to[o + 1] = extra.t;
-      to[o + 2] = extra.x;
-      to[o + 3] = extra.y;
-      to[o + 4] = extra.way;
-      to[o + 5] = extra.size;
-      to[o + 6] = extra.much;
-      to[o + 7] = extra.seed;
+    for (const extra of this.extras) if (extra.kind && extra.much > 0) also(extra.x, extra.y, extra.size * EXTENT[extra.kind]);
+    to.set([x, y, u, v, ...patch, id, 0, 0, 0], at);
+    to.set([this.x + fx - (c * footX - s * footY), this.y + fy - (s * footX + c * footY), this.lean, this.awake], at + 12);
+    to.set([this.wide, this.high, this.glow, 0, this.bendWay, this.bend, 0.05, this.bendAt], at + 16);
+    this.parts.forEach((part, i) => {
+      const own = rig.parts[i];
+      to.set([
+        own?.at[0] ?? 0, own?.at[1] ?? 0, part.dx, part.dy,
+        part.turn, part.grow, part.show, part.moved && own ? 1 : 0,
+        own?.fill?.[0] ?? 1e4, own?.fill?.[1] ?? 0, own?.under ? 1 : own?.over ? 2 : 0, own?.solid ? 1 : 0,
+      ], at + 24 + i * 12);
     });
+    this.extras.forEach((extra, i) => to.set([extra.kind, extra.t, extra.x, extra.y, extra.way, extra.size, extra.much, extra.seed], at + 60 + i * 8));
   }
 }
+/** Half of the largest drawing, and how far each of the extras reaches, in its own size. */
+const REACH = 108;
+const EXTENT = [0, 1.18, 1.2, 1.3, 1.36, 1.45, 1.1, 1.55, 1.02];
 const MIDDLE: Spot = [0, 0];
 const UP = -Math.PI / 2;
 

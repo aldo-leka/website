@@ -1,6 +1,7 @@
 // The body of the site in two programs (docs/living.md). SHAPE works out the surface, only when the page or the canvas has
 // moved to another place; LIGHT draws the picture from it, every time.
 
+import { PRISM } from "./prism.ts";
 import { WALL } from "./wall.ts";
 import { WAVING } from "./wave.ts";
 
@@ -74,14 +75,7 @@ vec3 rainbow(float x) { return 0.5 + 0.5 * cos(6.2831853 * (x + vec3(0.0, 0.67, 
 
 struct Shine { float gloss; float glow; vec3 hue; float film; };
 
-// The colours of the hologram film, once: rose on the inside, violet on the outside.
-vec3 prism(float t) {
-  vec3 c = mix(vec3(1.0, 0.36, 0.56), vec3(1.0, 0.72, 0.36), smoothstep(0.0, 0.28, t));
-  c = mix(c, vec3(0.5, 0.95, 0.74), smoothstep(0.26, 0.5, t));
-  c = mix(c, vec3(0.34, 0.74, 1.0), smoothstep(0.46, 0.72, t));
-  return mix(c, vec3(0.68, 0.46, 1.0), smoothstep(0.68, 1.0, t));
-}
-
+${PRISM}
 // One long bright window. White in the middle, and on both sides, once, the colours that a hologram makes of it.
 Shine shineAt(vec2 q) {
   vec2 r = q - uLight.xy;
