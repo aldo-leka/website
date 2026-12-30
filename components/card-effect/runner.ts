@@ -19,6 +19,8 @@ const HEAVY_FRAMES = 24;
 /** Slower than this, again and again: not even a quarter of the pixels would help, and the ordinary cards are better. */
 const STUCK_MS = 180;
 const STUCK_FRAMES = 10;
+/** Nobody has touched the page for so long and no song runs: the shine stands still until somebody does. */
+const SLEEP_MS = 60_000;
 
 /** What the card is doing, told by whoever owns it. */
 export interface Showing {
@@ -242,6 +244,10 @@ export class CardPicture {
   get element() {
     return this.card;
   }
+
+  get running() {
+    return this.showing.runs;
+  }
 }
 
 class Runner {
@@ -256,6 +262,7 @@ class Runner {
   private last = 0;
   private heavy = 0;
   private stuck = 0;
+  private touchedAt = 0;
   private ratio = MAX_RATIO;
 
   add(picture: CardPicture): () => void {
@@ -267,7 +274,12 @@ class Runner {
       );
       this.calm = window.matchMedia("(prefers-reduced-motion: reduce)");
       this.calm.addEventListener("change", () => this.wake());
-      window.addEventListener("resize", () => this.wake());
+      const touched = () => {
+        this.touchedAt = performance.now();
+        this.wake();
+      };
+      touched();
+      for (const what of ["resize", "scroll", "pointermove", "pointerdown", "keydown", "focus"]) window.addEventListener(what, touched, { passive: true });
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => this.wake());
       this.watcher = new IntersectionObserver(
         (entries) => {
@@ -339,7 +351,8 @@ class Runner {
     this.measured.between = gap;
     this.measured.frames += 1;
     // Without motion one picture is enough; the next one comes when something changes.
-    if (!still || waiting) this.raf = requestAnimationFrame(this.frame);
+    const asleep = now - this.touchedAt > SLEEP_MS && !cards.some((one) => one.running);
+    if ((!still && !asleep) || waiting) this.raf = requestAnimationFrame(this.frame);
     else this.last = 0;
   };
 

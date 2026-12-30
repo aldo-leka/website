@@ -2469,6 +2469,36 @@ html[dir="rtl"] .listening-line > span {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* A long title takes a second line; what does not fit then rolls by (Whole in ListeningCard.tsx). The card keeps its size. */
+.listening-text .listening-title {
+  max-height: calc(2 * var(--line-high));
+  line-height: var(--line-high);
+  white-space: normal;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.listening-text p[data-rolls] {
+  margin-inline: -8px;
+  padding-inline: 8px;
+  text-overflow: clip;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8px calc(100% - 8px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8px calc(100% - 8px), transparent);
+}
+.listening-text p[data-rolls] > bdi {
+  display: inline-block;
+  animation: listening-roll var(--roll) ease-in-out infinite alternate;
+}
+@keyframes listening-roll {
+  0%,
+  18% {
+    transform: none;
+  }
+  82%,
+  100% {
+    transform: translateX(var(--way));
+  }
+}
 .listening-state {
   display: flex;
   align-items: center;
@@ -2520,10 +2550,10 @@ html[dir="rtl"] .listening-line > span {
   }
 }
 .listening-title {
+  --line-high: 21px;
   font-size: 17px;
   font-weight: 720;
   letter-spacing: -0.02em;
-  line-height: 24px;
 }
 .listening-artist {
   height: 20px;
@@ -3188,8 +3218,8 @@ html[data-script="non-latin"] .cork-stamp {
     line-height: 17px;
   }
   .listening-title {
+    --line-high: 17.5px;
     font-size: 15.5px;
-    line-height: 21px;
   }
   .listening-artist {
     height: 18px;
@@ -3287,6 +3317,16 @@ html[data-script="non-latin"] .cork-stamp {
   .listening-text.is-new,
   .listening-disc::after,
   .listening-bars i {
+    animation: none;
+  }
+  /* It does not roll then: the finger or the mouse moves it. */
+  .listening-text p[data-rolls] {
+    position: relative;
+    z-index: 2;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .listening-text p[data-rolls] > bdi {
     animation: none;
   }
   .listening-gleam {

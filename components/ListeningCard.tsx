@@ -38,6 +38,38 @@ const hideCover = (event: SyntheticEvent<HTMLImageElement>) => {
 const needsPlayerFirst = () => "GestureEvent" in window;
 
 /** What Aldo himself has on, and listening along with him (docs/listening.md). The rules are in lib/listen-along.ts. */
+/**
+ * A line that can always be read to its end (Aldo, 30 December 2026: never a bare "…"): the title may take a second line,
+ * and what is longer still rolls by, slowly.
+ */
+function Whole({ className, text }: { className: string; text: string }) {
+  const line = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    const room = line.current;
+    const words = room?.firstElementChild;
+    if (!room || !words) return;
+    const fit = () => {
+      delete room.dataset.rolls;
+      const over = Math.max(words.getBoundingClientRect().height - room.getBoundingClientRect().height, room.scrollHeight - room.clientHeight);
+      if (over < 4 && room.scrollWidth <= room.clientWidth + 1) return;
+      room.dataset.rolls = "";
+      // 16: the soft ends of the line.
+      const way = (words as HTMLElement).offsetWidth - room.clientWidth + 16;
+      room.style.setProperty("--way", `${Math.round(getComputedStyle(room).direction === "rtl" ? way : -way)}px`);
+      room.style.setProperty("--roll", `${Math.round(way / 22) + 5}s`);
+    };
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(room.parentElement!);
+    void document.fonts?.ready.then(fit);
+    return () => sizes.disconnect();
+  }, [text]);
+  return (
+    <p ref={line} className={className}>
+      <bdi>{text}</bdi>
+    </p>
+  );
+}
+
 export function ListeningCard({
   initial,
   locale,
@@ -242,12 +274,8 @@ export function ListeningCard({
             </>
           ) : null}
         </p>
-        <p className="listening-title">
-          <bdi>{song.title}</bdi>
-        </p>
-        <p className="listening-artist">
-          <bdi>{song.artists}</bdi>
-        </p>
+        <Whole className="listening-title" text={song.title} />
+        <Whole className="listening-artist" text={song.artists} />
       </div>
       <span className="sr-only" role="status">
         {news}
