@@ -72,7 +72,12 @@ export class Painter {
       premultipliedAlpha: true,
       failIfMajorPerformanceCaveat: true,
     });
-    return gl ? new Painter(canvas, gl, onLost, onBack) : null;
+    if (!gl) return null;
+    // Not every browser admits it: the name of its graphics card does.
+    const names = gl.getExtension("WEBGL_debug_renderer_info");
+    const card = String(gl.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card)) return null;
+    return new Painter(canvas, gl, onLost, onBack);
   }
 
   private constructor(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, onLost: () => void, onBack: () => void) {

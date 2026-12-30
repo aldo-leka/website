@@ -17,9 +17,9 @@ const TURN_MS = 3600;
 /** Slower than this for a while: fewer pixels. */
 const HEAVY_MS = 52;
 const HEAVY_FRAMES = 24;
-/** The page itself waits this long for our painting, so many times in a row: then the ordinary cards are better. */
-const STUCK_MS = 90;
-const STUCK_FRAMES = 5;
+/** The page itself waits this long for our painting, again and again: then the ordinary cards are better. */
+const STUCK_MS = 45;
+const STUCK_FRAMES = 12;
 
 /** What the card is doing, told by whoever owns it. */
 export interface Showing {
@@ -334,7 +334,7 @@ class Runner {
     }
     painter.keep(shown);
     this.measured.paint = performance.now() - before;
-    this.stuck = this.measured.paint > STUCK_MS ? this.stuck + 1 : 0;
+    this.stuck = this.measured.paint > STUCK_MS ? this.stuck + 1 : Math.max(0, this.stuck - 1);
     if (this.stuck >= STUCK_FRAMES) {
       this.painter = null;
       this.pictures.forEach((one) => one.hide());
