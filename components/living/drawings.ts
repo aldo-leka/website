@@ -45,14 +45,16 @@ export interface Scene {
   /** Fast enough for tricks, and fast enough to play without being asked. */
   tricks: boolean;
   lively: boolean;
+  /** Another number whenever the page has changed: then the next two have to be asked again. */
+  layout: number;
   /** How much of a square of the page lies behind words or a graph, from 0 to 1. */
   covered: (x: number, y: number, half: number) => number;
   /** Is there a map, a graph or a number at this place? A drawing in the middle of it does not hang there at all. */
   cleared: (x: number, y: number) => boolean;
 }
 interface Piece { x: number; y: number; id: number; rig: Rig; trick: Trick; side: number }
-interface Free { key: string; x: number; y: number; words: number }
-interface Sheet { units: readonly [number, number]; pieces: Piece[] }
+interface Free { key: number; x: number; y: number }
+interface Sheet { number: number; units: readonly [number, number]; pieces: Piece[] }
 
 /** What the picture needs to find a drawing in the tables: units across and down, repeats beside each other, first row; first
  * repeat; and which of those that act are of this wallpaper: from, how many. */
@@ -84,6 +86,7 @@ function sheetOf(name: string): Sheet {
   const paint = name === "watercolour";
   const rigs = paint ? PAINT : name === "constellations" ? STARRY : LINE;
   const sheet = {
+    number: sheets.size,
     units,
     pieces: pieces.map(([title, x, y, unit, turn], i) => {
       const own = rigs[title];
@@ -107,7 +110,10 @@ export class Drawings {
   private hits: Wave[] = [];
   private able = false;
   /** Those that play without a wave: since when. */
-  private readonly solo = new Map<string, number>();
+  private readonly solo = new Map<number, number>();
+  /** How much of each drawing lies behind words; below zero: it hangs before a graph and is not there. */
+  private readonly behind = new Map<number, number>();
+  private layout = -1;
   private soloAt = 0;
   private soloScroll = 0;
   private touchedAt = 0;
@@ -131,10 +137,12 @@ export class Drawings {
   }
 
   /** `able`: is the stage there for them? */
-  begin({ now, streaks, scroll }: Scene, able: boolean) {
+  begin({ now, streaks, scroll, layout }: Scene, able: boolean) {
     this.rows = 0;
     this.acting = 0;
     this.able = able;
+    if (layout !== this.layout || this.behind.size > 4_000) this.behind.clear();
+    this.layout = layout;
     // An earlier wave decides who was busy when the next one came, so it is forgotten late.
     this.hits = streaks || !able ? [] : this.hits.filter((one) => now - one.since < one.lasts + 2 * LONGEST_TRICK);
     for (const [key, since] of this.solo) if (streaks || now - since > AGAIN_MS || now < since) this.solo.delete(key);
@@ -157,23 +165,25 @@ export class Drawings {
     return this.dice / 2147483647;
   }
 
-  /** One drawing plays without a wave: when the page has stood still for a while, when enough of it has gone by, or under the mouse. */
+  /** Is it time for one to play without a wave: when the page has stood still for a while, when enough of it has gone by, or under the mouse? */
+  private due({ now, alone, scroll, mouse }: Scene) {
+    return Math.abs(scroll - this.soloScroll) > APART_PX || (alone > ALONE_MS && now > this.soloAt) || (!!mouse && now - this.touchedAt > TOUCH_MS);
+  }
+
   private invite(free: Free[], scene: Scene) {
-    const { now, alone, scroll, mouse } = scene;
+    const { now, scroll, mouse } = scene;
     // Where only a few hang freely they take turns faster.
-    const again = Math.min(AGAIN_MS, 1_800 + 900 * free.filter((one) => one.words <= IN_FRONT).length);
-    const fresh = free.filter((one) => one.words <= IN_FRONT && now - (this.solo.get(one.key) ?? -Infinity) > again);
-    if (mouse && now - this.touchedAt > TOUCH_MS) {
-      const under = fresh.find((one) => Math.hypot(one.x - mouse.x, one.y - mouse.y) < 46);
-      if (under) {
-        this.solo.set(under.key, now);
-        this.touchedAt = now;
-      }
+    const again = Math.min(AGAIN_MS, 1_800 + 900 * free.length);
+    const fresh = free.filter((one) => now - (this.solo.get(one.key) ?? -Infinity) > again);
+    const under = mouse && now - this.touchedAt > TOUCH_MS && fresh.find((one) => Math.hypot(one.x - mouse.x, one.y - mouse.y) < 46);
+    if (under) {
+      this.solo.set(under.key, now);
+      this.touchedAt = now;
+      return;
     }
-    const gone = Math.abs(scroll - this.soloScroll);
-    if (!(gone > APART_PX || (alone > ALONE_MS && now > this.soloAt))) return;
+    if (Math.abs(scroll - this.soloScroll) <= APART_PX && (scene.alone <= ALONE_MS || now <= this.soloAt)) return;
     this.soloScroll = scroll;
-    this.soloAt = now + APART_MS[free.length > 20 ? 1 : 0] * (1 + this.chance());
+    this.soloAt = now + APART_MS[scene.page > 640 ? 1 : 0] * (1 + this.chance());
     const one = fresh[Math.floor(this.chance() * fresh.length)];
     if (one) this.solo.set(one.key, now);
   }
@@ -181,7 +191,7 @@ export class Drawings {
   /** Every drawing between the top and the bottom of the canvas. `size`: the width of one repeat of the wallpaper. */
   add(name: string, size: number, scene: Scene): Found {
     const { page, top, bottom, scroll, time, light, streaks, view, now, covered, cleared } = scene;
-    const { units, pieces } = sheetOf(name);
+    const { number, units, pieces } = sheetOf(name);
     const { table, wide, pose } = this;
     const scale = size / units[0];
     const tall = units[1] * scale;
@@ -191,13 +201,21 @@ export class Drawings {
     const start = this.rows, from = this.acting;
     const c = Math.cos(light.turn), s = Math.sin(light.turn);
     const room = 130 * scale + 60;
+    const small = scale < 0.4;
     // Those that wait for the end of their own trick or of a wave are not asked.
-    const free: Free[] | null = scene.lively && this.able && !streaks && start === 0 && !this.hits.some((one) => now - one.since < one.lasts) ? [] : null;
+    const free: Free[] | null = scene.lively && this.able && !streaks && start === 0 && this.due(scene) && !this.hits.some((one) => now - one.since < one.lasts) ? [] : null;
     for (let j = 0; j < down; j++) for (let i = 0; i < across; i++) for (const piece of pieces) {
       const x = (firstX + i) * size + piece.x * scale;
       const y = (firstY + j) * tall + piece.y * scale;
       const o = ((start + j * across + i) * wide + piece.id) * 4;
-      if (x < -room || x > page + room || y < top - room || y > bottom + room || cleared(x, y)) {
+      if (x < -room || x > page + room || y < top - room || y > bottom + room) {
+        table[o + 3] = -1;
+        continue;
+      }
+      const key = (((firstY + j + 1) * 32 + i) * 64 + piece.id) * 4 + number;
+      let words = this.behind.get(key);
+      if (words === undefined) this.behind.set(key, words = cleared(x, y) ? -1 : covered(x, y, (small ? 100 : 85) * scale));
+      if (words < 0) {
         table[o + 3] = -1;
         continue;
       }
@@ -209,13 +227,11 @@ export class Drawings {
       pose.glow = Math.exp((-side * side) / 70000 - (streaks ? 0 : (v * v) / 900000));
       const id = piece.id - 1;
       // Never quite still; behind words nearly.
-      const words = streaks ? 1 : covered(x, y, (scale < 0.4 ? 100 : 85) * scale);
       const loose = (0.45 + 0.55 * Math.abs(Math.sin(id * 2.4))) * (1 - 0.8 * words);
       const { glow } = pose;
       pose.lean = (0.018 + 0.03 * loose) * Math.sin(time * (0.55 + 0.5 * loose) + id) + 0.1 * pose.glow * Math.sin(id * 3.1 + time * 0.4);
       pose.wide = pose.high = 1 + 0.05 * glow;
-      const key = `${name} ${firstX + i} ${firstY + j} ${piece.id}`;
-      if (free && x > 12 && x < page - 12 && y > scroll + 30 && y < scroll + view - 30) free.push({ key, x, y, words });
+      if (free && words <= IN_FRONT && x > 12 && x < page - 12 && y > scroll + 30 && y < scroll + view - 30) free.push({ key, x, y });
       const { y: lag } = this.lag;
       if (lag) {
         // Paper on a pin: the light ones swing further than the heavy ones.

@@ -69,6 +69,7 @@ export class LivingBody {
   private calm!: WebGLTexture;
   /** The same calm, small and to be read here: how much of a drawing lies behind words. */
   private quiet: { data: Uint8ClampedArray; w: number; h: number } | null = null;
+  private layout = 0;
   private readonly wall: Wall;
   private bodies: Body[] = [];
   private photos: Photo[] = [];
@@ -459,6 +460,7 @@ export class LivingBody {
     const pen = few.getContext("2d", { willReadFrequently: true })!;
     pen.imageSmoothingQuality = "high";
     pen.drawImage(both.canvas, 0, 0, few.width, few.height);
+    this.layout += 1;
     this.quiet = { data: pen.getImageData(0, 0, few.width, few.height).data, w: few.width, h: few.height };
   }
 
@@ -624,7 +626,7 @@ export class LivingBody {
     const paper = mode === "dark" ? [22 / 255, 23 / 255, 29 / 255] : [254 / 255, 253 / 255, 250 / 255];
     const hung = this.wall.hang(this.wall.turn(now, still), {
       page: this.page.w, top: this.origin, bottom: this.origin + this.height, scroll: shown, time, now,
-      light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, covered: this.covered, cleared: this.cleared,
+      light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, layout: this.layout, covered: this.covered, cleared: this.cleared,
       view: view.h, alone: now - this.touchedAt, tricks: this.spared < 2, lively: !this.spared && now - this.started > 1500 && now - this.touchedAt < SLEEP_AFTER,
       mouse: pointer && pointer.strong === 1 && now - pointer.at < 200 ? { x: pointer.x, y: pointer.y + scroll } : null,
     }, {
