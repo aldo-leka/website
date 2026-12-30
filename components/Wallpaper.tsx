@@ -10,6 +10,8 @@ const FADE_MS = 2_000;
 const EARLY_MS = 6_000;
 /** Time to draw the coming picture while it is still see-through, so the fade itself only blends. */
 const DRAW_MS = 400;
+/** A fade starts when the page has not moved for this long: scrolling comes first. */
+const STILL_MS = 400;
 
 const wait = (ms: number) => new Promise<void>((done) => window.setTimeout(done, ms));
 
@@ -31,6 +33,7 @@ export function Wallpaper() {
     let turn = 0;
     let fading = false;
     let gone = false;
+    let scrolledAt = -Infinity;
 
     const load = async (layer: Element) => {
       const url = pictureOf(layer);
@@ -59,6 +62,7 @@ export function Wallpaper() {
       if (mine !== turn) return;
       const next = (here + 1) % layers.length;
       const [arrived] = await Promise.all([load(layers[next]), wait(EARLY_MS)]);
+      while (mine === turn && performance.now() - scrolledAt < STILL_MS) await wait(100);
       if (mine !== turn) return;
       if (arrived) {
         fading = true;
@@ -87,17 +91,23 @@ export function Wallpaper() {
       void stand();
     };
 
+    const scrolled = () => {
+      scrolledAt = performance.now();
+    };
+
     void load(layers[here]);
     void stand();
     otherFiles.forEach((media) => media.addEventListener("change", change));
     still.addEventListener("change", stand);
     document.addEventListener("visibilitychange", stand);
+    window.addEventListener("scroll", scrolled, { passive: true });
     return () => {
       gone = true;
       turn++;
       otherFiles.forEach((media) => media.removeEventListener("change", change));
       still.removeEventListener("change", stand);
       document.removeEventListener("visibilitychange", stand);
+      window.removeEventListener("scroll", scrolled);
     };
   }, []);
 

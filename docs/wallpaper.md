@@ -8,7 +8,7 @@ constellations, then round again (Aldo, 30 Dec 2026). Each stands for 15 seconds
 - The wall scrolls with the page and repeats without a seam.
 - The next picture is fetched 6 seconds before its turn and decoded before its fade. When it does not arrive, the present
   one stays and it is tried again a turn later.
-- A hidden tab stands still. With reduced motion, data saver or without JavaScript only the first drawing is loaded.
+- A fade waits while somebody scrolls, and a hidden tab stands still. With reduced motion, data saver or without JavaScript only the first drawing is loaded.
 - Only files of the mode in use are loaded, and phones get smaller ones.
 
 Dark mode follows the visitor's device, also when it changes while the page is open. There is no switch on the site (Aldo,
