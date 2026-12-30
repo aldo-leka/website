@@ -171,7 +171,11 @@
     "listeningLast": "{time} szólt",
     "listeningLastPlain": "Utoljára ez szólt",
     "listeningPlay": "Lejátszás",
-    "listeningClose": "Bezárás"
+    "listeningPause": "Szünet",
+    "listeningClose": "Bezárás",
+    "listeningWaiting": "Várakozás a következő dalomra",
+    "listeningStopped": "Abbahagytam a zenehallgatást",
+    "listeningRefused": "Ez a dal itt nem játszható le"
   },
   "about": {
     "title": "Szia! <u>Aldo</u> vagyok",

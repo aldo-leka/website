@@ -171,7 +171,11 @@
     "listeningLast": "ଶୁଣିଥିଲି {time}",
     "listeningLastPlain": "ଶେଷଥର ଶୁଣିଥିଲି",
     "listeningPlay": "ଚଲାନ୍ତୁ",
-    "listeningClose": "ବନ୍ଦ କରନ୍ତୁ"
+    "listeningPause": "ବିରତି",
+    "listeningClose": "ବନ୍ଦ କରନ୍ତୁ",
+    "listeningWaiting": "ମୋର ପରବର୍ତ୍ତୀ ଗୀତର ଅପେକ୍ଷା",
+    "listeningStopped": "ମୁଁ ଶୁଣିବା ବନ୍ଦ କରିଛି",
+    "listeningRefused": "ଏହି ଗୀତ ଏଠାରେ ବାଜେ ନାହିଁ"
   },
   "about": {
     "title": "ନମସ୍କାର! ମୁଁ <u>Aldo</u>",

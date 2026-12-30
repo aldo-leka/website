@@ -171,7 +171,11 @@
     "listeningLast": "Última escolta {time}",
     "listeningLastPlain": "Última escolta",
     "listeningPlay": "Reprodueix",
-    "listeningClose": "Tanca"
+    "listeningPause": "Pausa",
+    "listeningClose": "Tanca",
+    "listeningWaiting": "Esperant la meva pròxima cançó",
+    "listeningStopped": "He deixat d’escoltar",
+    "listeningRefused": "Aquesta cançó no es pot reproduir aquí"
   },
   "about": {
     "title": "Hola! Soc l'<u>Aldo</u>",

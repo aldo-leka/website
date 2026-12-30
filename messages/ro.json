@@ -171,7 +171,11 @@
     "listeningLast": "Ascultat {time}",
     "listeningLastPlain": "Ultima ascultare",
     "listeningPlay": "Redă",
-    "listeningClose": "Închide"
+    "listeningPause": "Pauză",
+    "listeningClose": "Închide",
+    "listeningWaiting": "Se așteaptă următoarea mea melodie",
+    "listeningStopped": "Am încetat să ascult",
+    "listeningRefused": "Melodia aceasta nu poate fi redată aici"
   },
   "about": {
     "title": "Salut! Sunt <u>Aldo</u>",

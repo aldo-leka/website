@@ -171,7 +171,11 @@
     "listeningLast": "കേട്ടത് {time}",
     "listeningLastPlain": "അവസാനം കേട്ടത്",
     "listeningPlay": "പ്ലേ ചെയ്യുക",
-    "listeningClose": "അടയ്ക്കുക"
+    "listeningPause": "താൽക്കാലികമായി നിർത്തുക",
+    "listeningClose": "അടയ്ക്കുക",
+    "listeningWaiting": "എന്റെ അടുത്ത പാട്ടിനായി കാത്തിരിക്കുന്നു",
+    "listeningStopped": "ഞാൻ കേൾക്കുന്നത് നിർത്തി",
+    "listeningRefused": "ഈ പാട്ട് ഇവിടെ പ്ലേ ആകില്ല"
   },
   "about": {
     "title": "ഹേയ്! ഞാൻ <u>Aldo</u> ആണ്",

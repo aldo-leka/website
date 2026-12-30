@@ -171,7 +171,11 @@
     "listeningLast": "آخر استماع {time}",
     "listeningLastPlain": "آخر استماع",
     "listeningPlay": "تشغيل",
-    "listeningClose": "إغلاق"
+    "listeningPause": "إيقاف مؤقت",
+    "listeningClose": "إغلاق",
+    "listeningWaiting": "أنتظر أغنيتي التالية",
+    "listeningStopped": "توقفت عن الاستماع",
+    "listeningRefused": "هذه الأغنية لا تعمل هنا"
   },
   "about": {
     "title": "مرحبًا! أنا <u>Aldo</u>",

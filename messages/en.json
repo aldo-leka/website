@@ -171,7 +171,11 @@
     "listeningLast": "Last played {time}",
     "listeningLastPlain": "Last played",
     "listeningPlay": "Play",
-    "listeningClose": "Close"
+    "listeningPause": "Pause",
+    "listeningClose": "Close",
+    "listeningWaiting": "Waiting for my next song",
+    "listeningStopped": "I have stopped listening",
+    "listeningRefused": "This song does not play here"
   },
   "about": {
     "title": "Hey there! I am <u>Aldo</u>",

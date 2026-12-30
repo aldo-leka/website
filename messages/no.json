@@ -171,7 +171,11 @@
     "listeningLast": "Sist spilt {time}",
     "listeningLastPlain": "Sist spilt",
     "listeningPlay": "Spill av",
-    "listeningClose": "Lukk"
+    "listeningPause": "Pause",
+    "listeningClose": "Lukk",
+    "listeningWaiting": "Venter på min neste sang",
+    "listeningStopped": "Jeg har sluttet å lytte",
+    "listeningRefused": "Denne sangen kan ikke spilles her"
   },
   "about": {
     "title": "Hei der! Jeg er <u>Aldo</u>",

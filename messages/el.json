@@ -171,7 +171,11 @@
     "listeningLast": "Έπαιζε {time}",
     "listeningLastPlain": "Τελευταία ακρόαση",
     "listeningPlay": "Αναπαραγωγή",
-    "listeningClose": "Κλείσιμο"
+    "listeningPause": "Παύση",
+    "listeningClose": "Κλείσιμο",
+    "listeningWaiting": "Αναμονή για το επόμενο τραγούδι μου",
+    "listeningStopped": "Σταμάτησα να ακούω",
+    "listeningRefused": "Αυτό το τραγούδι δεν παίζει εδώ"
   },
   "about": {
     "title": "Γεια σας! Είμαι ο <u>Aldo</u>",

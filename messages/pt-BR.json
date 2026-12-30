@@ -171,7 +171,11 @@
     "listeningLast": "Tocou por último {time}",
     "listeningLastPlain": "Tocou por último",
     "listeningPlay": "Tocar",
-    "listeningClose": "Fechar"
+    "listeningPause": "Pausar",
+    "listeningClose": "Fechar",
+    "listeningWaiting": "Esperando minha próxima música",
+    "listeningStopped": "Parei de ouvir",
+    "listeningRefused": "Esta música não toca aqui"
   },
   "about": {
     "title": "Oi! Eu sou o <u>Aldo</u>",

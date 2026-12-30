@@ -171,7 +171,11 @@
     "listeningLast": "Nghe lần cuối {time}",
     "listeningLastPlain": "Nghe lần cuối",
     "listeningPlay": "Phát",
-    "listeningClose": "Đóng"
+    "listeningPause": "Tạm dừng",
+    "listeningClose": "Đóng",
+    "listeningWaiting": "Đang chờ bài hát tiếp theo của tôi",
+    "listeningStopped": "Tôi đã ngừng nghe",
+    "listeningRefused": "Bài hát này không phát được ở đây"
   },
   "about": {
     "title": "Chào bạn! Tôi là <u>Aldo</u>",

@@ -171,7 +171,11 @@
     "listeningLast": "ฟังเมื่อ {time}",
     "listeningLastPlain": "ฟังล่าสุด",
     "listeningPlay": "เล่น",
-    "listeningClose": "ปิด"
+    "listeningPause": "หยุดชั่วคราว",
+    "listeningClose": "ปิด",
+    "listeningWaiting": "กำลังรอเพลงถัดไปของฉัน",
+    "listeningStopped": "ฉันหยุดฟังแล้ว",
+    "listeningRefused": "เพลงนี้เล่นที่นี่ไม่ได้"
   },
   "about": {
     "title": "สวัสดีครับ! ผมชื่อ <u>Aldo</u>",

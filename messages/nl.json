@@ -171,7 +171,11 @@
     "listeningLast": "Gespeeld {time}",
     "listeningLastPlain": "Laatst gespeeld",
     "listeningPlay": "Afspelen",
-    "listeningClose": "Sluiten"
+    "listeningPause": "Pauzeren",
+    "listeningClose": "Sluiten",
+    "listeningWaiting": "Wachten op mijn volgende nummer",
+    "listeningStopped": "Ik ben gestopt met luisteren",
+    "listeningRefused": "Dit nummer speelt hier niet"
   },
   "about": {
     "title": "Hoi! Ik ben <u>Aldo</u>",

@@ -171,7 +171,11 @@
     "listeningLast": "Naposledy hrálo {time}",
     "listeningLastPlain": "Naposledy hrálo",
     "listeningPlay": "Přehrát",
-    "listeningClose": "Zavřít"
+    "listeningPause": "Pozastavit",
+    "listeningClose": "Zavřít",
+    "listeningWaiting": "Čeká se na mou další skladbu",
+    "listeningStopped": "Přestal jsem poslouchat",
+    "listeningRefused": "Tahle skladba tu nejde přehrát"
   },
   "about": {
     "title": "Ahoj! Jsem <u>Aldo</u>",

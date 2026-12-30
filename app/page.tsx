@@ -72,7 +72,11 @@ export default async function HomePage() {
             last: t("home.listeningLast"),
             lastPlain: t("home.listeningLastPlain"),
             play: t("home.listeningPlay"),
+            pause: t("home.listeningPause"),
             close: t("home.listeningClose"),
+            waiting: t("home.listeningWaiting"),
+            stopped: t("home.listeningStopped"),
+            refused: t("home.listeningRefused"),
           }}
         />
       </section>

@@ -171,7 +171,11 @@
     "listeningLast": "Spelades {time}",
     "listeningLastPlain": "Spelades senast",
     "listeningPlay": "Spela",
-    "listeningClose": "Stäng"
+    "listeningPause": "Pausa",
+    "listeningClose": "Stäng",
+    "listeningWaiting": "Väntar på min nästa låt",
+    "listeningStopped": "Jag har slutat lyssna",
+    "listeningRefused": "Den här låten kan inte spelas här"
   },
   "about": {
     "title": "Hej där! Jag är <u>Aldo</u>",

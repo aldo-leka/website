@@ -171,7 +171,11 @@
     "listeningLast": "마지막 재생 {time}",
     "listeningLastPlain": "마지막 재생",
     "listeningPlay": "재생",
-    "listeningClose": "닫기"
+    "listeningPause": "일시정지",
+    "listeningClose": "닫기",
+    "listeningWaiting": "다음 곡을 기다리는 중",
+    "listeningStopped": "지금은 듣고 있지 않아요",
+    "listeningRefused": "이 곡은 여기서 재생되지 않아요"
   },
   "about": {
     "title": "안녕하세요! 저는 <u>Aldo</u>입니다",

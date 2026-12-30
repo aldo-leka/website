@@ -171,7 +171,11 @@
     "listeningLast": "{time} ऐकले",
     "listeningLastPlain": "शेवटचे ऐकले",
     "listeningPlay": "प्ले करा",
-    "listeningClose": "बंद करा"
+    "listeningPause": "थांबवा",
+    "listeningClose": "बंद करा",
+    "listeningWaiting": "माझ्या पुढच्या गाण्याची वाट",
+    "listeningStopped": "मी ऐकणे थांबवले आहे",
+    "listeningRefused": "हे गाणे इथे वाजत नाही"
   },
   "about": {
     "title": "नमस्कार! मी <u>Aldo</u>",

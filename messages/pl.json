@@ -171,7 +171,11 @@
     "listeningLast": "Ostatnio grane {time}",
     "listeningLastPlain": "Ostatnio grane",
     "listeningPlay": "Odtwórz",
-    "listeningClose": "Zamknij"
+    "listeningPause": "Wstrzymaj",
+    "listeningClose": "Zamknij",
+    "listeningWaiting": "Czekamy na mój następny utwór",
+    "listeningStopped": "Już nie słucham",
+    "listeningRefused": "Tego utworu nie da się tu odtworzyć"
   },
   "about": {
     "title": "Cześć! Jestem <u>Aldo</u>",

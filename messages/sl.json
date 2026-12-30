@@ -171,7 +171,11 @@
     "listeningLast": "Predvajano {time}",
     "listeningLastPlain": "Nazadnje predvajano",
     "listeningPlay": "Predvajaj",
-    "listeningClose": "Zapri"
+    "listeningPause": "Začasno ustavi",
+    "listeningClose": "Zapri",
+    "listeningWaiting": "Čakamo na mojo naslednjo skladbo",
+    "listeningStopped": "Nehal sem poslušati",
+    "listeningRefused": "Te skladbe tukaj ni mogoče predvajati"
   },
   "about": {
     "title": "Živijo! Sem <u>Aldo</u>",
