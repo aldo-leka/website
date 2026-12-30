@@ -47,7 +47,7 @@ const yieldToPage = () => new Promise<void>((done) => window.setTimeout(done, 0)
 
 export class LivingBody {
   /** For measuring. */
-  readonly measured = { frames: 0, shapes: 0, paint: 0, between: 0, pixels: 0, bodies: 0, looks: 0, look: 0, quality: 1, tired: 0 };
+  readonly measured = { frames: 0, shapes: 0, paint: 0, between: 0, pixels: 0, bodies: 0, looks: 0, look: 0, quality: 1, tired: 0, spared: 0 };
   /** For filming and tests: a clock that is stepped by hand. */
   hand: number | null = null;
   /** For filming and tests: the light hangs here. */
@@ -84,6 +84,8 @@ export class LivingBody {
   private quality = 1;
   /** 0: every picture the screen shows; 1: fewer; 2: one still picture, the light lies on the page. */
   private tired = 0;
+  /** What the drawings on the wall do: 0 everything, 1 nothing by themselves, 2 no tricks, only the push of a wave. */
+  private spared = 0;
   private dirty = true;
   private measure = true;
   private seen = "";
@@ -300,19 +302,22 @@ export class LivingBody {
     if (alone < GONE_AFTER) this.nap = window.setTimeout(() => this.wake(), Math.max(50, this.wall.dueAt - performance.now() + 20));
   };
 
-  /** Too slow: first fewer pixels, then fewer pictures, then a still one. */
+  /** Too slow: first the drawings do nothing by themselves any more, then they do no tricks, then fewer pixels, then fewer
+   * pictures, then a still one. */
   private weigh(gap: number, pace: number) {
     const late = gap - Math.max(pace, 1000 / 60);
     if (performance.now() - this.started < 1200) return;
     this.heavy = late > 28 ? this.heavy + (late > 150 ? 4 : late > 75 ? 2 : 1) : Math.max(0, this.heavy - 0.5);
     if (this.heavy < 24) return;
     this.heavy = 0;
-    if (this.quality > 0.36) {
+    if (this.spared < 2) this.spared += 1;
+    else if (this.quality > 0.36) {
       this.quality *= 0.7;
       this.height = 0;
     } else this.tired += 1;
     this.measured.quality = this.quality;
     this.measured.tired = this.tired;
+    this.measured.spared = this.spared;
     if (this.still) {
       this.waves = [];
       this.drawn = false;
@@ -609,7 +614,7 @@ export class LivingBody {
     const hung = this.wall.hang(this.wall.turn(now, still), {
       page: this.page.w, top: this.origin, bottom: this.origin + this.height, scroll: shown, time, now,
       light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, covered: this.covered, cleared: this.cleared,
-      view: view.h, alone: now - this.touchedAt, lively: !this.tired && now - this.started > 1500 && now - this.touchedAt < SLEEP_AFTER,
+      view: view.h, alone: now - this.touchedAt, tricks: this.spared < 2, lively: !this.spared && now - this.started > 1500 && now - this.touchedAt < SLEEP_AFTER,
       mouse: pointer && pointer.strong === 1 && now - pointer.at < 200 ? { x: pointer.x, y: pointer.y + scroll } : null,
     }, {
       shape: this.targets[0], calm: this.calm, origin: this.origin, width: this.page.w, height: this.height,

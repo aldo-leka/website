@@ -42,7 +42,8 @@ export interface Scene {
   view: number;
   alone: number;
   mouse: { x: number; y: number } | null;
-  /** Fast enough to play without being asked. */
+  /** Fast enough for tricks, and fast enough to play without being asked. */
+  tricks: boolean;
   lively: boolean;
   /** How much of a square of the page lies behind words or a graph, from 0 to 1. */
   covered: (x: number, y: number, half: number) => number;
@@ -223,7 +224,7 @@ export class Drawings {
       }
       const solo = this.solo.get(key);
       const seen = y > scroll - 120 && y < scroll + view + 120 && this.acting < MOST_ACTS;
-      if (seen && (this.hits.length || solo !== undefined)) this.play(piece, pose, x, y, scale, words, now, solo);
+      if (seen && (this.hits.length || solo !== undefined)) this.play(piece, pose, x, y, scale, scene.tricks ? words : 1, now, solo);
       if (pose.acts) pose.write(this.acts, this.acting++ * BITS * 4, piece.rig, x, y, piece.x / units[0], piece.y / units[1], piece.id);
       table[o] = pose.x;
       table[o + 1] = pose.y;
