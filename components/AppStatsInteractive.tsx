@@ -56,7 +56,7 @@ export function DailyBars({
           return <g key={d.date} onPointerEnter={() => setActive(i)} onPointerDown={() => setActive(i)}>
             <rect x={i * step - gap / 2} y={0} width={step} height={height} fill="transparent" />
             <rect x={i * step} y={height - h} width={bar} height={h} rx={Math.min(3, bar / 3)}
-              fill={on ? "#f7665d" : i === days.length - 1 ? "#b93931" : "#efb39b"} />
+              fill={on ? "var(--coral)" : i === days.length - 1 ? "var(--accent)" : "var(--bar)"} />
           </g>;
         })}
       </svg>

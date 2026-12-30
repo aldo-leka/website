@@ -39,14 +39,14 @@ function WorldMap({
   void app;
   return <MapTip countLabels={countLabels}>
     <svg viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} role="img" aria-label={ariaLabel}>
-      <image href="/apps/armrest/world-dots.svg" width={worldMap.width} height={worldMap.height} />
+      <image className="downloads-land" href="/apps/armrest/world-dots.svg" width={worldMap.width} height={worldMap.height} />
       {shown.map(c => <path key={c.code} d={countryDots[c.code]} stroke="#f7665d" strokeWidth={worldMap.dot}
         strokeLinecap="round" strokeOpacity={(0.35 + 0.65 * Math.sqrt(c.count / max)).toFixed(2)} />)}
       {leaders.map((c, i) => {
         const { x, y } = dotCenter(countryDots[c.code]);
         return <g key={c.code} className="downloads-pulse" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true">
-          <circle cx={x} cy={y} r="3.2" fill="#b93931" />
-          <circle cx={x} cy={y} r="3.2" fill="none" stroke="#b93931" strokeWidth="1.2" className="downloads-ring" />
+          <circle cx={x} cy={y} r="3.2" fill="var(--accent)" />
+          <circle cx={x} cy={y} r="3.2" fill="none" stroke="var(--accent)" strokeWidth="1.2" className="downloads-ring" />
         </g>;
       })}
       {/* Invisible wider copies on top: they close the gaps between the dots, so pointing anywhere in a country counts. */}

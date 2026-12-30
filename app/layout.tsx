@@ -1,13 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/caveat/400.css";
 import "./globals.css";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
+import { Wallpaper } from "@/components/Wallpaper";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
 import { NON_LATIN_SCRIPT_LOCALES } from "@/lib/locales";
 
 export const dynamic = "force-dynamic";
+
+// The browser's own bar in the wall's colour (--paper in globals.css), light and dark.
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fffdf8" },
+    { media: "(prefers-color-scheme: dark)", color: "#16171d" },
+  ],
+};
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -26,6 +36,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} dir={dir} data-script={nonLatin ? "non-latin" : undefined}>
       <body>
+        <Wallpaper />
         <a className="skip-link" href="#main-content">
           {t("common.skipToContent")}
         </a>

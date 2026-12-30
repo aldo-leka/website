@@ -176,17 +176,17 @@ function Trend({
       onPointerDown={pick} onPointerMove={pick}
       onPointerLeave={event => { if (event.pointerType === "mouse") setActive(null); }}
       onKeyDown={step} onFocus={() => setActive(current => current ?? last)} onBlur={() => setActive(null)}>
-      <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#f7665d" stopOpacity=".3" /><stop offset="100%" stopColor="#f7665d" stopOpacity=".025" /></linearGradient></defs>
+      <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--coral)" stopOpacity=".3" /><stop offset="100%" stopColor="var(--coral)" stopOpacity=".025" /></linearGradient></defs>
       {[0, 0.5, 1].map(fraction => <g key={fraction}>
-        <line x1={left} x2={width - right} y1={y(max * fraction)} y2={y(max * fraction)} stroke="#e2dfd7" strokeDasharray="4 5" />
-        <text x={left - 10} y={y(max * fraction) + 4} textAnchor="end" fill="#565863" fontSize="12">{new Intl.NumberFormat(intl, { notation: "compact", maximumFractionDigits: 1 }).format(max * fraction)}</text>
+        <line x1={left} x2={width - right} y1={y(max * fraction)} y2={y(max * fraction)} stroke="var(--line)" strokeDasharray="4 5" />
+        <text x={left - 10} y={y(max * fraction) + 4} textAnchor="end" fill="var(--muted)" fontSize="12">{new Intl.NumberFormat(intl, { notation: "compact", maximumFractionDigits: 1 }).format(max * fraction)}</text>
       </g>)}
       {points.length > 1 && <path d={`${line} L${x(last)},${height - bottom} L${left},${height - bottom} Z`} fill={`url(#${gradient})`} />}
-      <path d={line} fill="none" stroke="#b93931" strokeWidth="2.5" strokeLinejoin="round" />
-      {points.length === 1 && !shown && <circle cx={x(0)} cy={y(points[0].count)} r="4" fill="#b93931" />}
+      <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinejoin="round" />
+      {points.length === 1 && !shown && <circle cx={x(0)} cy={y(points[0].count)} r="4" fill="var(--accent)" />}
       {shown && active !== null && <g aria-hidden="true">
-        <line x1={x(active)} x2={x(active)} y1={top - 6} y2={height - bottom} stroke="#b93931" strokeOpacity=".4" strokeWidth="1.5" />
-        <circle cx={x(active)} cy={y(shown.count)} r="6" fill="#fffdf8" stroke="#b93931" strokeWidth="3" />
+        <line x1={x(active)} x2={x(active)} y1={top - 6} y2={height - bottom} stroke="var(--accent)" strokeOpacity=".4" strokeWidth="1.5" />
+        <circle cx={x(active)} cy={y(shown.count)} r="6" fill="var(--sheet)" stroke="var(--accent)" strokeWidth="3" />
       </g>}
     </svg></div>
     {days.length === 1
