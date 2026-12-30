@@ -45,8 +45,8 @@ export function CardEffect({
 
   return (
     <>
-      <canvas ref={back} className="effect-back" aria-hidden="true" />
-      <canvas ref={art} className="effect-art" aria-hidden="true" />
+      <canvas ref={back} width={0} height={0} className="effect-back" aria-hidden="true" />
+      <canvas ref={art} width={0} height={0} className="effect-art" aria-hidden="true" />
     </>
   );
 }
