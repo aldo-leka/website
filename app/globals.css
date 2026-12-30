@@ -34,6 +34,8 @@
 .chart-readout { display: flex; align-items: baseline; gap: 10px; height: 32px; margin: -10px 0 8px; font-size: 15px; line-height: 32px; white-space: nowrap; overflow: hidden; }
 .chart-readout strong { font-size: 20px; line-height: 32px; font-weight: 750; letter-spacing: -0.02em; color: var(--accent); }
 .chart-readout span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+/* The hint fits in the same height on a phone, on two lines when a language needs them. */
+@media (max-width: 760px) { .chart-readout > span:only-child { font-size: 13px; line-height: 16px; align-self: center; white-space: normal; } }
 .chart-dates { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--muted); }
 .chart-dates.single { justify-content: center; }
 .stats-chart-empty { height: 220px; display: grid; place-items: center; color: var(--muted); font-size: 14px; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0, transparent 54px, var(--light, #e2dfd760) var(--dark, #3d3a3699) 54px, var(--light, #e2dfd760) var(--dark, #3d3a3699) 55px); }
@@ -2138,6 +2140,14 @@ html[data-script="non-latin"] h1,
 html[data-script="non-latin"] h2,
 html[data-script="non-latin"] h3 {
   line-height: 1.28;
+}
+/* Words that are longer than a phone is wide. */
+@media (max-width: 640px) {
+  html:is([lang="ml"], [lang="ta"]) main h1 {
+    font-size: 36px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
 }
 html[data-script="non-latin"] .eyebrow {
   text-transform: none;

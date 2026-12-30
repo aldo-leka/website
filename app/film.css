@@ -1,5 +1,6 @@
 /* Every card is a sheet of see-through hologram film (components/Film.tsx) until the light is there, and where it cannot come
-   (docs/look.md, "Without the light"). On paper and with high contrast the cards are the coloured paper of globals.css. The film is one thing for the whole site, a kind of card only says how dense it is:
+   (docs/look.md, "Without the light"). On paper and with high contrast the cards are the coloured paper of globals.css. The
+   film is one thing for the whole site, a kind of card only says how dense it is:
 
      --film-tint   the card's own colour, a breath of it
      --film-veil   how much paper lies in the film under the words, from 0 (clear) to 1 (the drawings are gone)
