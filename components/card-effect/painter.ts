@@ -61,10 +61,17 @@ export class Painter {
   private quick: { COMPLETION_STATUS_KHR: number } | null = null;
   lost = false;
 
-  /** Null when this browser has no WebGL 2: the card then stays the ordinary one. */
+  /** Null when this browser has no WebGL 2, or draws it without a graphics card (far too slow): the card stays the ordinary one. */
   static create(onLost: () => void, onBack: () => void): Painter | null {
     const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true });
+    const gl = canvas.getContext("webgl2", {
+      alpha: true,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      premultipliedAlpha: true,
+      failIfMajorPerformanceCaveat: true,
+    });
     return gl ? new Painter(canvas, gl, onLost, onBack) : null;
   }
 

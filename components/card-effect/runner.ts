@@ -17,6 +17,9 @@ const TURN_MS = 3600;
 /** Slower than this for a while: fewer pixels. */
 const HEAVY_MS = 52;
 const HEAVY_FRAMES = 24;
+/** The page itself waits this long for our painting, so many times in a row: then the ordinary cards are better. */
+const STUCK_MS = 90;
+const STUCK_FRAMES = 5;
 
 /** What the card is doing, told by whoever owns it. */
 export interface Showing {
@@ -254,6 +257,7 @@ class Runner {
   private raf = 0;
   private last = 0;
   private heavy = 0;
+  private stuck = 0;
   private ratio = MAX_RATIO;
 
   add(picture: CardPicture): () => void {
@@ -330,6 +334,12 @@ class Runner {
     }
     painter.keep(shown);
     this.measured.paint = performance.now() - before;
+    this.stuck = this.measured.paint > STUCK_MS ? this.stuck + 1 : 0;
+    if (this.stuck >= STUCK_FRAMES) {
+      this.painter = null;
+      this.pictures.forEach((one) => one.hide());
+      return;
+    }
     this.measured.between = gap;
     this.measured.frames += 1;
     // Without motion one picture is enough; the next one comes when something changes.
