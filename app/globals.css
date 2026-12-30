@@ -2098,6 +2098,10 @@ html[dir="rtl"] .product-note {
     right: auto;
     left: 24px;
   }
+  .shift-product-visual .product-note:lang(ta),
+  .shift-product-visual .product-note:lang(ml) {
+    font-size: 21px;
+  }
 }
 html[dir="rtl"] .about-doodle {
   padding-left: 0;
