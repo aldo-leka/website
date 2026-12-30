@@ -109,7 +109,8 @@ export class LivingBody {
     this.canvas = canvas;
     this.overCanvas = over;
     this.fail = fail;
-    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance" });
+    // Without a real graphics card the ordinary page is better.
+    const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
     if (!gl) throw new Error("no WebGL2");
     this.gl = gl;
     this.wall = new Wall(gl, () => this.now(), () => this.darkQuery.matches, () => this.view.w <= 640);
