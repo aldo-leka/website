@@ -86,8 +86,8 @@
 .downloads-map { margin: 22px 0 6px; align-self: start; position: sticky; top: 24px; }
 .downloads-map svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .downloads-map path { stroke-width: 2.9px; }
-/* The land without downloads is a picture of its own, in light sand. */
-.downloads-land { opacity: var(--light, 1) var(--dark, 0.24); }
+/* The land without downloads is a picture of its own, in calm grey. */
+.downloads-land { opacity: var(--light, 0.8) var(--dark, 0.62); }
 .downloads-hit { pointer-events: stroke; cursor: pointer; }
 .downloads-tip.map { transform: translate(-50%, calc(-100% - 12px)); }
 .downloads-ring { transform-box: fill-box; transform-origin: center; animation: downloads-ring 2.4s ease-out infinite; animation-delay: inherit; }
@@ -160,8 +160,6 @@
   --foil: linear-gradient(90deg, var(--light, #d9517b, #cf8730 24%, #36a274 47%, #2f8fc4 70%, #8a69dc) var(--dark, #ff9dbb, #ffd08c 24%, #9beab8 47%, #8fd8f6 70%, #c5a6ff));
   /* Graphs: the cool side of the same film, deep enough to stand on it */
   --bar: var(--light, #6a55c6) var(--dark, #a795f2);
-  /* The small dots of a map. */
-  --bar-dots: var(--light, #5540b8) var(--dark, #cabfff);
   --bar-foil: linear-gradient(90deg, var(--light, #1f719f, #6a55c6) var(--dark, #6fc0ea, #b39df8));
 
   /* Two corners: every sheet has the first, a thing that lies in a sheet the second. What you press is round. */

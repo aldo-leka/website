@@ -13,6 +13,9 @@ const RIDERS = ".cork-hero-copy, .site-header nav, .visit-counter, .button, :has
 const PHOTOS = ".cork-art-icon img, .cork-card-art .phone, .cork-card-art .tile-illustration, .cork-corner-icon, .product-visual .phone, .product-visual > img";
 const PHOTO_ROOM = ".cork-card-art, .product-visual";
 
+/** To be read as a picture or a number: no drawings behind these, only clear glass, and the light. */
+const CLEAR = ".downloads-map, .downloads-bars, .stats-chart, .stats-chart-empty, .stats-ranking, .stats-tile > strong, .chart-readout, main table";
+
 const MOST_PIXELS_PHONE = 2_000_000;
 const MOST_PIXELS = 4_200_000;
 const REST_MS = 1000 / 30;
@@ -111,7 +114,7 @@ export class LivingBody {
     this.noise = this.texture(gl.LINEAR, gl.REPEAT);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 256, 256, 0, gl.RGBA, gl.UNSIGNED_BYTE, calmWater(256));
     this.calm = this.texture(gl.LINEAR, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0]));
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, 1, 1, 0, gl.RG, gl.UNSIGNED_BYTE, new Uint8Array([0, 0]));
   }
 
   private program(fragment: string) {
@@ -373,41 +376,52 @@ export class LivingBody {
     this.dirty = true;
   }
 
-  /** Where there are words the glass is calm. One small picture of the whole page, softened by its own size. */
+  /**
+   * Where there are words the glass is calm (red), and where there is a map, a graph or a number no drawing shows through it
+   * (green). One small picture of the whole page.
+   */
   private words(left: number, top: number) {
-    const scale = 1 / 6;
-    const sheet = document.createElement("canvas");
-    sheet.width = Math.max(1, Math.ceil(this.page.w * scale));
-    sheet.height = Math.max(1, Math.min(4096, Math.ceil(this.page.h * scale)));
-    const pen = sheet.getContext("2d");
-    if (!pen) return;
-    pen.fillStyle = "#000";
-    pen.fillRect(0, 0, sheet.width, sheet.height);
+    const wide = Math.max(1, Math.ceil(this.page.w / 6));
+    const high = Math.max(1, Math.min(4096, Math.ceil(this.page.h / 6)));
+    const across = wide / this.page.w;
+    const down = high / this.page.h;
+    const sheet = (width: number, height: number) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(width));
+      canvas.height = Math.max(1, Math.round(height));
+      const pen = canvas.getContext("2d")!;
+      pen.imageSmoothingQuality = "high";
+      return { canvas, pen };
+    };
+    const words = sheet(wide, high);
+    const clear = sheet(wide, high);
+    const mark = (pen: CanvasRenderingContext2D, box: DOMRect, x: number, y: number) =>
+      pen.fillRect((box.left + left - x) * across, (box.top + top - y) * down, (box.width + 2 * x) * across, (box.height + 2 * y) * down);
     const range = document.createRange();
-    pen.fillStyle = "#fff";
+    words.pen.fillStyle = "#f00";
     const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let text = texts.nextNode(); text; text = texts.nextNode()) {
       if (!text.textContent?.trim() || text.parentElement?.closest("script, style, noscript, option, .phone, .sr-only, .skip-link")) continue;
       // Handwriting stands over a bright edge of the glass: calm, but no wider than needed.
       const more = text.parentElement?.closest(".handwritten") ? 9 : 16;
       range.selectNodeContents(text);
-      for (const box of range.getClientRects()) {
-        if (box.width > 2 && box.height > 2) pen.fillRect((box.left + left - more) * scale, (box.top + top - more * 0.6) * scale, (box.width + 2 * more) * scale, (box.height + 1.2 * more) * scale);
-      }
+      for (const box of range.getClientRects()) if (box.width > 2 && box.height > 2) mark(words.pen, box, more, more * 0.6);
     }
-    // Soft edges: smaller and larger again, because Safari's canvas has no blur.
-    const small = document.createElement("canvas");
-    small.width = Math.max(1, Math.round(sheet.width / 3));
-    small.height = Math.max(1, Math.round(sheet.height / 3));
-    const smallPen = small.getContext("2d");
-    if (smallPen) {
-      smallPen.imageSmoothingQuality = pen.imageSmoothingQuality = "high";
-      smallPen.drawImage(sheet, 0, 0, small.width, small.height);
-      pen.drawImage(small, 0, 0, sheet.width, sheet.height);
+    clear.pen.fillStyle = "#0f0";
+    for (const element of document.querySelectorAll(CLEAR)) mark(clear.pen, element.getBoundingClientRect(), 22, 18);
+    // Soft edges: smaller and larger again, because Safari's canvas has no blur. The drawings melt away over a wider strip.
+    const both = sheet(wide, high);
+    both.pen.fillStyle = "#000";
+    both.pen.fillRect(0, 0, wide, high);
+    both.pen.globalCompositeOperation = "lighter";
+    for (const [one, soft] of [[words, 3], [clear, 5]] as const) {
+      const small = sheet(wide / soft, high / soft);
+      small.pen.drawImage(one.canvas, 0, 0, small.canvas.width, small.canvas.height);
+      both.pen.drawImage(small.canvas, 0, 0, wide, high);
     }
     const { gl } = this;
     gl.bindTexture(gl.TEXTURE_2D, this.calm);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, sheet);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, both.canvas);
   }
 
   /** The canvas lies in the page and goes with it. It is moved along in steps, and only then the surface is worked out again. */

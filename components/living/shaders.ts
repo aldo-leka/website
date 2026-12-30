@@ -145,7 +145,9 @@ vec4 drawingAt(sampler2D sheet, sampler2D pieces, vec2 p, float size, float poin
   vec2 q = (bend - to + push * 1.3) / grow;
   float c = cos(lean), n = sin(lean);
   vec2 uv = (middle - push * 2.2 + vec2(c * q.x + n * q.y, -n * q.x + c * q.y)) / tall;
-  return vec4(textureLod(sheet, uv, blur).rgb, s.glow);
+  // A piece that hangs before a map or a graph is not there at all; half a piece would be a stain.
+  float gone = smoothstep(0.04, 0.3, texture(uCalm, middle / uPage).g);
+  return vec4(mix(textureLod(sheet, uv, blur).rgb, uPaper, gone), s.glow);
 }
 
 vec4 drawing(vec2 p, vec2 bend, float blur) {
@@ -176,11 +178,14 @@ void main() {
   float onBead = clamp(0.5 - shape.w * uFrame.w, 0.0, 1.0) * uRise;
   float inside = max(onCard, onBead);
   float edge = length(shape.xy);
-  float calm = texture(uCalm, p / uPage).r;
+  // Words: calm glass. A map, a graph, a number: clear glass too, without a drawing behind it.
+  vec2 words = texture(uCalm, p / uPage).rg;
+  float calm = max(words.r, words.g);
 
   // What the surface shows of the light: a steeper place looks further aside, so the window bends round every edge.
   vec2 seen = onScreen + shape.xy * 300.0 + (breath + wave) * 380.0;
   Shine s = shineAt(seen);
+  s.film *= 1.0 - 0.6 * words.g;
   Shine red = shineAt(seen + shape.xy * 22.0), blue = shineAt(seen - shape.xy * 22.0);
   vec3 gloss = vec3(red.gloss, s.gloss, blue.gloss);
 
@@ -197,7 +202,7 @@ void main() {
     behind.r = drawing(p, bend * 0.8, frost).r;
     behind.b = drawing(p, bend * 1.22, frost).b;
   }
-  float faint = mix(1.0, mix(0.34, 0.55, inside), calm);
+  float faint = mix(1.0, mix(0.34, 0.55, inside), calm) * smoothstep(0.92, 0.12, words.g);
 
   // The shadow and the coloured light that the glass throws on what lies under it, on the side away from the light.
   vec2 off = to * mix(34.0, 15.0, onCard);

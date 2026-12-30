@@ -17,6 +17,14 @@ function dotCenter(path: string) {
   return { x: sum[0] / numbers.length, y: sum[1] / numbers.length };
 }
 
+/** The more downloads, the darker the country; on the dark page the brighter. The first download already stands out from the land. */
+const DOTS = { light: [[148, 130, 222], [46, 24, 138]], dark: [[134, 116, 212], [236, 229, 255]] };
+function dotColour(share: number) {
+  const at = share ** 0.42;
+  const of = ([few, many]: number[][]) => `rgb(${few.map((low, i) => Math.round(low + (many[i] - low) * at)).join(", ")})`;
+  return `var(--light, ${of(DOTS.light)}) var(--dark, ${of(DOTS.dark)})`;
+}
+
 function WorldMap({
   countries,
   name: app,
@@ -41,8 +49,7 @@ function WorldMap({
   return <MapTip countLabels={countLabels}>
     <svg viewBox={`0 0 ${worldMap.width} ${worldMap.height}`} role="img" aria-label={ariaLabel}>
       <image className="downloads-land" href="/apps/armrest/world-dots.svg" width={worldMap.width} height={worldMap.height} />
-      {shown.map(c => <path key={c.code} d={countryDots[c.code]} stroke="var(--bar-dots)" strokeWidth={worldMap.dot}
-        strokeLinecap="round" strokeOpacity={(0.92 + 0.08 * Math.sqrt(c.count / max)).toFixed(2)} />)}
+      {shown.map(c => <path key={c.code} d={countryDots[c.code]} stroke={dotColour(c.count / max)} strokeWidth={worldMap.dot} strokeLinecap="round" />)}
       {leaders.map((c, i) => {
         const { x, y } = dotCenter(countryDots[c.code]);
         return <g key={c.code} className="downloads-pulse" style={{ animationDelay: `${i * 0.8}s` }} aria-hidden="true">
