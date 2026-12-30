@@ -43,6 +43,14 @@ html[data-living="lit"] .living canvas {
   html[data-living] .living {
     display: block;
   }
+  /* Until then the ordinary cards stand still: they are there for a second or two only. */
+  html[data-living] .film > b {
+    animation: none;
+    will-change: auto;
+  }
+  html[data-living] .film > b:last-child {
+    display: none;
+  }
   /* The light comes up over the ordinary wall, and the ordinary cards, which lie above it, go. */
   html[data-living="lit"] .wallpaper {
     display: none !important;
