@@ -124,7 +124,8 @@ vec3 density(vec3 c) { return -log(max(c, vec3(0.025))); }
 
 // A picture in wet ink: small things run along the fibres, dark runs into light, and the paper keeps its grain.
 vec3 wet(bool old, vec2 uv, float blur, vec4 m) {
-  float px = 1.0 / uSleeve.z;
+  // Less of it on the small cover, or its words would drown.
+  float px = mix(0.45, 1.0, uOpen) / uSleeve.z;
   vec2 lean = ((noise4(uv * 23.0 + 3.0).xy - 0.5) * 3.0 + (vec2(m.y) - 0.35) * 0.9) * px;
   vec2 way = turn(noise(uv * 9.0) * TAU) * vec2(1.7 * px, 0.0);
   vec3 a = old ? oldCover(uv + lean, blur) : newCover(uv + lean, blur);
