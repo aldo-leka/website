@@ -28,6 +28,10 @@
 .listening-card[data-effect] .listening-close {
   z-index: 3;
 }
+/* A spot of plain paper under the cross, whatever the shader draws there. */
+.listening-card[data-effect] .listening-close {
+  background-image: radial-gradient(circle, var(--sheet, var(--paper)) 12px, transparent 12.6px);
+}
 .listening-card[data-effect] .listening-disc,
 .listening-card[data-effect] .listening-line,
 .listening-card[data-effect] .listening-art {

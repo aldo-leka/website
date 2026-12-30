@@ -90,11 +90,6 @@ vec4 back(vec2 p) {
     d *= 1.0 - 0.35 * smoothstep(1.4, 0.2, abs(length(q) - uDisc.z + 0.7));
     c = mix(c, d, cut(length(q) - uDisc.z));
   }
-  if (uOpen > 0.02) {
-    // A spot of plain paper under the button that closes the card.
-    float spot = length(p - vec2(uDir > 0.0 ? uCard.x - 25.0 : 25.0, 25.0)) - 12.0;
-    c = mix(c * (1.0 - 0.3 * exp(-max(spot, 0.0) / 2.5) * uOpen), PAPER, cut(spot) * uOpen);
-  }
   if (uLine.z > 1.0) {
     vec3 l = songLine(p);
     float on = cut(abs(l.y) - 2.6) * step(0.0, l.x) * step(l.x, 1.0);
