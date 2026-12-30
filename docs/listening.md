@@ -57,6 +57,6 @@ Closing the card removes the player.
 
 When he has chosen, for example, ink bleed:
 
-1. `git mv app/jimmy/shaders/ink-bleed.ts components/card-effect/chosen.ts && git rm -r app/jimmy`: the page and the other fourteen are gone.
-2. In `components/ListeningCard.tsx`, load it with `const CardEffect = dynamic(() => import("./card-effect/Chosen"), { ssr: false })` (a one-line file that gives `chosen` to `CardEffect`) and put `<CardEffect progress={progress} coverUrl={song.coverUrl} open={open} runs={runs} clear={view.clear} />` first inside the `<aside>`, with `progress = useCallback(() => session.current?.along.progress ?? null, [])`.
+1. `git mv app/jimmy/shaders/ink-bleed.ts components/card-effect/ && git rm -r app/jimmy`: the page and the other fourteen are gone.
+2. Make `components/card-effect/Chosen.tsx`, `export default` a component that returns `<CardEffect shader={inkBleed} {...props} />`. In `components/ListeningCard.tsx` load it with `const CardEffect = dynamic(() => import("./card-effect/Chosen"), { ssr: false })`, add `const progress = useCallback(() => session.current?.along.progress ?? null, [])` above `if (!song) return null`, and put `<CardEffect progress={progress} coverUrl={song.coverUrl} open={open} runs={runs} clear={view.clear} />` first inside the `<aside>`.
 3. Take this section out, and say in "What the visitor sees" what the shader does.
