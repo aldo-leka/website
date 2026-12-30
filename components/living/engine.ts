@@ -281,7 +281,7 @@ export class LivingBody {
       return;
     }
     const alone = now - this.touchedAt;
-    const pace = moving ? (this.tired ? SLOW_MS : 0) : this.tired ? SLOW_REST_MS : alone > QUIET_AFTER ? QUIET_MS : REST_MS;
+    const pace = moving ? (this.tired ? SLOW_MS : 0) : this.tired ? SLOW_REST_MS : alone > QUIET_AFTER && !this.wall.playing(now) ? QUIET_MS : REST_MS;
     const gap = this.last ? now - this.last : pace;
     if (gap < pace - 3) {
       this.raf = requestAnimationFrame(this.frame);
@@ -598,12 +598,14 @@ export class LivingBody {
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     light.use();
     const { at } = light;
-    const { lamp, size } = this;
+    const { lamp, size, pointer } = this;
     // A still light lies on the page, so for it the screen starts where the page starts.
     const shown = still ? 0 : scroll;
     const hung = this.wall.use(at, 4, this.wall.turn(now, still), {
       page: this.page.w, top: this.origin, bottom: this.origin + this.height, scroll: shown, time, now,
       light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, covered: this.covered,
+      view: view.h, alone: now - this.touchedAt, lively: !this.tired && now - this.started > 1500 && now - this.touchedAt < SLEEP_AFTER,
+      mouse: pointer && pointer.strong === 1 && now - pointer.at < 200 ? { x: pointer.x, y: pointer.y + scroll } : null,
     });
     if (!hung) return;
     ([["uShape", this.targets[0]], ["uStuff", this.targets[1]], ["uNoise", this.noise], ["uCalm", this.calm]] as const).forEach(([name, one], unit) => {

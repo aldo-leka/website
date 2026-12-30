@@ -59,6 +59,11 @@ export class Wall {
     return this.drawings.alive(now);
   }
 
+  /** Is one playing by itself? */
+  playing(now: number) {
+    return this.drawings.playing(now);
+  }
+
   /** This mode and this screen have their own file; the big ones are for computers only. */
   private fileOf(index: number) {
     const name = DRAWINGS[index];

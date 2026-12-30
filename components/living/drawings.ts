@@ -7,6 +7,18 @@ import type { Wave } from "./wave.ts";
 const MOST_ROWS = 96;
 /** A wave stays known until the last drawing it reached is calm again. */
 const LONGEST_TRICK = 2_000;
+/** Left alone, one drawing after the other plays by itself: so long between two of them (a small screen, a large one), and up to twice as long. */
+const APART_MS = [1_150, 700] as const;
+/** The page has stood still for so long. */
+const ALONE_MS = 1_200;
+/** Or so many pixels have gone by. */
+const APART_PX = 240;
+/** The mouse goes from one to the other. */
+const TOUCH_MS = 260;
+/** Nobody plays by itself again before so long. */
+const AGAIN_MS = 14_000;
+/** By itself it is softer than when a wave comes by. */
+const SOFT = 0.45;
 
 /** What all drawings share in this picture. */
 export interface Scene {
@@ -21,6 +33,12 @@ export interface Scene {
   light: { x: number; y: number; turn: number; size: number };
   /** Not 0: nothing moves, and the light lies in streaks on the page, so far apart. */
   streaks: number;
+  /** How high the screen is, how long ago somebody touched the page, and where the mouse has just moved, on the page. */
+  view: number;
+  alone: number;
+  mouse: { x: number; y: number } | null;
+  /** Fast enough to play without being asked. */
+  lively: boolean;
   /** How much of a square of the page lies behind words or a graph, from 0 to 1. */
   covered: (x: number, y: number, half: number) => number;
 }
@@ -75,26 +93,82 @@ export class Drawings {
   busy = false;
   private readonly pose = new Pose();
   private hits: Wave[] = [];
+  /** Those that play without a wave: since when. */
+  private readonly solo = new Map<string, number>();
+  private soloAt = 0;
+  private soloScroll = 0;
+  private touchedAt = 0;
+  private dice = 7;
+  /** The wall is a little slower than the hand that scrolls it: how far behind, and how fast it catches up. */
+  private lag = { y: 0, speed: 0, scroll: NaN, at: 0 };
 
   hit(wave: Wave) {
     this.hits = [...this.hits.slice(-15), wave];
   }
 
-  /** Is there a wave under way, or a drawing with its trick? */
+  /** Is there a wave under way, a drawing with its trick after it, or a wall that still swings? */
   alive(now: number) {
-    return this.hits.some((one) => now - one.since < one.lasts + LONGEST_TRICK);
+    return Math.abs(this.lag.y) + Math.abs(this.lag.speed) * 0.1 > 0.004 || this.hits.some((one) => now - one.since < one.lasts + LONGEST_TRICK);
   }
 
-  begin({ now, streaks }: Scene) {
+  /** Is one playing by itself? */
+  playing(now: number) {
+    for (const since of this.solo.values()) if (now - since < LONGEST_TRICK) return true;
+    return false;
+  }
+
+  begin({ now, streaks, scroll }: Scene) {
     this.rows = 0;
     this.busy = false;
     // An earlier wave decides who was busy when the next one came, so it is forgotten late.
     this.hits = streaks ? [] : this.hits.filter((one) => now - one.since < one.lasts + 2 * LONGEST_TRICK);
+    for (const [key, since] of this.solo) if (streaks || now - since > AGAIN_MS || now < since) this.solo.delete(key);
+    const { lag } = this;
+    const ms = Math.min(60, Math.max(0, now - lag.at));
+    const way = streaks || Number.isNaN(lag.scroll) ? 0 : Math.max(-140, Math.min(140, scroll - lag.scroll));
+    lag.speed += way * 0.22;
+    for (let left = ms / 1000; left > 0; left -= 0.008) {
+      const step = Math.min(left, 0.008);
+      lag.speed -= (lag.y * 210 + lag.speed * 11) * step;
+      lag.y += lag.speed * step;
+    }
+    if (streaks) lag.y = lag.speed = 0;
+    lag.scroll = scroll;
+    lag.at = now;
+  }
+
+  private chance() {
+    this.dice = (this.dice * 16807) % 2147483647;
+    return this.dice / 2147483647;
+  }
+
+  /** One drawing plays without a wave: when the page has stood still for a while, when enough of it has gone by, or under the mouse. */
+  private invite(free: { key: string; x: number; y: number }[], scene: Scene) {
+    const { now, alone, scroll, mouse, covered } = scene;
+    const fresh = free.filter((one) => !this.solo.has(one.key));
+    if (mouse && now - this.touchedAt > TOUCH_MS) {
+      const under = fresh.find((one) => Math.hypot(one.x - mouse.x, one.y - mouse.y) < 46);
+      if (under && covered(under.x, under.y, 40) < 0.3) {
+        this.solo.set(under.key, now);
+        this.touchedAt = now;
+      }
+    }
+    const gone = Math.abs(scroll - this.soloScroll);
+    if (!(gone > APART_PX || (alone > ALONE_MS && now > this.soloAt))) return;
+    this.soloScroll = scroll;
+    this.soloAt = now + APART_MS[free.length > 20 ? 1 : 0] * (1 + this.chance());
+    // Not behind words, not half off the screen.
+    for (let tries = 0; tries < 6 && fresh.length; tries++) {
+      const [one] = fresh.splice(Math.floor(this.chance() * fresh.length), 1);
+      if (covered(one.x, one.y, 40) > 0.12) continue;
+      this.solo.set(one.key, now);
+      return;
+    }
   }
 
   /** Every drawing between the top and the bottom of the canvas. `size`: the width of one repeat of the wallpaper. */
   add(name: string, size: number, scene: Scene): Found {
-    const { page, top, bottom, scroll, time, light, streaks } = scene;
+    const { page, top, bottom, scroll, time, light, streaks, view, now, covered } = scene;
     const { units, pieces } = sheetOf(name);
     const { table, wide, pose } = this;
     const scale = size / units[0];
@@ -110,6 +184,8 @@ export class Drawings {
     }
     const c = Math.cos(light.turn), s = Math.sin(light.turn);
     const room = 130 * scale + 60;
+    // Those that wait for the end of their own trick or of a wave are not asked.
+    const free: { key: string; x: number; y: number }[] | null = scene.lively && !streaks && start === 0 && !this.hits.some((one) => now - one.since < one.lasts) ? [] : null;
     for (let j = 0; j < down; j++) for (let i = 0; i < across; i++) for (const piece of pieces) {
       const x = (firstX + i) * size + piece.x * scale;
       const y = (firstY + j) * tall + piece.y * scale;
@@ -126,18 +202,31 @@ export class Drawings {
       const side = streaks ? u - streaks * Math.round(u / streaks) : u + v * v * 0.00026;
       pose.glow = Math.exp((-side * side) / 70000 - (streaks ? 0 : (v * v) / 900000));
       const id = piece.id - 1;
-      pose.lean = 0.018 * Math.sin(time * 0.55 + id) + 0.1 * pose.glow * Math.sin(id * 3.1 + time * 0.4);
+      // Never quite still; behind words nearly.
+      const words = streaks ? 1 : covered(x, y, 75 * scale);
+      const loose = (0.45 + 0.55 * Math.abs(Math.sin(id * 2.4))) * (1 - 0.8 * words);
+      pose.lean = (0.018 + 0.03 * loose) * Math.sin(time * (0.55 + 0.5 * loose) + id) + 0.1 * pose.glow * Math.sin(id * 3.1 + time * 0.4);
       pose.wide = pose.high = 1 + 0.05 * pose.glow;
-      if (this.hits.length) this.play(piece, pose, x, y, scale, scene);
+      const key = `${name} ${firstX + i} ${firstY + j} ${piece.id}`;
+      if (free && x > 12 && x < page - 12 && y > scroll + 30 && y < scroll + view - 30) free.push({ key, x, y });
+      const { y: lag } = this.lag;
+      if (lag) {
+        // Paper on a pin: the light ones swing further than the heavy ones.
+        pose.y += 5.5 * Math.tanh(lag * 1.6) * loose;
+        pose.lean += 0.17 * Math.tanh(lag * 1.3) * loose * Math.sin(id * 5.3 + 0.6);
+      }
+      const solo = this.solo.get(key);
+      if (this.hits.length || solo !== undefined) this.play(piece, pose, x, y, scale, words, now, solo);
       pose.write(table, o, piece.rig);
       if (table[o + 7] > 0) this.busy = true;
     }
+    if (free) this.invite(free, scene);
     this.rows = start + 1 + across * down;
     return { wall: [units[0], units[1], across, start], first: [firstX, firstY] };
   }
 
   /** Pushed by every wave that passes; its trick begins with the first one and is not begun again before it is over. */
-  private play(piece: Piece, pose: Pose, x: number, y: number, scale: number, { now, covered }: Scene) {
+  private play(piece: Piece, pose: Pose, x: number, y: number, scale: number, words: number, now: number, solo?: number) {
     let pushX = 0, pushY = 0, tilt = 0, any = false;
     const length = piece.trick.time * 1000;
     let begun = -Infinity, much = 0;
@@ -154,10 +243,16 @@ export class Drawings {
         wayX = dx / (far + 1e-3);
         wayY = dy / (far + 1e-3);
       }
+      let pushed = true;
+      if (solo !== undefined && solo > after && solo < next && solo <= now) {
+        next = solo;
+        strong = SOFT;
+        pushed = false;
+      }
       if (next === Infinity) break;
       after = next;
       const t = (now - next) / 1000;
-      if (t < 1.6) {
+      if (pushed && t < 1.6) {
         any = true;
         const push = 1.25 * spring(t, 13, 4.6) * strong;
         pushX += wayX * push;
@@ -171,7 +266,6 @@ export class Drawings {
     }
     if (!any && now - begun > length) return;
     // Behind words: a small push, and no trick. Between the cards and at the edges: the strongest.
-    const words = covered(x, y, 75 * scale);
     const soft = 1 - 0.72 * words;
     const free = Math.max(0, 1 - words * 3);
     // On a phone the drawings are small and little of the wall is free: everything a third bigger (Jimmy, 30 December 2026).
