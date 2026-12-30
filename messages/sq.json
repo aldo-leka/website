@@ -171,7 +171,11 @@
     "listeningLast": "Dëgjuar {time}",
     "listeningLastPlain": "Dëgjuar së fundi",
     "listeningPlay": "Luaj",
-    "listeningClose": "Mbyll"
+    "listeningPause": "Ndalo pak",
+    "listeningClose": "Mbyll",
+    "listeningWaiting": "Po pritet kënga ime e radhës",
+    "listeningStopped": "Nuk po dëgjoj më",
+    "listeningRefused": "Kjo këngë nuk luhet këtu"
   },
   "about": {
     "title": "Përshëndetje! Unë jam <u>Aldo</u>",

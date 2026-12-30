@@ -171,7 +171,11 @@
     "listeningLast": "ಕೇಳಿದ್ದು {time}",
     "listeningLastPlain": "ಕೊನೆಯದಾಗಿ ಕೇಳಿದ್ದು",
     "listeningPlay": "ಪ್ಲೇ ಮಾಡಿ",
-    "listeningClose": "ಮುಚ್ಚಿ"
+    "listeningPause": "ವಿರಾಮ",
+    "listeningClose": "ಮುಚ್ಚಿ",
+    "listeningWaiting": "ನನ್ನ ಮುಂದಿನ ಹಾಡಿಗಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ",
+    "listeningStopped": "ನಾನು ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿದ್ದೇನೆ",
+    "listeningRefused": "ಈ ಹಾಡು ಇಲ್ಲಿ ಪ್ಲೇ ಆಗುವುದಿಲ್ಲ"
   },
   "about": {
     "title": "ನಮಸ್ಕಾರ! ನಾನು <u>Aldo</u>",

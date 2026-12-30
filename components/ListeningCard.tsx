@@ -1,10 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
-import { LISTENING_POLL_MS, startSecond, type ListeningCardData } from "@/lib/listening";
+import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { ListenAlong, type AlongView } from "@/lib/listen-along";
+import { LISTENING_POLL_MS, type ListeningCardData } from "@/lib/listening";
+import { makeTube } from "@/lib/listening-tube";
 
-const YOUTUBE = "https://www.youtube-nocookie.com";
+const TICK_MS = 250;
+const CLOSED: AlongView = { phase: "closed", song: null, following: false, clear: false, refused: null, stopped: false };
 
 export interface ListeningLabels {
   mine: string;
@@ -12,7 +15,11 @@ export interface ListeningLabels {
   last: string;
   lastPlain: string;
   play: string;
+  pause: string;
   close: string;
+  waiting: string;
+  stopped: string;
+  refused: string;
 }
 
 const songName = (song: ListeningCardData) => [song.title, song.artists].filter(Boolean).join(" – ");
@@ -22,7 +29,10 @@ const hideCover = (event: SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.style.visibility = "hidden";
 };
 
-/** What Aldo himself has on (docs/listening.md). Nothing of YouTube loads before the visitor presses play. */
+/** Safari, and every browser on an iPhone: only a player that is already there may make sound on the first tap. */
+const needsPlayerFirst = () => "GestureEvent" in window;
+
+/** What Aldo himself has on, and listening along with him (docs/listening.md). The rules are in lib/listen-along.ts. */
 export function ListeningCard({
   initial,
   locale,
@@ -33,42 +43,66 @@ export function ListeningCard({
   labels: ListeningLabels;
 }) {
   const [latest, setLatest] = useState(initial);
-  // The song a visitor started: the card stays on it until they close it.
-  const [playing, setPlaying] = useState<ListeningCardData | null>(null);
-  const [startSec, setStartSec] = useState(0);
-  const nowForSec = useRef(initial?.nowForSec ?? 0);
-  const answeredAt = useRef(0);
+  const [view, setView] = useState(CLOSED);
+  const [inSight, setInSight] = useState(false);
+  const card = useRef<HTMLElement>(null);
+  const screen = useRef<HTMLSpanElement>(null);
+  const line = useRef<HTMLSpanElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const first = useRef(initial);
+  const session = useRef<{ along: ListenAlong; prepare: (videoId: string) => void } | null>(null);
 
   useEffect(() => {
     let timer = 0;
     let gone = false;
-    let nowUntil = Date.now() + nowForSec.current * 1000;
-    answeredAt.current = Date.now();
+    let nowUntil = Date.now() + (first.current?.nowForSec ?? 0) * 1000;
 
     const ask = async () => {
       window.clearTimeout(timer);
-      if (document.visibilityState !== "visible") return;
+      if (document.visibilityState !== "visible" && !along.busy) return;
       try {
         const response = await fetch(`/api/listening?lang=${locale}`, {
           cache: "no-store",
           signal: AbortSignal.timeout(10_000),
         });
         if (!response.ok) throw new Error(String(response.status));
-        const { card } = (await response.json()) as { card: ListeningCardData | null };
+        const { card: answer } = (await response.json()) as { card: ListeningCardData | null };
         if (gone) return;
-        nowUntil = Date.now() + (card?.nowForSec ?? 0) * 1000;
-        answeredAt.current = Date.now();
-        setLatest(card);
+        nowUntil = Date.now() + (answer?.nowForSec ?? 0) * 1000;
+        setLatest(answer);
+        along.heard(answer);
       } catch {
         // No answer: keep the card, but stop saying "now" once that can no longer be known.
         if (gone) return;
         if (Date.now() > nowUntil) {
-          setLatest((card) => (card?.status === "now" ? { ...card, status: "last", ago: null } : card));
+          setLatest((was) => (was?.status === "now" ? { ...was, status: "last", ago: null } : was));
         }
+        along.unheard();
       }
       window.clearTimeout(timer);
-      timer = window.setTimeout(ask, LISTENING_POLL_MS);
+      timer = window.setTimeout(ask, along.askAgainMs);
     };
+
+    let phase = CLOSED.phase;
+    const tube = makeTube(() => screen.current, locale, {
+      onError: (videoId) => along.error(videoId),
+      onHeld: () => along.held(),
+      onFail: () => along.fail(),
+    });
+    const along = new ListenAlong(
+      tube,
+      (next) => {
+        setView(next);
+        if (next.phase === phase) return;
+        phase = next.phase;
+        window.clearTimeout(timer);
+        // A fresh answer before the sound is there, so its place is right; and at once when his next song is due.
+        if (phase === "starting" || phase === "waiting") void ask();
+        else timer = window.setTimeout(ask, along.askAgainMs);
+      },
+      first.current,
+    );
+    session.current = { along, prepare: tube.prepare };
 
     timer = window.setTimeout(ask, LISTENING_POLL_MS);
     document.addEventListener("visibilitychange", ask);
@@ -76,81 +110,101 @@ export function ListeningCard({
       gone = true;
       window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", ask);
+      along.close();
+      tube.close();
+      session.current = null;
     };
   }, [locale]);
 
-  const song = playing ?? latest;
+  const open = view.song !== null;
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.setInterval(() => {
+      const along = session.current?.along;
+      along?.tick();
+      if (line.current) line.current.style.transform = `scaleX(${along?.progress ?? 0})`;
+    }, TICK_MS);
+    return () => window.clearInterval(timer);
+  }, [open]);
+
+  const song = view.song ?? latest;
+  const canPlay = !!song && (session.current?.along.canPlay(song) ?? song.embeddable !== false);
+
+  const hasCard = song !== null;
+  useEffect(() => {
+    if (!hasCard || !card.current || !needsPlayerFirst()) return;
+    const watcher = new IntersectionObserver(([entry]) => setInSight(entry.isIntersecting));
+    watcher.observe(card.current);
+    return () => watcher.disconnect();
+  }, [hasCard]);
+  const readyFor = inSight && !open && canPlay ? song.videoId : null;
+  useEffect(() => {
+    if (readyFor) session.current?.prepare(readyFor);
+  }, [readyFor]);
+
+  const press = useCallback(() => {
+    const along = session.current?.along;
+    if (!along) return;
+    if (along.view.phase !== "closed") along.toggle();
+    else if (latest) along.press(latest);
+  }, [latest]);
+
   if (!song) return null;
 
+  const { phase } = view;
+  const runs = phase === "starting" || phase === "playing";
   const isLatest = latest?.videoId === song.videoId;
-  const onNow = !isLatest && latest?.status === "now" ? latest : null;
-  const canPlay = song.embeddable !== false;
+  const isOn = latest?.status === "now";
+  const onNow = open && !isLatest && isOn ? latest : null;
   const isNew = song.videoId === initial?.videoId ? "" : " is-new";
-
-  const toggle = () => {
-    // Tune in about where Aldo is, like a radio.
-    if (!playing) setStartSec(startSecond(song, (Date.now() - answeredAt.current) / 1000));
-    setPlaying(playing ? null : song);
-  };
+  const news =
+    phase === "waiting"
+      ? labels.waiting
+      : view.stopped && !isOn
+        ? labels.stopped
+        : view.refused === song.videoId
+          ? labels.refused
+          : null;
 
   return (
-    <aside className={`listening-card${playing ? " is-open" : ""}`} aria-label={labels.mine}>
+    <aside ref={card} className={`listening-card${open ? " is-open" : ""}`} aria-label={labels.mine}>
       <span className="handwritten cork-stamp" aria-hidden="true">
         {labels.mine}
       </span>
       <div className="listening-stage">
-        {playing ? (
-          <iframe
-            key={playing.videoId}
-            src={playerUrl(playing, startSec, locale)}
-            title={songName(playing)}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          />
-        ) : (
-          // The button does the same for keyboards and screen readers.
-          <span
-            className={`listening-sleeve${canPlay ? " can-play" : ""}${isNew}`}
-            key={song.videoId}
-            aria-hidden="true"
-            onClick={canPlay ? toggle : undefined}
-          >
-            <span className="listening-disc" />
-            <span className="listening-cover">
+        {/* The button does the same for keyboards and screen readers. */}
+        <span className={`listening-sleeve${!open && canPlay ? " can-play" : ""}`} onClick={!open && canPlay ? press : undefined}>
+          <span className={`listening-disc${runs ? " is-turning" : ""}`} aria-hidden="true" />
+          <span className="listening-cover">
+            {/* YouTube's player lives in here; React leaves it alone. */}
+            <span className="listening-screen" ref={screen} inert={!open} />
+            <span className={`listening-art${view.clear ? " is-away" : ""}${isNew}`} key={song.videoId} aria-hidden="true">
               {song.coverUrl ? (
-                <Image
-                  src={song.coverUrl}
-                  alt=""
-                  width={96}
-                  height={96}
-                  loading="eager"
-                  unoptimized
-                  onError={hideCover}
-                />
+                <Image src={song.coverUrl} alt="" width={96} height={96} loading="eager" unoptimized onError={hideCover} />
               ) : null}
             </span>
           </span>
-        )}
+        </span>
       </div>
+      {open ? (
+        <span className="listening-line" aria-hidden="true">
+          <span ref={line} />
+        </span>
+      ) : null}
       <div className={`listening-text${isNew}`} key={song.videoId}>
-        <p className={`listening-state${isLatest && latest?.status === "now" ? " is-now" : ""}`}>
-          {isLatest && latest ? (
+        <p className={`listening-state${!news && isLatest && isOn ? " is-now" : ""}`}>
+          {news ? (
+            <span>{news}</span>
+          ) : isLatest && latest ? (
             <>
-              {latest.status === "now" ? (
+              {isOn ? (
                 <span className="listening-bars" aria-hidden="true">
                   <i />
                   <i />
                   <i />
                 </span>
               ) : null}
-              <span>
-                {latest.status === "now"
-                  ? labels.now
-                  : latest.ago
-                    ? labels.last.replace("{time}", latest.ago)
-                    : labels.lastPlain}
-              </span>
+              <span>{isOn ? labels.now : latest.ago ? labels.last.replace("{time}", latest.ago) : labels.lastPlain}</span>
             </>
           ) : null}
         </p>
@@ -161,40 +215,57 @@ export function ListeningCard({
           <bdi>{song.artists}</bdi>
         </p>
       </div>
-      {playing || canPlay ? (
+      {open || canPlay ? (
         <button
+          ref={button}
           type="button"
           className="listening-button"
-          onClick={toggle}
-          aria-label={playing ? labels.close : `${labels.play}, ${songName(song)}`}
-          title={playing ? labels.close : labels.play}
+          onClick={press}
+          aria-label={runs || phase === "waiting" ? labels.pause : `${labels.play}, ${songName(song)}`}
+          title={runs || phase === "waiting" ? labels.pause : labels.play}
         >
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            {playing ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" />}
+            {runs || phase === "waiting" ? (
+              <path d="M8.5 6v12M15.5 6v12" strokeWidth="3.4" />
+            ) : (
+              <path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" />
+            )}
           </svg>
         </button>
       ) : null}
-      {playing ? (
-        <p className="listening-on-now">
-          {onNow ? (
-            <>
-              {labels.now}: <bdi>{songName(onNow)}</bdi>
-            </>
-          ) : null}
-        </p>
+      {open ? (
+        <>
+          <p className="listening-on-now">
+            {phase === "waiting" && isOn && isLatest && !canPlay ? labels.refused : null}
+            {onNow && session.current?.along.canPlay(onNow) ? (
+              <button type="button" onClick={() => session.current?.along.press(onNow)}>
+                {labels.now}: <bdi>{songName(onNow)}</bdi>
+              </button>
+            ) : onNow ? (
+              <>
+                {labels.now}: <bdi>{songName(onNow)}</bdi>
+              </>
+            ) : null}
+          </p>
+          <button
+            type="button"
+            className="listening-close"
+            onClick={() => {
+              session.current?.along.close();
+              button.current?.focus({ preventScroll: true });
+            }}
+            aria-label={labels.close}
+            title={labels.close}
+          >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </>
       ) : null}
+      <span className="sr-only" role="status">
+        {news}
+      </span>
     </aside>
   );
-}
-
-/** YouTube's own player with its own controls; when a song may not play here, YouTube says so itself. */
-function playerUrl(song: ListeningCardData, startSec: number, locale: string) {
-  const query = new URLSearchParams({
-    autoplay: "1",
-    playsinline: "1",
-    rel: "0",
-    hl: locale,
-    ...(startSec > 0 ? { start: String(startSec) } : {}),
-  });
-  return `${YOUTUBE}/embed/${song.videoId}?${query}`;
 }

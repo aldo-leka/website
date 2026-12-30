@@ -171,7 +171,11 @@
     "listeningLast": "Sidst spillet {time}",
     "listeningLastPlain": "Sidst spillet",
     "listeningPlay": "Afspil",
-    "listeningClose": "Luk"
+    "listeningPause": "Pause",
+    "listeningClose": "Luk",
+    "listeningWaiting": "Venter på min næste sang",
+    "listeningStopped": "Jeg er holdt op med at lytte",
+    "listeningRefused": "Denne sang kan ikke afspilles her"
   },
   "about": {
     "title": "Hej med dig! Jeg er <u>Aldo</u>",

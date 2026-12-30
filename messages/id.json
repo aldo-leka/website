@@ -171,7 +171,11 @@
     "listeningLast": "Terakhir diputar {time}",
     "listeningLastPlain": "Terakhir diputar",
     "listeningPlay": "Putar",
-    "listeningClose": "Tutup"
+    "listeningPause": "Jeda",
+    "listeningClose": "Tutup",
+    "listeningWaiting": "Menunggu lagu saya berikutnya",
+    "listeningStopped": "Saya sudah berhenti mendengarkan",
+    "listeningRefused": "Lagu ini tidak bisa diputar di sini"
   },
   "about": {
     "title": "Halo! Saya <u>Aldo</u>",

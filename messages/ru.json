@@ -171,7 +171,11 @@
     "listeningLast": "Играло {time}",
     "listeningLastPlain": "Играло последним",
     "listeningPlay": "Слушать",
-    "listeningClose": "Закрыть"
+    "listeningPause": "Пауза",
+    "listeningClose": "Закрыть",
+    "listeningWaiting": "Ждём мою следующую песню",
+    "listeningStopped": "Я больше не слушаю",
+    "listeningRefused": "Эта песня здесь не играет"
   },
   "about": {
     "title": "Привет! Я <u>Альдо</u>",

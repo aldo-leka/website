@@ -128,11 +128,9 @@ export function joinUntil(song: ListeningSong): number {
   return song.durationSec === null ? 0 : Math.max(0, Math.floor(song.durationSec - JOIN_MARGIN_SEC));
 }
 
-/** Where a visitor's player starts: about where Aldo is while he listens, otherwise at the beginning. */
-export function startSecond(card: Pick<ListeningCardData, "status" | "atSec" | "joinUntilSec">, sinceAnswerSec: number): number {
-  if (card.status !== "now" || card.atSec === null) return 0;
-  const at = Math.floor(card.atSec + Math.max(0, sinceAnswerSec));
-  return at <= card.joinUntilSec ? at : 0;
+/** The song's length again, from the last second worth joining at. */
+export function songEnd(joinUntilSec: number): number {
+  return joinUntilSec + JOIN_MARGIN_SEC;
 }
 
 export function timeAgo(seconds: number, intl: string): string {

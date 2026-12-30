@@ -171,7 +171,11 @@
     "listeningLast": "Dimainkan {time}",
     "listeningLastPlain": "Terakhir dimainkan",
     "listeningPlay": "Main",
-    "listeningClose": "Tutup"
+    "listeningPause": "Jeda",
+    "listeningClose": "Tutup",
+    "listeningWaiting": "Menunggu lagu saya yang seterusnya",
+    "listeningStopped": "Saya sudah berhenti mendengar",
+    "listeningRefused": "Lagu ini tidak dimainkan di sini"
   },
   "about": {
     "title": "Hai semua! Saya <u>Aldo</u>",

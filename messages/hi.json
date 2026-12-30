@@ -171,7 +171,11 @@
     "listeningLast": "{time} सुना",
     "listeningLastPlain": "आख़िरी बार सुना",
     "listeningPlay": "चलाएँ",
-    "listeningClose": "बंद करें"
+    "listeningPause": "रोकें",
+    "listeningClose": "बंद करें",
+    "listeningWaiting": "मेरे अगले गाने का इंतज़ार",
+    "listeningStopped": "मैंने सुनना बंद कर दिया है",
+    "listeningRefused": "यह गाना यहाँ नहीं चलता"
   },
   "about": {
     "title": "नमस्ते! मैं <u>Aldo</u> हूँ",

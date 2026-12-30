@@ -171,7 +171,11 @@
     "listeningLast": "கேட்டது {time}",
     "listeningLastPlain": "கடைசியாகக் கேட்டது",
     "listeningPlay": "இயக்கு",
-    "listeningClose": "மூடு"
+    "listeningPause": "இடைநிறுத்து",
+    "listeningClose": "மூடு",
+    "listeningWaiting": "என் அடுத்த பாடலுக்குக் காத்திருக்கிறது",
+    "listeningStopped": "நான் கேட்பதை நிறுத்திவிட்டேன்",
+    "listeningRefused": "இந்தப் பாடல் இங்கே இயங்காது"
   },
   "about": {
     "title": "வணக்கம்! நான் <u>Aldo</u>",

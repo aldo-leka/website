@@ -2076,12 +2076,14 @@ html[dir="rtl"] .plus-doodle {
   box-shadow: 0 12px 24px rgba(42, 34, 24, 0.1);
   transform: rotate(0.9deg);
 }
-/* Playing: YouTube's player takes the cover's place, on a row of its own. */
+/* Playing: the sleeve grows, the record slides out of it, and YouTube's picture is in the sleeve. */
 .listening-card.is-open {
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "stage stage stage"
-    "text text button"
-    "now now now";
+    "stage stage"
+    "line line"
+    "text button"
+    "now now";
   padding-inline-end: 12px;
   transform: none;
 }
@@ -2096,21 +2098,91 @@ html[dir="rtl"] .plus-doodle {
   align-items: start;
 }
 .listening-card.is-open .listening-stage {
+  /* YouTube wants its picture at least 200 pixels wide and high. */
+  --sleeve: 212px;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 200px;
-  margin-bottom: 10px;
-  overflow: hidden;
-  border-radius: 4px;
+  container-type: inline-size;
+}
+.listening-card.is-open .listening-sleeve {
+  width: var(--sleeve);
+  height: var(--sleeve);
+  margin-inline-end: 0;
+}
+.listening-card.is-open .listening-cover {
   background: #17181b;
 }
-.listening-stage iframe {
+.listening-card.is-open .listening-disc {
+  inset-block: 4px;
+  /* As far out as the card is wide, but never quite out of the sleeve. */
+  inset-inline-end: max(var(--sleeve) * -0.88, var(--sleeve) - 100cqi);
+  background:
+    conic-gradient(from 20deg, transparent 0 8%, rgba(255, 255, 255, 0.13) 13%, transparent 19% 58%, rgba(255, 255, 255, 0.1) 63%, transparent 69%),
+    repeating-radial-gradient(circle, #232428 0 1.5px, #303137 1.5px 3px);
+}
+/* The label turns, the light on the grooves stays where it is. */
+.listening-card.is-open .listening-disc::after {
+  position: absolute;
+  inset: 31%;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='40' fill='%23f3a58d'/%3E%3Ccircle cx='40' cy='40' r='34' fill='none' stroke='%23fffdf8' stroke-opacity='.55'/%3E%3Cpath d='M28 19h24M33 25h14' stroke='%23fffdf8' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M34 59h12' stroke='%23202126' stroke-opacity='.45' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='40' r='4.5' fill='%23fffdf8'/%3E%3C/svg%3E") center / contain;
+  content: "";
+  animation: listening-turn 3.6s linear infinite paused;
+}
+.listening-card.is-open .listening-disc.is-turning::after {
+  animation-play-state: running;
+}
+@keyframes listening-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.listening-screen,
+.listening-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.listening-screen iframe {
   display: block;
   width: 100%;
   height: 100%;
   border: 0;
 }
-.listening-sleeve.is-new,
+/* The cover lies over YouTube's picture until its spinner is gone, and never while the picture is shown. */
+.listening-art {
+  background: var(--peach);
+}
+.listening-card.is-open .listening-art {
+  transition:
+    opacity 0.9s ease,
+    visibility 0s;
+}
+.listening-card.is-open .listening-art.is-away {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s, 0.9s;
+}
+.listening-line {
+  grid-area: line;
+  display: block;
+  height: 3px;
+  margin-block: 13px 9px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line);
+}
+.listening-line > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s linear;
+}
+html[dir="rtl"] .listening-line > span {
+  transform-origin: right;
+}
+.listening-art.is-new,
 .listening-text.is-new {
   animation: listening-in 0.45s ease-out;
 }
@@ -2150,6 +2222,7 @@ html[dir="rtl"] .plus-doodle {
   inset-inline-end: -24px;
   aspect-ratio: 1;
   border-radius: 50%;
+  transition: inset-inline-end 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   background:
     radial-gradient(circle, var(--paper) 0 4%, var(--coral) 5% 18%, transparent 19%),
     repeating-radial-gradient(circle, #26272c 0 2px, #35363c 2px 3.5px);
@@ -2243,8 +2316,28 @@ html[dir="rtl"] .plus-doodle {
 .listening-button:hover {
   transform: scale(1.06);
 }
-.listening-card.is-open .listening-button {
-  background: var(--ink);
+.listening-button:focus-visible,
+.listening-close:focus-visible {
+  border-radius: 50%;
+}
+/* In the corner beside the record, never over the picture. */
+.listening-close {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.listening-close:hover {
+  color: var(--ink);
 }
 .listening-on-now {
   grid-area: now;
@@ -2253,6 +2346,24 @@ html[dir="rtl"] .plus-doodle {
   color: var(--muted);
   font-size: 12.5px;
   line-height: 20px;
+}
+.listening-on-now button {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: none;
+  color: #2f7543;
+  font: inherit;
+  font-weight: 650;
+  text-align: start;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-overflow: ellipsis;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
 /* Six pinned studio postcards */
@@ -2990,10 +3101,16 @@ html[data-script="non-latin"] .cork-stamp {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .listening-sleeve.is-new,
+  .listening-art.is-new,
   .listening-text.is-new,
+  .listening-card.is-open .listening-disc::after,
   .listening-bars i {
     animation: none;
+  }
+  .listening-disc,
+  .listening-line > span,
+  .listening-card.is-open .listening-art {
+    transition: none;
   }
   .listening-button {
     transition: none;

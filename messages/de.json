@@ -171,7 +171,11 @@
     "listeningLast": "Zuletzt gehört {time}",
     "listeningLastPlain": "Zuletzt gehört",
     "listeningPlay": "Abspielen",
-    "listeningClose": "Schließen"
+    "listeningPause": "Pause",
+    "listeningClose": "Schließen",
+    "listeningWaiting": "Warten auf mein nächstes Lied",
+    "listeningStopped": "Ich höre gerade keine Musik mehr",
+    "listeningRefused": "Dieses Lied läuft hier nicht"
   },
   "about": {
     "title": "Hallo! Ich bin <u>Aldo</u>",

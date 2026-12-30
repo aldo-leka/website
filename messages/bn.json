@@ -171,7 +171,11 @@
     "listeningLast": "শেষ শুনেছি {time}",
     "listeningLastPlain": "শেষ শুনেছি",
     "listeningPlay": "চালান",
-    "listeningClose": "বন্ধ করুন"
+    "listeningPause": "বিরতি",
+    "listeningClose": "বন্ধ করুন",
+    "listeningWaiting": "আমার পরের গানের অপেক্ষায়",
+    "listeningStopped": "আমি শোনা বন্ধ করেছি",
+    "listeningRefused": "এই গানটি এখানে বাজে না"
   },
   "about": {
     "title": "হ্যালো! আমি <u>আলডো</u>",

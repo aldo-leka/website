@@ -171,7 +171,11 @@
     "listeningLast": "Zadnje slušano {time}",
     "listeningLastPlain": "Zadnje slušano",
     "listeningPlay": "Reproduciraj",
-    "listeningClose": "Zatvori"
+    "listeningPause": "Pauziraj",
+    "listeningClose": "Zatvori",
+    "listeningWaiting": "Čeka se moja sljedeća pjesma",
+    "listeningStopped": "Prestao sam slušati",
+    "listeningRefused": "Ova pjesma ovdje ne svira"
   },
   "about": {
     "title": "Pozdrav! Ja sam <u>Aldo</u>",

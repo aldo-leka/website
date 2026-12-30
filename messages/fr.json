@@ -171,7 +171,11 @@
     "listeningLast": "Dernière écoute {time}",
     "listeningLastPlain": "Dernière écoute",
     "listeningPlay": "Lire",
-    "listeningClose": "Fermer"
+    "listeningPause": "Pause",
+    "listeningClose": "Fermer",
+    "listeningWaiting": "En attente de ma prochaine chanson",
+    "listeningStopped": "J’ai arrêté d’écouter",
+    "listeningRefused": "Cette chanson ne passe pas ici"
   },
   "about": {
     "title": "Salut ! Moi c’est <u>Aldo</u>",

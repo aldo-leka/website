@@ -171,7 +171,11 @@
     "listeningLast": "上次播放 {time}",
     "listeningLastPlain": "上次播放",
     "listeningPlay": "播放",
-    "listeningClose": "关闭"
+    "listeningPause": "暂停",
+    "listeningClose": "关闭",
+    "listeningWaiting": "正在等我的下一首歌",
+    "listeningStopped": "我已经不在听了",
+    "listeningRefused": "这首歌无法在这里播放"
   },
   "about": {
     "title": "嗨！我是 <u>Aldo</u>",

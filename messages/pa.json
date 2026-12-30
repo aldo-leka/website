@@ -171,7 +171,11 @@
     "listeningLast": "{time} ਸੁਣਿਆ",
     "listeningLastPlain": "ਆਖ਼ਰੀ ਵਾਰ ਸੁਣਿਆ",
     "listeningPlay": "ਚਲਾਓ",
-    "listeningClose": "ਬੰਦ ਕਰੋ"
+    "listeningPause": "ਰੋਕੋ",
+    "listeningClose": "ਬੰਦ ਕਰੋ",
+    "listeningWaiting": "ਮੇਰੇ ਅਗਲੇ ਗੀਤ ਦੀ ਉਡੀਕ",
+    "listeningStopped": "ਮੈਂ ਸੁਣਨਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ",
+    "listeningRefused": "ਇਹ ਗੀਤ ਇੱਥੇ ਨਹੀਂ ਚੱਲਦਾ"
   },
   "about": {
     "title": "ਹੈਲੋ! ਮੈਂ <u>Aldo</u> ਹਾਂ",

@@ -171,7 +171,11 @@
     "listeningLast": "విన్నది {time}",
     "listeningLastPlain": "చివరిగా విన్నది",
     "listeningPlay": "ప్లే చేయండి",
-    "listeningClose": "మూసివేయండి"
+    "listeningPause": "పాజ్",
+    "listeningClose": "మూసివేయండి",
+    "listeningWaiting": "నా తర్వాతి పాట కోసం వేచి ఉంది",
+    "listeningStopped": "నేను వినడం ఆపేశాను",
+    "listeningRefused": "ఈ పాట ఇక్కడ ప్లే కాదు"
   },
   "about": {
     "title": "హలో! నేను <u>ఆల్డో</u>",

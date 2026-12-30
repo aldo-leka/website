@@ -171,7 +171,11 @@
     "listeningLast": "נוגן לאחרונה {time}",
     "listeningLastPlain": "נוגן לאחרונה",
     "listeningPlay": "נגן",
-    "listeningClose": "סגור"
+    "listeningPause": "השהה",
+    "listeningClose": "סגור",
+    "listeningWaiting": "מחכים לשיר הבא שלי",
+    "listeningStopped": "הפסקתי להאזין",
+    "listeningRefused": "השיר הזה לא מתנגן כאן"
   },
   "about": {
     "title": "שלום! אני <u>אלדו</u>",

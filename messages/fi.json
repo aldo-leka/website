@@ -171,7 +171,11 @@
     "listeningLast": "Viimeksi soinut {time}",
     "listeningLastPlain": "Viimeksi soinut",
     "listeningPlay": "Toista",
-    "listeningClose": "Sulje"
+    "listeningPause": "Tauko",
+    "listeningClose": "Sulje",
+    "listeningWaiting": "Odotetaan seuraavaa kappalettani",
+    "listeningStopped": "Lopetin kuuntelun",
+    "listeningRefused": "Tämä kappale ei soi tässä"
   },
   "about": {
     "title": "Hei! Olen <u>Aldo</u>",

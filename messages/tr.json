@@ -171,7 +171,11 @@
     "listeningLast": "En son {time} çaldı",
     "listeningLastPlain": "En son çalan",
     "listeningPlay": "Çal",
-    "listeningClose": "Kapat"
+    "listeningPause": "Duraklat",
+    "listeningClose": "Kapat",
+    "listeningWaiting": "Sıradaki şarkım bekleniyor",
+    "listeningStopped": "Dinlemeyi bıraktım",
+    "listeningRefused": "Bu şarkı burada çalmıyor"
   },
   "about": {
     "title": "Selam! Ben <u>Aldo</u>",
