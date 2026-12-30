@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppStats } from "@/components/AppStats";
+import { Film } from "@/components/Film";
 import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { StoreLink } from "@/components/StoreLink";
@@ -49,6 +50,7 @@ export default async function ArmrestPage() {
           />
         </div>
         <div className="product-visual armrest-product-visual peach">
+          <Film />
           <Image src="/apps/armrest/icon.png" alt="" width={512} height={512} priority />
           <span className="handwritten" aria-hidden="true">
             {renderRich(t("apps.armrest.heroNote"))}
@@ -59,6 +61,7 @@ export default async function ArmrestPage() {
         <h2>{t("apps.armrest.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
+            <Film />
             <FeatureIcon type="wifi" />
             <div>
               <h3>{t("apps.armrest.f1Title")}</h3>
@@ -66,6 +69,7 @@ export default async function ArmrestPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="remote" />
             <div>
               <h3>{t("apps.armrest.f2Title")}</h3>
@@ -73,6 +77,7 @@ export default async function ArmrestPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="keyboard" />
             <div>
               <h3>{t("apps.armrest.f3Title")}</h3>
@@ -80,6 +85,7 @@ export default async function ArmrestPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="apps" />
             <div>
               <h3>{t("apps.armrest.f4Title")}</h3>
@@ -87,6 +93,7 @@ export default async function ArmrestPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="bell" />
             <div>
               <h3>{t("apps.armrest.f5Title")}</h3>
@@ -106,6 +113,7 @@ export default async function ArmrestPage() {
         }}
       />
       <section className="plus-section butter">
+        <Film />
         <div>
           <p className="eyebrow">{t("apps.armrest.plusEyebrow")}</p>
           <h2>{t("apps.armrest.plusHeading")}</h2>
@@ -120,6 +128,7 @@ export default async function ArmrestPage() {
         </div>
       </section>
       <section className="support-strip">
+        <Film />
         <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/armrest/support">

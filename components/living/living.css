@@ -1,0 +1,131 @@
+/* The page as one body of glass (docs/living.md). Everything counts only with data-living on <html>: the browser can draw it. */
+.living {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  overflow: clip;
+  pointer-events: none;
+  display: none;
+}
+.living canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  opacity: 0;
+  will-change: transform;
+}
+.living.is-over {
+  z-index: 4;
+}
+.living.is-over canvas,
+.living canvas[data-on] {
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+@media screen {
+  html[data-living] {
+    --paper-rgb: var(--light, 244, 243, 241) var(--dark, 13, 14, 19);
+    --corner: 28px;
+    --corner-inside: 18px;
+    --shadow: none;
+    --shadow-up: none;
+    --shadow-small: none;
+    --halo: 0 0 0 transparent;
+    --chip: transparent;
+    --chip-line: transparent;
+  }
+  html[data-living] .living {
+    display: block;
+  }
+  html[data-living] .wallpaper,
+  html[data-living] .film {
+    display: none !important;
+  }
+html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-counter, .stats-periods, .cork-card-art) {
+    background: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  html[data-living] .product-name {
+    text-shadow: none;
+  }
+  html[data-living] .cork-stamp {
+    text-shadow: 0 0 3px rgba(var(--paper-rgb), 0.9), 0 0 6px rgba(var(--paper-rgb), 0.8);
+  }
+  html[data-living] .back-arrow {
+    background: none;
+    box-shadow: none;
+  }
+  /* The light and the wave answer, not each card for itself. */
+  html[data-living] .cork-card:hover {
+    transform: rotate(var(--tilt, 0deg));
+  }
+  html[data-living] .cork-note-card.is-left:hover {
+    transform: rotate(-1deg);
+  }
+  html[data-living] .cork-note-card.is-right:hover {
+    transform: rotate(1.2deg);
+  }
+  html[data-living] :is(.button, .listening-button, .cork-mini-chip):is(:hover, :active) {
+    transform: none;
+  }
+  html[data-living] .cork-card {
+    padding: 14px 16px 20px;
+  }
+  html[data-living] :is(.stats-panel, .stats-tile, .plus-section, .support-strip, .product-visual) {
+    border-radius: var(--corner);
+  }
+  html[data-living] .feature-grid {
+    gap: 20px;
+  }
+  html[data-living] .feature-grid > div {
+    padding: 24px 22px;
+    border: 0;
+    border-radius: var(--corner);
+  }
+
+  /* The letters are painted as the headline's background now, so the line under them has to lie behind that. */
+  html[data-living] .cork-hero-copy {
+    isolation: isolate;
+  }
+  html[data-living] main h1 {
+    padding-bottom: 0.16em;
+    margin-bottom: -0.16em;
+  }
+  html[data-living] main h1 .underlined {
+    isolation: auto;
+    padding-bottom: 0.16em;
+    margin-bottom: calc(8px - 0.16em);
+  }
+  html[data-living] main h1 .underlined::after {
+    bottom: calc(0.16em - 8px);
+  }
+  /* The headline: letters of dark glass (of light glass in the dark), and the light runs through them. */
+  html[data-living] main h1,
+  html[data-living] main h1 .underlined {
+    --at: calc(50% + var(--lamp-far, -9999px));
+    --far: calc(var(--lamp-size, 1) * 1px);
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background: linear-gradient(
+      var(--lamp-turn, 2.5rad),
+      var(--ink) calc(var(--at) - 290 * var(--far)),
+      var(--light, #5b3fb8) var(--dark, #cdb4ff) calc(var(--at) - 235 * var(--far)),
+      var(--light, #1d6aa9) var(--dark, #a5dcff) calc(var(--at) - 170 * var(--far)),
+      var(--light, #14775a) var(--dark, #b4f3d2) calc(var(--at) - 120 * var(--far)),
+      var(--light, #a55a12) var(--dark, #ffdca4) calc(var(--at) - 80 * var(--far)),
+      var(--light, #b92d5e) var(--dark, #ffb0c6) calc(var(--at) - 46 * var(--far)),
+      var(--light, #757784) var(--dark, #ffffff) calc(var(--at) - 14 * var(--far)) calc(var(--at) + 14 * var(--far)),
+      var(--light, #b92d5e) var(--dark, #ffb0c6) calc(var(--at) + 46 * var(--far)),
+      var(--light, #a55a12) var(--dark, #ffdca4) calc(var(--at) + 80 * var(--far)),
+      var(--light, #14775a) var(--dark, #b4f3d2) calc(var(--at) + 120 * var(--far)),
+      var(--light, #1d6aa9) var(--dark, #a5dcff) calc(var(--at) + 170 * var(--far)),
+      var(--light, #5b3fb8) var(--dark, #cdb4ff) calc(var(--at) + 235 * var(--far)),
+      var(--ink) calc(var(--at) + 290 * var(--far))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}

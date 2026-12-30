@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppStats } from "@/components/AppStats";
+import { Film } from "@/components/Film";
 import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { StoreLink } from "@/components/StoreLink";
@@ -52,6 +53,7 @@ export default async function JobAlbumPage() {
           />
         </div>
         <div className="product-visual jobalbum-product-visual sage">
+          <Film />
           <Image src="/apps/jobalbum/icon.png" alt="" width={512} height={512} priority />
           <span className="handwritten" aria-hidden="true">
             {renderRich(t("apps.jobAlbum.heroNote"))}
@@ -62,6 +64,7 @@ export default async function JobAlbumPage() {
         <h2>{t("apps.jobAlbum.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
+            <Film />
             <FeatureIcon type="timer" />
             <div>
               <h3>{t("apps.jobAlbum.f1Title")}</h3>
@@ -69,6 +72,7 @@ export default async function JobAlbumPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="notebook" />
             <div>
               <h3>{t("apps.jobAlbum.f2Title")}</h3>
@@ -76,6 +80,7 @@ export default async function JobAlbumPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="routines" />
             <div>
               <h3>{t("apps.jobAlbum.f3Title")}</h3>
@@ -95,6 +100,7 @@ export default async function JobAlbumPage() {
         }}
       />
       <section className="plus-section butter">
+        <Film />
         <div>
           <p className="eyebrow">{t("apps.jobAlbum.plusEyebrow")}</p>
           <h2>{t("apps.jobAlbum.plusHeading")}</h2>
@@ -110,6 +116,7 @@ export default async function JobAlbumPage() {
         </div>
       </section>
       <section className="support-strip">
+        <Film />
         <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/jobalbum/support">

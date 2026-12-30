@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Film } from "@/components/Film";
 import { ListeningCard } from "@/components/ListeningCard";
 import { Arrow, LekasoftIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
@@ -91,6 +92,7 @@ export default async function HomePage() {
             className="cork-card sage"
             style={{ "--tilt": TILTS[0] } as React.CSSProperties}
           >
+            <Film />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagMostUsed")}
             </span>
@@ -138,6 +140,7 @@ export default async function HomePage() {
             className="cork-card butter"
             style={{ "--tilt": TILTS[1] } as React.CSSProperties}
           >
+            <Film />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagAiAgents")}
             </span>
@@ -182,6 +185,7 @@ export default async function HomePage() {
             className="cork-card peach"
             style={{ "--tilt": TILTS[2] } as React.CSSProperties}
           >
+            <Film />
             {apps.quill.storeUrl ? null : (
               <span className="handwritten cork-stamp" aria-hidden="true">
                 {apps.quill.playUrl ? t("common.googlePlay") : t("home.tagComingSoon")}
@@ -231,6 +235,7 @@ export default async function HomePage() {
             className="cork-card sage"
             style={{ "--tilt": TILTS[3] } as React.CSSProperties}
           >
+            <Film />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagForInvestors")}
             </span>
@@ -278,6 +283,7 @@ export default async function HomePage() {
             className="cork-card butter"
             style={{ "--tilt": TILTS[4] } as React.CSSProperties}
           >
+            <Film />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagRestaurants")}
             </span>
@@ -318,6 +324,7 @@ export default async function HomePage() {
             className="cork-card peach"
             style={{ "--tilt": TILTS[5] } as React.CSSProperties}
           >
+            <Film />
             <span className="handwritten cork-stamp" aria-hidden="true">
               {t("home.tagPhoneAi")}
             </span>
@@ -358,6 +365,7 @@ export default async function HomePage() {
 
       <section className="cork-bottom-row">
         <div className="cork-note-card is-left">
+          <Film />
           <h3>{t("home.moreOnWall")}</h3>
           <div className="cork-others-grid">
             {others.map((item) => (
@@ -378,6 +386,7 @@ export default async function HomePage() {
           </div>
         </div>
         <div className="cork-note-card is-right" aria-labelledby="about-heading">
+          <Film />
           <h2 id="about-heading" className="cork-about-heading">{t("home.aboutHeading")}</h2>
           <p className="cork-about-body">{t("home.aboutBody")}</p>
           <div className="link-row">

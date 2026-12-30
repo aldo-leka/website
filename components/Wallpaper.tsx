@@ -23,6 +23,8 @@ export function Wallpaper() {
   const wall = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // The living page draws the wall itself.
+    if (document.documentElement.dataset.living !== undefined) return;
     const layers = [...wall.current!.children];
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const otherFiles = [window.matchMedia("(prefers-color-scheme: dark)"), window.matchMedia("(max-width: 640px)")];

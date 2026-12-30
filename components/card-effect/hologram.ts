@@ -55,12 +55,9 @@ vec4 back(vec2 p) {
   float inside = cardEdge(p);
   if (inside > 0.0) return vec4(0.0);
   vec3 f = foil(p, 1.0);
-  // A foil edge, a hair line inside it, and a breath of colour on the paper.
-  float border = cut(abs(inside + 2.6) - 1.9) + 0.8 * cut(abs(inside + 6.6) - 0.4);
+  // The card itself is the film of every other card (film.css); the foil only throws its colours around the sleeve.
   float near = exp(-max(sleeveEdge(p), 0.0) / mix(18.0, 40.0, uOpen));
-  float sheen = pow(0.5 + 0.5 * cos((p.x * 0.004 + p.y * 0.006 + tilt() * 0.8) * TAU), 6.0);
-  vec4 c = vec4(rainbow(p.x * 0.004 + p.y * 0.006 + tilt() * 0.8), (0.05 + 0.15 * sheen + 0.2 * near) * mix(1.0, 0.55, uDark));
-  c = over(vec4(f * 0.94, sat(border)), c);
+  vec4 c = vec4(rainbow(p.x * 0.004 + p.y * 0.006 + tilt() * 0.8), 0.24 * near * mix(1.0, 0.55, uDark) * (1.0 - uLiving));
   c = over(shadow(sleeveEdge(p - vec2(0.0, 3.0)), 6.0, 0.24), c);
   vec2 q = p - uDisc.xy;
   c = over(vec4(0.15, 0.1, 0.12, 0.25 * exp(-pow(max(length(q - vec2(1.0, 4.0)) - uDisc.z, 0.0) / 6.0, 2.0))), c);

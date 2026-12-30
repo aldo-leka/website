@@ -81,6 +81,7 @@ uniform vec4 uSleeve, uLine, uText, uStamp;
 uniform vec3 uDisc;
 uniform float uTime, uOpen, uTap, uAway, uPlay, uSpin, uProgress, uChange, uView, uSeed, uDir;
 uniform vec3 uPal[${COLOURS}], uPaper, uInk, uEdge;
+uniform float uLiving;              // 1 when the card lies in the living page (components/living)
 uniform float uDark, uNegative;     // 1 on a dark card; 1 when everything is drawn as its negative
 out vec4 outColour;
 
@@ -129,7 +130,7 @@ vec2 fbm2(vec2 p) {
 
 // Distances.
 float box(vec2 p, vec2 half_) { vec2 d = abs(p) - half_; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
-float cardEdge(vec2 p) { return box(p - uCard * 0.5, uCard * 0.5 - 6.0) - 6.0; }
+float cardEdge(vec2 p) { return box(p - uCard * 0.5, uCard * 0.5 - 12.0) - 12.0; }
 float sleeveEdge(vec2 p) { return box(p - uSleeve.xy - uSleeve.zw * 0.5, uSleeve.zw * 0.5); }
 // A soft step that is one device pixel wide, whatever the screen.
 float cut(float d) { return sat(0.5 - d * uFrame.w); }

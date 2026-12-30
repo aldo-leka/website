@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { Film } from "@/components/Film";
 import { ListenAlong, type AlongView } from "@/lib/listen-along";
 import { LISTENING_POLL_MS, type ListeningCardData } from "@/lib/listening";
 import { makeTube } from "@/lib/listening-tube";
@@ -52,7 +53,6 @@ export function ListeningCard({
   const card = useRef<HTMLElement>(null);
   const screen = useRef<HTMLSpanElement>(null);
   const line = useRef<HTMLSpanElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
   const first = useRef(initial);
   const session = useRef<{ along: ListenAlong; prepare: (videoId: string) => void } | null>(null);
 
@@ -174,13 +174,23 @@ export function ListeningCard({
 
   return (
     <aside ref={card} className={`listening-card${open ? " is-open" : ""}`} aria-label={labels.mine}>
+      <Film />
       <CardEffect progress={progress} coverUrl={song.coverUrl} open={open} runs={runs} clear={view.clear} />
       <span className="handwritten cork-stamp" aria-hidden="true">
         {labels.mine}
       </span>
+      {/* The whole card is the button. Only YouTube's own picture lies over it, for the sake of what may be pressed there. */}
+      {open || canPlay ? (
+        <button
+          type="button"
+          className="listening-press"
+          onClick={press}
+          aria-pressed={runs || phase === "waiting"}
+          aria-label={runs || phase === "waiting" ? labels.pause : `${labels.play}, ${songName(song)}`}
+        />
+      ) : null}
       <div className="listening-stage">
-        {/* The button does the same for keyboards and screen readers. */}
-        <span className={`listening-sleeve${!open && canPlay ? " can-play" : ""}`} onClick={!open && canPlay ? press : undefined}>
+        <span className={`listening-sleeve${view.clear ? " is-clear" : ""}`}>
           <span className={`listening-disc${runs ? " is-turning" : ""}`} aria-hidden="true" />
           <span className="listening-cover">
             {/* YouTube's player lives in here; React leaves it alone. */}
@@ -202,6 +212,10 @@ export function ListeningCard({
         <p className={`listening-state${!news && isLatest && isOn ? " is-now" : ""}`}>
           {news ? (
             <span>{news}</span>
+          ) : onNow && session.current?.along.canPlay(onNow) ? (
+            <button type="button" className="listening-join" onClick={() => session.current?.along.press(onNow)}>
+              {labels.now}: <bdi>{songName(onNow)}</bdi>
+            </button>
           ) : isLatest && latest ? (
             <>
               {isOn ? (
@@ -222,54 +236,6 @@ export function ListeningCard({
           <bdi>{song.artists}</bdi>
         </p>
       </div>
-      {open || canPlay ? (
-        <button
-          ref={button}
-          type="button"
-          className="listening-button"
-          onClick={press}
-          aria-label={runs || phase === "waiting" ? labels.pause : `${labels.play}, ${songName(song)}`}
-          title={runs || phase === "waiting" ? labels.pause : labels.play}
-        >
-          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            {runs || phase === "waiting" ? (
-              <path d="M8.5 6v12M15.5 6v12" strokeWidth="3.4" />
-            ) : (
-              <path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" />
-            )}
-          </svg>
-        </button>
-      ) : null}
-      {open ? (
-        <>
-          <p className="listening-on-now">
-            {phase === "waiting" && isOn && isLatest && !canPlay ? labels.refused : null}
-            {onNow && session.current?.along.canPlay(onNow) ? (
-              <button type="button" onClick={() => session.current?.along.press(onNow)}>
-                {labels.now}: <bdi>{songName(onNow)}</bdi>
-              </button>
-            ) : onNow ? (
-              <>
-                {labels.now}: <bdi>{songName(onNow)}</bdi>
-              </>
-            ) : null}
-          </p>
-          <button
-            type="button"
-            className="listening-close"
-            onClick={() => {
-              session.current?.along.close();
-              button.current?.focus({ preventScroll: true });
-            }}
-            aria-label={labels.close}
-            title={labels.close}
-          >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </>
-      ) : null}
       <span className="sr-only" role="status">
         {news}
       </span>
