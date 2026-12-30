@@ -212,6 +212,8 @@ void main() {
     // Coloured glass: buttons.
     vec3 glass = stuff.rgb * (0.9 + 0.7 * s.glow) + s.hue * s.film * 0.22 + (0.35 + 0.65 * film) * rim * (0.1 + 0.34 * max(facing, 0.0));
     glass += clamp(gloss, 0.0, 1.0) * 0.6 * (1.0 - calm * 0.75) + line * 0.3;
+    // White words on it: the light goes round them.
+    glass *= mix(1.0, min(1.0, 0.3 / max(luma(glass), 1e-3)), calm);
     c = mix(c, glass, stuff.a);
   } else {
     vec3 lit = behind.rgb - uPaper;
@@ -228,6 +230,7 @@ void main() {
     c += (film * 0.4 + 0.6) * line * (0.12 + 0.42 * max(facing, 0.0) + 0.2 * s.glow);
     c += gloss * mix(vec3(0.27, 0.28, 0.33), vec3(0.8), max(rim, inside * 0.1));
     vec3 glass = stuff.rgb * (0.86 + 0.16 * s.glow) - (1.0 - s.hue) * s.film * 0.2 - (1.0 - film) * rim * 0.26 + gloss * 0.3 + line * 0.2;
+    glass += max(0.74 - luma(glass), 0.0) * calm;
     c = mix(c, glass, stuff.a);
   }
 

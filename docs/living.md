@@ -1,6 +1,15 @@
-# The living page (version B, branch `living-site`)
+# How the living page is drawn
 
-Aldo, 30 December 2026: "the whole website is one living thing so light reflects (or refracts or whatever) over the entire object (which is the entire website)". This is a prototype for him to judge beside version A (docs/look.md). Without WebGL2, with forced colours, with a wish for more contrast, or when it turns out too slow, the page is simply version A.
+What it should look like, and what a new element has to do: docs/look.md. Without WebGL2, with forced colours or with a wish for more contrast the page never starts it (`first.ts`), and nothing is missing then.
+
+| File in `components/living/` | What it is |
+|---|---|
+| `Living.tsx`, `first.ts`, `living.css` | puts the canvases in the page, decides before the first picture whether it can run, and takes the ordinary paper away |
+| `engine.ts` | reads the page, keeps the time, moves the lamp, draws |
+| `shaders.ts` | the surface (SHAPE), the light (LIGHT), the shine on photos (PLATE) |
+| `wall.ts` | the drawings behind everything, and how each piece of them hangs |
+| `wave.ts` | the wave of a tap: where it began, when, how fast, how strong, and what it pushes |
+| `over.ts`, `gl.ts`, `water.ts` | the canvas over the photos; WebGL helpers; the slow swell |
 
 ## One body
 
@@ -19,9 +28,17 @@ The lamp hangs in one place on the screen. Scrolling moves the page through its 
 
 **Calm water:** around every text the glass is flat and its colours are held close to the paper, so text stays readable wherever the light is. A small map of all lines of text says where.
 
+## The wall
+
+`wall.ts` shows the three drawings of docs/wallpaper.md in turn. `public/art/pieces/<drawing>.png` tells for every point of a drawing which piece it belongs to (blue) and where that piece's middle is (red and green: the way to it, 128 is none). The shader function `hang(middle, id)` then gives every piece its own place, tilt, size and light, so one piece leans and its neighbour does not. When a drawing changes, its map has to be made again: one number per piece, the pieces grown until they meet.
+
 ## What it may cost
 
-30 pictures a second at rest, 20 after twelve seconds without a touch, every picture of the screen while something moves, none in a hidden tab, one still picture for reduced motion. At most 2.0 million pixels on a phone, 4.2 million on a computer. When pictures come too late, the canvas gets fewer pixels, and below 30% the page goes back to version A.
+- 30 pictures a second at rest, 20 after twelve seconds without a touch. After a minute only the change of drawings is still drawn, after three minutes nothing. While something moves: every picture the screen shows. In a hidden tab nothing.
+- At most 2.0 million pixels on a phone, 4.2 million on a computer.
+- **Too slow**, it turns itself down step by step (`weigh`): fewer pixels four times over, then 30 pictures a second and 11 at rest, then one still picture. In the still picture the light lies on the page as streaks, one after the other, so nothing has to be drawn while it scrolls. Reduced motion is the same still picture.
+- The page never waits for it: words and pictures are there first, the shaders are worked out beside the page, and the glass comes up softly.
+- **A lost graphics card** gets three seconds to come back; after that the page goes on without the light.
 
 ## For tests
 

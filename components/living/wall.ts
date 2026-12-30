@@ -17,6 +17,9 @@ interface Sheet {
   point: number;
 }
 
+/** The visitor pays for every byte: the first drawing stays. */
+const saving = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
 const ease = (x: number) => x * x * (3 - 2 * x);
 
 export class Wall {
@@ -104,7 +107,7 @@ export class Wall {
 
   /** The drawings take turns. Gives how far the next one has come, 0 to 1. */
   turn(now: number, still: boolean) {
-    if (still) return 0;
+    if (still || saving()) return 0;
     if (this.next < 0) {
       if (now - this.standSince > STAND_MS && !this.asked) {
         this.asked = true;
