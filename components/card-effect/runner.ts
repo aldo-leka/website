@@ -168,6 +168,7 @@ export class CardPicture {
       disc: [disc[0] + disc[2] / 2, disc[1] + disc[3] / 2, disc[2] / 2],
       line: rect(".listening-line"),
       text: rect(".listening-text"),
+      stamp: rect(".cork-stamp"),
       time,
       open: still ? Number(open) : this.open,
       tap: still ? 1 : this.tap,
@@ -212,16 +213,20 @@ export class CardPicture {
       canvas.style.width = `${frame.width}px`;
       canvas.style.height = `${frame.height}px`;
     };
-    const behind = { x: -ROOM, y: -ROOM, width: width + 2 * ROOM, height: height + 2 * ROOM, ratio };
+    // Not past the side of the page: that would make a phone scroll sideways.
+    const { left, right } = card.getBoundingClientRect();
+    const room = (free: number) => Math.min(ROOM, Math.max(0, Math.floor(free) - 1));
+    const x = -room(left);
+    const behind = { x, y: -ROOM, width: width - x + room(document.documentElement.clientWidth - right), height: height + 2 * ROOM, ratio };
     place(this.back, behind);
     painter.paint(this.backPen, 0, shader, behind, look, cover, before);
     // Nothing of ours lies on YouTube's picture once it is there.
     const gone = look.away >= 1;
     this.art.style.visibility = gone ? "hidden" : "";
     if (!gone) {
-      const [x, y, w, h] = look.sleeve;
-      const room = Math.round(w * ART_ROOM);
-      const front = { x: x - room, y: y - room, width: w + 2 * room, height: h + 2 * room, ratio };
+      const [sx, sy, w, h] = look.sleeve;
+      const more = Math.round(w * ART_ROOM);
+      const front = { x: sx - more, y: sy - more, width: w + 2 * more, height: h + 2 * more, ratio };
       place(this.art, front);
       painter.paint(this.artPen, 1, shader, front, look, cover, before);
     }

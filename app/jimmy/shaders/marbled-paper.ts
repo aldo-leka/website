@@ -59,6 +59,8 @@ vec4 back(vec2 p) {
   if (uDir < 0.0 && uOpen < 0.02) { from.x = 5.0; to.x = uText.x + uText.z + 9.0; }
   vec2 half_ = (to - from) * 0.5;
   float label = box(p - from - half_, half_ - 4.0) - 4.0;
+  // And a tab of the same paper under the handwritten label.
+  if (uStamp.z > 1.0) label = min(label, box(p - vec2(uStamp.x + uStamp.z * 0.5, 0.0), vec2(uStamp.z * 0.5 + 4.0, mix(12.0, 6.0, uOpen))) - 5.0);
   c *= 1.0 - 0.32 * exp(-max(box(p - from - half_ - vec2(0.0, 1.5), half_ - 4.0) - 4.0, 0.0) / 3.0);
   c = mix(c, PAPER, cut(label));
   c = mix(c, mix(PAPER, uPal[1], 0.55), cut(abs(label + 2.8) - 0.45) * 0.8);

@@ -141,7 +141,7 @@ export class Painter {
       }
       return false;
     }
-    for (const name of ["uFrame", "uLayer", "uCard", "uSleeve", "uDisc", "uLine", "uText", "uPal", "uCover", "uPrev", "uNoise", "uMap", "uPaper", "uInk", "uEdge", "uDark", "uNegative", ...FLOATS]) {
+    for (const name of ["uFrame", "uLayer", "uCard", "uSleeve", "uDisc", "uLine", "uText", "uStamp", "uPal", "uCover", "uPrev", "uNoise", "uMap", "uPaper", "uInk", "uEdge", "uDark", "uNegative", ...FLOATS]) {
       known.at[name] = gl.getUniformLocation(known.program, name);
     }
     if (shader.map && !this.maps.has(shader.id)) {
@@ -210,6 +210,7 @@ export class Painter {
     gl.uniform3f(at.uDisc, ...look.disc);
     gl.uniform4f(at.uLine, ...look.line);
     gl.uniform4f(at.uText, ...look.text);
+    gl.uniform4f(at.uStamp, ...look.stamp);
     const dark = 0.3 * look.paper[0] + 0.59 * look.paper[1] + 0.11 * look.paper[2] < 0.5;
     const negative = dark && shader.negativeInDark === true;
     const turned = (colour: Rgb): Rgb => (negative ? [1 - colour[0], 1 - colour[1], 1 - colour[2]] : colour);

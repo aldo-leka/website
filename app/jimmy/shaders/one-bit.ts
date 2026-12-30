@@ -84,6 +84,8 @@ vec4 back(vec2 p) {
   vec2 e = min(at, c2 - 1.0 - at);
   if (min(e.x, e.y) == 1.0 && max(e.x, e.y) > 2.0) dark = true;
   if (e.x == 2.0 && e.y == 2.0) dark = true;
+  // Open where the handwritten label lies, as in the boxes of an old program.
+  if (e.y < 4.0 && p.y < 9.0 && p.x > uStamp.x - 6.0 && p.x < uStamp.x + uStamp.z + 4.0) dark = false;
   return vec4(dark ? darkOf() : PAPER, dark ? cut(inside) : 0.0);
 }
 

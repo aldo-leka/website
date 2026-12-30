@@ -37,6 +37,8 @@ export interface Look {
   /** The line of the song; no width while the card is closed. */
   line: [number, number, number, number];
   text: [number, number, number, number];
+  /** The handwritten label over the upper edge. */
+  stamp: [number, number, number, number];
   time: number;
   /** 0 closed, 1 open. */
   open: number;
@@ -75,7 +77,7 @@ uniform sampler2D uCover, uPrev, uNoise, uMap;
 uniform vec4 uFrame;               // where this canvas starts on the card, its height, device pixels per CSS pixel
 uniform int uLayer;
 uniform vec2 uCard;
-uniform vec4 uSleeve, uLine, uText;
+uniform vec4 uSleeve, uLine, uText, uStamp;
 uniform vec3 uDisc;
 uniform float uTime, uOpen, uTap, uAway, uPlay, uSpin, uProgress, uChange, uView, uSeed, uDir;
 uniform vec3 uPal[${COLOURS}], uPaper, uInk, uEdge;
@@ -94,6 +96,11 @@ float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, s, -s, c); }
 float ease(float x) { x = sat(x); return x * x * (3.0 - 2.0 * x); }
 float part(float x, float from, float to) { return sat((x - from) / (to - from)); }
+// GLSL leaves smoothstep open when it runs backwards (from high to low), and half of these do. This one always works.
+float soft(float from, float to, float x) { return ease((x - from) / (to - from)); }
+vec2 soft(float from, float to, vec2 x) { return vec2(soft(from, to, x.x), soft(from, to, x.y)); }
+vec3 soft(float from, float to, vec3 x) { return vec3(soft(from, to, x.x), soft(from, to, x.y), soft(from, to, x.z)); }
+#define smoothstep soft
 
 // A number from 0 to 1 for a whole-numbered place. The mixing is MurmurHash3's finalizer (Austin Appleby, public domain).
 uint mixed(uint h) { h ^= h >> 16; h *= 0x85ebca6bu; h ^= h >> 13; h *= 0xc2b2ae35u; return h ^ (h >> 16); }
@@ -186,10 +193,10 @@ void main() {
   c = clamp(c, 0.0, 1.0);
   if (uLayer == 0) {
     // The words always stay easy to read: under them everything stays close to the paper's own brightness.
-    // It ends softly on three sides, and quickly above them, where the line of the song is.
+    // It ends softly on three sides, quickly above them, where the line of the song is, and before the card's own edge.
     vec2 q = p - uText.xy - uText.zw * 0.5, e = max(abs(q) - uText.zw * 0.5, 0.0) * vec2(0.22, q.y < 0.0 ? 1.0 : 0.22);
     float apart = abs(luma(mix(PAPER, c.rgb, c.a)) - luma(PAPER));
-    c.a *= mix(1.0, 0.115 / max(apart, 0.115), smoothstep(7.0, 0.0, length(e)));
+    c.a *= mix(1.0, 0.115 / max(apart, 0.115), smoothstep(7.0, 0.0, length(e)) * smoothstep(-4.5, -8.0, cardEdge(p)));
   }
   c.rgb = turned(c.rgb);
   // A grain too fine to see, against bands in the soft shades.
