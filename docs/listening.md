@@ -53,7 +53,7 @@ Closing the card removes the player.
 
 ## Shaders on the card (being chosen)
 
-`/jimmy` shows the card with fifteen shaders, for Aldo to choose one. It is not linked, not in the sitemap and has `noindex`. The home page has none of it. `components/card-effect/` is the engine: one WebGL canvas for the whole page (`painter.ts`), one clock (`runner.ts`: 30 pictures a second, only cards in sight, one still picture for reduced motion, the ordinary card without WebGL or without a real graphics card), and what every shader gets to know (`shader.ts`: where sleeve, record and line are, the cover's colours, the card's own `--sheet` (or `--paper`), `--ink` and `--line`, so light and dark both work). `app/jimmy/shaders/` has one file for each.
+`/jimmy` shows the card with fifteen shaders, for Aldo to choose one. It is not linked, not in the sitemap and has `noindex`. The home page has none of it. `components/card-effect/` is the engine: one WebGL canvas for the whole page (`painter.ts`), one clock (`runner.ts`: 30 pictures a second, only cards in sight, one still picture for reduced motion, fewer pixels when a computer is slow, the ordinary card without WebGL or without a real graphics card), and what every shader gets to know (`shader.ts`: where sleeve, record and line are, the cover's colours, the card's own `--sheet` (or `--paper`), `--ink` and `--line`, so light and dark both work). `app/jimmy/shaders/` has one file for each.
 
 When he has chosen, for example, ink bleed:
 

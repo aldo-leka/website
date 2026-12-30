@@ -17,9 +17,9 @@ const TURN_MS = 3600;
 /** Slower than this for a while: fewer pixels. */
 const HEAVY_MS = 52;
 const HEAVY_FRAMES = 24;
-/** The page itself waits this long for our painting, again and again: then the ordinary cards are better. */
-const STUCK_MS = 45;
-const STUCK_FRAMES = 12;
+/** Slower than this, again and again: not even a quarter of the pixels would help, and the ordinary cards are better. */
+const STUCK_MS = 180;
+const STUCK_FRAMES = 10;
 
 /** What the card is doing, told by whoever owns it. */
 export interface Showing {
@@ -315,7 +315,11 @@ class Runner {
     this.last = now;
     // After a pause (a hidden tab) time goes on where it was.
     const ms = Math.min(gap, 100);
-    if (gap < 1000) this.weigh(gap);
+    if (!this.weigh(gap)) {
+      this.painter = null;
+      this.pictures.forEach((one) => one.hide());
+      return;
+    }
     const before = performance.now();
     let waiting = false;
     for (const one of cards) {
@@ -334,24 +338,22 @@ class Runner {
     }
     painter.keep(shown);
     this.measured.paint = performance.now() - before;
-    this.stuck = this.measured.paint > STUCK_MS ? this.stuck + 1 : Math.max(0, this.stuck - 1);
-    if (this.stuck >= STUCK_FRAMES) {
-      this.painter = null;
-      this.pictures.forEach((one) => one.hide());
-      return;
-    }
     this.measured.between = gap;
     this.measured.frames += 1;
     // Without motion one picture is enough; the next one comes when something changes.
     if (!still || waiting) this.raf = requestAnimationFrame(this.frame);
+    else this.last = 0;
   };
 
-  /** A slow computer gets fewer pixels instead of fewer pictures. */
-  private weigh(gap: number) {
+  /** A slow computer gets fewer pixels instead of fewer pictures. False when it is too slow for that as well. */
+  private weigh(gap: number): boolean {
+    this.stuck = gap > STUCK_MS ? this.stuck + 1 : Math.max(0, this.stuck - 1);
     this.heavy = gap > HEAVY_MS ? this.heavy + 1 : Math.max(0, this.heavy - 1);
-    if (this.heavy < HEAVY_FRAMES || this.ratio <= 1) return;
-    this.heavy = 0;
-    this.ratio = this.ratio > 1.5 ? 1.5 : 1;
+    if (this.heavy >= HEAVY_FRAMES && this.ratio > 1) {
+      this.heavy = 0;
+      this.ratio = this.ratio > 1.5 ? 1.5 : 1;
+    }
+    return this.stuck < STUCK_FRAMES;
   }
 }
 
