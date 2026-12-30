@@ -2316,6 +2316,10 @@ html[dir="rtl"] .listening-line > span {
 .listening-button:hover {
   transform: scale(1.06);
 }
+.listening-button:focus-visible,
+.listening-close:focus-visible {
+  border-radius: 50%;
+}
 /* In the corner beside the record, never over the picture. */
 .listening-close {
   position: absolute;

@@ -18,6 +18,7 @@ interface YTPlayer {
   getCurrentTime(): number;
   getDuration(): number;
   getVideoUrl(): string;
+  unloadModule(name: string): void;
   destroy(): void;
 }
 
@@ -88,6 +89,12 @@ export function makeTube(box: () => HTMLElement | null, locale: string, signs: T
     yt?.setVolume(volume);
   };
 
+  // YouTube writes subtitles over a picture that starts muted, and leaves them there.
+  const noSubtitles = () => {
+    yt?.unloadModule("captions");
+    yt?.unloadModule("cc");
+  };
+
   const put = () => {
     if (!yt || !wanted) return;
     const waits = cued === wanted;
@@ -108,11 +115,12 @@ export function makeTube(box: () => HTMLElement | null, locale: string, signs: T
       const spot = document.createElement("div");
       place.replaceChildren(spot);
       const first = wanted;
+      const shown = first ?? cued;
       const player = new Player(spot, {
         host: HOST,
         width: "100%",
         height: "100%",
-        videoId: first ?? cued,
+        videoId: shown,
         playerVars: {
           autoplay: first ? 1 : 0,
           mute: 1,
@@ -132,12 +140,16 @@ export function makeTube(box: () => HTMLElement | null, locale: string, signs: T
             if (hushed) player.pauseVideo();
             else if (wanted !== first) put();
             else if (first) sound();
+            else if (cued && cued !== shown) player.cueVideoById({ videoId: cued });
           },
           onError: () => {
             const videoId = wanted ?? cued;
             if (mine === round && videoId) signs.onError(videoId);
           },
           onAutoplayBlocked: () => mine === round && signs.onHeld(),
+          // Said when its subtitles have loaded, for every song again.
+          onApiChange: () => mine === round && noSubtitles(),
+          onStateChange: ({ data }: { data: number }) => mine === round && data === 1 && noSubtitles(),
         },
       });
       yt = player;
