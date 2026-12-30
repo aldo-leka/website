@@ -168,10 +168,10 @@ void main() {
   float rim = smoothstep(0.02, 0.5, edge);
   float frost = inside * mix(0.6, 2.6, calm) + (1.0 - inside) * calm * 1.6;
   vec2 bend = -shape.xy * 46.0 - (breath + wave) * 20.0;
-  vec4 behind = drawing(p, bend, frost);
+  vec4 behind = drawing(p, push, bend, frost);
   if (rim > 0.02) {
-    behind.r = drawing(p, bend * 0.8, frost).r;
-    behind.b = drawing(p, bend * 1.22, frost).b;
+    behind.r = drawing(p, push, bend * 0.8, frost).r;
+    behind.b = drawing(p, push, bend * 1.22, frost).b;
   }
   float faint = mix(1.0, mix(0.34, 0.55, inside), calm) * (1.0 - 0.6 * words.b) * smoothstep(0.92, 0.12, words.g);
 

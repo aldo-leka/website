@@ -1,5 +1,7 @@
-/** The drawings on the wall behind everything: which one hangs there, when the next one comes, and how each of its pieces hangs. */
+/** The wallpaper behind everything: which one hangs there, when the next one comes, and how the shader finds each of its drawings. */
+import { Drawings, PIECES, type Scene } from "./drawings.ts";
 import { texture } from "./gl.ts";
+import type { Wave } from "./wave.ts";
 
 export const DRAWINGS = ["watercolour", "cross-stitch", "constellations"] as const;
 export type Drawing = (typeof DRAWINGS)[number];
@@ -8,10 +10,12 @@ export type Drawing = (typeof DRAWINGS)[number];
 const STAND_MS = 15_000;
 const FADE_MS = 2_600;
 
-/** One drawing: the picture, and the map that tells for every point which piece it belongs to and where that piece's middle is. */
+/** One wallpaper: the picture, the map that tells for every point which drawing it belongs to, and the parts of them that move. */
 interface Sheet {
+  name: Drawing;
   picture: WebGLTexture;
   pieces: WebGLTexture;
+  parts: WebGLTexture;
   /** One repeat of it on the wall, and one point of the map, in pixels of the page. */
   width: number;
   point: number;
@@ -29,6 +33,8 @@ export class Wall {
   private standSince = 0;
   private fadeSince = 0;
   private asked = false;
+  private readonly drawings = new Drawings();
+  private table: WebGLTexture | null = null;
 
   constructor(
     private readonly gl: WebGL2RenderingContext,
@@ -40,6 +46,17 @@ export class Wall {
   /** The graphics card forgot everything. */
   lost() {
     this.sheets.clear();
+    this.table = null;
+  }
+
+  /** A wave: every drawing it passes does its trick. */
+  hit(wave: Wave) {
+    this.drawings.hit(wave);
+  }
+
+  /** Is any drawing moving, or about to? */
+  alive(now: number) {
+    return this.drawings.alive(now);
   }
 
   /** This mode and this screen have their own file; the big ones are for computers only. */
@@ -61,7 +78,7 @@ export class Wall {
       return picture;
     };
     try {
-      const [drawing, map] = await Promise.all([load(file), load(`/art/pieces/${name}.png`)]);
+      const [drawing, map, cut] = await Promise.all([load(file), load(`/art/pieces/${name}.png`), load(`/art/pieces/${name}-parts.png`)]);
       const { gl } = this;
       if (gl.isContextLost()) return null;
       const picture = texture(gl, gl.LINEAR_MIPMAP_LINEAR, gl.REPEAT);
@@ -70,8 +87,10 @@ export class Wall {
       gl.generateMipmap(gl.TEXTURE_2D);
       const pieces = texture(gl, gl.NEAREST, gl.REPEAT);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, map);
+      const parts = texture(gl, gl.LINEAR, gl.REPEAT);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, cut);
       const width = name === "cross-stitch" ? (phone ? 900 : 1200) : phone ? 800 : 1140;
-      const sheet = { picture, pieces, width, point: width / map.naturalWidth };
+      const sheet = { name, picture, pieces, parts, width, point: width / map.naturalWidth };
       this.sheets.set(file, sheet);
       return sheet;
     } catch {
@@ -131,16 +150,25 @@ export class Wall {
     return 0;
   }
 
-  /** Hands the shader its drawings, from this texture unit on (four of them). False: not there yet. */
-  use(at: (name: string) => WebGLUniformLocation | null, unit: number, fade: number) {
-    const { gl } = this;
+  /** Hands the shader its drawings and how each of them hangs now, from this texture unit on (seven of them). False: not there yet. */
+  use(at: (name: string) => WebGLUniformLocation | null, unit: number, fade: number, scene: Scene) {
+    const { gl, drawings } = this;
     const here = this.sheets.get(this.fileOf(this.here));
     if (!here) {
       void this.load(this.here);
       return false;
     }
     const next = (this.next >= 0 && this.sheets.get(this.fileOf(this.next))) || here;
-    ([["uDrawing", here.picture], ["uNext", next.picture], ["uPieces", here.pieces], ["uNextPieces", next.pieces]] as const).forEach(([name, one], i) => {
+    drawings.begin(scene);
+    const first = drawings.add(here.name, here.width, scene);
+    const second = fade > 0 && next !== here ? drawings.add(next.name, next.width, scene) : first;
+    if (!this.table) {
+      this.table = texture(gl, gl.NEAREST, gl.CLAMP_TO_EDGE);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, drawings.wide, drawings.high);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, this.table);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, drawings.wide, drawings.rows, gl.RGBA, gl.FLOAT, drawings.table);
+    ([["uDrawing", here.picture], ["uNext", next.picture], ["uPieces", here.pieces], ["uNextPieces", next.pieces], ["uParts", here.parts], ["uNextParts", next.parts], ["uTable", this.table]] as const).forEach(([name, one], i) => {
       gl.activeTexture(gl.TEXTURE0 + unit + i);
       gl.bindTexture(gl.TEXTURE_2D, one);
       gl.uniform1i(at(name), unit + i);
@@ -148,51 +176,47 @@ export class Wall {
     gl.activeTexture(gl.TEXTURE0);
     gl.uniform2f(at("uTile"), here.width, next.width);
     gl.uniform2f(at("uPiece"), here.point, next.point);
+    gl.uniform4fv(at("uWall"), first.wall);
+    gl.uniform4fv(at("uNextWall"), second.wall);
+    gl.uniform4f(at("uFirst"), ...first.first, ...second.first);
+    gl.uniform1f(at("uBusy"), drawings.busy ? 1 : 0);
     gl.uniform1f(at("uFade"), fade);
     return true;
   }
 }
 
-/** Needs LIGHT_SOURCE, WAVING, uCalm, uPage, uPaper and uScroll before it. */
+/** Needs LIGHT_SOURCE, uCalm, uPage, uPaper, uDark and uScroll before it. */
 export const WALL = /* glsl */ `
-uniform sampler2D uDrawing, uNext, uPieces, uNextPieces;
-uniform vec2 uTile;              // the size of one repeat: this drawing, the next one
+uniform sampler2D uDrawing, uNext, uPieces, uNextPieces, uParts, uNextParts;
+uniform highp sampler2D uTable;  // how every drawing hangs now (drawings.ts)
+uniform vec2 uTile;              // the size of one repeat: this wallpaper, the next one
 uniform vec2 uPiece;             // pixels of the page per point of the map of pieces
+uniform vec4 uWall, uNextWall;   // one repeat in units of the wallpaper; how many beside each other in the table, its first row there
+uniform vec4 uFirst;             // the first repeat in the table: this wallpaper, the next one
+uniform float uBusy;             // is any drawing doing something
 uniform float uFade;
-
-// How one piece hangs: how far it is pushed aside, its tilt, its size, and how much light is on it.
-struct Hang { vec2 aside; float tilt; float size; float lit; };
-
-// middle: of this piece, on the page. id: another number for every piece of the drawing.
-Hang hang(vec2 middle, float id) {
-  Hang h;
-  vec2 slope;
-  waves(middle, h.aside, slope);
-  h.lit = shineAt(middle - vec2(0.0, uScroll)).glow;
-  h.tilt = 0.018 * sin(uTime * 0.55 + id) + 0.1 * h.lit * sin(id * 3.1 + uTime * 0.4) + slope.x * 0.42;
-  h.size = 1.0 + 0.05 * h.lit + 0.25 * dot(slope, slope);
-  return h;
+${PIECES}
+// The wallpaper at a place p of the page: which drawing is it, how does that one hang, and what is on it here.
+// aside: how far a wave pushes this place; bend: how far the glass before it moves the picture; blur: how soft it is behind the glass.
+vec4 wallAt(sampler2D sheet, sampler2D pieces, sampler2D parts, vec2 p, vec2 aside, float size, float point, vec4 wall, vec2 first, vec2 bend, float blur) {
+  ivec2 ids = ivec2(texelFetch(pieces, ivec2(mod(floor(p / point), vec2(textureSize(pieces, 0)))), 0).rg * 255.0 + 0.5);
+  vec4 one;
+  if (ids.x > 0) one = piece(sheet, pieces, parts, ids.x, p, bend, size, wall, first, blur, true);
+  // The borders and the loose stars hang on nothing: they go with the wave.
+  else one = vec4(textureLod(sheet, (p + bend - aside * 1.6) * wall.x / size / wall.xy, blur).rgb, shineAt(p - vec2(0.0, uScroll)).glow);
+  // A neighbour that is up to something may come over here, with its own light.
+  if (uBusy > 0.5 && ids.y > 0) {
+    vec4 other = piece(sheet, pieces, parts, ids.y, p, bend, size, wall, first, blur, false);
+    vec3 ink = other.rgb - uPaper;
+    one.a = mix(one.a, max(one.a, other.a), clamp(max(abs(ink.r), max(abs(ink.g), abs(ink.b))) * 14.0, 0.0, 1.0));
+    one.rgb = clamp(one.rgb + ink, 0.0, 1.0);
+  }
+  return one;
 }
 
-// One drawing at a place p of the page: which piece is it, how does that one hang, and what is on it here.
-// bend: how far the glass before it moves the picture; blur: how soft it is behind the glass.
-vec4 drawingAt(sampler2D sheet, sampler2D pieces, vec2 p, float size, float point, vec2 bend, float blur) {
-  vec2 tall = vec2(size, size * float(textureSize(sheet, 0).y) / float(textureSize(sheet, 0).x));
-  vec3 piece = texelFetch(pieces, ivec2(mod(floor(p / point), vec2(textureSize(pieces, 0)))), 0).rgb;
-  vec2 to = (piece.xy * 255.0 - 128.0) / 127.0 * 255.0;
-  vec2 middle = p + to;
-  Hang h = hang(middle, piece.z * 41.0);
-  vec2 q = (bend - to + h.aside * 1.3) / h.size;
-  float c = cos(h.tilt), n = sin(h.tilt);
-  vec2 uv = (middle - h.aside * 2.2 + vec2(c * q.x + n * q.y, -n * q.x + c * q.y)) / tall;
-  // A piece that hangs before a map or a graph is not there at all; half a piece would be a stain.
-  float gone = smoothstep(0.04, 0.3, texture(uCalm, middle / uPage).g);
-  return vec4(mix(textureLod(sheet, uv, blur).rgb, uPaper, gone), h.lit);
-}
-
-vec4 drawing(vec2 p, vec2 bend, float blur) {
-  vec4 one = drawingAt(uDrawing, uPieces, p, uTile.x, uPiece.x, bend, blur);
-  if (uFade > 0.0) one = mix(one, drawingAt(uNext, uNextPieces, p, uTile.y, uPiece.y, bend, blur), uFade);
+vec4 drawing(vec2 p, vec2 aside, vec2 bend, float blur) {
+  vec4 one = wallAt(uDrawing, uPieces, uParts, p, aside, uTile.x, uPiece.x, uWall, uFirst.xy, bend, blur);
+  if (uFade > 0.0) one = mix(one, wallAt(uNext, uNextPieces, uNextParts, p, aside, uTile.y, uPiece.y, uNextWall, uFirst.zw, bend, blur), uFade);
   return one;
 }
 `;

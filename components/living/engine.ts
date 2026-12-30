@@ -67,6 +67,8 @@ export class LivingBody {
   private targets: WebGLTexture[] = [];
   private noise!: WebGLTexture;
   private calm!: WebGLTexture;
+  /** The same calm, small and to be read here: how much of a drawing lies behind words. */
+  private quiet: { data: Uint8ClampedArray; w: number; h: number } | null = null;
   private readonly wall: Wall;
   private bodies: Body[] = [];
   private photos: Photo[] = [];
@@ -249,6 +251,7 @@ export class LivingBody {
     if (this.still) return;
     const wave = newWave(x, y, this.now(), strong);
     this.waves = [...this.waves.slice(1 - WAVES), wave];
+    this.wall.hit(wave);
     this.touchedAt = performance.now();
     this.busyUntil = Math.max(this.busyUntil, this.touchedAt + wave.lasts);
     this.wake();
@@ -268,7 +271,7 @@ export class LivingBody {
   private frame = (now: number) => {
     this.raf = 0;
     if (this.gone || !this.started || this.hand !== null || document.hidden) return;
-    const moving = now < this.busyUntil || now < this.measureUntil;
+    const moving = now < this.busyUntil || now < this.measureUntil || this.wall.alive(now);
     if (this.still) {
       // The light lies on the page: there is only something to draw when the canvas moves on or the page changes.
       this.last = 0;
@@ -434,7 +437,28 @@ export class LivingBody {
     const { gl } = this;
     gl.bindTexture(gl.TEXTURE_2D, this.calm);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, both.canvas);
+    const few = document.createElement("canvas");
+    few.width = Math.max(1, Math.round(wide / 4));
+    few.height = Math.max(1, Math.round(high / 4));
+    const pen = few.getContext("2d", { willReadFrequently: true })!;
+    pen.imageSmoothingQuality = "high";
+    pen.drawImage(both.canvas, 0, 0, few.width, few.height);
+    this.quiet = { data: pen.getImageData(0, 0, few.width, few.height).data, w: few.width, h: few.height };
   }
+
+  /** How much of a square of the page has words or a graph over it, from 0 to 1. */
+  private readonly covered = (x: number, y: number, half: number) => {
+    const { quiet, page } = this;
+    if (!quiet) return 0;
+    let sum = 0;
+    for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+      const across = Math.floor(clamp((x + (i * half) / 2.5) / page.w, 0, 0.999) * quiet.w);
+      const down = Math.floor(clamp((y + (j * half) / 2.5) / page.h, 0, 0.999) * quiet.h);
+      const at = (down * quiet.w + across) * 4;
+      sum += Math.max(quiet.data[at], quiet.data[at + 1]);
+    }
+    return sum / 25 / 255;
+  };
 
   /** The canvas lies in the page and goes with it. It is moved along in steps, and only then the surface is worked out again. */
   private place(scroll: number) {
@@ -574,19 +598,23 @@ export class LivingBody {
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     light.use();
     const { at } = light;
-    if (!this.wall.use(at, 4, this.wall.turn(now, still))) return;
+    const { lamp, size } = this;
+    // A still light lies on the page, so for it the screen starts where the page starts.
+    const shown = still ? 0 : scroll;
+    const hung = this.wall.use(at, 4, this.wall.turn(now, still), {
+      page: this.page.w, top: this.origin, bottom: this.origin + this.height, scroll: shown, time, now,
+      light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, covered: this.covered,
+    });
+    if (!hung) return;
     ([["uShape", this.targets[0]], ["uStuff", this.targets[1]], ["uNoise", this.noise], ["uCalm", this.calm]] as const).forEach(([name, one], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, one);
       gl.uniform1i(at(name), unit);
     });
     gl.activeTexture(gl.TEXTURE0);
-    const { lamp, size } = this;
     this.waves = this.waves.filter((wave) => now - wave.since < wave.lasts);
     const waves = forShaders(this.waves, now);
     const comes = still ? 1 : ease(clamp((now - this.started) / 1100));
-    // A still light lies on the page, so for it the screen starts where the page starts.
-    const shown = still ? 0 : scroll;
     gl.uniform4f(at("uFrame"), 0, this.origin, this.canvas.height, this.ratio);
     gl.uniform2f(at("uCanvas"), this.page.w, this.height);
     gl.uniform2f(at("uPage"), this.page.w, this.page.h);
