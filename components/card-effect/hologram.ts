@@ -1,4 +1,4 @@
-import type { CardShader } from "@/components/card-effect/shader";
+import type { CardShader } from "./shader";
 
 /** The cover pressed in holographic foil, like a rare sticker: the colours run when the card moves on the screen. */
 export const hologram: CardShader = {

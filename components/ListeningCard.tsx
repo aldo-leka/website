@@ -1,10 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type SyntheticEvent } from "react";
 import { ListenAlong, type AlongView } from "@/lib/listen-along";
 import { LISTENING_POLL_MS, type ListeningCardData } from "@/lib/listening";
 import { makeTube } from "@/lib/listening-tube";
+
+/** The hologram on the card: only in the browser, and the card is the ordinary one until it is there. */
+const CardEffect = dynamic(() => import("./card-effect/Chosen"), { ssr: false });
 
 const TICK_MS = 250;
 const CLOSED: AlongView = { phase: "closed", song: null, following: false, clear: false, refused: null, stopped: false };
@@ -149,6 +153,8 @@ export function ListeningCard({
     else if (latest) along.press(latest);
   }, [latest]);
 
+  const progress = useCallback(() => session.current?.along.progress ?? null, []);
+
   if (!song) return null;
 
   const { phase } = view;
@@ -168,6 +174,7 @@ export function ListeningCard({
 
   return (
     <aside ref={card} className={`listening-card${open ? " is-open" : ""}`} aria-label={labels.mine}>
+      <CardEffect progress={progress} coverUrl={song.coverUrl} open={open} runs={runs} clear={view.clear} />
       <span className="handwritten cork-stamp" aria-hidden="true">
         {labels.mine}
       </span>
