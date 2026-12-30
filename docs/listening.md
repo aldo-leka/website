@@ -50,3 +50,13 @@ Closing the card removes the player.
 ## Checks
 
 `npm run test:listening` covers the rules, with a made-up evening of songs, and `npm run test:listening-api` the built routes. YouTube may refuse to play on `localhost` or on a bare IP address; map `aldoleka.com` to the local server in the test browser instead. YouTube stops music after about 60 seconds, and never starts past that point, in a browser driven by automation (Playwright, headless or not); use an ordinary browser window with remote debugging. YouTube's songs do not load at all in the iPhone Simulator (iOS 27.0), not even on their own player after a second tap: only the tap itself can be checked there.
+
+## Shaders on the card (being chosen)
+
+`/jimmy` shows the card with fifteen shaders, for Aldo to choose one. It is not linked, not in the sitemap and has `noindex`. The home page has none of it. `components/card-effect/` is the engine: one WebGL canvas for the whole page (`painter.ts`), one clock (`runner.ts`: 30 pictures a second, only cards in sight, one still picture for reduced motion, fewer pixels when a computer is slow, the ordinary card without WebGL or without a real graphics card), and what every shader gets to know (`shader.ts`: where sleeve, record and line are, the cover's colours, the card's own `--sheet` (or `--paper`), `--ink` and `--line`, so light and dark both work). `app/jimmy/shaders/` has one file for each.
+
+When he has chosen, for example, ink bleed:
+
+1. `git mv app/jimmy/shaders/ink-bleed.ts components/card-effect/ && git rm -r app/jimmy`: the page and the other fourteen are gone.
+2. Make `components/card-effect/Chosen.tsx`, `export default` a component that returns `<CardEffect shader={inkBleed} {...props} />`. In `components/ListeningCard.tsx` load it with `const CardEffect = dynamic(() => import("./card-effect/Chosen"), { ssr: false })`, add `const progress = useCallback(() => session.current?.along.progress ?? null, [])` above `if (!song) return null`, and put `<CardEffect progress={progress} coverUrl={song.coverUrl} open={open} runs={runs} clear={view.clear} />` first inside the `<aside>`.
+3. Take this section out, and say in "What the visitor sees" what the shader does.

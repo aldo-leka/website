@@ -1,0 +1,44 @@
+/* A shader on the music card (docs/listening.md). Without data-effect the card is the ordinary one. */
+.effect-back,
+.effect-art {
+  display: none;
+}
+.listening-card[data-effect] > .effect-back,
+.listening-card[data-effect] > .effect-art {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+}
+/* Above YouTube's picture, until that is ready. */
+.listening-card[data-effect] > .effect-art {
+  z-index: 2;
+}
+.listening-card[data-effect="own-paper"] {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+.listening-card[data-effect] .listening-text,
+.listening-card[data-effect] .listening-button,
+.listening-card[data-effect] .listening-on-now {
+  position: relative;
+}
+.listening-card[data-effect] .cork-stamp,
+.listening-card[data-effect] .listening-close {
+  z-index: 3;
+}
+/* A spot of plain paper under the cross, whatever the shader draws there. */
+.listening-card[data-effect] .listening-close {
+  background-image: radial-gradient(circle, var(--sheet, var(--paper)) 12px, transparent 12.6px);
+}
+.listening-card[data-effect] .listening-disc,
+.listening-card[data-effect] .listening-line,
+.listening-card[data-effect] .listening-art {
+  visibility: hidden;
+}
+.listening-card[data-effect] .listening-cover,
+.listening-card.is-open[data-effect] .listening-cover {
+  background: none;
+  box-shadow: none;
+}
