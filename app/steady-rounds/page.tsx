@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppStats } from "@/components/AppStats";
+import { Film } from "@/components/Film";
 import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
@@ -53,6 +54,7 @@ export default async function RoundsPage() {
           />
         </div>
         <div className="product-visual rounds-product-visual butter">
+          <Film />
           <Phone app="steadyRounds" alt={t("common.phoneAltSteadyRounds")} />
           <span className="handwritten product-note" aria-hidden="true">
             {renderRich(t("apps.steadyRounds.heroNote"))}
@@ -63,6 +65,7 @@ export default async function RoundsPage() {
         <h2>{t("apps.steadyRounds.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
+            <Film />
             <FeatureIcon type="timer" />
             <div>
               <h3>{t("apps.steadyRounds.f1Title")}</h3>
@@ -70,6 +73,7 @@ export default async function RoundsPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="bell" />
             <div>
               <h3>{t("apps.steadyRounds.f2Title")}</h3>
@@ -77,6 +81,7 @@ export default async function RoundsPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="routines" />
             <div>
               <h3>{t("apps.steadyRounds.f3Title")}</h3>
@@ -96,6 +101,7 @@ export default async function RoundsPage() {
         }}
       />
       <section className="plus-section sage">
+        <Film />
         <div>
           <p className="eyebrow">{t("apps.steadyRounds.plusEyebrow")}</p>
           <h2>{t("apps.steadyRounds.plusHeading")}</h2>
@@ -111,6 +117,7 @@ export default async function RoundsPage() {
         </div>
       </section>
       <section className="support-strip">
+        <Film />
         <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/steady-rounds/support">

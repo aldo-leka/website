@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Film } from "@/components/Film";
 import { LegalTranslationNote, renderRich } from "@/components/RichText";
 import { supportEmail } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
@@ -13,6 +14,7 @@ export default async function QuillTermsPage() {
   const { locale, t } = await getI18n();
   return (
     <div className="reading-page wrap">
+      <Film />
       <p className="eyebrow">{t("apps.quill.termsEyebrow")}</p>
       <h1>
         {renderRich(t("apps.quill.termsTitle"), {

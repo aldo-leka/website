@@ -156,6 +156,7 @@
     "subscriberOther": "{count} വരിക്കാർ",
     "customerOne": "{count} ഇടപാടുകാരൻ",
     "customerOther": "{count} ഇടപാടുകാർ",
+    "customerNone": "ഇതുവരെ ഇടപാടുകാരില്ല",
     "cardDownloadOne": "{count} ഡൗൺലോഡ്",
     "cardDownloadOther": "{count} ഡൗൺലോഡ്",
     "cardComingSoon": "ഉടൻ വരുന്നു",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "അവസാനം കേട്ടത്",
     "listeningPlay": "പ്ലേ ചെയ്യുക",
     "listeningPause": "താൽക്കാലികമായി നിർത്തുക",
-    "listeningClose": "അടയ്ക്കുക",
+    "listeningOn": "ഇപ്പോൾ പ്ലേ ചെയ്യുന്നു",
     "listeningWaiting": "എന്റെ അടുത്ത പാട്ടിനായി കാത്തിരിക്കുന്നു",
     "listeningStopped": "ഞാൻ കേൾക്കുന്നത് നിർത്തി",
     "listeningRefused": "ഈ പാട്ട് ഇവിടെ പ്ലേ ആകില്ല"

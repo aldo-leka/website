@@ -1,3 +1,4 @@
+import { Film } from "./Film";
 import { Arrow } from "./Marks";
 
 export type StoreLinkLabels = {
@@ -32,6 +33,7 @@ export function StoreLink({
     return (
       <div className="store-links">
         <a className="button store-link" href={playUrl}>
+          <Film />
           {labels.getOnGooglePlay} <Arrow diagonal />
         </a>
         {soon}
@@ -40,6 +42,7 @@ export function StoreLink({
   }
   const appStore = (
     <a className="button store-link" href={url}>
+      <Film />
       {labels.viewOnAppStore} <Arrow diagonal />
     </a>
   );
@@ -48,6 +51,7 @@ export function StoreLink({
     <div className="store-links">
       {appStore}
       <a className="button store-link" href={playUrl}>
+        <Film />
         {labels.getOnGooglePlay} <Arrow diagonal />
       </a>
     </div>

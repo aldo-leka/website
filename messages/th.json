@@ -156,6 +156,7 @@
     "subscriberOther": "ผู้ติดตาม {count} คน",
     "customerOne": "ลูกค้า {count} ราย",
     "customerOther": "ลูกค้า {count} ราย",
+    "customerNone": "ยังไม่มีลูกค้า",
     "cardDownloadOne": "ดาวน์โหลด {count} ครั้ง",
     "cardDownloadOther": "ดาวน์โหลด {count} ครั้ง",
     "cardComingSoon": "เร็วๆ นี้",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "ฟังล่าสุด",
     "listeningPlay": "เล่น",
     "listeningPause": "หยุดชั่วคราว",
-    "listeningClose": "ปิด",
+    "listeningOn": "กำลังเล่น",
     "listeningWaiting": "กำลังรอเพลงถัดไปของฉัน",
     "listeningStopped": "ฉันหยุดฟังแล้ว",
     "listeningRefused": "เพลงนี้เล่นที่นี่ไม่ได้"

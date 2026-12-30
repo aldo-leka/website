@@ -156,6 +156,7 @@
     "subscriberOther": "{count} સબ્સ્ક્રાઇબર્સ",
     "customerOne": "{count} ગ્રાહક",
     "customerOther": "{count} ગ્રાહકો",
+    "customerNone": "હજી કોઈ ગ્રાહક નથી",
     "cardDownloadOne": "{count} ડાઉનલોડ",
     "cardDownloadOther": "{count} ડાઉનલોડ્સ",
     "cardComingSoon": "ટૂંક સમયમાં",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "છેલ્લે સાંભળ્યું",
     "listeningPlay": "ચલાવો",
     "listeningPause": "થોભાવો",
-    "listeningClose": "બંધ કરો",
+    "listeningOn": "હમણાં વાગી રહ્યું છે",
     "listeningWaiting": "મારા આગલા ગીતની રાહ",
     "listeningStopped": "મેં સાંભળવાનું બંધ કર્યું છે",
     "listeningRefused": "આ ગીત અહીં વાગતું નથી"

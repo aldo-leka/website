@@ -156,6 +156,7 @@
     "subscriberOther": "{count} người đăng ký",
     "customerOne": "{count} khách hàng",
     "customerOther": "{count} khách hàng",
+    "customerNone": "Chưa có khách hàng",
     "cardDownloadOne": "{count} lượt tải",
     "cardDownloadOther": "{count} lượt tải",
     "cardComingSoon": "Sắp ra mắt",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Nghe lần cuối",
     "listeningPlay": "Phát",
     "listeningPause": "Tạm dừng",
-    "listeningClose": "Đóng",
+    "listeningOn": "Đang phát",
     "listeningWaiting": "Đang chờ bài hát tiếp theo của tôi",
     "listeningStopped": "Tôi đã ngừng nghe",
     "listeningRefused": "Bài này không phát được ở đây"

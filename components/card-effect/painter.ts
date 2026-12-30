@@ -3,7 +3,7 @@
 import { COLOURS, POSTLUDE, PRELUDE, type CardShader, type Look, type Rgb } from "./shader.ts";
 
 const NOISE = 128;
-const FLOATS = ["uTime", "uOpen", "uTap", "uAway", "uPlay", "uSpin", "uProgress", "uChange", "uView", "uSeed", "uDir"] as const;
+const FLOATS = ["uTime", "uTap", "uAway", "uPlay", "uSpin", "uProgress", "uChange", "uView", "uSeed", "uDir"] as const;
 const VERTEX = `#version 300 es
 void main() { gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0); }`;
 

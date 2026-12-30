@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ActivityGraph } from "@/components/ActivityGraph";
+import { Film } from "@/components/Film";
 import { Arrow, Asterisk } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { StructuredData } from "@/components/StructuredData";
@@ -25,6 +26,7 @@ export default async function AboutPage() {
         })}
       </h1>
       <article className="cork-sheet is-letter">
+        <Film />
         <div className="prose">
           <p>{t("about.p1")}</p>
           <p>{t("about.p2")}</p>
@@ -46,6 +48,7 @@ export default async function AboutPage() {
         </div>
       </article>
       <div className="cork-sticky is-butter">
+        <Film />
         <Asterisk />
         <p>{t("about.note")}</p>
       </div>

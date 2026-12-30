@@ -1,3 +1,4 @@
+import { Film } from "@/components/Film";
 import { LegalTranslationNote, renderRich } from "@/components/RichText";
 import { supportEmail } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
@@ -12,6 +13,7 @@ export default async function PrivacyPage() {
   const { locale, t } = await getI18n();
   return (
     <div className="reading-page wrap">
+      <Film />
       <p className="eyebrow">{t("apps.countMyShift.privacyEyebrow")}</p>
       <h1>
         {renderRich(t("apps.countMyShift.privacyTitle"), {

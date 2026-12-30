@@ -156,6 +156,7 @@
     "subscriberOther": "{count} subscribers",
     "customerOne": "{count} customer",
     "customerOther": "{count} customers",
+    "customerNone": "No customers yet",
     "cardDownloadOne": "{count} download",
     "cardDownloadOther": "{count} downloads",
     "cardComingSoon": "Coming soon",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Last played",
     "listeningPlay": "Play",
     "listeningPause": "Pause",
-    "listeningClose": "Close",
+    "listeningOn": "Now playing",
     "listeningWaiting": "Waiting for my next song",
     "listeningStopped": "I have stopped listening",
     "listeningRefused": "This song does not play here"

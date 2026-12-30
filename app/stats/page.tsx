@@ -1,3 +1,4 @@
+import { Film } from "@/components/Film";
 import { renderRich } from "@/components/RichText";
 import { PublicStats } from "@/components/SiteStats";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
@@ -66,7 +67,7 @@ export default async function StatsPage() {
         }}
       />
       <noscript>
-        <p className="stats-notice">{t("stats.noscript")}</p>
+        <p className="stats-notice"><Film />{t("stats.noscript")}</p>
       </noscript>
     </div>
   );

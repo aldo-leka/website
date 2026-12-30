@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Film } from "@/components/Film";
 import { Arrow } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { supportEmail } from "@/lib/apps";
@@ -24,6 +25,7 @@ export default async function SupportPage() {
       </h1>
       <p className="lead">{t("apps.steadyRounds.supportLead")}</p>
       <div className="support-contact butter">
+        <Film />
         <div>
           <h2>{t("common.cantFindHeading")}</h2>
           <p>{t("apps.steadyRounds.supportCardBody")}</p>
@@ -37,6 +39,7 @@ export default async function SupportPage() {
         <p className="fine-print">{supportEmail}</p>
       </div>
       <div className="faq-list">
+        <Film />
         {questions.map(({ key, title, body }) => (
           <details key={key}>
             <summary>

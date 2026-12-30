@@ -156,6 +156,7 @@
     "subscriberOther": "{count} abone",
     "customerOne": "{count} müşteri",
     "customerOther": "{count} müşteri",
+    "customerNone": "Henüz müşteri yok",
     "cardDownloadOne": "{count} indirme",
     "cardDownloadOther": "{count} indirme",
     "cardComingSoon": "Yakında",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "En son çalan",
     "listeningPlay": "Çal",
     "listeningPause": "Duraklat",
-    "listeningClose": "Kapat",
+    "listeningOn": "Şu an çalıyor",
     "listeningWaiting": "Sıradaki şarkım bekleniyor",
     "listeningStopped": "Dinlemeyi bıraktım",
     "listeningRefused": "Bu şarkı burada çalmıyor"

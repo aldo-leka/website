@@ -156,6 +156,7 @@
     "subscriberOther": "購読者 {count} 人",
     "customerOne": "顧客 {count} 社",
     "customerOther": "顧客 {count} 社",
+    "customerNone": "顧客はまだいません",
     "cardDownloadOne": "{count} ダウンロード",
     "cardDownloadOther": "{count} ダウンロード",
     "cardComingSoon": "近日公開",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "最後に聴いた曲",
     "listeningPlay": "再生",
     "listeningPause": "一時停止",
-    "listeningClose": "閉じる",
+    "listeningOn": "再生中",
     "listeningWaiting": "次の曲を待っています",
     "listeningStopped": "いまは聴いていません",
     "listeningRefused": "この曲はここでは再生できません"

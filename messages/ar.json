@@ -156,6 +156,7 @@
     "subscriberOther": "{count} مشتركين",
     "customerOne": "{count} عميل",
     "customerOther": "{count} عملاء",
+    "customerNone": "لا عملاء بعد",
     "cardDownloadOne": "{count} تنزيل",
     "cardDownloadOther": "{count} تنزيلات",
     "cardComingSoon": "قريبًا",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "آخر استماع",
     "listeningPlay": "تشغيل",
     "listeningPause": "إيقاف مؤقت",
-    "listeningClose": "إغلاق",
+    "listeningOn": "قيد التشغيل الآن",
     "listeningWaiting": "في انتظار أغنيتي التالية",
     "listeningStopped": "توقفت عن الاستماع",
     "listeningRefused": "هذه الأغنية لا تعمل هنا"

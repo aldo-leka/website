@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { askAgainMs, correction, isNewPlay, ListenAlong, placeNow } from "../lib/listen-along.ts";
+import { askAgainMs, correction, isNewPlay, ListenAlong, placeNow, songOnCard } from "../lib/listen-along.ts";
 
 const A = "AAAAAAAAAAA";
 const B = "BBBBBBBBBBB";
@@ -454,4 +454,39 @@ test("close: silent, and the card is on his song again", () => {
   t.plays(B, 20);
   t.ask();
   assert.equal(last(t.said), "close");
+});
+
+test("the whole card is the button: a tap plays, the next one pauses, and the one after goes on", () => {
+  const t = table();
+  t.plays(A, 70);
+  t.begin().tap(t.card());
+  assert.equal(t.phase(), "starting");
+  beside(t);
+  t.along.tap(t.card());
+  assert.equal(t.phase(), "paused");
+  assert.equal(last(t.said), "pause");
+  t.step(3000);
+  t.along.tap(t.card());
+  beside(t);
+  t.along.tap(null);
+  assert.equal(t.phase(), "paused", "also when the site has nothing to show any more");
+});
+
+test("a song that is over makes room on the card for his newest, and a tap plays that one", () => {
+  const t = table();
+  t.plays(A);
+  t.stops();
+  t.begin().tap(t.card());
+  assert.equal(songOnCard(t.along.view, t.card()).videoId, A);
+  t.until("playing");
+  t.plays(B);
+  t.stops();
+  t.ask();
+  assert.equal(songOnCard(t.along.view, t.card()).videoId, A, "the visitor's own song while it runs");
+  t.until("over");
+  assert.equal(songOnCard(t.along.view, t.card()).videoId, B);
+  assert.equal(songOnCard(t.along.view, null).videoId, A);
+  t.along.tap(t.card());
+  t.until("playing");
+  assert.equal(t.along.view.song.videoId, B);
 });

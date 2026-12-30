@@ -156,6 +156,7 @@
     "subscriberOther": "{count} pelanggan",
     "customerOne": "{count} klien",
     "customerOther": "{count} klien",
+    "customerNone": "Belum ada klien",
     "cardDownloadOne": "{count} unduhan",
     "cardDownloadOther": "{count} unduhan",
     "cardComingSoon": "Segera hadir",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Terakhir diputar",
     "listeningPlay": "Putar",
     "listeningPause": "Jeda",
-    "listeningClose": "Tutup",
+    "listeningOn": "Sedang diputar",
     "listeningWaiting": "Menunggu lagu saya berikutnya",
     "listeningStopped": "Saya sudah berhenti mendengarkan",
     "listeningRefused": "Lagu ini tidak bisa diputar di sini"

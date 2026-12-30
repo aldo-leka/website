@@ -156,6 +156,7 @@
     "subscriberOther": "{count} ସବସ୍କ୍ରାଇବର",
     "customerOne": "{count} ଗ୍ରାହକ",
     "customerOther": "{count} ଗ୍ରାହକ",
+    "customerNone": "ଏପର୍ଯ୍ୟନ୍ତ ଗ୍ରାହକ ନାହାନ୍ତି",
     "cardDownloadOne": "{count} ଡାଉନଲୋଡ୍",
     "cardDownloadOther": "{count} ଡାଉନଲୋଡ୍",
     "cardComingSoon": "ଶୀଘ୍ର ଆସୁଛି",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "ଶେଷଥର ଶୁଣିଥିଲି",
     "listeningPlay": "ଚଲାନ୍ତୁ",
     "listeningPause": "ବିରତି",
-    "listeningClose": "ବନ୍ଦ କରନ୍ତୁ",
+    "listeningOn": "ଏବେ ବାଜୁଛି",
     "listeningWaiting": "ମୋର ପରବର୍ତ୍ତୀ ଗୀତର ଅପେକ୍ଷା",
     "listeningStopped": "ମୁଁ ଶୁଣିବା ବନ୍ଦ କରିଛି",
     "listeningRefused": "ଏହି ଗୀତ ଏଠାରେ ବାଜେ ନାହିଁ"

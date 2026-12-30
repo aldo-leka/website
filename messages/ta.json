@@ -156,6 +156,7 @@
     "subscriberOther": "{count} சந்தாதாரர்",
     "customerOne": "{count} வாடிக்கையாளர்",
     "customerOther": "{count} வாடிக்கையாளர்",
+    "customerNone": "வாடிக்கையாளர் இல்லை",
     "cardDownloadOne": "{count} பதிவிறக்கம்",
     "cardDownloadOther": "{count} பதிவிறக்கம்",
     "cardComingSoon": "விரைவில்",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "கடைசியாகக் கேட்டது",
     "listeningPlay": "இயக்கு",
     "listeningPause": "இடைநிறுத்து",
-    "listeningClose": "மூடு",
+    "listeningOn": "இப்போது இயங்குகிறது",
     "listeningWaiting": "என் அடுத்த பாடலுக்குக் காத்திருக்கிறது",
     "listeningStopped": "நான் கேட்பதை நிறுத்திவிட்டேன்",
     "listeningRefused": "இந்தப் பாடல் இங்கே இயங்காது"
