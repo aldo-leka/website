@@ -180,7 +180,8 @@ export class CardPicture {
       view: still ? 0 : 1 - (2 * (place.top + place.height / 2)) / Math.max(1, window.innerHeight),
       seed: this.seed,
       dir: style.direction === "rtl" ? -1 : 1,
-      paper: readColour(style, "--paper", "#fffdf8"),
+      // The card is a sheet on the wall: in the dark the two are not the same colour.
+      paper: readColour(style, style.getPropertyValue("--sheet") ? "--sheet" : "--paper", "#fffdf8"),
       ink: readColour(style, "--ink", "#202126"),
       edge: readColour(style, "--line", "#e2dfd7"),
       colours: five,

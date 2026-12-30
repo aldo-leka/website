@@ -17,7 +17,7 @@
   padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: var(--paper);
+  background: var(--sheet, var(--paper));
 }
 .wall {
   position: relative;
@@ -64,7 +64,7 @@
   padding: 0 20px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--paper);
+  background: var(--sheet, var(--paper));
   color: var(--ink);
   font: inherit;
   font-size: 15px;
