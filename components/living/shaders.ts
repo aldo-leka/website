@@ -150,14 +150,14 @@ void main() {
   float onBead = clamp(0.5 - shape.w * uFrame.w, 0.0, 1.0) * uRise;
   float inside = max(onCard, onBead);
   float edge = length(shape.xy);
-  // Words: calm glass. A map, a graph, a number: clear glass too, without a drawing behind it.
-  vec2 words = texture(uCalm, p / uPage).rg;
+  // Words: calm glass, calmer still for a long text. A map, a graph, a number: clear glass, without a drawing behind it.
+  vec3 words = texture(uCalm, p / uPage).rgb;
   float calm = max(words.r, words.g);
 
   // What the surface shows of the light: a steeper place looks further aside, so the window bends round every edge.
   vec2 seen = onScreen + shape.xy * 300.0 + (breath + wave) * 380.0;
   Shine s = shineAt(seen);
-  s.film *= 1.0 - 0.6 * words.g;
+  s.film *= 1.0 - 0.6 * max(words.g, words.b);
   Shine red = shineAt(seen + shape.xy * 22.0), blue = shineAt(seen - shape.xy * 22.0);
   vec3 gloss = vec3(red.gloss, s.gloss, blue.gloss);
 
@@ -173,7 +173,7 @@ void main() {
     behind.r = drawing(p, bend * 0.8, frost).r;
     behind.b = drawing(p, bend * 1.22, frost).b;
   }
-  float faint = mix(1.0, mix(0.34, 0.55, inside), calm) * smoothstep(0.92, 0.12, words.g);
+  float faint = mix(1.0, mix(0.34, 0.55, inside), calm) * (1.0 - 0.6 * words.b) * smoothstep(0.92, 0.12, words.g);
 
   // The shadow and the coloured light that the glass throws on what lies under it, on the side away from the light.
   vec2 off = to * mix(34.0, 15.0, onCard);

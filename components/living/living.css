@@ -95,6 +95,9 @@ html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-
     padding-bottom: 0.16em;
     margin-bottom: -0.16em;
   }
+  html[data-living] main .reading-page h1 {
+    margin-bottom: calc(25px - 0.16em);
+  }
   html[data-living] main h1 .underlined {
     isolation: auto;
     padding-bottom: 0.16em;
@@ -103,6 +106,13 @@ html[data-living] body :is(:has(> .film), .cork-sticky, .cork-mini-chip, .visit-
   html[data-living] main h1 .underlined::after {
     bottom: calc(0.16em - 8px);
   }
+  html[data-living] .stats-chart-empty {
+    background: none;
+  }
+  html[data-living] .stats-chart-empty span {
+    background: none;
+  }
+
   /* The headline: letters of dark glass (of light glass in the dark), and the light runs through them. */
   html[data-living] main h1,
   html[data-living] main h1 .underlined {

@@ -87,7 +87,7 @@
 .downloads-map svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
 .downloads-map path { stroke-width: 2.9px; }
 /* The land without downloads is a picture of its own, in calm grey. */
-.downloads-land { opacity: var(--light, 0.8) var(--dark, 0.62); }
+.downloads-land { opacity: var(--light, 0.8) var(--dark, 0.8); }
 .downloads-hit { pointer-events: stroke; cursor: pointer; }
 .downloads-tip.map { transform: translate(-50%, calc(-100% - 12px)); }
 .downloads-ring { transform-box: fill-box; transform-origin: center; animation: downloads-ring 2.4s ease-out infinite; animation-delay: inherit; }

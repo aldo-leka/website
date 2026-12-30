@@ -18,7 +18,9 @@ const PHOTOS = ".cork-art-icon img, .cork-card-art .phone, .cork-card-art .tile-
 const PHOTO_ROOM = ".cork-card-art, .product-visual";
 
 /** To be read as a picture or a number: no drawings behind these, only clear glass, and the light. */
-const CLEAR = ".downloads-map, .downloads-bars, .stats-chart, .stats-chart-empty, .stats-ranking, .stats-tile > strong, .chart-readout, main table";
+const CLEAR = ".downloads-map, .downloads-bars, .stats-chart, .stats-chart-empty, .stats-ranking, .stats-tile > strong, .chart-readout, .activity-window, main table";
+/** Long texts: here the reading comes first, and the wall steps further back. */
+const READING = ".reading-page";
 
 const MOST_PIXELS_PHONE = 2_000_000;
 const MOST_PIXELS = 4_200_000;
@@ -131,7 +133,7 @@ export class LivingBody {
     this.noise = texture(gl, gl.LINEAR, gl.REPEAT);
     calmWater(gl);
     this.calm = texture(gl, gl.LINEAR, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, 1, 1, 0, gl.RG, gl.UNSIGNED_BYTE, new Uint8Array([0, 0]));
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0]));
   }
 
   private now() {
@@ -377,7 +379,7 @@ export class LivingBody {
 
   /**
    * Where there are words the glass is calm (red), and where there is a map, a graph or a number no drawing shows through it
-   * (green). One small picture of the whole page.
+   * (green); long texts are calmer still (blue). One small picture of the whole page.
    */
   private words(left: number, top: number) {
     const wide = Math.max(1, Math.ceil(this.page.w / 6));
@@ -397,12 +399,12 @@ export class LivingBody {
     const mark = (pen: CanvasRenderingContext2D, box: DOMRect, x: number, y: number) =>
       pen.fillRect((box.left + left - x) * across, (box.top + top - y) * down, (box.width + 2 * x) * across, (box.height + 2 * y) * down);
     const range = document.createRange();
-    words.pen.fillStyle = "#f00";
     const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let text = texts.nextNode(); text; text = texts.nextNode()) {
       if (!text.textContent?.trim() || text.parentElement?.closest("script, style, noscript, option, .phone, .sr-only, .skip-link")) continue;
       // Handwriting stands over a bright edge of the glass: calm, but no wider than needed.
       const more = text.parentElement?.closest(".handwritten") ? 9 : 16;
+      words.pen.fillStyle = text.parentElement?.closest(READING) ? "#f0f" : "#f00";
       range.selectNodeContents(text);
       const room = text.parentElement?.closest("[data-rolls]");
       for (const box of room ? [room.getBoundingClientRect()] : range.getClientRects()) if (box.width > 2 && box.height > 2) mark(words.pen, box, more, more * 0.6);
@@ -421,7 +423,7 @@ export class LivingBody {
     }
     const { gl } = this;
     gl.bindTexture(gl.TEXTURE_2D, this.calm);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, both.canvas);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, both.canvas);
   }
 
   /** The canvas lies in the page and goes with it. It is moved along in steps, and only then the surface is worked out again. */
