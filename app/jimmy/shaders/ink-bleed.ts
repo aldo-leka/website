@@ -6,7 +6,7 @@ const SIZE = 320;
 /** The grid lies from -REACH to 1 + REACH of the cover. */
 const REACH = 0.4;
 
-function soak(): Float32Array {
+function* soak(): Generator<void, Float32Array> {
   let seed = 7;
   const random = () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) | 0; // Numerical Recipes' ranqd1.
@@ -15,6 +15,7 @@ function soak(): Float32Array {
   const cells = SIZE * SIZE;
   const fibre = new Float32Array(cells);
   for (let n = 0; n < 5200; n++) {
+    if (n % 500 === 499) yield;
     let x = random() * SIZE;
     let y = random() * SIZE;
     let way = random() * Math.PI * 2;
@@ -33,6 +34,7 @@ function soak(): Float32Array {
   const dense = Float32Array.from({ length: (net + 1) ** 2 }, random);
   const cost = new Float32Array(cells);
   for (let y = 0; y < SIZE; y++) {
+    if (y % 80 === 0) yield;
     const v = (y / SIZE) * net;
     const row = Math.floor(v);
     const fv = (v - row) ** 2 * (3 - 2 * (v - row));
@@ -48,14 +50,18 @@ function soak(): Float32Array {
   }
 
   /** The earliest arrival from the starting places: every round sweeps the sheet from another corner. */
-  const arrive = (from: (x: number, y: number) => number): Float32Array => {
+  function* arrive(from: (x: number, y: number) => number): Generator<void, Float32Array> {
     const time = new Float32Array(cells);
-    for (let i = 0; i < cells; i++) time[i] = from(i % SIZE, Math.floor(i / SIZE));
+    for (let y = 0; y < SIZE; y++) {
+      if (y % 40 === 39) yield;
+      for (let x = 0; x < SIZE; x++) time[y * SIZE + x] = from(x, y);
+    }
     for (let round = 0; round < 8; round++) {
       const down = round % 2 ? -SIZE : SIZE;
       const side = round % 4 < 2 ? 1 : -1;
       let line = (round % 2 ? SIZE - 2 : 1) * SIZE + (side > 0 ? 1 : SIZE - 2);
       for (let j = 2; j < SIZE; j++, line += down) {
+        if (j % 80 === 79) yield;
         for (let i = 2, at = line; i < SIZE; i++, at += side) {
           const near = cost[at];
           const far = near * Math.SQRT2;
@@ -66,7 +72,7 @@ function soak(): Float32Array {
       }
     }
     return time;
-  };
+  }
 
   const place = (i: number) => ((i + 0.5) / SIZE) * (1 + 2 * REACH) - REACH;
   const drops = Array.from({ length: 11 }, (_, i) => [
@@ -75,16 +81,18 @@ function soak(): Float32Array {
     i * 5.5,
   ]);
   const cell = (1 + 2 * REACH) / SIZE;
-  const picture = arrive((x, y) => {
-    for (const [dx, dy, late] of drops) if (Math.hypot(place(x) - dx, place(y) - dy) < cell * 2.5) return late;
+  const wetAt = (x: number, y: number, dx: number, dy: number) => (place(x) - dx) ** 2 + (place(y) - dy) ** 2 < (cell * 2.5) ** 2;
+  const picture = yield* arrive((x, y) => {
+    for (const [dx, dy, late] of drops) if (wetAt(x, y, dx, dy)) return late;
     return 1e6;
   });
-  const holes = arrive((x, y) => {
-    for (const [dx, dy, late] of drops) if (Math.hypot(place(x) - (1 - dy), place(y) - dx) < cell * 2.5) return late * 0.8;
+  const holes = yield* arrive((x, y) => {
+    for (const [dx, dy, late] of drops) if (wetAt(x, y, 1 - dy, dx)) return late * 0.8;
     return 1e6;
   });
-  const edge = arrive((x, y) => (Math.max(Math.abs(place(x) - 0.5), Math.abs(place(y) - 0.5)) < 0.485 ? 0 : 1e6));
+  const edge = yield* arrive((x, y) => (Math.max(Math.abs(place(x) - 0.5), Math.abs(place(y) - 0.5)) < 0.485 ? 0 : 1e6));
 
+  yield;
   let last = 0;
   let lastHole = 0;
   for (let i = 0; i < cells; i++) {
@@ -92,6 +100,7 @@ function soak(): Float32Array {
     if (inside && picture[i] < 1e5) last = Math.max(last, picture[i]);
     if (inside && holes[i] < 1e5) lastHole = Math.max(lastHole, holes[i]);
   }
+  yield;
   const map = new Float32Array(cells * 4);
   for (let i = 0; i < cells; i++) {
     map[i * 4] = Math.min(2, picture[i] / last);

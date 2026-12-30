@@ -19,8 +19,8 @@ export interface CardShader {
    * negative of the cover and the colours, and its answer is turned round again: light ink on dark paper.
    */
   negativeInDark?: boolean;
-  /** A square map of four numbers a point, worked out once and read as uMap (repeats). */
-  map?: { size: number; make(): Float32Array };
+  /** A square map of four numbers a point, worked out once, a little in every frame, and read as uMap (repeats). */
+  map?: { size: number; make(): Generator<void, Float32Array> };
   /** The moment, in seconds, of the one still picture for visitors who want no motion. */
   still?: number;
 }

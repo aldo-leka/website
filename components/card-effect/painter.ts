@@ -54,6 +54,7 @@ export class Painter {
   private readonly gl: WebGL2RenderingContext;
   private programs = new Map<string, Program>();
   private maps = new Map<string, WebGLTexture>();
+  private making = new Map<string, Generator<void, Float32Array>>();
   private covers = new Map<Cover, WebGLTexture>();
   private noise: WebGLTexture | null = null;
   private vertex: WebGLShader | null = null;
@@ -131,7 +132,7 @@ export class Painter {
       this.programs.set(shader.id, known);
       if (this.quick) return false;
     }
-    if (known.checked) return known.at.uFrame !== undefined;
+    if (known.checked) return known.at.uFrame !== undefined && this.mapped(shader);
     if (this.quick && !gl.getProgramParameter(known.program, this.quick.COMPLETION_STATUS_KHR)) return false;
     known.checked = true;
     if (!gl.getProgramParameter(known.program, gl.LINK_STATUS)) {
@@ -144,12 +145,23 @@ export class Painter {
     for (const name of ["uFrame", "uLayer", "uCard", "uSleeve", "uDisc", "uLine", "uText", "uStamp", "uPal", "uCover", "uPrev", "uNoise", "uMap", "uPaper", "uInk", "uEdge", "uDark", "uNegative", ...FLOATS]) {
       known.at[name] = gl.getUniformLocation(known.program, name);
     }
-    if (shader.map && !this.maps.has(shader.id)) {
-      const map = this.texture(gl.REPEAT);
-      if (map) this.maps.set(shader.id, map);
-      const { size } = shader.map;
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, size, size, 0, gl.RGBA, gl.FLOAT, shader.map.make());
-    }
+    return this.mapped(shader);
+  }
+
+  /** Works on the shader's map for a few thousandths of a second, so that the page never stops for it. */
+  private mapped({ id, map }: CardShader): boolean {
+    if (!map || this.maps.has(id)) return true;
+    const making = this.making.get(id) ?? map.make();
+    this.making.set(id, making);
+    const until = performance.now() + 6;
+    let step = making.next();
+    while (!step.done && performance.now() < until) step = making.next();
+    if (!step.done) return false;
+    this.making.delete(id);
+    const { gl } = this;
+    const texture = this.texture(gl.REPEAT);
+    if (texture) this.maps.set(id, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, map.size, map.size, 0, gl.RGBA, gl.FLOAT, step.value);
     return true;
   }
 
