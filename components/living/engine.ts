@@ -225,8 +225,9 @@ export class LivingBody {
     on(document, "load", () => this.changed(50), { capture: true, passive: true });
     const sizes = new ResizeObserver(() => this.changed(120));
     sizes.observe(document.body);
-    const card = new MutationObserver(() => this.changed(1100));
-    card.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "open", "data-plays", "data-rolls"] });
+    // Something came, went, opened or got other words; other words alone do not move anything afterwards.
+    const card = new MutationObserver((changes) => this.changed(changes.every((one) => one.type === "characterData") ? 50 : 1100));
+    card.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class", "open", "data-plays", "data-rolls"] });
     this.cleanups.push(() => sizes.disconnect(), () => card.disconnect());
     void document.fonts?.ready.then(() => this.changed(50));
   }
@@ -376,7 +377,7 @@ export class LivingBody {
     // Safari paints the underlined words by themselves, so they get their own light, at the same place.
     this.title = [...document.querySelectorAll<HTMLElement>("main h1, main h1 .underlined")].map((element) => ({ element, ...placeOf(element) }));
     this.measured.bodies = this.bodies.length;
-    const now = JSON.stringify([this.page, this.bodies, this.photos.length]);
+    const now = JSON.stringify([this.page, this.bodies, this.photos.length]) + document.querySelector("main")?.textContent;
     this.lookedAt = performance.now();
     this.measured.looks += 1;
     if (now === this.seen) return;

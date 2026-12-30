@@ -6,7 +6,6 @@ export const sitePages = {
     title: "Site stats — Aldo Leka",
     headline: "A little look\naround the world.",
     description: "A public look at visits to aldoleka.com: trends, countries and how people find the site.",
-    color: "#ffe4d9",
   },
   home: {
     path: "/",
@@ -14,7 +13,6 @@ export const sitePages = {
     headline: "A few things\nI’m building.",
     description:
       "Independent apps and software by Aldo Leka. Explore Armrest, Rogers Deep Value, Quill, Edgar Reader, DineMio, RingBrio and more, and meet the developer behind them.",
-    color: "#ffe4d9",
   },
   about: {
     path: "/about",
@@ -23,7 +21,6 @@ export const sitePages = {
     description:
       "Technical co-founder. Product development, practical AI and automation.",
     eyebrow: "The person behind the apps",
-    color: "#dfe7d5",
   },
   "count-my-shift": {
     path: "/count-my-shift",
@@ -32,7 +29,6 @@ export const sitePages = {
     description:
       "Track tips, hours and shift income on iPhone and iPad. Combine multiple currencies in your chosen reporting currency.",
     eyebrow: "Count My Shift · Tip Tracker",
-    color: "#ffe4d9",
   },
   "count-my-shift-privacy": {
     path: "/count-my-shift/privacy",
@@ -41,7 +37,6 @@ export const sitePages = {
     description:
       "Your notebook, private iCloud sync, public exchange rates and optional analytics, explained.",
     eyebrow: "Count My Shift · Privacy",
-    color: "#dfe7d5",
   },
   "count-my-shift-support": {
     path: "/count-my-shift/support",
@@ -50,7 +45,6 @@ export const sitePages = {
     description:
       "Help with shifts, multiple currencies, consolidated totals, exchange rates, iCloud, backups, CSV exports and restoring Plus.",
     eyebrow: "Count My Shift · Support",
-    color: "#ffe4d9",
   },
   "steady-rounds": {
     path: "/steady-rounds",
@@ -59,7 +53,6 @@ export const sitePages = {
     description:
       "Your rounds, rest and rhythm. An iPhone boxing timer with saved routines, clear countdowns and bells.",
     eyebrow: "Boxing Timer · For iPhone",
-    color: "#fff0bd",
   },
   "steady-rounds-privacy": {
     path: "/steady-rounds/privacy",
@@ -68,7 +61,6 @@ export const sitePages = {
     description:
       "Local routines, optional usage analytics and Pro purchases, explained.",
     eyebrow: "Steady Rounds · Privacy",
-    color: "#dfe7d5",
   },
   "steady-rounds-support": {
     path: "/steady-rounds/support",
@@ -77,7 +69,6 @@ export const sitePages = {
     description:
       "Help with timers, bells, lock-screen cues, saved routines and restoring Pro.",
     eyebrow: "Steady Rounds · Support",
-    color: "#fff0bd",
   },
   jobalbum: {
     path: "/jobalbum",
@@ -86,7 +77,6 @@ export const sitePages = {
     description:
       "Timestamped work photos, job albums, notes and PDF reports. Keep a clear record of each visit, right on your iPhone.",
     eyebrow: "JobAlbum · Timestamp Camera",
-    color: "#dfe7d5",
   },
   "jobalbum-privacy": {
     path: "/jobalbum/privacy",
@@ -95,7 +85,6 @@ export const sitePages = {
     description:
       "How JobAlbum handles local photos, optional GPS, exports, purchases and opt-in usage analytics.",
     eyebrow: "JobAlbum · Privacy",
-    color: "#dfe7d5",
   },
   "jobalbum-support": {
     path: "/jobalbum/support",
@@ -104,7 +93,6 @@ export const sitePages = {
     description:
       "Help with timestamped photos, job albums, GPS, PDF reports, backups and restoring JobAlbum Pro.",
     eyebrow: "JobAlbum · Support",
-    color: "#fff0bd",
   },
   "night-show": {
     path: "/night-show",
@@ -113,7 +101,6 @@ export const sitePages = {
     description:
       "Party games for friends and family. The TV shows the game and everyone plays from their phone. Country City, The Buzzer, The Big Board and Draw & Guess, in English and Albanian.",
     eyebrow: "Night Show · Party Games",
-    color: "#fff0bd",
   },
   "night-show-privacy": {
     path: "/night-show/privacy",
@@ -122,7 +109,6 @@ export const sitePages = {
     description:
       "A random player ID, game statistics, crash reports, feedback, AI without player names and the optional Plus subscription, explained.",
     eyebrow: "Night Show · Privacy",
-    color: "#dfe7d5",
   },
   "night-show-support": {
     path: "/night-show/support",
@@ -131,7 +117,6 @@ export const sitePages = {
     description:
       "Help with the TV screen, joining from phones, the games, Night Show Plus and languages.",
     eyebrow: "Night Show · Support",
-    color: "#ffe4d9",
   },
   armrest: {
     path: "/armrest",
@@ -140,7 +125,6 @@ export const sitePages = {
     description:
       "A friendly TV remote for iPhone, iPad and Android. Armrest finds the TV on your Wi-Fi and pairs in a tap: LG, Samsung, Sony, Philips, Roku, Fire TV, Google TV and more.",
     eyebrow: "Armrest · TV Remote",
-    color: "#ffe4d9",
   },
   "armrest-privacy": {
     path: "/armrest/privacy",
@@ -149,7 +133,6 @@ export const sitePages = {
     description:
       "Armrest talks only to the TVs on your Wi-Fi. No account, no analytics, no ads, and nothing sent to us.",
     eyebrow: "Armrest · Privacy",
-    color: "#dfe7d5",
   },
   "armrest-support": {
     path: "/armrest/support",
@@ -158,7 +141,6 @@ export const sitePages = {
     description:
       "Help with finding and pairing TVs, turning them on, typing, apps, Control Center and Siri.",
     eyebrow: "Armrest · Support",
-    color: "#fff0bd",
   },
   quill: {
     path: "/quill",
@@ -167,7 +149,6 @@ export const sitePages = {
     description:
       "A calm paper-diary calorie and macro tracker for iPhone. Log meals in plain words, by voice, with a photo or barcode, or enter numbers yourself.",
     eyebrow: "Quill · Calorie & Macro Diary",
-    color: "#dfe7d5",
   },
   "quill-privacy": {
     path: "/quill/privacy",
@@ -176,7 +157,6 @@ export const sitePages = {
     description:
       "Your food log stays on your iPhone and private iCloud. How optional AI macro lookup, voice logging, barcodes and Apple Health work.",
     eyebrow: "Quill · Privacy",
-    color: "#dfe7d5",
   },
   "quill-terms": {
     path: "/quill/terms",
@@ -185,7 +165,6 @@ export const sitePages = {
     description:
       "Terms for Quill and the optional Quill Pro subscription: 7-day free trial, renewal, cancelling, refunds, fair use and estimates.",
     eyebrow: "Quill · Terms of use",
-    color: "#ffe4d9",
   },
   "quill-support": {
     path: "/quill/support",
@@ -194,7 +173,6 @@ export const sitePages = {
     description:
       "Help with logging meals, Quill Pro, subscriptions, Apple Health sync, iCloud sync, exporting backups and barcode lookup.",
     eyebrow: "Quill · Support",
-    color: "#fff0bd",
   },
   "edgar-reader": {
     path: "/edgar-reader",
@@ -203,7 +181,6 @@ export const sitePages = {
     description:
       "Read SEC filings on iPhone and iPad as paged books: 10-K, 10-Q, 20-F, 40-F and 8-K, with contents, bookmarks, search and prices hidden until you choose.",
     eyebrow: "Edgar Reader · SEC 10-K Filings",
-    color: "#fff0bd",
   },
   "edgar-reader-privacy": {
     path: "/edgar-reader/privacy",
@@ -212,7 +189,6 @@ export const sitePages = {
     description:
       "Edgar Reader collects no data. It talks only to sec.gov, and the filings you open stay on your device. Optional Sync stores your notes on our server.",
     eyebrow: "Edgar Reader · Privacy",
-    color: "#dfe7d5",
   },
   "edgar-reader-terms": {
     path: "/edgar-reader/terms",
@@ -221,7 +197,6 @@ export const sitePages = {
     description:
       "Edgar Reader Sync: €10 a month or €100 a year incl. VAT, sold by Lekasoft. Renewal, cancelling, the 14-day withdrawal right and refunds.",
     eyebrow: "Edgar Reader · Terms of sale",
-    color: "#ffe4d9",
   },
   "edgar-reader-support": {
     path: "/edgar-reader/support",
@@ -230,13 +205,12 @@ export const sitePages = {
     description:
       "Help with finding companies, turning pages, contents, bookmarks, search, hidden prices and offline reading.",
     eyebrow: "Edgar Reader · Support",
-    color: "#ffe4d9",
   },
 } as const;
 export type PageKey = keyof typeof sitePages;
 
 export function socialImagePath(key: PageKey) {
-  return `/share/${key}-${key.startsWith("steady-rounds") ? "v3" : "v2"}.png`;
+  return `/share/${key}-v4.png`;
 }
 
 export function pageMetadata(key: PageKey): Metadata {

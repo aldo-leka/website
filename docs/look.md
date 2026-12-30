@@ -15,6 +15,10 @@ The whole site is one thing (Aldo, 30 December 2026: "the whole website is one l
 - **Two corners**: `--corner` for sheets, `--corner-inside` for what lies in them. What you press is round.
 - **Nothing lifts under the mouse.** The light leans towards it, a tap sends a wave.
 
+## Shared links
+
+The picture that a chat shows for a link (`app/share/[slug]/route.tsx`) is one sheet of the same glass with the icon and the name on it, in DM Sans. `app/share/files/glass.jpg` is a photo of the living page itself: 1200 by 630, one empty sheet of 600 by 540 in the middle, the watercolours on the wall. What matters stays in the middle 630 pixels, because some chats cut a square out of it. After a change of the picture the number in `socialImagePath()` goes up, or chats keep the old one.
+
 ## Without the light
 
 No WebGL2, high contrast, forced colours, printing, or a graphics card that stops: the page is whole without the light. The cards are then sheets of hologram film in CSS (`app/film.css`), on the same wall, in the same places. Nothing else in the code needs to know which of the two it is.

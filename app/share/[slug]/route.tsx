@@ -1,15 +1,18 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import sharp from "sharp";
 import { sitePages, socialImagePath, type PageKey } from "@/lib/site-pages";
 
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return (Object.keys(sitePages) as PageKey[]).flatMap((key) => [
-    { slug: key }, // Keep previously shared image URLs available.
     { slug: socialImagePath(key).split("/").pop()! },
-    ...(key === "steady-rounds" ? [{ slug: "steady-rounds-v2.png" }] : []),
+    // Links that were shared before keep their picture.
+    { slug: key },
+    { slug: `${key}-v2.png` },
+    ...(key.startsWith("steady-rounds") ? [{ slug: `${key}-v3.png` }] : []),
   ]);
 }
 
@@ -42,212 +45,107 @@ const labels: Record<PageKey, [string, string]> = {
   "edgar-reader-support": ["Support", "Edgar Reader"],
 };
 
+/** The app a page belongs to: its icon is in the picture. */
+const APPS = ["count-my-shift", "steady-rounds", "jobalbum", "night-show", "armrest", "edgar-reader", "quill"];
+
+const file = (path: string) => readFile(join(process.cwd(), path));
+const picture = async (path: string, type: string) => `data:image/${type};base64,${(await file(path)).toString("base64")}`;
+
+/** One sheet of the site's glass (docs/look.md, "Shared links"), with the app's icon and name on it. */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ slug: string }> },
 ) {
   const { slug } = await params;
-  const versioned = /-v[23]\.png$/.test(slug);
+  const versioned = /-v[234]\.png$/.test(slug);
   const key = versioned ? slug.slice(0, -7) : slug;
   if (!Object.hasOwn(sitePages, key))
     return new Response("Not found", { status: 404 });
 
-  const page = sitePages[key as PageKey];
   const [title, subtitle] = labels[key as PageKey];
-  const appFolder = key.startsWith("count-my-shift")
-    ? "count-my-shift"
-    : key.startsWith("steady-rounds") && slug !== "steady-rounds-v2.png"
-      ? "steady-rounds"
-      : key.startsWith("jobalbum")
-        ? "jobalbum"
-        : key.startsWith("night-show")
-          ? "night-show"
-          : key.startsWith("armrest")
-            ? "armrest"
-            : key.startsWith("edgar-reader")
-              ? "edgar-reader"
-              : key.startsWith("quill")
-                ? "quill"
-                : null;
-  const appIcon = appFolder
-    ? `data:image/png;base64,${(await readFile(join(process.cwd(), `public/apps/${appFolder}/icon.png`))).toString("base64")}`
-    : null;
+  const app = APPS.find((name) => key.startsWith(name));
+  const [glass, icon, bold, medium] = await Promise.all([
+    picture("app/share/files/glass.jpg", "jpeg"),
+    app ? picture(`public/apps/${app}/icon.png`, "png") : null,
+    file("app/share/files/dm-sans-780.ttf"),
+    file("app/share/files/dm-sans-500.ttf"),
+  ]);
+  const shadow = "0 16px 34px rgba(42, 34, 24, 0.2)";
 
   // Essential content stays in the middle 630px: a square thumbnail must
   // remain recognizable instead of clipping a landscape block of tiny text.
-  return new ImageResponse(
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        background: "#fffdf8",
-        color: "#202126",
-        display: "flex",
-        position: "relative",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
+  const image = new ImageResponse(
+    <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", fontFamily: "DM Sans", fontWeight: 500, color: "#202126" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={glass} alt="" width="1200" height="630" style={{ position: "absolute", top: 0, left: 0 }} />
       <div
         style={{
           position: "absolute",
+          left: 300,
+          top: 45,
+          width: 600,
+          height: 540,
+          transform: "rotate(-1.1deg)",
           display: "flex",
-          width: 590,
-          height: 590,
-          borderRadius: "50%",
-          background: page.color,
-          top: 20,
-          left: 305,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          display: "flex",
-          left: 54,
-          top: 42,
-          fontSize: 25,
-        }}
-      >
-        Aldo Leka<span style={{ color: "#f7665d" }}>.</span>
-      </div>
-      <svg
-        width="95"
-        height="95"
-        viewBox="0 0 60 60"
-        style={{ position: "absolute", left: 116, top: 277 }}
-      >
-        <path
-          d="M30 3v54M3 30h54M11 11l38 38M49 11 11 49"
-          fill="none"
-          stroke="#202126"
-          strokeWidth="2"
-        />
-      </svg>
-      <svg
-        width="145"
-        height="60"
-        viewBox="0 0 174 60"
-        style={{ position: "absolute", right: 81, top: 300 }}
-      >
-        <path
-          d="M2 32c34-39 49 30 85 0S138 3 172 12"
-          fill="none"
-          stroke="#202126"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-      </svg>
-      <div
-        style={{
-          position: "absolute",
-          display: "flex",
-          width: 560,
-          left: 320,
-          top: 84,
           flexDirection: "column",
           alignItems: "center",
+          justifyContent: "center",
         }}
       >
-        {appIcon ? (
+        {icon ? (
           // ImageResponse renders this embedded asset without a network request.
           // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={appIcon}
-            alt=""
-            width="280"
-            height="280"
-            style={{ borderRadius: 62 }}
-          />
-        ) : key === "steady-rounds" ? (
-          <svg width="280" height="280" viewBox="0 0 280 280">
-            <rect x="119" y="12" width="42" height="22" rx="5" fill="#202126" />
-            <rect x="132" y="28" width="16" height="22" fill="#202126" />
-            <circle cx="140" cy="158" r="103" fill="#202126" />
-            <circle
-              cx="140"
-              cy="158"
-              r="83"
-              fill="none"
-              stroke="#fffdf8"
-              strokeWidth="4"
-              strokeDasharray="3 18"
-            />
-            <path
-              d="M124 116 178 152Q184 157 178 163L124 199Z"
-              fill="#fff0bd"
-            />
-            <path
-              d="M140 75a83 83 0 0 1 63 29"
-              fill="none"
-              stroke="#f7665d"
-              strokeWidth="10"
-            />
-          </svg>
+          <img src={icon} alt="" width="226" height="226" style={{ borderRadius: 51, boxShadow: shadow }} />
         ) : (
-          <svg width="280" height="280" viewBox="0 0 64 64">
-            <rect width="64" height="64" rx="17" fill="#fffdf8" />
-            <path
-              d="M14 47 27 17h9l13 30H38l-2-6H25l-2 6Zm14-14h5l-2.5-8Z"
-              fill="#202126"
-            />
-            <circle cx="50" cy="49" r="5" fill="#f7665d" />
-          </svg>
+          <div style={{ display: "flex", borderRadius: 60, boxShadow: shadow }}>
+            <svg width="226" height="226" viewBox="0 0 64 64">
+              <rect width="64" height="64" rx="17" fill="#fffdf8" />
+              <path d="M14 47 27 17h9l13 30H38l-2-6H25l-2 6Zm14-14h5l-2.5-8Z" fill="#202126" />
+              <circle cx="50" cy="49" r="5" fill="#ff8f9c" />
+            </svg>
+          </div>
         )}
         <div
           style={{
             display: "flex",
-            marginTop: 30,
-            fontSize: 52,
-            fontWeight: 700,
-            letterSpacing: -2,
+            marginTop: 26,
+            padding: "0 8px 8px",
+            fontSize: 70,
+            fontWeight: 800,
+            letterSpacing: "-0.055em",
             lineHeight: 1.15,
+            // The light runs through the name, as it does through the headlines on the site.
+            backgroundImage: "linear-gradient(100deg, #202126 22%, #5b3fb8 48%, #1d6aa9 62%, #14775a 74%, #a55a12 86%, #b92d5e 98%)",
+            backgroundClip: "text",
+            color: "transparent",
           }}
         >
           {title}
         </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 15,
-            fontSize: 25,
-            color: "#565863",
-          }}
-        >
-          {subtitle}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 26,
-            width: 125,
-            height: 7,
-            borderRadius: 8,
-            background: "#f7665d",
-          }}
-        />
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          display: "flex",
-          left: 54,
-          bottom: 37,
-          fontSize: 20,
-          color: "#565863",
-        }}
-      >
-        aldoleka.com
+        <svg width="200" height="14" viewBox="0 0 200 14">
+          <path d="M3 9C48 4 130 2 197 4c1 2 0 4-2 4C130 8 60 10 5 13c-3 0-4-3-2-4Z" fill="#ff8f9c" />
+        </svg>
+        <div style={{ display: "flex", marginTop: 18, fontSize: 28, letterSpacing: "-0.02em", color: "#3c3d44" }}>{subtitle}</div>
+        <div style={{ display: "flex", marginTop: 16, fontSize: 22, letterSpacing: "-0.01em", color: "#50525d" }}>aldoleka.com</div>
       </div>
     </div>,
     {
       width: 1200,
       height: 630,
-      headers: {
-        "Cache-Control": versioned
-          ? "public, max-age=31536000, immutable"
-          : "public, max-age=3600, must-revalidate",
-      },
+      fonts: [
+        { name: "DM Sans", data: bold, weight: 800 },
+        { name: "DM Sans", data: medium, weight: 500 },
+      ],
     },
   );
+  // Chat apps skip a preview that is too heavy: 256 colours are enough for it.
+  const light = await sharp(await image.arrayBuffer()).png({ palette: true, colours: 256, dither: 0.8, effort: 9, compressionLevel: 9 }).toBuffer();
+  return new Response(new Uint8Array(light), {
+    headers: {
+      "Content-Type": "image/png",
+      "Cache-Control": versioned
+        ? "public, max-age=31536000, immutable"
+        : "public, max-age=3600, must-revalidate",
+    },
+  });
 }
