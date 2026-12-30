@@ -175,7 +175,7 @@
     "listeningClose": "Tanca",
     "listeningWaiting": "Esperant la meva pròxima cançó",
     "listeningStopped": "He deixat d’escoltar",
-    "listeningRefused": "Aquesta cançó no es pot reproduir aquí"
+    "listeningRefused": "Aquesta cançó no sona aquí"
   },
   "about": {
     "title": "Hola! Soc l'<u>Aldo</u>",

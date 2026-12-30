@@ -175,7 +175,7 @@
     "listeningClose": "Zapri",
     "listeningWaiting": "Čakamo na mojo naslednjo skladbo",
     "listeningStopped": "Nehal sem poslušati",
-    "listeningRefused": "Te skladbe tukaj ni mogoče predvajati"
+    "listeningRefused": "Ta skladba se tu ne predvaja"
   },
   "about": {
     "title": "Živijo! Sem <u>Aldo</u>",

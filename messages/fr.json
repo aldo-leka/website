@@ -175,7 +175,7 @@
     "listeningClose": "Fermer",
     "listeningWaiting": "En attente de ma prochaine chanson",
     "listeningStopped": "J’ai arrêté d’écouter",
-    "listeningRefused": "Impossible de lire cette chanson ici"
+    "listeningRefused": "Cette chanson ne passe pas ici"
   },
   "about": {
     "title": "Salut ! Moi c’est <u>Aldo</u>",

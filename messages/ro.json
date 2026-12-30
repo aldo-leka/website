@@ -175,7 +175,7 @@
     "listeningClose": "Închide",
     "listeningWaiting": "Se așteaptă următoarea mea melodie",
     "listeningStopped": "Am încetat să ascult",
-    "listeningRefused": "Melodia aceasta nu poate fi redată aici"
+    "listeningRefused": "Melodia asta nu merge aici"
   },
   "about": {
     "title": "Salut! Sunt <u>Aldo</u>",
