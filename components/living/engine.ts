@@ -47,7 +47,7 @@ const yieldToPage = () => new Promise<void>((done) => window.setTimeout(done, 0)
 
 export class LivingBody {
   /** For measuring. */
-  readonly measured = { frames: 0, shapes: 0, paint: 0, between: 0, pixels: 0, bodies: 0, looks: 0, look: 0, quality: 1, tired: 0 };
+  readonly measured = { frames: 0, shapes: 0, paint: 0, between: 0, pixels: 0, bodies: 0, looks: 0, look: 0, quality: 1, tired: 0, spared: 0 };
   /** For filming and tests: a clock that is stepped by hand. */
   hand: number | null = null;
   /** For filming and tests: the light hangs here. */
@@ -67,6 +67,9 @@ export class LivingBody {
   private targets: WebGLTexture[] = [];
   private noise!: WebGLTexture;
   private calm!: WebGLTexture;
+  /** The same calm, small and to be read here: how much of a drawing lies behind words. */
+  private quiet: { data: Uint8ClampedArray; w: number; h: number } | null = null;
+  private layout = 0;
   private readonly wall: Wall;
   private bodies: Body[] = [];
   private photos: Photo[] = [];
@@ -82,6 +85,10 @@ export class LivingBody {
   private quality = 1;
   /** 0: every picture the screen shows; 1: fewer; 2: one still picture, the light lies on the page. */
   private tired = 0;
+  /** What the drawings on the wall do: 0 everything, 1 nothing by themselves, 2 no tricks, only the push of a wave. */
+  private spared = 0;
+  private steady = 0;
+  private pardons = 2;
   private dirty = true;
   private measure = true;
   private seen = "";
@@ -249,6 +256,7 @@ export class LivingBody {
     if (this.still) return;
     const wave = newWave(x, y, this.now(), strong);
     this.waves = [...this.waves.slice(1 - WAVES), wave];
+    this.wall.hit(wave);
     this.touchedAt = performance.now();
     this.busyUntil = Math.max(this.busyUntil, this.touchedAt + wave.lasts);
     this.wake();
@@ -268,7 +276,7 @@ export class LivingBody {
   private frame = (now: number) => {
     this.raf = 0;
     if (this.gone || !this.started || this.hand !== null || document.hidden) return;
-    const moving = now < this.busyUntil || now < this.measureUntil;
+    const moving = now < this.busyUntil || now < this.measureUntil || this.wall.alive(now);
     if (this.still) {
       // The light lies on the page: there is only something to draw when the canvas moves on or the page changes.
       this.last = 0;
@@ -278,7 +286,7 @@ export class LivingBody {
       return;
     }
     const alone = now - this.touchedAt;
-    const pace = moving ? (this.tired ? SLOW_MS : 0) : this.tired ? SLOW_REST_MS : alone > QUIET_AFTER ? QUIET_MS : REST_MS;
+    const pace = moving ? (this.tired ? SLOW_MS : 0) : this.tired ? SLOW_REST_MS : alone > QUIET_AFTER && !this.wall.playing(now) ? QUIET_MS : REST_MS;
     const gap = this.last ? now - this.last : pace;
     if (gap < pace - 3) {
       this.raf = requestAnimationFrame(this.frame);
@@ -297,19 +305,31 @@ export class LivingBody {
     if (alone < GONE_AFTER) this.nap = window.setTimeout(() => this.wake(), Math.max(50, this.wall.dueAt - performance.now() + 20));
   };
 
-  /** Too slow: first fewer pixels, then fewer pictures, then a still one. */
+  /** Too slow: first the drawings do nothing by themselves any more, then they do no tricks, then fewer pixels, then fewer
+   * pictures, then a still one. */
   private weigh(gap: number, pace: number) {
     const late = gap - Math.max(pace, 1000 / 60);
     if (performance.now() - this.started < 1200) return;
     this.heavy = late > 28 ? this.heavy + (late > 150 ? 4 : late > 75 ? 2 : 1) : Math.max(0, this.heavy - 0.5);
-    if (this.heavy < 24) return;
-    this.heavy = 0;
-    if (this.quality > 0.36) {
+    if (this.heavy < 24) {
+      // It was only a hiccup: after some hundred pictures in time the drawings may play again, twice at most.
+      this.steady = late > 8 ? 0 : this.steady + 1;
+      if (this.steady > 240 && this.spared && this.pardons && this.quality === 1 && !this.tired) {
+        this.steady = 0;
+        this.pardons -= 1;
+        this.spared = this.measured.spared = 0;
+      }
+      return;
+    }
+    this.heavy = this.steady = 0;
+    if (this.spared < 2) this.spared += 1;
+    else if (this.quality > 0.36) {
       this.quality *= 0.7;
       this.height = 0;
     } else this.tired += 1;
     this.measured.quality = this.quality;
     this.measured.tired = this.tired;
+    this.measured.spared = this.spared;
     if (this.still) {
       this.waves = [];
       this.drawn = false;
@@ -434,7 +454,36 @@ export class LivingBody {
     const { gl } = this;
     gl.bindTexture(gl.TEXTURE_2D, this.calm);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, both.canvas);
+    const few = document.createElement("canvas");
+    few.width = Math.max(1, Math.round(wide / 4));
+    few.height = Math.max(1, Math.round(high / 4));
+    const pen = few.getContext("2d", { willReadFrequently: true })!;
+    pen.imageSmoothingQuality = "high";
+    pen.drawImage(both.canvas, 0, 0, few.width, few.height);
+    this.layout += 1;
+    this.quiet = { data: pen.getImageData(0, 0, few.width, few.height).data, w: few.width, h: few.height };
   }
+
+  /** How much of a square of the page has words or a graph over it, from 0 to 1. */
+  private readonly covered = (x: number, y: number, half: number) => {
+    const { quiet, page } = this;
+    if (!quiet) return 0;
+    let sum = 0;
+    for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) {
+      const across = Math.floor(clamp((x + (i * half) / 2.5) / page.w, 0, 0.999) * quiet.w);
+      const down = Math.floor(clamp((y + (j * half) / 2.5) / page.h, 0, 0.999) * quiet.h);
+      const at = (down * quiet.w + across) * 4;
+      sum += Math.max(quiet.data[at], quiet.data[at + 1]);
+    }
+    return sum / 25 / 255;
+  };
+
+  /** Is there a map, a graph or a number at this place? */
+  private readonly cleared = (x: number, y: number) => {
+    const { quiet, page } = this;
+    if (!quiet || x < 0 || y < 0 || x >= page.w || y >= page.h) return false;
+    return quiet.data[(Math.floor((y / page.h) * quiet.h) * quiet.w + Math.floor((x / page.w) * quiet.w)) * 4 + 1] > 44;
+  };
 
   /** The canvas lies in the page and goes with it. It is moved along in steps, and only then the surface is worked out again. */
   private place(scroll: number) {
@@ -570,29 +619,40 @@ export class LivingBody {
     this.beat += (pulse - this.beat) * (1 - Math.exp(-ms / 90));
     const mode = this.darkQuery.matches ? "dark" : "light";
 
+    const { lamp, size, pointer } = this;
+    // A still light lies on the page, so for it the screen starts where the page starts.
+    const shown = still ? 0 : scroll;
+    const comes = still ? 1 : ease(clamp((now - this.started) / 1100));
+    const paper = mode === "dark" ? [22 / 255, 23 / 255, 29 / 255] : [254 / 255, 253 / 255, 250 / 255];
+    const hung = this.wall.hang(this.wall.turn(now, still), {
+      page: this.page.w, top: this.origin, bottom: this.origin + this.height, scroll: shown, time, now,
+      light: { x: lamp.x, y: lamp.y, turn: lamp.turn, size }, streaks: still ? STREAKS_APART : 0, layout: this.layout, covered: this.covered, cleared: this.cleared,
+      view: view.h, alone: now - this.touchedAt, tricks: this.spared < 2, lively: !this.spared && now - this.started > 1500 && now - this.touchedAt < SLEEP_AFTER,
+      mouse: pointer && pointer.strong === 1 && now - pointer.at < 200 ? { x: pointer.x, y: pointer.y + scroll } : null,
+    }, {
+      shape: this.targets[0], calm: this.calm, origin: this.origin, width: this.page.w, height: this.height,
+      pixels: [this.canvas.width, this.canvas.height], page: [this.page.w, this.page.h], paper, dark: mode === "dark", rise: 0.25 + 0.75 * comes,
+    });
+    if (!hung) return;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     light.use();
     const { at } = light;
-    if (!this.wall.use(at, 4, this.wall.turn(now, still))) return;
+    this.wall.use(at, 4);
     ([["uShape", this.targets[0]], ["uStuff", this.targets[1]], ["uNoise", this.noise], ["uCalm", this.calm]] as const).forEach(([name, one], unit) => {
       gl.activeTexture(gl.TEXTURE0 + unit);
       gl.bindTexture(gl.TEXTURE_2D, one);
       gl.uniform1i(at(name), unit);
     });
     gl.activeTexture(gl.TEXTURE0);
-    const { lamp, size } = this;
     this.waves = this.waves.filter((wave) => now - wave.since < wave.lasts);
     const waves = forShaders(this.waves, now);
-    const comes = still ? 1 : ease(clamp((now - this.started) / 1100));
-    // A still light lies on the page, so for it the screen starts where the page starts.
-    const shown = still ? 0 : scroll;
     gl.uniform4f(at("uFrame"), 0, this.origin, this.canvas.height, this.ratio);
     gl.uniform2f(at("uCanvas"), this.page.w, this.height);
     gl.uniform2f(at("uPage"), this.page.w, this.page.h);
     gl.uniform1f(at("uScroll"), shown);
     gl.uniform1f(at("uStill"), still ? 1 : 0);
-    gl.uniform3fv(at("uPaper"), mode === "dark" ? [22 / 255, 23 / 255, 29 / 255] : [254 / 255, 253 / 255, 250 / 255]);
+    gl.uniform3fv(at("uPaper"), paper);
     gl.uniform1f(at("uDark"), mode === "dark" ? 1 : 0);
     gl.uniform1f(at("uRise"), 0.25 + 0.75 * comes);
     gl.uniform4f(at("uLight"), lamp.x, lamp.y, Math.cos(lamp.turn), Math.sin(lamp.turn));
