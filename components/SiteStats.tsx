@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { Film } from "./Film";
 import { Arrow, Asterisk } from "./Marks";
 import { CountryRanking, type FormattedCountryRow } from "./AppStatsInteractive";
 import {
@@ -176,13 +177,13 @@ function Trend({
       onPointerDown={pick} onPointerMove={pick}
       onPointerLeave={event => { if (event.pointerType === "mouse") setActive(null); }}
       onKeyDown={step} onFocus={() => setActive(current => current ?? last)} onBlur={() => setActive(null)}>
-      <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--coral)" stopOpacity=".3" /><stop offset="100%" stopColor="var(--coral)" stopOpacity=".025" /></linearGradient></defs>
+      <defs><linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--bar)" stopOpacity=".3" /><stop offset="100%" stopColor="var(--bar)" stopOpacity=".025" /></linearGradient></defs>
       {[0, 0.5, 1].map(fraction => <g key={fraction}>
         <line x1={left} x2={width - right} y1={y(max * fraction)} y2={y(max * fraction)} stroke="var(--line)" strokeDasharray="4 5" />
         <text x={left - 10} y={y(max * fraction) + 4} textAnchor="end" fill="var(--muted)" fontSize="12">{new Intl.NumberFormat(intl, { notation: "compact", maximumFractionDigits: 1 }).format(max * fraction)}</text>
       </g>)}
       {points.length > 1 && <path d={`${line} L${x(last)},${height - bottom} L${left},${height - bottom} Z`} fill={`url(#${gradient})`} />}
-      <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d={line} fill="none" stroke="var(--bar)" strokeWidth="2.5" strokeLinejoin="round" />
       {points.length === 1 && !shown && <circle cx={x(0)} cy={y(points[0].count)} r="4" fill="var(--accent)" />}
       {shown && active !== null && <g aria-hidden="true">
         <line x1={x(active)} x2={x(active)} y1={top - 6} y2={height - bottom} stroke="var(--accent)" strokeOpacity=".4" strokeWidth="1.5" />
@@ -276,17 +277,17 @@ export function PublicStats({
     </div>
     <div className="stats-results" aria-busy={loading}>
       <div className="stats-tiles">
-        <article className="stats-tile peach"><p>{labels.siteVisits}</p><strong>{formatCount(ready ? data.visits : null, intl)}</strong><span>{period === "all" || (ready && data.start === data.trackedSince) ? labels.sinceTracking : labels.lastNDays.replace("{days}", formatCount(period, intl))}</span></article>
-        <article className="stats-tile sage"><p>{labels.countries}</p><strong>{formatCount(ready ? data.countryCount : null, intl)}</strong><span>{labels.aroundWorld}</span></article>
-        <article className="stats-tile butter"><p>{labels.topReferrer}</p><strong className="stats-source">{topSource ? mapSource(topSource.label) : "—"}</strong><span>{topSource ? formatVisits(topSource.count) : ready ? labels.noneYet : labels.fromOtherSites}</span></article>
+        <article className="stats-tile peach"><Film /><p>{labels.siteVisits}</p><strong>{formatCount(ready ? data.visits : null, intl)}</strong><span>{period === "all" || (ready && data.start === data.trackedSince) ? labels.sinceTracking : labels.lastNDays.replace("{days}", formatCount(period, intl))}</span></article>
+        <article className="stats-tile sage"><Film /><p>{labels.countries}</p><strong>{formatCount(ready ? data.countryCount : null, intl)}</strong><span>{labels.aroundWorld}</span></article>
+        <article className="stats-tile butter"><Film /><p>{labels.topReferrer}</p><strong className="stats-source">{topSource ? mapSource(topSource.label) : "—"}</strong><span>{topSource ? formatVisits(topSource.count) : ready ? labels.noneYet : labels.fromOtherSites}</span></article>
       </div>
-      {!ready && <div className="stats-notice" role="status"><strong>{loading ? labels.loadingTitle : unavailable ? labels.unavailableTitle : labels.emptyTitle}</strong><p>{loading ? labels.loadingBody : unavailable ? labels.unavailableBody : labels.emptyBody}</p>{unavailable && !loading && <button type="button" onClick={retry} className="text-link">{labels.tryAgain} <Arrow /></button>}</div>}
-      <section className="stats-panel trend-panel" aria-labelledby="trend-title"><div className="stats-panel-heading"><h2 id="trend-title">{labels.visitsOverTime}</h2></div>{ready && data.days.length ? <Trend days={data.days} intl={intl} labels={labels} /> : <div className="stats-chart-empty"><span>{labels.noChartYet}</span></div>}</section>
+      {!ready && <div className="stats-notice" role="status"><Film /><strong>{loading ? labels.loadingTitle : unavailable ? labels.unavailableTitle : labels.emptyTitle}</strong><p>{loading ? labels.loadingBody : unavailable ? labels.unavailableBody : labels.emptyBody}</p>{unavailable && !loading && <button type="button" onClick={retry} className="text-link">{labels.tryAgain} <Arrow /></button>}</div>}
+      <section className="stats-panel trend-panel" aria-labelledby="trend-title"><Film /><div className="stats-panel-heading"><h2 id="trend-title">{labels.visitsOverTime}</h2></div>{ready && data.days.length ? <Trend days={data.days} intl={intl} labels={labels} /> : <div className="stats-chart-empty"><span>{labels.noChartYet}</span></div>}</section>
       <div className="stats-breakdowns">
-        <section className="stats-panel" aria-labelledby="countries-title"><h2 id="countries-title">{labels.whereInWorld}</h2><Folded rows={ready ? data.countries : []} empty={labels.countriesEmpty} intl={intl} labels={labels} mapLabel={mapCountry} /></section>
+        <section className="stats-panel" aria-labelledby="countries-title"><Film /><h2 id="countries-title">{labels.whereInWorld}</h2><Folded rows={ready ? data.countries : []} empty={labels.countriesEmpty} intl={intl} labels={labels} mapLabel={mapCountry} /></section>
         <div className="stats-stack">
-          <section className="stats-panel sources-panel" aria-labelledby="sources-title"><h2 id="sources-title">{labels.howYouFound}</h2><RankingList rows={ready ? data.sources : []} empty={labels.sourcesEmpty} intl={intl} mapLabel={mapSource} /></section>
-          <section className="stats-panel latest-panel" aria-labelledby="latest-title"><h2 id="latest-title">{labels.latestVisitors}</h2><p className="stats-panel-note">{labels.latestNote}</p>{ready && data.latest === null ? <p className="stats-empty-small">{labels.unavailableTitle}</p> : <Folded rows={ready && data.latest ? data.latest : []} empty={labels.latestEmpty} intl={intl} labels={labels} mapLabel={mapCountry} />}</section>
+          <section className="stats-panel sources-panel" aria-labelledby="sources-title"><Film /><h2 id="sources-title">{labels.howYouFound}</h2><RankingList rows={ready ? data.sources : []} empty={labels.sourcesEmpty} intl={intl} mapLabel={mapSource} /></section>
+          <section className="stats-panel latest-panel" aria-labelledby="latest-title"><Film /><h2 id="latest-title">{labels.latestVisitors}</h2><p className="stats-panel-note">{labels.latestNote}</p>{ready && data.latest === null ? <p className="stats-empty-small">{labels.unavailableTitle}</p> : <Folded rows={ready && data.latest ? data.latest : []} empty={labels.latestEmpty} intl={intl} labels={labels} mapLabel={mapCountry} />}</section>
         </div>
       </div>
     </div>

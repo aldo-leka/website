@@ -156,6 +156,7 @@
     "subscriberOther": "{count} 位订阅者",
     "customerOne": "{count} 家客户",
     "customerOther": "{count} 家客户",
+    "customerNone": "暂无客户",
     "cardDownloadOne": "{count} 次下载",
     "cardDownloadOther": "{count} 次下载",
     "cardComingSoon": "即将推出",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "上次播放",
     "listeningPlay": "播放",
     "listeningPause": "暂停",
-    "listeningClose": "关闭",
+    "listeningOn": "正在播放",
     "listeningWaiting": "正在等我的下一首歌",
     "listeningStopped": "我已经不在听了",
     "listeningRefused": "这首歌无法在这里播放"

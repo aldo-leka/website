@@ -156,6 +156,7 @@
     "subscriberOther": "{count} abonnés",
     "customerOne": "{count} client",
     "customerOther": "{count} clients",
+    "customerNone": "Pas encore de clients",
     "cardDownloadOne": "{count} installation",
     "cardDownloadOther": "{count} installations",
     "cardComingSoon": "Bientôt",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Dernière écoute",
     "listeningPlay": "Lire",
     "listeningPause": "Pause",
-    "listeningClose": "Fermer",
+    "listeningOn": "Lecture en cours",
     "listeningWaiting": "En attente de ma prochaine chanson",
     "listeningStopped": "J’ai arrêté d’écouter",
     "listeningRefused": "Cette chanson ne joue pas ici"

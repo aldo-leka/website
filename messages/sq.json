@@ -156,6 +156,7 @@
     "subscriberOther": "{count} abonentë",
     "customerOne": "{count} klient",
     "customerOther": "{count} klientë",
+    "customerNone": "Ende pa klientë",
     "cardDownloadOne": "{count} shkarkim",
     "cardDownloadOther": "{count} shkarkime",
     "cardComingSoon": "Së shpejti",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Dëgjuar së fundi",
     "listeningPlay": "Luaj",
     "listeningPause": "Ndalo pak",
-    "listeningClose": "Mbyll",
+    "listeningOn": "Po luan tani",
     "listeningWaiting": "Po pritet kënga ime e radhës",
     "listeningStopped": "Nuk po dëgjoj më",
     "listeningRefused": "Kjo këngë nuk luhet këtu"

@@ -156,6 +156,7 @@
     "subscriberOther": "{count} abonnees",
     "customerOne": "{count} klant",
     "customerOther": "{count} klanten",
+    "customerNone": "Nog geen klanten",
     "cardDownloadOne": "{count} download",
     "cardDownloadOther": "{count} downloads",
     "cardComingSoon": "Binnenkort",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Laatst gespeeld",
     "listeningPlay": "Afspelen",
     "listeningPause": "Pauzeren",
-    "listeningClose": "Sluiten",
+    "listeningOn": "Speelt nu",
     "listeningWaiting": "Wachten op mijn volgende nummer",
     "listeningStopped": "Ik ben gestopt met luisteren",
     "listeningRefused": "Dit nummer speelt hier niet"

@@ -16,6 +16,9 @@ Dark mode follows the visitor's device, also when it changes while the page is o
 
 ## How it works
 
+In the living page (docs/living.md) `components/living/wall.ts` draws the wall, from the same files. What follows is the wall without it.
+
+
 - `components/Wallpaper.tsx`: one layer per drawing, two during a fade. The style sheet says which file a layer shows.
 - The pictures lie on the wall's own colour (`--paper`), so a fade changes the see-throughness of one layer only, which
   the browser does without drawing the page again. **When `--paper` changes, the pictures must be made again.**

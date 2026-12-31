@@ -156,6 +156,7 @@
     "subscriberOther": "{count} מנויים",
     "customerOne": "{count} לקוח",
     "customerOther": "{count} לקוחות",
+    "customerNone": "אין עדיין לקוחות",
     "cardDownloadOne": "{count} הורדה",
     "cardDownloadOther": "{count} הורדות",
     "cardComingSoon": "בקרוב",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "נוגן לאחרונה",
     "listeningPlay": "נגן",
     "listeningPause": "השהה",
-    "listeningClose": "סגור",
+    "listeningOn": "מתנגן עכשיו",
     "listeningWaiting": "מחכים לשיר הבא שלי",
     "listeningStopped": "הפסקתי להאזין",
     "listeningRefused": "השיר הזה לא מתנגן כאן"

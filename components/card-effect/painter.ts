@@ -3,7 +3,7 @@
 import { COLOURS, POSTLUDE, PRELUDE, type CardShader, type Look, type Rgb } from "./shader.ts";
 
 const NOISE = 128;
-const FLOATS = ["uTime", "uOpen", "uTap", "uAway", "uPlay", "uSpin", "uProgress", "uChange", "uView", "uSeed", "uDir"] as const;
+const FLOATS = ["uTime", "uTap", "uAway", "uPlay", "uSpin", "uProgress", "uChange", "uView", "uSeed", "uDir"] as const;
 const VERTEX = `#version 300 es
 void main() { gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0); }`;
 
@@ -154,7 +154,7 @@ export class Painter {
       }
       return false;
     }
-    for (const name of ["uFrame", "uLayer", "uCard", "uSleeve", "uDisc", "uLine", "uText", "uStamp", "uPal", "uCover", "uPrev", "uNoise", "uMap", "uPaper", "uInk", "uEdge", "uDark", "uNegative", ...FLOATS]) {
+    for (const name of ["uFrame", "uLayer", "uCard", "uSleeve", "uDisc", "uLine", "uText", "uStamp", "uPal", "uCover", "uPrev", "uNoise", "uMap", "uPaper", "uInk", "uEdge", "uDark", "uLiving", "uNegative", ...FLOATS]) {
       known.at[name] = gl.getUniformLocation(known.program, name);
     }
     return this.mapped(shader);
@@ -242,6 +242,7 @@ export class Painter {
     gl.uniform3f(at.uInk, ...turned(look.ink));
     gl.uniform3f(at.uEdge, ...turned(look.edge));
     gl.uniform1f(at.uDark, Number(dark));
+    gl.uniform1f(at.uLiving, document.documentElement.dataset.living === "lit" ? 1 : 0);
     gl.uniform1f(at.uNegative, Number(negative));
     gl.uniform3fv(at.uPal, negative ? negativeOf(look.colours) : look.colours, 0, COLOURS * 3);
     for (const name of FLOATS) gl.uniform1f(at[name], look[(name[1].toLowerCase() + name.slice(2)) as keyof Look] as number);

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppStats } from "@/components/AppStats";
+import { Film } from "@/components/Film";
 import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
 import { renderRich } from "@/components/RichText";
 import { StoreLink } from "@/components/StoreLink";
@@ -46,6 +47,7 @@ export default async function QuillPage() {
           />
         </div>
         <div className="product-visual quill-product-visual sage">
+          <Film />
           <Image
             src="/apps/quill/icon.png"
             alt=""
@@ -62,6 +64,7 @@ export default async function QuillPage() {
         <h2>{t("apps.quill.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
+            <Film />
             <FeatureIcon type="notebook" />
             <div>
               <h3>{t("apps.quill.f1Title")}</h3>
@@ -69,6 +72,7 @@ export default async function QuillPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="camera" />
             <div>
               <h3>{t("apps.quill.f2Title")}</h3>
@@ -76,6 +80,7 @@ export default async function QuillPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="barcode" />
             <div>
               <h3>{t("apps.quill.f3Title")}</h3>
@@ -83,6 +88,7 @@ export default async function QuillPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="calendar" />
             <div>
               <h3>{t("apps.quill.f4Title")}</h3>
@@ -90,6 +96,7 @@ export default async function QuillPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="heart" />
             <div>
               <h3>{t("apps.quill.f5Title")}</h3>
@@ -97,6 +104,7 @@ export default async function QuillPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="cloud" />
             <div>
               <h3>{t("apps.quill.f6Title")}</h3>
@@ -107,6 +115,7 @@ export default async function QuillPage() {
         <p className="fine-print">{t("apps.quill.featuresFine")}</p>
       </section>
       <section className="plus-section peach">
+        <Film />
         <div>
           <p className="eyebrow">{t("apps.quill.proEyebrow")}</p>
           <h2>{t("apps.quill.proHeading")}</h2>
@@ -135,6 +144,7 @@ export default async function QuillPage() {
         }}
       />
       <section className="support-strip">
+        <Film />
         <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/quill/support">

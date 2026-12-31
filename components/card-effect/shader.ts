@@ -34,15 +34,13 @@ export interface Look {
   sleeve: [number, number, number, number];
   /** Middle and radius of the record. */
   disc: [number, number, number];
-  /** The line of the song; no width while the card is closed. */
+  /** The line of the song; no width while there is no song on. */
   line: [number, number, number, number];
   text: [number, number, number, number];
   /** The handwritten label over the upper edge. */
   stamp: [number, number, number, number];
   time: number;
-  /** 0 closed, 1 open. */
-  open: number;
-  /** 0 to 1 after every opening and closing. */
+  /** 0 to 1 after every time the song starts to run. */
   tap: number;
   /** 0 the cover is there, 1 it has made room for YouTube's picture. */
   away: number;
@@ -79,8 +77,9 @@ uniform int uLayer;
 uniform vec2 uCard;
 uniform vec4 uSleeve, uLine, uText, uStamp;
 uniform vec3 uDisc;
-uniform float uTime, uOpen, uTap, uAway, uPlay, uSpin, uProgress, uChange, uView, uSeed, uDir;
+uniform float uTime, uTap, uAway, uPlay, uSpin, uProgress, uChange, uView, uSeed, uDir;
 uniform vec3 uPal[${COLOURS}], uPaper, uInk, uEdge;
+uniform float uLiving;              // 1 when the card lies in the living page (components/living)
 uniform float uDark, uNegative;     // 1 on a dark card; 1 when everything is drawn as its negative
 out vec4 outColour;
 
@@ -129,7 +128,7 @@ vec2 fbm2(vec2 p) {
 
 // Distances.
 float box(vec2 p, vec2 half_) { vec2 d = abs(p) - half_; return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0); }
-float cardEdge(vec2 p) { return box(p - uCard * 0.5, uCard * 0.5 - 6.0) - 6.0; }
+float cardEdge(vec2 p) { return box(p - uCard * 0.5, uCard * 0.5 - 12.0) - 12.0; }
 float sleeveEdge(vec2 p) { return box(p - uSleeve.xy - uSleeve.zw * 0.5, uSleeve.zw * 0.5); }
 // A soft step that is one device pixel wide, whatever the screen.
 float cut(float d) { return sat(0.5 - d * uFrame.w); }

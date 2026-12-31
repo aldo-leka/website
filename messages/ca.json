@@ -156,6 +156,7 @@
     "subscriberOther": "{count} subscriptors",
     "customerOne": "{count} client",
     "customerOther": "{count} clients",
+    "customerNone": "Encara sense clients",
     "cardDownloadOne": "{count} descàrrega",
     "cardDownloadOther": "{count} descàrregues",
     "cardComingSoon": "Properament",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Última escolta",
     "listeningPlay": "Reprodueix",
     "listeningPause": "Pausa",
-    "listeningClose": "Tanca",
+    "listeningOn": "Sonant ara",
     "listeningWaiting": "Esperant la meva pròxima cançó",
     "listeningStopped": "He deixat d’escoltar",
     "listeningRefused": "Aquesta cançó no sona aquí"

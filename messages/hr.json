@@ -156,6 +156,7 @@
     "subscriberOther": "Pretplatnici: {count}",
     "customerOne": "{count} klijent",
     "customerOther": "Klijenti: {count}",
+    "customerNone": "Još nema klijenata",
     "cardDownloadOne": "{count} preuzimanje",
     "cardDownloadOther": "{count} preuzimanja",
     "cardComingSoon": "Uskoro",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Zadnje slušano",
     "listeningPlay": "Reproduciraj",
     "listeningPause": "Pauziraj",
-    "listeningClose": "Zatvori",
+    "listeningOn": "Sada svira",
     "listeningWaiting": "Čeka se moja sljedeća pjesma",
     "listeningStopped": "Prestao sam slušati",
     "listeningRefused": "Ova pjesma ovdje ne svira"

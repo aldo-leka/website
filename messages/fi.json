@@ -156,6 +156,7 @@
     "subscriberOther": "{count} tilaajaa",
     "customerOne": "{count} asiakas",
     "customerOther": "{count} asiakasta",
+    "customerNone": "Ei vielä asiakkaita",
     "cardDownloadOne": "{count} lataus",
     "cardDownloadOther": "{count} latausta",
     "cardComingSoon": "Tulossa pian",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Viimeksi soinut",
     "listeningPlay": "Toista",
     "listeningPause": "Tauko",
-    "listeningClose": "Sulje",
+    "listeningOn": "Nyt soi",
     "listeningWaiting": "Odotetaan seuraavaa kappalettani",
     "listeningStopped": "Lopetin kuuntelun",
     "listeningRefused": "Tämä kappale ei soi tässä"

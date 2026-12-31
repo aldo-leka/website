@@ -156,6 +156,7 @@
     "subscriberOther": "구독자 {count}명",
     "customerOne": "고객 {count}곳",
     "customerOther": "고객 {count}곳",
+    "customerNone": "아직 고객 없음",
     "cardDownloadOne": "{count}회 다운로드",
     "cardDownloadOther": "{count}회 다운로드",
     "cardComingSoon": "곧 출시",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "마지막 재생",
     "listeningPlay": "재생",
     "listeningPause": "일시정지",
-    "listeningClose": "닫기",
+    "listeningOn": "재생 중",
     "listeningWaiting": "다음 곡을 기다리는 중",
     "listeningStopped": "지금은 듣고 있지 않아요",
     "listeningRefused": "이 곡은 여기서 재생되지 않아요"

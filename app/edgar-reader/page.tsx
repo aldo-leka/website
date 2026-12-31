@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppStats } from "@/components/AppStats";
+import { Film } from "@/components/Film";
 import { Arrow, FeatureIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
@@ -47,9 +48,11 @@ export default async function EdgarReaderPage() {
           </div>
           <div className="store-links">
             <a className="button store-link" href={chromeUrl}>
+              <Film />
               {t("common.addToChrome")} <Arrow diagonal />
             </a>
             <a className="button store-link" href={playUrl}>
+              <Film />
               {t("common.getOnGooglePlay")} <Arrow diagonal />
             </a>
             {storeUrl ? (
@@ -58,6 +61,7 @@ export default async function EdgarReaderPage() {
           </div>
         </div>
         <div className="product-visual edgar-product-visual butter">
+          <Film />
           <Phone app="edgarReader" alt={t("common.phoneAltEdgarReader")} />
           <span className="handwritten product-note" aria-hidden="true">
             {renderRich(t("apps.edgarReader.heroNote"))}
@@ -68,6 +72,7 @@ export default async function EdgarReaderPage() {
         <h2>{t("apps.edgarReader.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
+            <Film />
             <FeatureIcon type="notebook" />
             <div>
               <h3>{t("apps.edgarReader.f1Title")}</h3>
@@ -75,6 +80,7 @@ export default async function EdgarReaderPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="chart" />
             <div>
               <h3>{t("apps.edgarReader.f2Title")}</h3>
@@ -82,6 +88,7 @@ export default async function EdgarReaderPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="pencil" />
             <div>
               <h3>{t("apps.edgarReader.f3Title")}</h3>
@@ -105,6 +112,7 @@ export default async function EdgarReaderPage() {
         }}
       />
       <section className="support-strip">
+        <Film />
         <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/edgar-reader/support">

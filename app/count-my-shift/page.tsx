@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AppStats } from "@/components/AppStats";
+import { Film } from "@/components/Film";
 import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
@@ -53,6 +54,7 @@ export default async function ShiftPage() {
           />
         </div>
         <div className="product-visual shift-product-visual peach">
+          <Film />
           <Phone alt={t("common.phoneAltCountMyShift")} />
           <span className="handwritten product-note" aria-hidden="true">
             {renderRich(t("apps.countMyShift.heroNote"))}
@@ -63,6 +65,7 @@ export default async function ShiftPage() {
         <h2>{t("apps.countMyShift.featuresHeading")}</h2>
         <div className="feature-grid">
           <div>
+            <Film />
             <FeatureIcon type="notebook" />
             <div>
               <h3>{t("apps.countMyShift.f1Title")}</h3>
@@ -70,6 +73,7 @@ export default async function ShiftPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="chart" />
             <div>
               <h3>{t("apps.countMyShift.f2Title")}</h3>
@@ -77,6 +81,7 @@ export default async function ShiftPage() {
             </div>
           </div>
           <div>
+            <Film />
             <FeatureIcon type="cloud" />
             <div>
               <h3>{t("apps.countMyShift.f3Title")}</h3>
@@ -96,6 +101,7 @@ export default async function ShiftPage() {
         }}
       />
       <section className="plus-section butter">
+        <Film />
         <div>
           <p className="eyebrow">{t("apps.countMyShift.plusEyebrow")}</p>
           <h2>{t("apps.countMyShift.plusHeading")}</h2>
@@ -111,6 +117,7 @@ export default async function ShiftPage() {
         </div>
       </section>
       <section className="support-strip">
+        <Film />
         <h2>{t("common.needHelpHeading")}</h2>
         <div className="link-row">
           <Link className="text-link" href="/count-my-shift/support">

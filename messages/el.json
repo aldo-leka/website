@@ -156,6 +156,7 @@
     "subscriberOther": "{count} συνδρομητές",
     "customerOne": "{count} πελάτης",
     "customerOther": "{count} πελάτες",
+    "customerNone": "Κανένας πελάτης ακόμα",
     "cardDownloadOne": "{count} λήψη",
     "cardDownloadOther": "{count} λήψεις",
     "cardComingSoon": "Σύντομα",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Τελευταία ακρόαση",
     "listeningPlay": "Αναπαραγωγή",
     "listeningPause": "Παύση",
-    "listeningClose": "Κλείσιμο",
+    "listeningOn": "Παίζει τώρα",
     "listeningWaiting": "Αναμονή για το επόμενο τραγούδι μου",
     "listeningStopped": "Σταμάτησα να ακούω",
     "listeningRefused": "Αυτό το τραγούδι δεν παίζει εδώ"

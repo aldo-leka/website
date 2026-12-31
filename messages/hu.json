@@ -156,6 +156,7 @@
     "subscriberOther": "{count} feliratkozó",
     "customerOne": "{count} ügyfél",
     "customerOther": "{count} ügyfél",
+    "customerNone": "Még nincs ügyfél",
     "cardDownloadOne": "{count} letöltés",
     "cardDownloadOther": "{count} letöltés",
     "cardComingSoon": "Hamarosan",
@@ -172,7 +173,7 @@
     "listeningLastPlain": "Utoljára ez szólt",
     "listeningPlay": "Lejátszás",
     "listeningPause": "Szünet",
-    "listeningClose": "Bezárás",
+    "listeningOn": "Most szól",
     "listeningWaiting": "Várakozás a következő dalomra",
     "listeningStopped": "Abbahagytam a zenehallgatást",
     "listeningRefused": "Ez a dal itt nem játszható le"

@@ -9,7 +9,6 @@ const MAX_RATIO = 2;
 const ROOM = 22;
 const ART_ROOM = 0.22;
 const TAP_MS = 1500;
-const OPEN_MS = 800;
 const AWAY_MS = 1400;
 const BACK_MS = 450;
 const CHANGE_MS = 2400;
@@ -20,10 +19,13 @@ const HEAVY_FRAMES = 24;
 /** Slower than this, again and again: not even a quarter of the pixels would help, and the ordinary cards are better. */
 const STUCK_MS = 180;
 const STUCK_FRAMES = 10;
+/** Nobody has touched the page for so long and no song runs: the shine stands still until somebody does. */
+const SLEEP_MS = 60_000;
 
 /** What the card is doing, told by whoever owns it. */
 export interface Showing {
   coverUrl: string | null;
+  /** The visitor has a song on, running or not. */
   open: boolean;
   /** The song runs, or is about to. */
   runs: boolean;
@@ -97,7 +99,6 @@ export class CardPicture {
   private showing: Showing = { coverUrl: null, open: false, runs: false, clear: false };
   private url: string | null = null;
   private tap = 0;
-  private open = 0;
   private away = 0;
   private play = 0;
   private spin = 0;
@@ -114,7 +115,7 @@ export class CardPicture {
   }
 
   show(showing: Showing) {
-    if (showing.open !== this.showing.open) this.tap = 0;
+    if (showing.runs && !this.showing.runs) this.tap = 0;
     this.showing = showing;
     const { coverUrl } = showing;
     if (coverUrl === this.url) return;
@@ -164,7 +165,7 @@ export class CardPicture {
     const style = getComputedStyle(card);
     const five = new Float32Array(cover!.colours.length);
     for (let i = 0; i < five.length; i++) five[i] = before!.colours[i] * (1 - mix) + cover!.colours[i] * mix;
-    const { open, clear } = this.showing;
+    const { runs, clear } = this.showing;
     return {
       card: [card.offsetWidth, card.offsetHeight],
       sleeve: rect(".listening-cover"),
@@ -173,14 +174,14 @@ export class CardPicture {
       text: rect(".listening-text"),
       stamp: rect(".cork-stamp"),
       time,
-      open: still ? Number(open) : this.open,
       tap: still ? 1 : this.tap,
       away: still ? Number(clear) : this.away,
-      play: still ? Number(open) : this.play,
+      play: still ? Number(runs) : this.play,
       spin: this.spin,
       progress: this.song,
       change: mix,
-      view: still ? 0 : 1 - (2 * (place.top + place.height / 2)) / Math.max(1, window.innerHeight),
+      // In the living page the foil runs in the same light as everything else.
+      view: still ? 0 : window.livingBody && document.documentElement.dataset.living === "lit" ? window.livingBody.farFrom(place.left + place.width / 2, place.top + place.height / 2) : 1 - (2 * (place.top + place.height / 2)) / Math.max(1, window.innerHeight),
       seed: this.seed,
       dir: style.direction === "rtl" ? -1 : 1,
       // The card is a sheet on the wall: in the dark the two are not the same colour.
@@ -194,7 +195,6 @@ export class CardPicture {
   step(ms: number) {
     const { open, runs, clear } = this.showing;
     this.tap = Math.min(1, this.tap + ms / TAP_MS);
-    this.open = towards(this.open, Number(open), ms / OPEN_MS);
     this.away = towards(this.away, Number(clear), ms / (clear ? AWAY_MS : BACK_MS));
     this.play = towards(this.play, Number(runs), ms / 900);
     this.spin = (this.spin + (this.play * ms * 2 * Math.PI) / TURN_MS) % (2 * Math.PI * 1000);
@@ -236,13 +236,17 @@ export class CardPicture {
     }
     if (!this.drawn) {
       this.drawn = true;
-      // Not a class: React writes the card's classes anew when it opens.
+      // Not a class: React writes the card's classes anew when a song starts.
       card.dataset.effect = shader.ownsPaper ? "own-paper" : "on";
     }
   }
 
   get element() {
     return this.card;
+  }
+
+  get running() {
+    return this.showing.runs;
   }
 }
 
@@ -258,6 +262,7 @@ class Runner {
   private last = 0;
   private heavy = 0;
   private stuck = 0;
+  private touchedAt = 0;
   private ratio = MAX_RATIO;
 
   add(picture: CardPicture): () => void {
@@ -269,7 +274,12 @@ class Runner {
       );
       this.calm = window.matchMedia("(prefers-reduced-motion: reduce)");
       this.calm.addEventListener("change", () => this.wake());
-      window.addEventListener("resize", () => this.wake());
+      const touched = () => {
+        this.touchedAt = performance.now();
+        this.wake();
+      };
+      touched();
+      for (const what of ["resize", "scroll", "pointermove", "pointerdown", "keydown", "focus"]) window.addEventListener(what, touched, { passive: true });
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => this.wake());
       this.watcher = new IntersectionObserver(
         (entries) => {
@@ -341,7 +351,8 @@ class Runner {
     this.measured.between = gap;
     this.measured.frames += 1;
     // Without motion one picture is enough; the next one comes when something changes.
-    if (!still || waiting) this.raf = requestAnimationFrame(this.frame);
+    const asleep = now - this.touchedAt > SLEEP_MS && !cards.some((one) => one.running);
+    if ((!still && !asleep) || waiting) this.raf = requestAnimationFrame(this.frame);
     else this.last = 0;
   };
 

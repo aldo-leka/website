@@ -31,6 +31,7 @@ The smoke check requests every sitemap page, validates canonical and social meta
 
 - `/`: DineMio as the wide lead project, then Rogers Deep Value, Armrest, Count My Shift, Steady Rounds, JobAlbum and Lekasoft, with a short introduction. Desktop is a three-column grid with DineMio spanning two columns, tablet is two columns with DineMio full width, and phones show DineMio first with the other projects in a horizontal swipe row. Lekasoft, the last card (`closing-card`), spans the full row on desktop and tablet so the grid has no trailing gap; recheck that when adding a project.
 - The song Aldo has on right now sits under the home headline (a strip under the hero on phones); see [What Aldo is listening to](docs/listening.md).
+- One body of glass with one light over the whole page: see [The look](docs/look.md) and [how it is drawn](docs/living.md).
 - Three drawings behind every page, and dark mode as the visitor’s device has it: see [The wall](docs/wallpaper.md).
 - `/about`: professional biography; "Let’s talk" opens an email to hello@aldoleka.com.
 - `/count-my-shift`: app overview, with its own Privacy and Support navigation.

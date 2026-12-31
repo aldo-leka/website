@@ -1,0 +1,255 @@
+/* Every card is a sheet of see-through hologram film (components/Film.tsx) until the light is there, and where it cannot come
+   (docs/look.md, "Without the light"). On paper and with high contrast the cards are the coloured paper of globals.css. The
+   film is one thing for the whole site, a kind of card only says how dense it is:
+
+     --film-tint   the card's own colour, a breath of it
+     --film-veil   how much paper lies in the film under the words, from 0 (clear) to 1 (the drawings are gone)
+     --film-sheen  how strong the colours are
+     --film-from   where the veil starts, for cards with a picture on top
+     --film-over   the width of the card's border: the film lies on that too
+     --film-room   how far the sheen reaches past the card, and so how far it can run */
+.film {
+  display: none;
+}
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+  html[data-film] {
+    --film-tint: var(--light, 214, 216, 246) var(--dark, 150, 158, 220);
+    --film-veil: 0.6;
+    --film-sheen: 1;
+    --film-from: -1px;
+    --film-over: 1px;
+    --film-room: 40%;
+    /* Light is printed in clear inks on the bright wall; on the dark wall the film gives light itself. */
+    --film-rose: var(--light, rgba(255, 56, 122, 0.24)) var(--dark, rgba(255, 138, 184, 0.2));
+    --film-amber: var(--light, rgba(255, 158, 32, 0.24)) var(--dark, rgba(255, 196, 140, 0.15));
+    --film-lemon: var(--light, rgba(236, 216, 24, 0.2)) var(--dark, rgba(250, 236, 170, 0.09));
+    --film-mint: var(--light, rgba(32, 204, 112, 0.18)) var(--dark, rgba(130, 240, 200, 0.12));
+    --film-aqua: var(--light, rgba(16, 168, 240, 0.22)) var(--dark, rgba(120, 210, 255, 0.19));
+    --film-violet: var(--light, rgba(146, 78, 255, 0.24)) var(--dark, rgba(190, 150, 255, 0.24));
+    --film-gloss: var(--light, rgba(255, 255, 255, 0.8)) var(--dark, rgba(235, 240, 255, 0.13));
+  }
+
+  :has(> .film) {
+    isolation: isolate;
+  }
+  html[data-film] body :has(> .film):not(.button) {
+    position: relative;
+    background: none;
+    border-color: transparent;
+  }
+  html[data-film] .cork-card .cork-card-art {
+    background: none;
+  }
+
+  html[data-film] .film {
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * var(--film-over));
+    display: block;
+    /* clip, not hidden: hidden would make it something that scrolls, and the sheen follows the page. */
+    overflow: hidden;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      130% 130% at 50% 45%,
+      rgba(var(--film-tint), var(--light, 0.14) var(--dark, 0.07)) 35%,
+      rgba(var(--film-tint), var(--light, 0.5) var(--dark, 0.24)) 100%
+    );
+    view-timeline: --film block;
+  }
+
+  /* The sheen, much larger than the card, so that it can run. */
+  .film > b {
+    position: absolute;
+    inset: calc(-1 * var(--film-room));
+    display: block;
+    opacity: var(--film-sheen);
+    background: linear-gradient(
+      115deg,
+      var(--film-violet) 14%,
+      var(--film-rose) 23%,
+      var(--film-amber) 29%,
+      var(--film-lemon) 34%,
+      transparent 41%,
+      var(--film-gloss) 43.4% 44.6%,
+      transparent 47% 48.4%,
+      var(--film-gloss) 49% 49.5%,
+      transparent 51% 55%,
+      var(--film-mint) 62%,
+      var(--film-aqua) 68%,
+      var(--film-violet) 76%,
+      var(--film-rose) 86%
+    );
+    will-change: transform;
+    transition: rotate 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :has(> .film):hover > .film > b:first-child {
+    rotate: 5deg;
+  }
+
+  /* Paper in the film under the words, with the card's own colour in it, and the hair line of the music card. */
+  .film::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background:
+      linear-gradient(transparent var(--film-from), rgba(var(--film-tint), var(--light, 0.1) var(--dark, 0.05)) calc(var(--film-from) + 44px)),
+      linear-gradient(rgba(var(--sheet-rgb), 0) var(--film-from), rgba(var(--sheet-rgb), calc(var(--film-veil) + var(--light, 0) var(--dark, 0.07))) calc(var(--film-from) + 44px));
+    outline: 1px solid rgba(255, 255, 255, var(--light, 0.55) var(--dark, 0.07));
+    outline-offset: -6px;
+  }
+
+  /* The foil edge, twice: the second one has its colours in other places and comes and goes, so that they run. */
+  .film::after,
+  .film > b:last-child {
+    z-index: 2;
+    inset: 0;
+    border: 1px solid rgba(var(--film-tint), 0.9);
+    border-radius: inherit;
+    background: none;
+  }
+  .film::after {
+    content: "";
+    position: absolute;
+  }
+  .film > b:last-child {
+    opacity: 0;
+    will-change: opacity;
+  }
+  @supports (mask-composite: exclude) {
+    .film::after,
+    .film > b:last-child {
+      border: 0;
+      padding: 2px;
+      --foil: #ff9dbb, #ffd08c 13%, #fbf6b0 22%, #9beab8 36%, #fff 43%, #8fd8f6 50%, #a8b2ff 64%, #e0a6ff 80%, #ff9dbb;
+      background: linear-gradient(125deg, var(--foil));
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+    }
+    .film > b:last-child {
+      background: linear-gradient(-55deg, var(--foil));
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* By itself: slowly, in small steps, so that a phone does not have to draw every single picture. */
+    .film > b:first-child {
+      animation: film-drift 28s steps(336) infinite alternate;
+    }
+    /* With the page: the light stands above the screen, and the card moves under it. */
+    @supports (animation-timeline: view()) {
+      .film > b:first-child {
+        animation:
+          film-drift 28s steps(336) infinite alternate,
+          film-run linear both;
+        animation-timeline: auto, --film;
+      }
+      .film > b:last-child {
+        animation: film-edge linear both;
+        animation-timeline: --film;
+      }
+    }
+  }
+
+  /* Buttons: the same film on ink. On the dark bead of a light page it gives light, on the light one of a dark page it is
+     clear ink, just the other way round from the cards. */
+  html[data-film] .button {
+    --film-over: 0px;
+    --film-veil: 0;
+    --film-rose: var(--light, rgba(255, 110, 168, 0.36)) var(--dark, rgba(255, 56, 122, 0.3));
+    --film-amber: var(--light, rgba(255, 184, 110, 0.34)) var(--dark, rgba(255, 158, 32, 0.3));
+    --film-lemon: var(--light, rgba(250, 232, 140, 0.26)) var(--dark, rgba(236, 216, 24, 0.24));
+    --film-mint: var(--light, rgba(96, 232, 180, 0.34)) var(--dark, rgba(32, 204, 112, 0.24));
+    --film-aqua: var(--light, rgba(84, 190, 255, 0.46)) var(--dark, rgba(16, 168, 240, 0.28));
+    --film-violet: var(--light, rgba(166, 116, 255, 0.42)) var(--dark, rgba(146, 78, 255, 0.3));
+    --film-gloss: var(--light, rgba(255, 255, 255, 0.3)) var(--dark, rgba(255, 255, 255, 0.75));
+  }
+  .button > .film {
+    background: none;
+  }
+  .button > .film::before {
+    outline: 0;
+    /* A bead: lit from above, darker below. */
+    background: linear-gradient(rgba(255, 255, 255, var(--light, 0.13) var(--dark, 0.5)), transparent 46%, rgba(0, 0, 0, var(--light, 0.22) var(--dark, 0.1)));
+  }
+  /* How dense */
+  html[data-film] .sage {
+    --film-tint: var(--light, 176, 216, 158) var(--dark, 126, 196, 146);
+  }
+  html[data-film] .butter,
+  html[data-film] .is-butter,
+  html[data-film] .cork-note-card.is-right {
+    --film-tint: var(--light, 255, 214, 96) var(--dark, 226, 186, 92);
+  }
+  html[data-film] .peach {
+    --film-tint: var(--light, 255, 178, 152) var(--dark, 236, 146, 122);
+  }
+  html[data-film] .cork-card {
+    --film-from: 200px;
+    --film-veil: 0.55;
+  }
+  html[data-film] .listening-card {
+    --film-veil: 0.62;
+  }
+  html[data-film] .product-visual {
+    --film-over: 10px;
+    --film-veil: 0.12;
+  }
+  html[data-film] .stats-panel,
+  html[data-film] .faq-list {
+    --film-veil: 0.68;
+    --film-sheen: 0.8;
+    --film-room: 24%;
+  }
+  html[data-film] .cork-sheet {
+    --film-veil: 0.76;
+    --film-room: 24%;
+  }
+  /* The short version on top of a policy: a breath of green in the same sheet. */
+  html[data-film] .policy-intro {
+    background: var(--light, rgba(96, 190, 130, 0.13)) var(--dark, rgba(120, 220, 160, 0.09));
+    box-shadow: inset 0 0 0 1px var(--light, rgba(96, 170, 124, 0.24)) var(--dark, rgba(150, 230, 180, 0.16));
+  }
+  html[data-film] .reading-page:has(.policy-intro) {
+    --film-veil: 0.82;
+    --film-room: 24%;
+  }
+  /* A sheet of many screens: its sheen is a screen high and stays in sight. */
+  .reading-page > .film > b:first-child {
+    position: sticky;
+    inset: auto;
+    top: -15vh;
+    width: 148%;
+    height: 130vh;
+    margin: 0 -24% -130vh;
+  }
+}
+@keyframes film-drift {
+  from {
+    translate: calc(var(--film-room) * -0.12) calc(var(--film-room) * -0.07);
+  }
+  to {
+    translate: calc(var(--film-room) * 0.12) calc(var(--film-room) * 0.07);
+  }
+}
+@keyframes film-run {
+  from {
+    transform: translate(calc(var(--film-room) * -0.32), calc(var(--film-room) * -0.26));
+  }
+  to {
+    transform: translate(calc(var(--film-room) * 0.32), calc(var(--film-room) * 0.26));
+  }
+}
+@keyframes film-edge {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
