@@ -14,7 +14,7 @@ export async function generateMetadata() {
 
 export default async function SupportPage() {
   const { t } = await getI18n();
-  const questions = faqItems(t, "apps.armrest", 11);
+  const questions = faqItems(t, "apps.armrest", 12);
   return (
     <div className="reading-page wrap">
       <p className="eyebrow">{t("apps.armrest.supportEyebrow")}</p>
