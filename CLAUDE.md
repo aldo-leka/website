@@ -14,6 +14,7 @@ This repository is Aldo Leka’s apps-first portfolio at https://aldoleka.com. S
 - The old blog and older project content were deliberately removed; do not restore them or add legacy redirects without a request.
 - Configure public store destinations in lib/apps.ts. Until a listing is public, show a clear coming-soon status rather than a fake download link.
 - Give every public page its own canonical URL, Open Graph/Twitter metadata and preview image through lib/site-pages.ts and app/share/[slug]/route.tsx.
+- Six app pages have an address per language (`/ja/quill`; English is `/quill`), for Google. Link to them with `languagePath()`, never with a bare path in a page that can be in another language; see "Languages and addresses" in README.md. Run `npm run test:languages` after a change to routes, metadata, links or languages.
 - Do not invent product features, launch status or privacy guarantees. Update privacy disclosures when the real app or its services change.
 - Keep credentials, private financial records, CV files and research exports out of Git.
 - Prefer server-rendered content, native accessible controls and small local assets. Avoid adding tracking or a CMS without a request.

@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { pagePath } from "@/lib/language-pages";
 import { sitePages } from "@/lib/site-pages";
 import { entrySource } from "@/lib/site-stats";
 
 const paths = new Set<string>(Object.values(sitePages).map(page => page.path));
 
 export function SiteAnalytics() {
-  const path = usePathname();
+  // /ja/quill counts for Quill.
+  const path = pagePath(usePathname());
   const previous = useRef<string | null>(null);
   const source = useRef<string | null>(null);
   useEffect(() => {

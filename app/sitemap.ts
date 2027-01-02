@@ -1,4 +1,9 @@
 import type { MetadataRoute } from "next";
+import { LANGUAGE_PAGES, languageAlternates, languagePath } from "@/lib/language-pages";
+import { LOCALES } from "@/lib/locales";
+
+const origin = "https://aldoleka.com";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "",
@@ -24,9 +29,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/edgar-reader/privacy",
     "/edgar-reader/terms",
     "/edgar-reader/support",
-  ].map((path) => ({
-    url: `https://aldoleka.com${path}`,
-    changeFrequency: "monthly",
-    priority: path === "" ? 1 : 0.7,
-  }));
+  ].flatMap((path) => {
+    const languages = languageAlternates(path, origin);
+    return (LANGUAGE_PAGES.includes(path) ? LOCALES : ["en" as const]).map((locale) => ({
+      url: origin + languagePath(locale, path),
+      changeFrequency: "monthly" as const,
+      priority: path === "" ? 1 : 0.7,
+      ...(languages ? { alternates: { languages } } : {}),
+    }));
+  });
 }

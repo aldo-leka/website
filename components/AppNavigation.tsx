@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { apps } from "@/lib/apps";
+import { languagePath, pagePath } from "@/lib/language-pages";
+import type { Locale } from "@/lib/locales";
 
 export type AppNavLabels = {
   allApps: string;
@@ -16,6 +18,7 @@ export type AppNavLabels = {
 export function AppNavigation({
   app = "countMyShift",
   showTerms = false,
+  locale,
   labels,
 }: {
   app?:
@@ -27,19 +30,21 @@ export function AppNavigation({
     | "quill"
     | "edgarReader";
   showTerms?: boolean;
+  locale: Locale;
   labels: AppNavLabels;
 }) {
-  const pathname = usePathname();
+  const current = pagePath(usePathname());
   const { name, path } = apps[app];
+  const overview = languagePath(locale, path);
   const links: [string, string][] = showTerms
     ? [
-        [labels.overview, path],
+        [labels.overview, overview],
         [labels.support, `${path}/support`],
         [labels.privacy, `${path}/privacy`],
         [labels.terms, `${path}/terms`],
       ]
     : [
-        [labels.overview, path],
+        [labels.overview, overview],
         [labels.privacy, `${path}/privacy`],
         [labels.support, `${path}/support`],
       ];
@@ -49,7 +54,7 @@ export function AppNavigation({
         <span className="back-arrow" aria-hidden="true">←</span>{" "}
         <span>{labels.allApps}</span>
       </Link>
-      <Link href={path} className="app-identity">
+      <Link href={overview} className="app-identity">
         <Image src={`/apps${path}/icon.png`} width={38} height={38} alt="" />
         <span>{name}</span>
       </Link>
@@ -58,7 +63,7 @@ export function AppNavigation({
           <Link
             key={href}
             href={href}
-            aria-current={pathname === href ? "page" : undefined}
+            aria-current={current === pagePath(href) ? "page" : undefined}
           >
             {label}
           </Link>

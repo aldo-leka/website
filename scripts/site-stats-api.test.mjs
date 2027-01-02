@@ -121,6 +121,8 @@ test('collect drops privacy signals, other sites and unknown paths', async () =>
   assert.equal((await POST(collect({ path: '/' }, { 'sec-fetch-site': 'cross-site' }))).status, 204);
   assert.equal((await POST(collect({ path: '/' }, { origin: 'https://evil.example' }))).status, 204);
   assert.equal((await POST(collect({ path: '/admin?token=1' }))).status, 400);
+  // The browser reports /ja/quill as /quill, so that every language counts for the page.
+  assert.equal((await POST(collect({ path: '/ja/quill' }))).status, 400);
   assert.equal((await POST(collect({ path: '/', screen: '<script>', language: 'x'.repeat(80), source: 'Somewhere' }))).status, 204);
   assert.equal(sent.length, 1);
   process.env.WEBSITE_ANALYTICS_ENABLED = 'false';

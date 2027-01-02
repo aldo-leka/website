@@ -18,11 +18,12 @@ async function get(path, expectedStatus = 200) {
 }
 
 const sitemap = await (await get("/sitemap.xml")).text();
+// The addresses with a language (/ja/quill) have their own check: npm run test:languages.
 const pages = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => {
   const url = new URL(match[1]);
   assert.equal(url.origin, canonicalOrigin, "Sitemap domain");
   return url.pathname;
-});
+}).filter((path) => !/^\/[a-z]{2}(-\w+)?\//.test(path));
 assert(pages.length > 0, "Sitemap must contain pages");
 // Night Show is hidden from the home page and the sitemap, but its pages stay up for its store listing.
 const hiddenPages = ["/night-show", "/night-show/privacy", "/night-show/support"];

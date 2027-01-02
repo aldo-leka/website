@@ -8,12 +8,13 @@ export default async function QuillLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { t } = await getI18n();
+  const { locale, t } = await getI18n();
   return (
     <>
       <AppNavigation
         app="quill"
         showTerms
+        locale={locale}
         labels={appNavLabels(t, apps.quill.name)}
       />
       {children}

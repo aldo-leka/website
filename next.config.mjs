@@ -5,6 +5,22 @@ const nextConfig = {
     "/*": ["./messages/*.json"],
   },
   poweredByHeader: false,
+  // Title, canonical and language links are in the <head> for everybody. By default Next.js sends them later, in the
+  // body, to browsers and to Googlebot, and Google only counts language links it finds in the <head>.
+  htmlLimitedBots: /.*/,
+  // /ja/quill shows app/quill. middleware.ts decides which addresses these are and names the page in this header; it takes
+  // the header away from every other request.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/:language/:name",
+          has: [{ type: "header", key: "x-aldoleka-language-page", value: "(?<page>[a-z-]+)" }],
+          destination: "/:page",
+        },
+      ],
+    };
+  },
   async redirects() {
     return [
       {

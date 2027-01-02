@@ -20,6 +20,7 @@ import {
   resolveLocale,
   type Locale,
 } from "./locales";
+import { languageAlternates, languagePath } from "./language-pages";
 import { pageMetadata, sitePages, type PageKey } from "./site-pages";
 
 const messageCache = new Map<Locale, Messages>();
@@ -84,6 +85,7 @@ export async function localizedPageMetadata(key: PageKey): Promise<Metadata> {
   const descKey = `meta.${key}.description`;
   const title = t(titleKey) === titleKey ? page.title : t(titleKey);
   const description = t(descKey) === descKey ? page.description : t(descKey);
+  const canonical = languagePath(locale, page.path);
   const alt = `${title} - ${description}`;
   const ogImages = Array.isArray(base.openGraph?.images)
     ? base.openGraph.images.map((img) =>
@@ -96,8 +98,10 @@ export async function localizedPageMetadata(key: PageKey): Promise<Metadata> {
     ...base,
     title,
     description,
+    alternates: { canonical, languages: languageAlternates(page.path) },
     openGraph: {
       ...base.openGraph,
+      url: canonical,
       title,
       description,
       locale: OG_LOCALES[locale],

@@ -23,9 +23,10 @@ npm run test:listening-api # needs the build
 npm run start -- --hostname 127.0.0.1 --port 4173
 # In another terminal:
 npm run test:smoke -- http://127.0.0.1:4173
+npm run test:languages -- http://127.0.0.1:4173
 ```
 
-The smoke check requests every sitemap page, validates canonical and social metadata, downloads each 1200 × 630 preview PNG, checks internal links and confirms removed routes return 404. Also check desktop and mobile layouts in a browser.
+The smoke check requests every sitemap page (the addresses with a language have the languages check), validates canonical and social metadata, downloads each 1200 × 630 preview PNG, checks internal links and confirms removed routes return 404. Also check desktop and mobile layouts in a browser.
 
 ## Content and links
 
@@ -57,6 +58,19 @@ Set `storeUrl` in **`lib/apps.ts`** when an iPhone app has a public `https://app
 Page titles, descriptions and preview copy are centralized in `lib/site-pages.ts`. Every public page has its own generated PNG at `/share/<page-key>-v<revision>.png` (currently v2, or v3 for Steady Rounds) and Open Graph/Twitter metadata. The central 630px contains the essential artwork and label so square thumbnails do not cut them off. Keep image filenames versioned when the design changes: social platforms may retain previously fetched images. Previous `/share/<page-key>` URLs remain available. Add new pages to the sitemap and this metadata registry. Unknown preview keys return 404.
 
 The smoke check uses `Twitterbot/1.0` by default and verifies metadata in the HTML head, PNG content and dimensions, image MIME metadata and a 300KB file-size budget. Use `SMOKE_USER_AGENT='WhatsApp/2.26' npm run test:smoke -- https://aldo.al` to check the alias with another crawler identity. Also run it against `https://aldoleka.com`. HTTP checks establish reachability; they do not prove a platform has refreshed its cached card. Check X’s Card Validator and a fresh draft, and inspect both wide and square image crops when updating previews.
+
+## Languages and addresses
+
+The site speaks 48 languages (`messages/`, `lib/locales.ts`). Six pages have an address of their own in each of them (`LANGUAGE_PAGES` in `lib/language-pages.ts`): `/ja/quill`, `/de/edgar-reader` and so on. The address decides the language there, whatever the cookie, the browser or `?lang=` says.
+
+- **English has no language in its address.** `/quill` is the English page for Google and goes on choosing by `?lang=`, cookie and browser for everybody else; shown in Japanese, its canonical is `/ja/quill`. `/en/quill` and other spellings (`/JA/quill`, `/pt-br/quill`) redirect to the one right address. Anything else is a 404.
+- `middleware.ts` recognises `/ja/quill` and a rewrite in `next.config.mjs` shows it with the page in `app/quill`; there are no files per language. Do not use `NextResponse.rewrite()` for it: the live server listens on 127.0.0.1, Next.js calls that localhost in the middleware, takes the address for another server's and loses the language. The middleware also puts the language in the cookie, so that Support, Privacy and the home page stay in it.
+- Link to one of the six with `languagePath(locale, "/quill")`. Compare addresses with `pagePath(pathname)`, which makes `/quill` of `/ja/quill`; visits are counted that way too.
+- Canonical, `og:url` and the 49 hreflang links (48 and `x-default`) come from `localizedPageMetadata`, the same links stand in the sitemap. Google takes no `es-419`, so hreflang says `es-MX` for that one; the address stays `/es-419/...`.
+- `htmlLimitedBots` in `next.config.mjs` keeps all of this in the `<head>`. Without it Next.js sends it to Googlebot in the body, where Google does not count it.
+- The language menu is a native select. The same 48 as `<a href>` links stand beside it in the HTML, for search engines and for browsers without JavaScript.
+
+To give another page addresses per language: add its path to `LANGUAGE_PAGES` (paths of two parts, such as `/quill/support`, also need the middleware to look at more than two parts), use `languagePath` for the links to it, and add it to `scripts/check-languages.mjs`.
 
 ## Search and domain identity
 
