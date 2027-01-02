@@ -80,6 +80,6 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|share|apps|art|licenses|favicon\\.ico|icon\\.svg|robots\\.txt|sitemap\\.xml|.*\\.(?:png|jpg|jpeg|webp|svg|gif|ico|css|js|txt|xml|woff2?)$).*)",
+    "/((?!api|_next/static|_next/image|share|apps|art|licenses|favicon\\.ico|icon\\.svg|robots\\.txt|sitemap\\.xml|.*\\.(?:png|jpg|jpeg|webp|svg|gif|ico|css|js|txt|xml|woff2?|rsc)$).*)",
   ],
 };

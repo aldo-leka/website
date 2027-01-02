@@ -247,7 +247,7 @@ export function resolveLocale(raw?: string | null): Locale | null {
   const baseExact = exactMap.get(lang);
   if (baseExact) return baseExact;
 
-  return BASE_ALIASES[lang] ?? null;
+  return Object.hasOwn(BASE_ALIASES, lang) ? BASE_ALIASES[lang] : null;
 }
 
 export function negotiateLocale(acceptLanguage?: string | null): Locale {

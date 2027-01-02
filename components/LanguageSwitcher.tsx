@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { LANGUAGE_PAGES, languagePath, pagePath } from "@/lib/language-pages";
 import {
   DEFAULT_LOCALE,
@@ -26,6 +26,13 @@ export function LanguageSwitcher({
   const page = pagePath(pathname);
   const named = page !== pathname;
   const hasAddresses = LANGUAGE_PAGES.includes(page);
+  const first = useRef(pathname);
+
+  // The back button can bring an address in another language into this page (from /ja/quill to the home page, there to
+  // German, and back). Header, menu and direction belong to the whole page, so it is loaded anew.
+  useEffect(() => {
+    if (pathname !== first.current && named && pathname !== languagePath(locale, page)) window.location.reload();
+  }, [pathname, named, locale, page]);
 
   // The cookie can say another language than the page somebody reads: they came back to it with the back button, or chose
   // another one in a second tab. Links keep the language of the page they are on.

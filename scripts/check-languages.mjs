@@ -139,7 +139,7 @@ await each(pages.map((page) => `/${page}`), async (path) => {
     assert.match(response.headers.get("set-cookie"), new RegExp(`^aldoleka_locale=${cookie};`), `${from} is remembered`);
     assert.match(response.headers.get("cache-control"), /no-store/, `${from} is not kept`);
   }
-  for (const wrong of [`/xx${path}`, `/ja${path}/support`, `/ja${path}/nothing`, `/ja/de${path}`, `/ja${path.toUpperCase()}`])
+  for (const wrong of [`/xx${path}`, `/ja${path}/support`, `/ja${path}/nothing`, `/ja/de${path}`, `/constructor${path}`, `/ja${path}.rsc`, `/ja${path.toUpperCase()}`])
     assert.equal((await get(wrong)).status, 404, `${wrong} does not exist`);
 });
 await each(["/ja", "/en", "/ja/nothing", "/en/nothing", "/ja/about", "/ja/stats", "/ja/night-show"], async (path) => {
