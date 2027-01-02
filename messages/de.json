@@ -464,7 +464,7 @@
       "f2Title": "Kurse bleiben verdeckt",
       "f2Body": "Aktienkurse und Marktwerte bleiben verborgen, bis du sie einblendest, damit du zuerst das Unternehmen bewerten kannst. Tippe auf eine Tabelle, um sie ganz zu sehen.",
       "f3Title": "Alle Unternehmen und Offline-Lesen",
-      "f3Body": "Auf iPhone, iPad und Android findest du jedes Unternehmen auf der Liste der SEC nach Name oder Ticker, mit Filter nach Börsenwert. Jeder Bericht, den du dort öffnest, wird mit deiner Leseposition und deinen Lesezeichen zum Offline-Lesen gespeichert.",
+      "f3Body": "Auf iPhone, iPad und Android findest du jedes Unternehmen auf der Liste der SEC nach Name oder Ticker, mit Filtern nach Börsenwert und Branche. Jeder Bericht, den du dort öffnest, wird mit deiner Leseposition und deinen Lesezeichen zum Offline-Lesen gespeichert.",
       "notesEyebrow": "Markierungen, Notizen und Stift",
       "notesHeading": "Notizen am Rand.",
       "notesBody": "Markiere in vier Farben und schreib zu jeder Stelle oder Seite eine Notiz. Zeichne auf die Seite: mit dem Finger oder dem Apple Pencil, unter Android mit einem Eingabestift, in Chrome mit der Maus. Alle Notizen zu einem Bericht stehen in einer Liste: kopieren, exportieren oder eine Notizdatei importieren.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Schreib mir, was passiert ist, welches Unternehmen und welcher Bericht betroffen sind, welches Gerät du nutzt und welche Version der App oder Erweiterung.",
       "supportFooter": "Edgar Reader steht in keiner Verbindung zur U.S. Securities and Exchange Commission; die Berichte stammen von SEC EDGAR. Was die App auf deinem Gerät speichert, erfährst du in der <privacy>Datenschutzerklärung</privacy>.",
       "faq01q": "Wie finde ich ein Unternehmen?",
-      "faq01a": "Öffne auf iPhone, iPad oder Android den Tab „Unternehmen“ und gib ein Börsenkürzel (MASS), einen Teil eines Namens (908 Devices) oder eine CIK-Nummer ein. „Alle Ticker“ zeigt jedes Unternehmen auf der Liste der SEC von A bis Z, nach Name oder Ticker, mit Filter nach Börsenwert. Die Liste wird auf deinem Gerät gespeichert und einmal pro Woche aktualisiert. Markiere ein Unternehmen mit einem Stern, um es unter Favoriten zu speichern.",
+      "faq01a": "Öffne auf iPhone, iPad oder Android den Tab „Unternehmen“ und gib ein Börsenkürzel (MASS), einen Teil eines Namens (908 Devices) oder eine CIK-Nummer ein. „Alle Ticker“ zeigt jedes Unternehmen auf der Liste der SEC von A bis Z, nach Name oder Ticker, mit Filtern nach Börsenwert und Branche. Die Liste wird auf deinem Gerät gespeichert und einmal pro Woche aktualisiert. Markiere ein Unternehmen mit einem Stern, um es unter Favoriten zu speichern.",
       "faq02q": "Welche Berichte gibt es?",
       "faq02a": "„Jährlich“ zeigt die Geschäftsberichte eines Unternehmens: 10-K oder bei ausländischen Unternehmen 20-F und 40-F. „Quartalsweise“ zeigt 10-Q-Berichte und „Alle“ zeigt sämtliche Einreichungen einschließlich 8-K, die neuesten zuerst. Ältere Berichte werden beim Herunterscrollen nachgeladen. In Chrome öffnest du einen Bericht selbst auf sec.gov, und er erscheint als Seiten.",
       "faq03q": "Wie blättere ich um und finde mich zurecht?",
@@ -579,7 +579,9 @@
       "faq09q": "Wie markiere, notiere und zeichne ich?",
       "faq09a": "Wähle Text aus und dann eine der vier Farben oder „Notiz“. Mit der Notiz-Schaltfläche in der oberen Leiste schreibst du eine Notiz zu der Seite, auf der du gerade bist. Mit der Stift-Schaltfläche zeichnest du mit Stift oder Textmarker, und einen Radierer gibt es auch. Inhalt › Notizen zeigt alles, was du in einem Bericht markiert hast. Dort kannst du es kopieren, in eine Datei exportieren oder eine Notizdatei importieren.",
       "faq10q": "Sind meine Notizen auch auf meinen anderen Geräten?",
-      "faq10a": "Zwischen iPhone und iPad ja, kostenlos über deine eigene iCloud. Lass dafür in den Einstellungen unter „Notizen“ die Option „Mit iCloud synchronisieren“ eingeschaltet. Für Android und Chrome gibt es „Auf allen Geräten synchronisieren“, ein optionales Abo: Du findest es in den Einstellungen, in Chrome über die Schaltfläche von Edgar Reader. Ohne das Abo exportierst du deine Notizen in eine Datei und importierst sie auf dem anderen Gerät."
+      "faq10a": "Zwischen iPhone und iPad ja, kostenlos über deine eigene iCloud. Lass dafür in den Einstellungen unter „Notizen“ die Option „Mit iCloud synchronisieren“ eingeschaltet. Für Android und Chrome gibt es „Auf allen Geräten synchronisieren“, ein optionales Abo: Du findest es in den Einstellungen, in Chrome über die Schaltfläche von Edgar Reader. Ohne das Abo exportierst du deine Notizen in eine Datei und importierst sie auf dem anderen Gerät.",
+      "faq11q": "Kann ich Unternehmen nach Branche suchen?",
+      "faq11a": "Ja, auf iPhone, iPad und Android. Öffne „Alle Ticker“, tippe auf „Branche“ und wähle zum Beispiel „Gesundheit“ und dann „Pharma und Biotech“. Das geht auch zusammen mit dem Filter nach Börsenwert. Die Seite eines Unternehmens zeigt seine Branche. Tippe darauf, um die anderen Unternehmen dieser Branche zu sehen."
     },
     "countMyShift": {
       "subtitle": "Trinkgeld-Tracker",

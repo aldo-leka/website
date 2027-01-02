@@ -464,7 +464,7 @@
       "f2Title": "Giá cổ phiếu được ẩn đi",
       "f2Body": "Giá cổ phiếu và giá trị thị trường được ẩn đi cho đến khi bạn muốn xem, giúp bạn tự định giá doanh nghiệp trước. Chạm vào bảng biểu để xem trọn vẹn toàn bảng.",
       "f3Title": "Mọi công ty, và đọc ngoại tuyến",
-      "f3Body": "Trên iPhone, iPad và Android, bạn tìm được mọi công ty trong danh sách của SEC theo tên hoặc mã cổ phiếu, có bộ lọc vốn hóa thị trường. Mọi hồ sơ bạn mở ở đó đều được lưu lại để đọc ngoại tuyến, cùng vị trí đọc và dấu trang.",
+      "f3Body": "Trên iPhone, iPad và Android, bạn tìm được mọi công ty trong danh sách của SEC theo tên hoặc mã cổ phiếu, có bộ lọc vốn hóa thị trường, ngành và lĩnh vực. Mọi hồ sơ bạn mở ở đó đều được lưu lại để đọc ngoại tuyến, cùng vị trí đọc và dấu trang.",
       "notesEyebrow": "Tô sáng, ghi chú và bút vẽ",
       "notesHeading": "Ghi chú bên lề.",
       "notesBody": "Tô sáng bằng bốn màu và viết ghi chú cho bất kỳ đoạn hay trang nào. Vẽ lên trang bằng ngón tay hoặc Apple Pencil, bằng bút cảm ứng trên Android, hoặc bằng chuột trong Chrome. Mọi ghi chú của một hồ sơ nằm trong một danh sách: bạn có thể sao chép, xuất ra hoặc nhập tệp ghi chú.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Hãy cho tôi biết chuyện gì đã xảy ra, tên công ty và hồ sơ đó, thiết bị của bạn, cùng phiên bản của ứng dụng hoặc tiện ích mở rộng.",
       "supportFooter": "Edgar Reader không liên kết với Ủy ban Chứng khoán và Giao dịch Hoa Kỳ; các hồ sơ lấy từ SEC EDGAR. Để biết ứng dụng lưu gì trên thiết bị của bạn, hãy đọc <privacy>chính sách quyền riêng tư</privacy>.",
       "faq01q": "Làm sao để tìm một doanh nghiệp?",
-      "faq01a": "Trên iPhone, iPad và Android, hãy mở tab Công ty rồi nhập mã cổ phiếu (MASS), một phần tên công ty (908 Devices) hoặc mã CIK. “Tất cả mã cổ phiếu” hiển thị mọi công ty trong danh sách của SEC từ A đến Z, theo tên hoặc mã, có bộ lọc vốn hóa thị trường. Danh sách được lưu trên thiết bị của bạn và làm mới mỗi tuần một lần. Gắn sao một công ty để lưu vào mục Yêu thích.",
+      "faq01a": "Trên iPhone, iPad và Android, hãy mở tab Công ty rồi nhập mã cổ phiếu (MASS), một phần tên công ty (908 Devices) hoặc mã CIK. “Tất cả mã cổ phiếu” hiển thị mọi công ty trong danh sách của SEC từ A đến Z, theo tên hoặc mã, có bộ lọc vốn hóa thị trường và ngành. Danh sách được lưu trên thiết bị của bạn và làm mới mỗi tuần một lần. Gắn sao một công ty để lưu vào mục Yêu thích.",
       "faq02q": "Có những loại hồ sơ nào?",
       "faq02a": "Mục Thường niên (Annual) hiển thị các báo cáo năm của doanh nghiệp: 10-K, hoặc 20-F và 40-F đối với công ty nước ngoài. Mục Hàng quý (Quarterly) hiển thị các báo cáo 10-Q, và mục Tất cả (All) hiển thị mọi hồ sơ, bao gồm cả 8-K, xếp từ mới nhất trước. Các hồ sơ cũ hơn sẽ tải thêm khi bạn cuộn xuống. Trong Chrome, bạn tự mở một hồ sơ trên sec.gov và hồ sơ đó sẽ mở ra thành từng trang.",
       "faq03q": "Làm sao để lật trang và di chuyển trong hồ sơ?",
@@ -579,7 +579,9 @@
       "faq09q": "Làm thế nào để tô sáng, ghi chú và vẽ?",
       "faq09a": "Chọn một đoạn chữ, rồi chọn một trong bốn màu hoặc Ghi chú. Nút ghi chú ở thanh trên cùng dùng để viết ghi chú cho trang bạn đang xem. Nút bút cho phép bạn vẽ bằng bút hoặc bút dạ quang, và có cả tẩy. Mục lục › Ghi chú liệt kê mọi thứ bạn đã đánh dấu trong một hồ sơ. Tại đó bạn có thể sao chép, xuất ra tệp hoặc nhập tệp ghi chú.",
       "faq10q": "Ghi chú của tôi có trên các thiết bị khác không?",
-      "faq10a": "Giữa iPhone và iPad thì có, miễn phí, qua iCloud của chính bạn. Trong Cài đặt, ở mục Ghi chú, hãy luôn bật “Đồng bộ với iCloud”. Với Android và Chrome có “Sync across devices” (Đồng bộ giữa các thiết bị), một gói đăng ký tùy chọn: bạn tìm thấy trong Cài đặt, hoặc trong Chrome ở nút Edgar Reader. Nếu không dùng gói này, hãy xuất ghi chú ra tệp rồi nhập tệp đó trên thiết bị kia."
+      "faq10a": "Giữa iPhone và iPad thì có, miễn phí, qua iCloud của chính bạn. Trong Cài đặt, ở mục Ghi chú, hãy luôn bật “Đồng bộ với iCloud”. Với Android và Chrome có “Sync across devices” (Đồng bộ giữa các thiết bị), một gói đăng ký tùy chọn: bạn tìm thấy trong Cài đặt, hoặc trong Chrome ở nút Edgar Reader. Nếu không dùng gói này, hãy xuất ghi chú ra tệp rồi nhập tệp đó trên thiết bị kia.",
+      "faq11q": "Tôi có thể tìm công ty theo ngành hoặc lĩnh vực không?",
+      "faq11a": "Có, trên iPhone, iPad và Android. Mở “Tất cả mã cổ phiếu”, chạm vào “Ngành”, rồi chọn ví dụ “Y tế”, sau đó “Dược và công nghệ sinh học”. Dùng được cùng với bộ lọc vốn hóa. Trang của công ty hiển thị lĩnh vực của công ty đó. Chạm vào để xem các công ty khác trong cùng lĩnh vực."
     },
     "countMyShift": {
       "subtitle": "Theo dõi tiền tip",

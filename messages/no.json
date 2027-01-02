@@ -464,7 +464,7 @@
       "f2Title": "Kurser forblir skjult",
       "f2Body": "Aksjekurser og markedsverdier er skjult til du velger å vise dem, slik at du kan verdsette virksomheten først. Trykk på en tabell for å se den i sin helhet.",
       "f3Title": "Alle selskaper og lesing uten nett",
-      "f3Body": "På iPhone, iPad og Android finner du alle selskaper på SECs liste etter navn eller ticker, med filter for børsverdi. Hver rapport du åpner der, blir lagret for lesing uten nett, sammen med lesested og bokmerker.",
+      "f3Body": "På iPhone, iPad og Android finner du alle selskaper på SECs liste etter navn eller ticker, med filtre for børsverdi, sektor og bransje. Hver rapport du åpner der, blir lagret for lesing uten nett, sammen med lesested og bokmerker.",
       "notesEyebrow": "Uthevinger, notater og en penn",
       "notesHeading": "Notater i margen.",
       "notesBody": "Uthev i fire farger, og skriv et notat til hvilken som helst tekstbit eller side. Tegn på siden med fingeren eller Apple Pencil, med en pekepenn på Android eller med musen i Chrome. Alle notatene til en rapport står i én liste: kopier dem, eksporter dem eller importer en notatfil.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Fortell meg hva som skjedde, hvilket selskap og hvilken rapport det gjelder, hvilken enhet du bruker, og versjonen av appen eller utvidelsen.",
       "supportFooter": "Edgar Reader er ikke tilknyttet U.S. Securities and Exchange Commission; rapportene hentes fra SEC EDGAR. For å se hva appen lagrer på enheten din, les <privacy>personvernerklæringen</privacy>.",
       "faq01q": "Hvordan finner jeg et selskap?",
-      "faq01a": "På iPhone, iPad og Android åpner du fanen Selskaper og skriver inn en ticker (MASS), en del av et navn (908 Devices) eller et CIK-nummer. Alle tickere viser alle selskaper på SECs liste fra A til Z, etter navn eller ticker, med filter for børsverdi. Listen lagres på enheten din og oppdateres én gang i uken. Stjernemerk et selskap for å legge det under Favoritter.",
+      "faq01a": "På iPhone, iPad og Android åpner du fanen Selskaper og skriver inn en ticker (MASS), en del av et navn (908 Devices) eller et CIK-nummer. Alle tickere viser alle selskaper på SECs liste fra A til Z, etter navn eller ticker, med filtre for børsverdi og sektor. Listen lagres på enheten din og oppdateres én gang i uken. Stjernemerk et selskap for å legge det under Favoritter.",
       "faq02q": "Hvilke rapporter finnes?",
       "faq02a": "Årlig viser et selskaps årsrapporter: 10-K, eller 20-F og 40-F for utenlandske selskaper. Kvartalsvis viser 10-Q, og Alle viser alle rapporter, inkludert 8-K, med de nyeste først. Eldre rapporter lastes inn etter hvert som du blar nedover. I Chrome åpner du selv en rapport på sec.gov, og da vises den som sider.",
       "faq03q": "Hvordan blar jeg og finner frem?",
@@ -579,7 +579,9 @@
       "faq09q": "Hvordan uthever jeg, skriver notater og tegner?",
       "faq09a": "Merk litt tekst, og velg en av de fire fargene eller Notat. Med notatknappen i den øverste linjen skriver du et notat til siden du er på. Med penneknappen tegner du med en penn eller en markeringstusj, og det finnes også et viskelær. Innhold › Notater viser alt du har merket i en rapport. Der kan du kopiere det, eksportere det til en fil eller importere en notatfil.",
       "faq10q": "Er notatene mine også på de andre enhetene mine?",
-      "faq10a": "Mellom iPhone og iPad er de det, gratis, via din egen iCloud. La Synkroniser med iCloud være på i Innstillinger, under Notater. For Android og Chrome finnes Synkronisering mellom enheter, et valgfritt abonnement: Du finner det i Innstillinger, eller i Chrome via Edgar Reader-knappen. Uten det eksporterer du notatene til en fil og importerer filen på den andre enheten."
+      "faq10a": "Mellom iPhone og iPad er de det, gratis, via din egen iCloud. La Synkroniser med iCloud være på i Innstillinger, under Notater. For Android og Chrome finnes Synkronisering mellom enheter, et valgfritt abonnement: Du finner det i Innstillinger, eller i Chrome via Edgar Reader-knappen. Uten det eksporterer du notatene til en fil og importerer filen på den andre enheten.",
+      "faq11q": "Kan jeg finne selskaper etter sektor eller bransje?",
+      "faq11a": "Ja, på iPhone, iPad og Android. Åpne Alle tickere, trykk på Sektor, og velg for eksempel Helse og deretter Legemidler og bioteknologi. Det virker sammen med filteret for børsverdi. Siden til et selskap viser bransjen. Trykk på den for å se de andre selskapene i bransjen."
     },
     "countMyShift": {
       "subtitle": "Tipsoversikt",

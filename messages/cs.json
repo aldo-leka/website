@@ -464,7 +464,7 @@
       "f2Title": "Ceny zůstávají skryté",
       "f2Body": "Ceny akcií a tržní hodnoty jsou skryté, dokud se sami nerozhodnete, takže si firmu můžete nejdřív ocenit. Klepnutím na tabulku ji zobrazíte celou.",
       "f3Title": "Všechny společnosti a čtení offline",
-      "f3Body": "Na zařízeních iPhone, iPad a Android najdete každou společnost ze seznamu SEC podle názvu nebo tickeru, s filtrem tržní kapitalizace. Každé podání, které tam otevřete, se uloží pro offline čtení, včetně rozečteného místa a záložek.",
+      "f3Body": "Na zařízeních iPhone, iPad a Android najdete každou společnost ze seznamu SEC podle názvu nebo tickeru, s filtry tržní kapitalizace, odvětví a oboru. Každé podání, které tam otevřete, se uloží pro offline čtení, včetně rozečteného místa a záložek.",
       "notesEyebrow": "Zvýraznění, poznámky a pero",
       "notesHeading": "Poznámky na okraji.",
       "notesBody": "Zvýrazňujte čtyřmi barvami a pište poznámky k libovolné pasáži nebo stránce. Kreslete na stránku prstem nebo tužkou Apple Pencil, na Androidu dotykovým perem, v Chrome myší. Všechny poznámky k podání jsou v jednom seznamu: můžete je kopírovat, exportovat nebo importovat soubor s poznámkami.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Napište mi, co se stalo, o jakou společnost a podání jde, jaké máte zařízení a jakou verzi aplikace nebo rozšíření.",
       "supportFooter": "Edgar Reader není spojen s americkou Komisí pro cenné papíry a burzu (U.S. Securities and Exchange Commission); podání pocházejí z databáze SEC EDGAR. Co aplikace uchovává ve vašem zařízení, zjistíte v <privacy>zásadách ochrany osobních údajů</privacy>.",
       "faq01q": "Jak najdu společnost?",
-      "faq01a": "Na zařízeních iPhone, iPad a Android otevřete kartu Společnosti a zadejte ticker (MASS), část názvu (908 Devices) nebo číslo CIK. Všechny tickery zobrazují každou společnost ze seznamu SEC od A do Z, podle názvu nebo tickeru, s filtrem tržní kapitalizace. Seznam se uchovává ve vašem zařízení a jednou týdně se aktualizuje. Označte společnost hvězdičkou, aby zůstala v Oblíbených.",
+      "faq01a": "Na zařízeních iPhone, iPad a Android otevřete kartu Společnosti a zadejte ticker (MASS), část názvu (908 Devices) nebo číslo CIK. Všechny tickery zobrazují každou společnost ze seznamu SEC od A do Z, podle názvu nebo tickeru, s filtry tržní kapitalizace a odvětví. Seznam se uchovává ve vašem zařízení a jednou týdně se aktualizuje. Označte společnost hvězdičkou, aby zůstala v Oblíbených.",
       "faq02q": "Jaká podání jsou k dispozici?",
       "faq02a": "Roční zobrazuje výroční zprávy společnosti: 10-K, případně 20-F a 40-F u zahraničních společností. Čtvrtletní zobrazuje zprávy 10-Q a Vše zobrazuje všechna podání včetně 8-K, od nejnovějších. Starší podání se načítají při posouvání dolů. V Chrome otevřete podání na sec.gov sami a zobrazí se jako stránky.",
       "faq03q": "Jak se obracejí stránky a jak se v textu orientovat?",
@@ -579,7 +579,9 @@
       "faq09q": "Jak mohu zvýrazňovat, psát poznámky a kreslit?",
       "faq09a": "Označte text a vyberte jednu ze čtyř barev nebo Poznámka. Tlačítko poznámky v horní liště přidá poznámku ke stránce, na které právě jste. Tlačítko pera umožní kreslit perem nebo zvýrazňovačem a je tam i guma. Obsah › Poznámky ukazuje vše, co jste v podání označili. Můžete to tam zkopírovat, exportovat do souboru nebo importovat soubor s poznámkami.",
       "faq10q": "Mám své poznámky i na dalších zařízeních?",
-      "faq10a": "Mezi iPhonem a iPadem ano, zdarma, přes váš vlastní iCloud. V Nastavení v části Poznámky nechte zapnutou volbu Synchronizovat přes iCloud. Pro Android a Chrome je tu Synchronizace mezi zařízeními, volitelné předplatné: najdete ji v Nastavení, v Chrome pod tlačítkem Edgar Reader. Bez ní exportujte poznámky do souboru a ten importujte na druhém zařízení."
+      "faq10a": "Mezi iPhonem a iPadem ano, zdarma, přes váš vlastní iCloud. V Nastavení v části Poznámky nechte zapnutou volbu Synchronizovat přes iCloud. Pro Android a Chrome je tu Synchronizace mezi zařízeními, volitelné předplatné: najdete ji v Nastavení, v Chrome pod tlačítkem Edgar Reader. Bez ní exportujte poznámky do souboru a ten importujte na druhém zařízení.",
+      "faq11q": "Mohu hledat společnosti podle odvětví nebo oboru?",
+      "faq11a": "Ano, na zařízeních iPhone, iPad a Android. Otevřete Všechny tickery, klepněte na Odvětví a vyberte například Zdravotnictví a pak Farmacie a biotechnologie. Funguje to společně s filtrem tržní kapitalizace. Stránka společnosti ukazuje její obor. Klepnutím na něj zobrazíte další společnosti v tomto oboru."
     },
     "countMyShift": {
       "subtitle": "Evidence spropitného",

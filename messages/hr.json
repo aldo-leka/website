@@ -464,7 +464,7 @@
       "f2Title": "Cijene ostaju skrivene",
       "f2Body": "Cijene dionica i tržišne vrijednosti skrivene su dok vi ne odlučite drugačije, tako da prvo možete procijeniti poslovanje. Dodirnite tablicu da biste je vidjeli cijelu.",
       "f3Title": "Sve tvrtke i čitanje bez interneta",
-      "f3Body": "Na iPhoneu, iPadu i Androidu pronalazite svaku tvrtku sa SEC-ova popisa po nazivu ili tickeru, s filtrom tržišne kapitalizacije. Svako izvješće koje ondje otvorite sprema se za čitanje bez internetske veze, zajedno s mjestom na kojem ste stali i knjižnim oznakama.",
+      "f3Body": "Na iPhoneu, iPadu i Androidu pronalazite svaku tvrtku sa SEC-ova popisa po nazivu ili tickeru, s filtrima tržišne kapitalizacije, sektora i djelatnosti. Svako izvješće koje ondje otvorite sprema se za čitanje bez internetske veze, zajedno s mjestom na kojem ste stali i knjižnim oznakama.",
       "notesEyebrow": "Isticanje, bilješke i olovka",
       "notesHeading": "Bilješke na margini.",
       "notesBody": "Istaknite tekst u četiri boje i napišite bilješku uz bilo koji odlomak ili stranicu. Crtajte po stranici prstom ili pisaljkom Apple Pencil, na Androidu pisaljkom, a u Chromeu mišem. Sve bilješke iz izvješća na jednom su popisu: možete ih kopirati, izvesti ili uvesti datoteku s bilješkama.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Napišite mi što se dogodilo, o kojoj se tvrtki i izvješću radi, koji uređaj imate te koju inačicu aplikacije ili proširenja koristite.",
       "supportFooter": "Edgar Reader nije povezan s američkom Komisijom za vrijednosne papire i burze (SEC); izvješća dolaze iz sustava SEC EDGAR. Što aplikacija čuva na vašem uređaju pročitajte u <privacy>pravilima privatnosti</privacy>.",
       "faq01q": "Kako mogu pronaći tvrtku?",
-      "faq01a": "Na iPhoneu, iPadu i Androidu otvorite karticu Tvrtke i upišite ticker (MASS), dio naziva (908 Devices) ili CIK broj. Svi tickeri prikazuju svaku tvrtku sa SEC-ova popisa od A do Z, po nazivu ili tickeru, s filtrom tržišne kapitalizacije. Popis se čuva na vašem uređaju i osvježava jednom tjedno. Označite tvrtku zvjezdicom da biste je spremili pod Favoriti.",
+      "faq01a": "Na iPhoneu, iPadu i Androidu otvorite karticu Tvrtke i upišite ticker (MASS), dio naziva (908 Devices) ili CIK broj. Svi tickeri prikazuju svaku tvrtku sa SEC-ova popisa od A do Z, po nazivu ili tickeru, s filtrima tržišne kapitalizacije i sektora. Popis se čuva na vašem uređaju i osvježava jednom tjedno. Označite tvrtku zvjezdicom da biste je spremili pod Favoriti.",
       "faq02q": "Koja su izvješća dostupna?",
       "faq02a": "Godišnja prikazuju godišnja izvješća tvrtke: 10-K, odnosno 20-F i 40-F za strane tvrtke. Tromjesečna prikazuju 10-Q izvješća, a Sva prikazuju svako izvješće, uključujući 8-K, od najnovijih prema starijima. Starija izvješća učitavaju se dok listate prema dolje. U Chromeu sami otvarate izvješće na sec.gov i ono se prikazuje kao stranice.",
       "faq03q": "Kako listam stranice i snalazim se u izvješću?",
@@ -579,7 +579,9 @@
       "faq09q": "Kako istaknuti tekst, pisati bilješke i crtati?",
       "faq09a": "Označite tekst, a zatim odaberite jednu od četiri boje ili Bilješka. Gumb za bilješku na gornjoj traci dodaje bilješku uz stranicu na kojoj ste. Gumb s olovkom omogućuje crtanje olovkom ili markerom, a ondje je i gumica. Sadržaj › Bilješke prikazuje sve što ste označili u izvješću. Ondje to možete kopirati, izvesti u datoteku ili uvesti datoteku s bilješkama.",
       "faq10q": "Jesu li moje bilješke i na mojim drugim uređajima?",
-      "faq10a": "Između iPhonea i iPada jesu, besplatno, putem vašeg iClouda. U Postavkama, pod Bilješke, ostavite uključenu opciju Sinkronizacija s iCloudom. Za Android i Chrome postoji Sinkronizacija među uređajima, neobavezna pretplata: nalazi se u Postavkama, a u Chromeu se otvara gumbom Edgar Reader. Bez nje izvezite bilješke u datoteku i uvezite tu datoteku na drugom uređaju."
+      "faq10a": "Između iPhonea i iPada jesu, besplatno, putem vašeg iClouda. U Postavkama, pod Bilješke, ostavite uključenu opciju Sinkronizacija s iCloudom. Za Android i Chrome postoji Sinkronizacija među uređajima, neobavezna pretplata: nalazi se u Postavkama, a u Chromeu se otvara gumbom Edgar Reader. Bez nje izvezite bilješke u datoteku i uvezite tu datoteku na drugom uređaju.",
+      "faq11q": "Mogu li tražiti tvrtke po sektoru ili djelatnosti?",
+      "faq11a": "Da, na iPhoneu, iPadu i Androidu. Otvorite Svi tickeri, dodirnite Sektor i odaberite primjerice Zdravstvo, a zatim Farmacija i biotehnologija. Radi zajedno s filtrom tržišne kapitalizacije. Stranica tvrtke prikazuje njezinu djelatnost. Dodirnite je da biste vidjeli druge tvrtke u toj djelatnosti."
     },
     "countMyShift": {
       "subtitle": "Praćenje napojnica",

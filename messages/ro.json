@@ -464,7 +464,7 @@
       "f2Title": "Prețurile rămân ascunse",
       "f2Body": "Prețurile acțiunilor și valorile de piață rămân ascunse până când alegi să le vezi, ca să poți evalua afacerea mai întâi. Atinge un tabel ca să îl vezi întreg.",
       "f3Title": "Toate companiile, și citire offline",
-      "f3Body": "Pe iPhone, iPad și Android găsești fiecare companie din lista SEC după nume sau simbol, cu filtru de capitalizare bursieră. Fiecare raport pe care îl deschizi acolo este salvat pentru citire offline, cu locul unde ai rămas și semnele de carte.",
+      "f3Body": "Pe iPhone, iPad și Android găsești fiecare companie din lista SEC după nume sau simbol, cu filtre de capitalizare bursieră, sector și industrie. Fiecare raport pe care îl deschizi acolo este salvat pentru citire offline, cu locul unde ai rămas și semnele de carte.",
       "notesEyebrow": "Evidențieri, note și stilou",
       "notesHeading": "Note pe margine.",
       "notesBody": "Evidențiază în patru culori și scrie o notă la orice pasaj sau pagină. Desenează pe pagină cu degetul sau cu Apple Pencil, cu un stylus pe Android sau cu mouse-ul în Chrome. Toate notele dintr-un raport sunt într-o singură listă: copiază-le, exportă-le sau importă un fișier cu note.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Spune-mi ce s-a întâmplat, compania și raportul, dispozitivul tău și versiunea aplicației sau a extensiei.",
       "supportFooter": "Edgar Reader nu este afiliat cu U.S. Securities and Exchange Commission; rapoartele provin din SEC EDGAR. Pentru a afla ce păstrează aplicația pe dispozitivul tău, citește <privacy>politica de confidențialitate</privacy>.",
       "faq01q": "Cum găsesc o companie?",
-      "faq01a": "Pe iPhone, iPad și Android, deschide fila Companii și tastează un simbol bursier (MASS), o parte dintr-un nume (908 Devices) sau un număr CIK. Toate simbolurile afișează fiecare companie din lista SEC de la A la Z, după nume sau simbol, cu filtru de capitalizare bursieră. Lista este păstrată pe dispozitivul tău și actualizată o dată pe săptămână. Marchează cu steluță o companie pentru a o păstra la Favorite.",
+      "faq01a": "Pe iPhone, iPad și Android, deschide fila Companii și tastează un simbol bursier (MASS), o parte dintr-un nume (908 Devices) sau un număr CIK. Toate simbolurile afișează fiecare companie din lista SEC de la A la Z, după nume sau simbol, cu filtre de capitalizare bursieră și sector. Lista este păstrată pe dispozitivul tău și actualizată o dată pe săptămână. Marchează cu steluță o companie pentru a o păstra la Favorite.",
       "faq02q": "Ce rapoarte sunt disponibile?",
       "faq02a": "Anuale afișează rapoartele anuale ale unei companii: 10-K, sau 20-F și 40-F pentru companiile străine. Trimestriale afișează rapoartele 10-Q, iar Toate afișează fiecare raport, inclusiv 8-K, de la cel mai nou la cel mai vechi. Rapoartele mai vechi se încarcă pe măsură ce derulezi în jos. În Chrome deschizi chiar tu un raport pe sec.gov, iar el apare sub formă de pagini.",
       "faq03q": "Cum întorc paginile și cum mă deplasez prin raport?",
@@ -579,7 +579,9 @@
       "faq09q": "Cum evidențiez, scriu note și desenez?",
       "faq09a": "Selectează un text, apoi alege una dintre cele patru culori sau Notă. Butonul de notă din bara de sus scrie o notă la pagina la care ești. Cu butonul stiloului desenezi cu un stilou sau un evidențiator și ai și o radieră. Cuprins › Note arată tot ce ai marcat într-un raport. De acolo poți copia, exporta într-un fișier sau importa un fișier cu note.",
       "faq10q": "Notele mele sunt și pe celelalte dispozitive?",
-      "faq10a": "Între iPhone și iPad, da, gratuit, prin propriul tău iCloud. În Setări, la Note, lasă activată opțiunea Sincronizează cu iCloud. Pentru Android și Chrome există Sincronizare între dispozitive, un abonament opțional: îl găsești în Setări sau, în Chrome, apăsând butonul Edgar Reader. Fără el, exportă notele într-un fișier și importă fișierul pe celălalt dispozitiv."
+      "faq10a": "Între iPhone și iPad, da, gratuit, prin propriul tău iCloud. În Setări, la Note, lasă activată opțiunea Sincronizează cu iCloud. Pentru Android și Chrome există Sincronizare între dispozitive, un abonament opțional: îl găsești în Setări sau, în Chrome, apăsând butonul Edgar Reader. Fără el, exportă notele într-un fișier și importă fișierul pe celălalt dispozitiv.",
+      "faq11q": "Pot căuta companii după sector sau industrie?",
+      "faq11a": "Da, pe iPhone, iPad și Android. Deschide Toate simbolurile, atinge Sector și alege, de exemplu, Sănătate, apoi Farma și biotehnologie. Funcționează împreună cu filtrul de capitalizare bursieră. Pagina unei companii arată industria ei. Atinge-o pentru a vedea celelalte companii din acea industrie."
     },
     "countMyShift": {
       "subtitle": "Evidență bacșișuri",

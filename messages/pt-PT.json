@@ -464,7 +464,7 @@
       "f2Title": "Os preços ficam tapados",
       "f2Body": "Os preços das ações e os valores de mercado ficam ocultos até decidires revelá-los, para poderes avaliar o negócio primeiro. Toca numa tabela para a veres por inteiro.",
       "f3Title": "Todas as empresas, e leitura offline",
-      "f3Body": "No iPhone, iPad e Android encontras todas as empresas da lista da SEC por nome ou por ticker, com um filtro de capitalização bolsista. Cada documento que abres aí fica guardado para leitura offline, com a página onde ficaste e os teus marcadores.",
+      "f3Body": "No iPhone, iPad e Android encontras todas as empresas da lista da SEC por nome ou por ticker, com filtros de capitalização bolsista, setor e ramo de atividade. Cada documento que abres aí fica guardado para leitura offline, com a página onde ficaste e os teus marcadores.",
       "notesEyebrow": "Sublinhados, notas e caneta",
       "notesHeading": "Notas à margem.",
       "notesBody": "Sublinha em quatro cores e escreve uma nota em qualquer passagem ou página. Desenha na página com o dedo ou com o Apple Pencil, com uma caneta digital no Android ou com o rato no Chrome. Todas as notas de um documento estão numa só lista: copia-as, exporta-as ou importa um ficheiro de notas.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Diz-me o que aconteceu, qual é a empresa e o documento, o teu dispositivo e a versão da aplicação ou da extensão.",
       "supportFooter": "O Edgar Reader não tem afiliação à U.S. Securities and Exchange Commission; os documentos vêm da base SEC EDGAR. Para saberes o que a aplicação guarda no teu dispositivo, lê a <privacy>política de privacidade</privacy>.",
       "faq01q": "Como encontro uma empresa?",
-      "faq01a": "No iPhone, iPad e Android, abre o separador Empresas e escreve um ticker (MASS), parte de um nome (908 Devices) ou um número CIK. Todos os tickers mostra todas as empresas da lista da SEC, de A a Z, por nome ou por ticker, com um filtro de capitalização bolsista. A lista fica guardada no teu dispositivo e é atualizada uma vez por semana. Marca uma empresa com estrela para a guardares em Favoritos.",
+      "faq01a": "No iPhone, iPad e Android, abre o separador Empresas e escreve um ticker (MASS), parte de um nome (908 Devices) ou um número CIK. Todos os tickers mostra todas as empresas da lista da SEC, de A a Z, por nome ou por ticker, com filtros de capitalização bolsista e setor. A lista fica guardada no teu dispositivo e é atualizada uma vez por semana. Marca uma empresa com estrela para a guardares em Favoritos.",
       "faq02q": "Que documentos estão disponíveis?",
       "faq02a": "Anuais mostra os relatórios anuais de uma empresa: 10-K, ou 20-F e 40-F para empresas estrangeiras. Trimestrais mostra os 10-Q, e Todos mostra todos os documentos, incluindo 8-K, dos mais recentes para os mais antigos. Os documentos mais antigos carregam à medida que deslizas para baixo. No Chrome, és tu que abres um documento em sec.gov, e ele aparece em páginas.",
       "faq03q": "Como viro as páginas e navego pelo documento?",
@@ -579,7 +579,9 @@
       "faq09q": "Como sublinho, tiro notas e desenho?",
       "faq09a": "Seleciona texto e escolhe uma das quatro cores ou Nota. O botão de nota na barra superior escreve uma nota na página em que estás. Com o botão da caneta desenhas com uma caneta ou um sublinhador, e há também uma borracha. Índice › Notas reúne tudo o que marcaste num documento. Aí podes copiar, exportar para um ficheiro ou importar um ficheiro de notas.",
       "faq10q": "As minhas notas também estão nos meus outros dispositivos?",
-      "faq10a": "Entre o iPhone e o iPad, sim, sem custos, através do teu próprio iCloud. Nas Definições, em Notas, mantém Sincronizar com o iCloud ativado. Para Android e Chrome existe a Sincronização entre dispositivos, uma subscrição opcional: encontra-la nas Definições ou, no Chrome, ao clicares no botão Edgar Reader. Sem ela, exporta as tuas notas para um ficheiro e importa esse ficheiro no outro dispositivo."
+      "faq10a": "Entre o iPhone e o iPad, sim, sem custos, através do teu próprio iCloud. Nas Definições, em Notas, mantém Sincronizar com o iCloud ativado. Para Android e Chrome existe a Sincronização entre dispositivos, uma subscrição opcional: encontra-la nas Definições ou, no Chrome, ao clicares no botão Edgar Reader. Sem ela, exporta as tuas notas para um ficheiro e importa esse ficheiro no outro dispositivo.",
+      "faq11q": "Posso procurar empresas por setor ou ramo de atividade?",
+      "faq11a": "Sim, no iPhone, iPad e Android. Abre Todos os tickers, toca em Setor e escolhe, por exemplo, Saúde e depois Farmacêuticas e biotecnologia. Funciona em conjunto com o filtro de capitalização. A página de uma empresa mostra o seu ramo de atividade. Toca nele para veres as outras empresas desse ramo."
     },
     "countMyShift": {
       "subtitle": "Registo de gorjetas",

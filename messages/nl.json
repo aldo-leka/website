@@ -464,7 +464,7 @@
       "f2Title": "Koersen blijven afgedekt",
       "f2Body": "Aandelenkoersen en marktwaarden blijven verborgen totdat jij anders kiest, zodat je eerst het bedrijf kunt waarderen. Tik op een tabel om hem helemaal te zien.",
       "f3Title": "Alle bedrijven, en offline lezen",
-      "f3Body": "Op iPhone, iPad en Android vind je elk bedrijf op de lijst van de SEC op naam of ticker, met een filter op beurswaarde. Elke rapportage die je daar opent, wordt opgeslagen om offline te lezen, samen met je leesplek en bladwijzers.",
+      "f3Body": "Op iPhone, iPad en Android vind je elk bedrijf op de lijst van de SEC op naam of ticker, met filters op beurswaarde, sector en branche. Elke rapportage die je daar opent, wordt opgeslagen om offline te lezen, samen met je leesplek en bladwijzers.",
       "notesEyebrow": "Markeringen, notities en een pen",
       "notesHeading": "Notities in de marge.",
       "notesBody": "Markeer in vier kleuren en schrijf een notitie bij elke passage of pagina. Teken op de pagina met je vinger of Apple Pencil, met een stylus op Android of met de muis in Chrome. Alle notities bij een rapportage staan in één lijst: kopieer of exporteer ze, of importeer een notitiebestand.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Vertel me wat er is gebeurd, om welk bedrijf en welke rapportage het gaat, welk apparaat je gebruikt en welke versie van de app of extensie.",
       "supportFooter": "Edgar Reader is niet gelieerd aan de U.S. Securities and Exchange Commission; rapportages komen van SEC EDGAR. Wat de app op je apparaat bewaart, lees je in het <privacy>privacybeleid</privacy>.",
       "faq01q": "Hoe vind ik een bedrijf?",
-      "faq01a": "Open op iPhone, iPad of Android het tabblad Bedrijven en typ een ticker (MASS), een deel van een naam (908 Devices) of een CIK-nummer. Alle tickers toont elk bedrijf op de lijst van de SEC van A tot Z, op naam of ticker, met een filter op beurswaarde. De lijst wordt op je apparaat bewaard en één keer per week ververst. Geef een bedrijf een ster om het onder Favorieten te bewaren.",
+      "faq01a": "Open op iPhone, iPad of Android het tabblad Bedrijven en typ een ticker (MASS), een deel van een naam (908 Devices) of een CIK-nummer. Alle tickers toont elk bedrijf op de lijst van de SEC van A tot Z, op naam of ticker, met filters op beurswaarde en sector. De lijst wordt op je apparaat bewaard en één keer per week ververst. Geef een bedrijf een ster om het onder Favorieten te bewaren.",
       "faq02q": "Welke rapportages zijn er?",
       "faq02a": "Jaarlijks toont de jaarverslagen van een bedrijf: 10-K, of 20-F en 40-F voor buitenlandse bedrijven. Per kwartaal toont 10-Q's, en Alles toont elke rapportage, inclusief 8-K's, nieuwste eerst. Oudere rapportages laden terwijl je naar beneden scrolt. In Chrome open je een rapportage zelf op sec.gov, en dan verschijnt hij als pagina's.",
       "faq03q": "Hoe sla ik pagina's om en navigeer ik?",
@@ -579,7 +579,9 @@
       "faq09q": "Hoe markeer ik, maak ik notities en teken ik?",
       "faq09a": "Selecteer tekst en kies een van de vier kleuren of Notitie. Met de notitieknop in de bovenste balk schrijf je een notitie bij de pagina waar je bent. Met de penknop teken je met een pen of een markeerstift, en er is ook een gum. Inhoudsopgave › Notities toont alles wat je in een rapportage hebt gemarkeerd. Daar kun je het kopiëren, naar een bestand exporteren of een notitiebestand importeren.",
       "faq10q": "Staan mijn notities ook op mijn andere apparaten?",
-      "faq10a": "Tussen iPhone en iPad wel, gratis, via je eigen iCloud. Laat daarvoor in Instellingen, onder Notities, Synchroniseren met iCloud aanstaan. Voor Android en Chrome is er Synchroniseren tussen apparaten, een optioneel abonnement: je vindt het in Instellingen, of in Chrome via de knop van Edgar Reader. Zonder dat abonnement exporteer je je notities naar een bestand en importeer je dat op het andere apparaat."
+      "faq10a": "Tussen iPhone en iPad wel, gratis, via je eigen iCloud. Laat daarvoor in Instellingen, onder Notities, Synchroniseren met iCloud aanstaan. Voor Android en Chrome is er Synchroniseren tussen apparaten, een optioneel abonnement: je vindt het in Instellingen, of in Chrome via de knop van Edgar Reader. Zonder dat abonnement exporteer je je notities naar een bestand en importeer je dat op het andere apparaat.",
+      "faq11q": "Kan ik bedrijven per sector of branche zoeken?",
+      "faq11a": "Ja, op iPhone, iPad en Android. Open Alle tickers, tik op Sector en kies bijvoorbeeld Gezondheidszorg en dan Farma en biotech. Het werkt samen met het filter op beurswaarde. De pagina van een bedrijf toont de branche. Tik erop om de andere bedrijven in die branche te zien."
     },
     "countMyShift": {
       "subtitle": "Fooientracker",

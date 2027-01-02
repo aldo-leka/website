@@ -464,7 +464,7 @@
       "f2Title": "Az árak rejtve maradnak",
       "f2Body": "A részvényárak és a piaci értékek rejtve maradnak, amíg fel nem feded őket, így előbb a vállalkozást értékelheted. Koppints egy táblázatra, hogy egészben lásd.",
       "f3Title": "Minden cég, és offline olvasás",
-      "f3Body": "iPhone-on, iPaden és Androidon a SEC listájának minden cégét megtalálod név vagy ticker szerint, piaci kapitalizáció szerinti szűrővel. Minden ott megnyitott jelentés elmentődik offline olvasáshoz, az olvasási helyeddel és a könyvjelzőiddel együtt.",
+      "f3Body": "iPhone-on, iPaden és Androidon a SEC listájának minden cégét megtalálod név vagy ticker szerint, piaci kapitalizáció, ágazat és iparág szerinti szűrőkkel. Minden ott megnyitott jelentés elmentődik offline olvasáshoz, az olvasási helyeddel és a könyvjelzőiddel együtt.",
       "notesEyebrow": "Kiemelések, jegyzetek és toll",
       "notesHeading": "Jegyzetek a margón.",
       "notesBody": "Emelj ki négy színnel, és írj jegyzetet bármely szövegrészhez vagy oldalhoz. Rajzolj az oldalra ujjal vagy Apple Pencillel, Androidon érintőceruzával, Chrome-ban egérrel. Egy jelentés összes jegyzete egy listában van: másold, exportáld őket, vagy importálj egy jegyzetfájlt.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Írd meg, mi történt, melyik cégről és jelentésről van szó, milyen eszközt használsz, és melyik az alkalmazás vagy a bővítmény verziója.",
       "supportFooter": "Az Edgar Reader nem áll kapcsolatban az Amerikai Értékpapír- és Tőzsdefelügyelettel (U.S. Securities and Exchange Commission); a jelentések a SEC EDGAR rendszeréből származnak. Arról, hogy mit tárol az alkalmazás az eszközödön, az <privacy>adatvédelmi tájékoztatóban</privacy> olvashatsz.",
       "faq01q": "Hogyan találok meg egy céget?",
-      "faq01a": "iPhone-on, iPaden és Androidon nyisd meg a Cégek lapot, és írj be egy tickert (MASS), egy cégnév-részletet (908 Devices) vagy egy CIK számot. Az Összes ticker a SEC listájának minden cégét megmutatja A-tól Z-ig, név vagy ticker szerint, piaci kapitalizáció szerinti szűrővel. A lista az eszközödön tárolódik, és hetente egyszer frissül. Csillagozz meg egy céget, hogy a Kedvencek közé kerüljön.",
+      "faq01a": "iPhone-on, iPaden és Androidon nyisd meg a Cégek lapot, és írj be egy tickert (MASS), egy cégnév-részletet (908 Devices) vagy egy CIK számot. Az Összes ticker a SEC listájának minden cégét megmutatja A-tól Z-ig, név vagy ticker szerint, piaci kapitalizáció és ágazat szerinti szűrőkkel. A lista az eszközödön tárolódik, és hetente egyszer frissül. Csillagozz meg egy céget, hogy a Kedvencek közé kerüljön.",
       "faq02q": "Milyen jelentések érhetők el?",
       "faq02a": "Az Éves fülön a cég éves jelentései láthatók: a 10-K, külföldi cégeknél pedig a 20-F és 40-F. A Negyedéves a 10-Q jelentéseket mutatja, az Összes pedig minden bejelentést, beleértve a 8-K jelentéseket is, a legújabbal kezdve. A régebbi jelentések lefelé görgetve töltődnek be. Chrome-ban te magad nyitsz meg egy jelentést a sec.gov oldalon, és az lapozható oldalakként jelenik meg.",
       "faq03q": "Hogyan lapozhatok és navigálhatok?",
@@ -579,7 +579,9 @@
       "faq09q": "Hogyan emelhetek ki, jegyzetelhetek és rajzolhatok?",
       "faq09a": "Jelölj ki egy szövegrészt, majd válaszd a négy szín egyikét vagy a Jegyzet lehetőséget. A felső sáv jegyzet gombjával ahhoz az oldalhoz írsz jegyzetet, amelyen éppen vagy. A toll gombbal tollal vagy szövegkiemelővel rajzolhatsz, és radír is van hozzá. A Tartalom › Jegyzetek alatt mindent megtalálsz, amit egy jelentésben megjelöltél. Ott másolhatod, fájlba exportálhatod, vagy importálhatsz egy jegyzetfájlt.",
       "faq10q": "A többi eszközömön is ott vannak a jegyzeteim?",
-      "faq10a": "iPhone és iPad között igen, ingyen, a saját iCloudodon keresztül. A Beállításokban, a Jegyzetek alatt hagyd bekapcsolva a Szinkronizálás az iClouddal lehetőséget. Androidhoz és Chrome-hoz ott van a Szinkronizálás eszközök között, egy opcionális előfizetés: a Beállításokban találod, Chrome-ban pedig az Edgar Reader gombjára kattintva. Enélkül exportáld a jegyzeteidet egy fájlba, és importáld a fájlt a másik eszközön."
+      "faq10a": "iPhone és iPad között igen, ingyen, a saját iCloudodon keresztül. A Beállításokban, a Jegyzetek alatt hagyd bekapcsolva a Szinkronizálás az iClouddal lehetőséget. Androidhoz és Chrome-hoz ott van a Szinkronizálás eszközök között, egy opcionális előfizetés: a Beállításokban találod, Chrome-ban pedig az Edgar Reader gombjára kattintva. Enélkül exportáld a jegyzeteidet egy fájlba, és importáld a fájlt a másik eszközön.",
+      "faq11q": "Kereshetek cégeket ágazat vagy iparág szerint?",
+      "faq11a": "Igen, iPhone-on, iPaden és Androidon. Nyisd meg az Összes ticker listát, koppints az Ágazat gombra, majd válaszd például az Egészségügy, aztán a Gyógyszer és biotechnológia sort. A kapitalizációs szűrővel együtt is működik. A cég oldala az iparágát is mutatja. Koppints rá, hogy lásd az iparág többi cégét."
     },
     "countMyShift": {
       "subtitle": "Borravaló-követő",

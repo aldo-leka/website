@@ -464,7 +464,7 @@
       "f2Title": "Çmimet mbeten të mbuluara",
       "f2Body": "Çmimet e aksioneve dhe vlerat e tregut fshihen derisa të zgjidhni ju, që të vlerësoni biznesin më parë. Prekni një tabelë për ta parë të plotë.",
       "f3Title": "Të gjitha kompanitë, dhe lexim pa internet",
-      "f3Body": "Në iPhone, iPad dhe Android gjeni çdo kompani të listës së SEC sipas emrit ose simbolit, me filtër sipas kapitalizimit të tregut. Çdo raport që hapni aty ruhet për ta lexuar pa internet, bashkë me vendin ku keni mbetur dhe faqerojtësit.",
+      "f3Body": "Në iPhone, iPad dhe Android gjeni çdo kompani të listës së SEC sipas emrit ose simbolit, me filtra sipas kapitalizimit të tregut, sektorit dhe industrisë. Çdo raport që hapni aty ruhet për ta lexuar pa internet, bashkë me vendin ku keni mbetur dhe faqerojtësit.",
       "notesEyebrow": "Theksime, shënime dhe stilolaps",
       "notesHeading": "Shënime në anë të faqes.",
       "notesBody": "Theksoni me katër ngjyra dhe shkruani një shënim për çdo pasazh ose faqe. Vizatoni në faqe me gisht ose me Apple Pencil, me stilolaps dixhital në Android ose me maus në Chrome. Të gjitha shënimet e një raporti janë në një listë: kopjojini, eksportojini ose importoni një skedar shënimesh.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Më tregoni çfarë ndodhi, kompaninë dhe raportin, pajisjen tuaj dhe versionin e aplikacionit ose të shtesës.",
       "supportFooter": "Edgar Reader nuk ka lidhje me U.S. Securities and Exchange Commission; raportet vijnë nga SEC EDGAR. Për atë që aplikacioni ruan në pajisjen tuaj, lexoni <privacy>politikën e privatësisë</privacy>.",
       "faq01q": "Si ta gjej një kompani?",
-      "faq01a": "Në iPhone, iPad dhe Android, hapni skedën Kompanitë dhe shkruani një simbol (MASS), një pjesë të emrit (908 Devices) ose një numër CIK. Te \"Të gjitha simbolet\" gjeni çdo kompani të listës së SEC nga A te Z, sipas emrit ose simbolit, me filtër sipas kapitalizimit të tregut. Lista ruhet në pajisjen tuaj dhe rifreskohet një herë në javë. Vërini një yll një kompanie për ta mbajtur te \"Të preferuarat\".",
+      "faq01a": "Në iPhone, iPad dhe Android, hapni skedën Kompanitë dhe shkruani një simbol (MASS), një pjesë të emrit (908 Devices) ose një numër CIK. Te \"Të gjitha simbolet\" gjeni çdo kompani të listës së SEC nga A te Z, sipas emrit ose simbolit, me filtra sipas kapitalizimit të tregut dhe sektorit. Lista ruhet në pajisjen tuaj dhe rifreskohet një herë në javë. Vërini një yll një kompanie për ta mbajtur te \"Të preferuarat\".",
       "faq02q": "Cilat raporte gjenden aty?",
       "faq02a": "\"Vjetore\" shfaq raportet vjetore të një kompanie: 10-K, ose 20-F dhe 40-F për kompanitë e huaja. \"Tremujore\" shfaq raportet 10-Q, dhe \"Të gjitha\" shfaq çdo raport, përfshirë 8-K, nga më i riu tek më i vjetri. Raportet më të vjetra ngarkohen ndërsa lëvizni poshtë. Në Chrome, raportin e hapni vetë në sec.gov dhe ai ju shfaqet i ndarë në faqe.",
       "faq03q": "Si t'i kthej faqet dhe të lëviz nëpër raport?",
@@ -579,7 +579,9 @@
       "faq09q": "Si të theksoj, të mbaj shënime dhe të vizatoj?",
       "faq09a": "Zgjidhni një pjesë të tekstit, pastaj njërën nga katër ngjyrat ose Shënim. Me butonin e shënimit në shiritin lart shkruani një shënim për faqen ku jeni. Me butonin e stilolapsit vizatoni me stilolaps ose me theksues, dhe ka edhe gomë. Te Përmbajtja › Shënimet gjeni gjithçka që keni shënuar në një raport. Aty mund ta kopjoni, ta eksportoni në një skedar ose të importoni një skedar shënimesh.",
       "faq10q": "A i kam shënimet edhe në pajisjet e mia të tjera?",
-      "faq10a": "Mes iPhone dhe iPad po, falas, përmes iCloud-it tuaj. Te Cilësimet, nën Shënimet, mbajeni të ndezur sinkronizimin me iCloud. Për Android dhe Chrome është \"Sinkronizimi mes pajisjeve\", një abonim opsional: e gjeni te Cilësimet, ose në Chrome te butoni i Edgar Reader. Pa të, eksportojini shënimet në një skedar dhe importojeni atë skedar në pajisjen tjetër."
+      "faq10a": "Mes iPhone dhe iPad po, falas, përmes iCloud-it tuaj. Te Cilësimet, nën Shënimet, mbajeni të ndezur sinkronizimin me iCloud. Për Android dhe Chrome është \"Sinkronizimi mes pajisjeve\", një abonim opsional: e gjeni te Cilësimet, ose në Chrome te butoni i Edgar Reader. Pa të, eksportojini shënimet në një skedar dhe importojeni atë skedar në pajisjen tjetër.",
+      "faq11q": "A mund të kërkoj kompani sipas sektorit ose industrisë?",
+      "faq11a": "Po, në iPhone, iPad dhe Android. Hapni Të gjitha simbolet, prekni Sektori dhe zgjidhni për shembull Shëndetësi, pastaj Farmaci dhe bioteknologji. Funksionon bashkë me filtrin e kapitalizimit të tregut. Faqja e një kompanie tregon industrinë e saj. Prekeni për të parë kompanitë e tjera të asaj industrie."
     },
     "countMyShift": {
       "subtitle": "Ndjekës bakshishesh",

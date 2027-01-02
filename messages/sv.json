@@ -464,7 +464,7 @@
       "f2Title": "Kurserna förblir dolda",
       "f2Body": "Aktiekurser och marknadsvärden döljs tills du väljer att visa dem, så att du kan värdera verksamheten först. Tryck på en tabell för att se den i sin helhet.",
       "f3Title": "Alla bolag och offlineläsning",
-      "f3Body": "På iPhone, iPad och Android hittar du alla bolag på SEC:s lista efter namn eller ticker, med filter för börsvärde. Varje rapport du öppnar där sparas för offlineläsning, tillsammans med var du slutade och dina bokmärken.",
+      "f3Body": "På iPhone, iPad och Android hittar du alla bolag på SEC:s lista efter namn eller ticker, med filter för börsvärde, sektor och bransch. Varje rapport du öppnar där sparas för offlineläsning, tillsammans med var du slutade och dina bokmärken.",
       "notesEyebrow": "Markeringar, anteckningar och penna",
       "notesHeading": "Anteckningar i marginalen.",
       "notesBody": "Markera i fyra färger och skriv en anteckning till valfritt stycke eller valfri sida. Rita på sidan med fingret eller Apple Pencil, med en pekpenna på Android eller med musen i Chrome. Alla anteckningar till en rapport finns i en lista: kopiera dem, exportera dem eller importera en anteckningsfil.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Berätta vad som hände, vilket företag och vilken rapport det gäller, vilken enhet du har och vilken version av appen eller tillägget.",
       "supportFooter": "Edgar Reader har ingen koppling till U.S. Securities and Exchange Commission; rapporterna kommer från SEC EDGAR. För att se vad appen sparar på din enhet, läs <privacy>integritetspolicyn</privacy>.",
       "faq01q": "Hur hittar jag ett företag?",
-      "faq01a": "På iPhone, iPad och Android öppnar du fliken Bolag och skriver in en ticker (MASS), en del av ett namn (908 Devices) eller ett CIK-nummer. Alla tickrar visar alla bolag på SEC:s lista från A till Z, efter namn eller ticker, med filter för börsvärde. Listan sparas på din enhet och uppdateras en gång i veckan. Stjärnmarkera ett bolag för att ha det under Favoriter.",
+      "faq01a": "På iPhone, iPad och Android öppnar du fliken Bolag och skriver in en ticker (MASS), en del av ett namn (908 Devices) eller ett CIK-nummer. Alla tickrar visar alla bolag på SEC:s lista från A till Z, efter namn eller ticker, med filter för börsvärde och sektor. Listan sparas på din enhet och uppdateras en gång i veckan. Stjärnmarkera ett bolag för att ha det under Favoriter.",
       "faq02q": "Vilka rapporter finns?",
       "faq02a": "Årlig visar ett företags årsredovisningar: 10-K, eller 20-F och 40-F för utländska företag. Kvartalsvis visar 10-Q-rapporter, och Alla visar varje rapport, inklusive 8-K, med den nyaste först. Äldre rapporter laddas när du skrollar ner. I Chrome öppnar du själv en rapport på sec.gov, och då visas den som sidor.",
       "faq03q": "Hur bläddrar jag och hittar runt?",
@@ -579,7 +579,9 @@
       "faq09q": "Hur markerar, antecknar och ritar jag?",
       "faq09a": "Välj en bit text och sedan en av de fyra färgerna eller Anteckna. Med anteckningsknappen i det övre fältet skriver du en anteckning till sidan du är på. Med pennknappen ritar du med en penna eller en överstrykningspenna, och det finns ett suddgummi. Innehåll › Anteckningar visar allt du har markerat i en rapport. Där kan du kopiera det, exportera det till en fil eller importera en anteckningsfil.",
       "faq10q": "Finns mina anteckningar på mina andra enheter också?",
-      "faq10a": "Mellan iPhone och iPad gör de det, gratis, via din egen iCloud. Låt Synkronisera med iCloud vara på i Inställningar, under Anteckningar. För Android och Chrome finns Synkronisering mellan enheter, en valfri prenumeration: du hittar den i Inställningar, eller i Chrome via Edgar Reader-knappen. Utan den exporterar du dina anteckningar till en fil och importerar filen på den andra enheten."
+      "faq10a": "Mellan iPhone och iPad gör de det, gratis, via din egen iCloud. Låt Synkronisera med iCloud vara på i Inställningar, under Anteckningar. För Android och Chrome finns Synkronisering mellan enheter, en valfri prenumeration: du hittar den i Inställningar, eller i Chrome via Edgar Reader-knappen. Utan den exporterar du dina anteckningar till en fil och importerar filen på den andra enheten.",
+      "faq11q": "Kan jag söka bolag efter sektor eller bransch?",
+      "faq11a": "Ja, på iPhone, iPad och Android. Öppna Alla tickrar, tryck på Sektor och välj till exempel Hälsovård och sedan Läkemedel och bioteknik. Det fungerar tillsammans med börsvärdesfiltret. Ett bolags sida visar dess bransch. Tryck på den för att se de andra bolagen i branschen."
     },
     "countMyShift": {
       "subtitle": "Dricksspårare",

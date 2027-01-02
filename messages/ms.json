@@ -464,7 +464,7 @@
       "f2Title": "Harga kekal terlindung",
       "f2Body": "Harga saham dan nilai pasaran disembunyikan sehingga anda memilih untuk melihatnya, supaya anda dapat menilai perniagaan terlebih dahulu. Ketik jadual untuk melihatnya secara keseluruhan.",
       "f3Title": "Semua syarikat, dan bacaan luar talian",
-      "f3Body": "Pada iPhone, iPad dan Android, anda boleh mencari setiap syarikat dalam senarai SEC mengikut nama atau simbol saham, dengan penapis permodalan pasaran. Setiap pemfailan yang anda buka di situ disimpan untuk bacaan luar talian, bersama kedudukan bacaan dan penanda halaman anda.",
+      "f3Body": "Pada iPhone, iPad dan Android, anda boleh mencari setiap syarikat dalam senarai SEC mengikut nama atau simbol saham, dengan penapis permodalan pasaran, sektor dan industri. Setiap pemfailan yang anda buka di situ disimpan untuk bacaan luar talian, bersama kedudukan bacaan dan penanda halaman anda.",
       "notesEyebrow": "Serlahan, nota dan pen",
       "notesHeading": "Nota di margin.",
       "notesBody": "Serlahkan dalam empat warna dan tulis nota pada mana-mana petikan atau halaman. Lukis pada halaman dengan jari atau Apple Pencil, dengan stilus pada Android, atau dengan tetikus dalam Chrome. Semua nota bagi sesebuah pemfailan ada dalam satu senarai: salin, eksport atau import fail nota.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Beritahu saya apa yang berlaku, syarikat dan pemfailannya, peranti anda serta versi aplikasi atau sambungan itu.",
       "supportFooter": "Edgar Reader tidak mempunyai kaitan dengan U.S. Securities and Exchange Commission; pemfailan diambil daripada SEC EDGAR. Untuk mengetahui apa yang disimpan oleh aplikasi pada peranti anda, baca <privacy>dasar privasi</privacy>.",
       "faq01q": "Bagaimanakah cara untuk mencari syarikat?",
-      "faq01a": "Pada iPhone, iPad dan Android, buka tab Syarikat dan taip simbol saham (MASS), sebahagian nama (908 Devices) atau nombor CIK. “Semua simbol saham” memaparkan setiap syarikat dalam senarai SEC dari A hingga Z, mengikut nama atau simbol saham, dengan penapis permodalan pasaran. Senarai itu disimpan pada peranti anda dan disegarkan seminggu sekali. Tandakan bintang pada syarikat untuk menyimpannya di bawah Kegemaran.",
+      "faq01a": "Pada iPhone, iPad dan Android, buka tab Syarikat dan taip simbol saham (MASS), sebahagian nama (908 Devices) atau nombor CIK. “Semua simbol saham” memaparkan setiap syarikat dalam senarai SEC dari A hingga Z, mengikut nama atau simbol saham, dengan penapis permodalan pasaran dan sektor. Senarai itu disimpan pada peranti anda dan disegarkan seminggu sekali. Tandakan bintang pada syarikat untuk menyimpannya di bawah Kegemaran.",
       "faq02q": "Pemfailan manakah yang tersedia?",
       "faq02a": "Tahunan memaparkan laporan tahunan syarikat: 10-K, atau 20-F dan 40-F untuk syarikat asing. Suku tahunan memaparkan 10-Q, dan Semua memaparkan setiap pemfailan, termasuk 8-K, bermula dengan yang terbaharu. Pemfailan yang lebih lama akan dimuatkan semasa anda menatal ke bawah. Dalam Chrome, anda sendiri membuka pemfailan di sec.gov, dan ia dibuka sebagai halaman.",
       "faq03q": "Bagaimanakah cara menyelak halaman dan menavigasi?",
@@ -579,7 +579,9 @@
       "faq09q": "Bagaimanakah saya menyerlahkan, membuat nota dan melukis?",
       "faq09a": "Pilih teks, kemudian pilih salah satu daripada empat warna atau Nota. Dengan butang nota pada bar atas, anda boleh menulis nota pada halaman yang sedang dibuka. Butang pen membolehkan anda melukis dengan pen atau penyerlah, dan ada pemadam. Isi kandungan › Nota menyenaraikan semua yang anda tandakan dalam sesebuah pemfailan. Di situ anda boleh menyalinnya, mengeksportnya ke fail atau mengimport fail nota.",
       "faq10q": "Adakah nota saya ada pada peranti lain juga?",
-      "faq10a": "Antara iPhone dengan iPad, ya, percuma, melalui iCloud anda sendiri. Dalam Tetapan, di bawah Nota, biarkan “Segerakkan dengan iCloud” dihidupkan. Untuk Android dan Chrome ada “Penyegerakan merentas peranti”, langganan pilihan: anda menemuinya dalam Tetapan, atau dalam Chrome melalui butang Edgar Reader. Tanpanya, eksport nota anda ke fail dan import fail itu pada peranti yang lain."
+      "faq10a": "Antara iPhone dengan iPad, ya, percuma, melalui iCloud anda sendiri. Dalam Tetapan, di bawah Nota, biarkan “Segerakkan dengan iCloud” dihidupkan. Untuk Android dan Chrome ada “Penyegerakan merentas peranti”, langganan pilihan: anda menemuinya dalam Tetapan, atau dalam Chrome melalui butang Edgar Reader. Tanpanya, eksport nota anda ke fail dan import fail itu pada peranti yang lain.",
+      "faq11q": "Bolehkah saya mencari syarikat mengikut sektor atau industri?",
+      "faq11a": "Boleh, pada iPhone, iPad dan Android. Buka “Semua simbol saham”, ketik “Sektor”, kemudian pilih contohnya “Kesihatan”, diikuti “Farmasi dan bioteknologi”. Ia berfungsi bersama penapis permodalan pasaran. Halaman syarikat memaparkan industrinya. Ketik industri itu untuk melihat syarikat lain di dalamnya."
     },
     "countMyShift": {
       "subtitle": "Penjejak Tip",

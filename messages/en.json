@@ -464,7 +464,7 @@
       "f2Title": "Prices stay covered",
       "f2Body": "Share prices and market values are hidden until you choose, so you can value the business first. Tap a table to see it whole.",
       "f3Title": "All companies, and reading offline",
-      "f3Body": "On iPhone, iPad and Android you find every company on the SEC’s list by name or ticker, with a market cap filter. Every filing you open there is saved for reading offline, with your place and bookmarks.",
+      "f3Body": "On iPhone, iPad and Android you find every company on the SEC’s list by name or ticker, with filters for market cap, sector and industry. Every filing you open there is saved for reading offline, with your place and bookmarks.",
       "notesEyebrow": "Highlights, notes and a pen",
       "notesHeading": "Notes in the margin.",
       "notesBody": "Highlight in four colours and write a note on any passage or page. Draw on the page with your finger or Apple Pencil, with a stylus on Android, or with the mouse in Chrome. All notes of a filing are in one list: copy them, export them or import a notes file.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Tell me what happened, the company and filing, your device, and the version of the app or extension.",
       "supportFooter": "Edgar Reader is not affiliated with the U.S. Securities and Exchange Commission; filings come from SEC EDGAR. For what the app keeps on your device, read the <privacy>privacy policy</privacy>.",
       "faq01q": "How do I find a company?",
-      "faq01a": "On iPhone, iPad and Android, open the Companies tab and type a ticker (MASS), part of a name (908 Devices) or a CIK number. All tickers shows every company on the SEC’s list from A to Z, by name or ticker, with a market cap filter. The list is kept on your device and refreshed once a week. Star a company to keep it under Favourites.",
+      "faq01a": "On iPhone, iPad and Android, open the Companies tab and type a ticker (MASS), part of a name (908 Devices) or a CIK number. All tickers shows every company on the SEC’s list from A to Z, by name or ticker, with filters for market cap and sector. The list is kept on your device and refreshed once a week. Star a company to keep it under Favourites.",
       "faq02q": "Which filings are there?",
       "faq02a": "Annual shows a company’s annual reports: 10-K, or 20-F and 40-F for foreign companies. Quarterly shows 10-Qs, and All shows every filing, 8-Ks included, newest first. Older filings load as you scroll down. In Chrome you open a filing on sec.gov yourself, and it opens as pages.",
       "faq03q": "How do I turn pages and get around?",
@@ -579,7 +579,9 @@
       "faq09q": "How do I highlight, take notes and draw?",
       "faq09a": "Select some text, then pick one of the four colours or Note. The note button in the top bar writes a note on the page you are on. The pen button lets you draw with a pen or a highlighter, and has an eraser. Contents › Notes lists everything you marked in a filing. There you can copy it, export it to a file or import a notes file.",
       "faq10q": "Are my notes on my other devices too?",
-      "faq10a": "Between iPhone and iPad they are, free, through your own iCloud. In Settings, under Notes, keep Sync with iCloud on. For Android and Chrome there is Sync across devices, an optional subscription: you find it in Settings, or in Chrome behind the Edgar Reader button. Without it, export your notes to a file and import that file on the other device."
+      "faq10a": "Between iPhone and iPad they are, free, through your own iCloud. In Settings, under Notes, keep Sync with iCloud on. For Android and Chrome there is Sync across devices, an optional subscription: you find it in Settings, or in Chrome behind the Edgar Reader button. Without it, export your notes to a file and import that file on the other device.",
+      "faq11q": "Can I look for companies by sector or industry?",
+      "faq11a": "Yes, on iPhone, iPad and Android. Open All tickers, tap Sector, and pick for example Healthcare, then Pharma and biotech. It works together with the market cap filter. A company’s page shows its industry. Tap it to see the other companies in that industry."
     },
     "countMyShift": {
       "subtitle": "Tip Tracker",

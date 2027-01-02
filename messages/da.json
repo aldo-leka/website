@@ -464,7 +464,7 @@
       "f2Title": "Kurserne holdes skjult",
       "f2Body": "Aktiekurser og markedsværdier er skjult, indtil du selv vælger det, så du kan vurdere virksomheden først. Tryk på en tabel for at se den i sin helhed.",
       "f3Title": "Alle virksomheder og offlinelæsning",
-      "f3Body": "På iPhone, iPad og Android finder du alle virksomheder på SEC's liste efter navn eller ticker, med filter for markedsværdi. Hver indberetning, du åbner der, gemmes til offlinelæsning sammen med din læseposition og dine bogmærker.",
+      "f3Body": "På iPhone, iPad og Android finder du alle virksomheder på SEC's liste efter navn eller ticker, med filtre for markedsværdi, sektor og branche. Hver indberetning, du åbner der, gemmes til offlinelæsning sammen med din læseposition og dine bogmærker.",
       "notesEyebrow": "Fremhævninger, noter og en pen",
       "notesHeading": "Noter i margenen.",
       "notesBody": "Fremhæv i fire farver, og skriv en note til en hvilken som helst passage eller side. Tegn på siden med fingeren eller Apple Pencil, med en stylus på Android eller med musen i Chrome. Alle noter til en indberetning står på én liste: kopier dem, eksporter dem, eller importer en notefil.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Fortæl mig, hvad der skete, hvilken virksomhed og indberetning det drejer sig om, hvilken enhed du bruger, og hvilken version af appen eller udvidelsen.",
       "supportFooter": "Edgar Reader er ikke tilknyttet U.S. Securities and Exchange Commission; indberetninger kommer fra SEC EDGAR. Læs <privacy>privatlivspolitikken</privacy> for at se, hvad appen gemmer på din enhed.",
       "faq01q": "Hvordan finder jeg en virksomhed?",
-      "faq01a": "På iPhone, iPad og Android åbner du fanen Selskaber og skriver en ticker (MASS), en del af et navn (908 Devices) eller et CIK-nummer. Alle tickere viser alle virksomheder på SEC's liste fra A til Z, efter navn eller ticker, med filter for markedsværdi. Listen gemmes på din enhed og opdateres én gang om ugen. Marker en virksomhed med stjerne for at gemme den under Favoritter.",
+      "faq01a": "På iPhone, iPad og Android åbner du fanen Selskaber og skriver en ticker (MASS), en del af et navn (908 Devices) eller et CIK-nummer. Alle tickere viser alle virksomheder på SEC's liste fra A til Z, efter navn eller ticker, med filtre for markedsværdi og sektor. Listen gemmes på din enhed og opdateres én gang om ugen. Marker en virksomhed med stjerne for at gemme den under Favoritter.",
       "faq02q": "Hvilke indberetninger findes der?",
       "faq02a": "Årlig viser en virksomheds årsrapporter: 10-K eller 20-F og 40-F for udenlandske virksomheder. Kvartalsvis viser 10-Q, og Alle viser samtlige indberetninger, inklusive 8-K, med de nyeste øverst. Ældre indberetninger indlæses, når du scroller ned. I Chrome åbner du selv en indberetning på sec.gov, og så vises den som sider.",
       "faq03q": "Hvordan bladrer jeg og finder rundt?",
@@ -579,7 +579,9 @@
       "faq09q": "Hvordan fremhæver jeg, skriver noter og tegner?",
       "faq09a": "Markér noget tekst, og vælg en af de fire farver eller Note. Med noteknappen i den øverste bjælke skriver du en note til den side, du er på. Med penneknappen tegner du med en pen eller en overstregningstusch, og der er også et viskelæder. Indholdsfortegnelse › Noter viser alt det, du har markeret i en indberetning. Der kan du kopiere det, eksportere det til en fil eller importere en notefil.",
       "faq10q": "Er mine noter også på mine andre enheder?",
-      "faq10a": "Ja, på iPhone og iPad, gratis via din egen iCloud. Lad Synkroniser med iCloud være slået til i Indstillinger under Noter. Til Android og Chrome er der Synkronisering mellem enheder, et valgfrit abonnement: Du finder det i Indstillinger eller i Chrome via Edgar Reader-knappen. Uden det kan du eksportere dine noter til en fil og importere filen på den anden enhed."
+      "faq10a": "Ja, på iPhone og iPad, gratis via din egen iCloud. Lad Synkroniser med iCloud være slået til i Indstillinger under Noter. Til Android og Chrome er der Synkronisering mellem enheder, et valgfrit abonnement: Du finder det i Indstillinger eller i Chrome via Edgar Reader-knappen. Uden det kan du eksportere dine noter til en fil og importere filen på den anden enhed.",
+      "faq11q": "Kan jeg finde virksomheder efter sektor eller branche?",
+      "faq11a": "Ja, på iPhone, iPad og Android. Åbn Alle tickere, tryk på Sektor, og vælg for eksempel Sundhed og derefter Medicin og biotek. Det virker sammen med filteret for markedsværdi. En virksomheds side viser dens branche. Tryk på den for at se de andre virksomheder i branchen."
     },
     "countMyShift": {
       "subtitle": "Drikkepenge-tracker",

@@ -464,7 +464,7 @@
       "f2Title": "Ceny pozostają zakryte",
       "f2Body": "Ceny akcji i wartości rynkowe są ukryte, dopóki sam nie zechcesz ich odsłonić, dzięki czemu możesz najpierw wycenić spółkę. Stuknij tabelę, aby zobaczyć ją w całości.",
       "f3Title": "Wszystkie spółki i czytanie offline",
-      "f3Body": "Na urządzeniach iPhone, iPad i Android znajdziesz każdą spółkę z listy SEC według nazwy lub tickera, z filtrem kapitalizacji. Każdy otwarty tam raport zapisuje się do czytania offline wraz z ostatnio czytaną stroną i zakładkami.",
+      "f3Body": "Na urządzeniach iPhone, iPad i Android znajdziesz każdą spółkę z listy SEC według nazwy lub tickera, z filtrami kapitalizacji, sektora i branży. Każdy otwarty tam raport zapisuje się do czytania offline wraz z ostatnio czytaną stroną i zakładkami.",
       "notesEyebrow": "Zakreślenia, notatki i pióro",
       "notesHeading": "Notatki na marginesie.",
       "notesBody": "Zakreślaj w czterech kolorach i dodawaj notatki do dowolnego fragmentu lub strony. Rysuj po stronie palcem lub Apple Pencil, rysikiem na Androidzie albo myszą w Chrome. Wszystkie notatki z raportu są na jednej liście: możesz je skopiować, wyeksportować albo zaimportować plik z notatkami.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Napisz, co się stało, podaj spółkę i raport, swoje urządzenie oraz wersję aplikacji lub rozszerzenia.",
       "supportFooter": "Edgar Reader nie jest powiązany z amerykańską Komisją Papierów Wartościowych i Giełd (SEC); raporty pochodzą z bazy SEC EDGAR. O tym, co aplikacja przechowuje na Twoim urządzeniu, przeczytasz w <privacy>polityce prywatności</privacy>.",
       "faq01q": "Jak znaleźć spółkę?",
-      "faq01a": "Na urządzeniach iPhone, iPad i Android otwórz kartę Spółki i wpisz ticker (MASS), fragment nazwy (908 Devices) lub numer CIK. Lista Wszystkie tickery pokazuje każdą spółkę z listy SEC od A do Z, według nazwy lub tickera, z filtrem kapitalizacji. Lista jest przechowywana na Twoim urządzeniu i odświeżana raz w tygodniu. Oznacz spółkę gwiazdką, aby zapisać ją w Ulubionych.",
+      "faq01a": "Na urządzeniach iPhone, iPad i Android otwórz kartę Spółki i wpisz ticker (MASS), fragment nazwy (908 Devices) lub numer CIK. Lista Wszystkie tickery pokazuje każdą spółkę z listy SEC od A do Z, według nazwy lub tickera, z filtrami kapitalizacji i sektora. Lista jest przechowywana na Twoim urządzeniu i odświeżana raz w tygodniu. Oznacz spółkę gwiazdką, aby zapisać ją w Ulubionych.",
       "faq02q": "Jakie raporty są dostępne?",
       "faq02a": "Karta Roczne pokazuje raporty roczne spółki: 10-K albo 20-F i 40-F dla spółek zagranicznych. Karta Kwartalne pokazuje raporty 10-Q, a Wszystkie pokazuje każdy raport, w tym 8-K, od najnowszego. Starsze raporty ładują się podczas przewijania w dół. W Chrome samodzielnie otwierasz raport na sec.gov, a on pojawia się w formie stron.",
       "faq03q": "Jak przewracać strony i poruszać się po raporcie?",
@@ -579,7 +579,9 @@
       "faq09q": "Jak zakreślać tekst, robić notatki i rysować?",
       "faq09a": "Zaznacz tekst, a potem wybierz jeden z czterech kolorów albo Notatka. Przycisk notatki na górnym pasku dodaje notatkę do strony, na której jesteś. Przycisk pióra pozwala rysować piórem lub zakreślaczem, jest tam też gumka. Spis treści › Notatki zawiera wszystko, co zaznaczysz w raporcie. Możesz to tam skopiować, wyeksportować do pliku albo zaimportować plik z notatkami.",
       "faq10q": "Czy moje notatki są też na innych moich urządzeniach?",
-      "faq10a": "Między iPhone'em a iPadem tak, bezpłatnie, przez Twój własny iCloud. W Ustawieniach, w sekcji Notatki, pozostaw włączoną opcję Synchronizuj z iCloud. Dla Androida i Chrome jest Synchronizacja między urządzeniami, opcjonalna subskrypcja: znajdziesz ją w Ustawieniach, a w Chrome pod przyciskiem Edgar Reader. Bez niej wyeksportuj notatki do pliku i zaimportuj ten plik na drugim urządzeniu."
+      "faq10a": "Między iPhone'em a iPadem tak, bezpłatnie, przez Twój własny iCloud. W Ustawieniach, w sekcji Notatki, pozostaw włączoną opcję Synchronizuj z iCloud. Dla Androida i Chrome jest Synchronizacja między urządzeniami, opcjonalna subskrypcja: znajdziesz ją w Ustawieniach, a w Chrome pod przyciskiem Edgar Reader. Bez niej wyeksportuj notatki do pliku i zaimportuj ten plik na drugim urządzeniu.",
+      "faq11q": "Czy mogę szukać spółek według sektora lub branży?",
+      "faq11a": "Tak, na urządzeniach iPhone, iPad i Android. Otwórz Wszystkie tickery, stuknij Sektor i wybierz na przykład Ochrona zdrowia, a potem Farmacja i biotechnologia. Działa to razem z filtrem kapitalizacji. Strona spółki pokazuje jej branżę. Stuknij ją, aby zobaczyć inne spółki z tej branży."
     },
     "countMyShift": {
       "subtitle": "Rejestr napiwków",

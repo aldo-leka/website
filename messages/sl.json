@@ -464,7 +464,7 @@
       "f2Title": "Cene ostanejo skrite",
       "f2Body": "Cene delnic in tržne vrednosti so skrite, dokler se sami ne odločite drugače, da lahko najprej ocenite podjetje. Tapnite tabelo, da jo vidite v celoti.",
       "f3Title": "Vsa podjetja in branje brez povezave",
-      "f3Body": "V napravah iPhone, iPad in Android najdete vsako podjetje s seznama SEC po imenu ali borzni oznaki, s filtrom tržne kapitalizacije. Vsako poročilo, ki ga tam odprete, se shrani za branje brez povezave, skupaj z vašim mestom branja in zaznamki.",
+      "f3Body": "V napravah iPhone, iPad in Android najdete vsako podjetje s seznama SEC po imenu ali borzni oznaki, s filtri tržne kapitalizacije, panoge in dejavnosti. Vsako poročilo, ki ga tam odprete, se shrani za branje brez povezave, skupaj z vašim mestom branja in zaznamki.",
       "notesEyebrow": "Označevanje, zapiski in pero",
       "notesHeading": "Zapiski na robu.",
       "notesBody": "Označujte besedilo v štirih barvah in napišite zapisek k poljubnemu odlomku ali strani. Rišite po strani s prstom ali svinčnikom Apple Pencil, v napravi Android s pisalom, v brskalniku Chrome z miško. Vsi zapiski iz poročila so na enem seznamu: lahko jih kopirate, izvozite ali uvozite datoteko z zapiski.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Povejte mi, kaj se je zgodilo, katero podjetje in poročilo ste odprli, katero napravo imate ter različico aplikacije ali razširitve.",
       "supportFooter": "Edgar Reader ni povezan z Ameriško komisijo za vrednostne papirje in borzo (U.S. Securities and Exchange Commission); poročila prihajajo iz sistema SEC EDGAR. Kaj aplikacija hrani na vaši napravi, preberite v <privacy>pravilniku o zasebnosti</privacy>.",
       "faq01q": "Kako najdem podjetje?",
-      "faq01a": "V napravah iPhone, iPad in Android odprite zavihek Podjetja in vnesite borzno oznako (MASS), del imena (908 Devices) ali številko CIK. Vse borzne oznake prikazujejo vsako podjetje s seznama SEC od A do Ž, po imenu ali borzni oznaki, s filtrom tržne kapitalizacije. Seznam se hrani v vaši napravi in se osveži enkrat tedensko. Podjetje označite z zvezdico, da ga shranite pod Priljubljeno.",
+      "faq01a": "V napravah iPhone, iPad in Android odprite zavihek Podjetja in vnesite borzno oznako (MASS), del imena (908 Devices) ali številko CIK. Vse borzne oznake prikazujejo vsako podjetje s seznama SEC od A do Ž, po imenu ali borzni oznaki, s filtroma tržne kapitalizacije in panoge. Seznam se hrani v vaši napravi in se osveži enkrat tedensko. Podjetje označite z zvezdico, da ga shranite pod Priljubljeno.",
       "faq02q": "Katera poročila so na voljo?",
       "faq02a": "Letna prikazuje letna poročila podjetja: 10-K oziroma 20-F in 40-F za tuja podjetja. Četrtletna prikazuje poročila 10-Q, Vsa pa prikazuje vsa poročila, vključno z 8-K, od najnovejših naprej. Starejša poročila se naložijo, ko se pomikate navzdol. V brskalniku Chrome poročilo na sec.gov odprete sami in prikaže se kot strani.",
       "faq03q": "Kako obračam strani in se premikam po poročilu?",
@@ -579,7 +579,9 @@
       "faq09q": "Kako označujem besedilo, pišem zapiske in rišem?",
       "faq09a": "Izberite besedilo, nato pa eno od štirih barv ali Zapisek. Gumb za zapisek v zgornji vrstici doda zapisek k strani, na kateri ste. Z gumbom za pero rišete s peresom ali označevalnikom, na voljo je tudi radirka. Kazalo › Zapiski prikazuje vse, kar ste označili v poročilu. Tam lahko to kopirate, izvozite v datoteko ali uvozite datoteko z zapiski.",
       "faq10q": "Ali so moji zapiski tudi v mojih drugih napravah?",
-      "faq10a": "Med napravama iPhone in iPad da, brezplačno, prek vašega računa iCloud. V Nastavitvah pod Zapiski pustite vklopljeno možnost Sinhronizacija z iCloudom. Za Android in Chrome je na voljo Sinhronizacija med napravami, izbirna naročnina: najdete jo v Nastavitvah, v brskalniku Chrome pa pod gumbom Edgar Reader. Brez nje zapiske izvozite v datoteko in to datoteko uvozite v drugi napravi."
+      "faq10a": "Med napravama iPhone in iPad da, brezplačno, prek vašega računa iCloud. V Nastavitvah pod Zapiski pustite vklopljeno možnost Sinhronizacija z iCloudom. Za Android in Chrome je na voljo Sinhronizacija med napravami, izbirna naročnina: najdete jo v Nastavitvah, v brskalniku Chrome pa pod gumbom Edgar Reader. Brez nje zapiske izvozite v datoteko in to datoteko uvozite v drugi napravi.",
+      "faq11q": "Ali lahko podjetja iščem po panogi ali dejavnosti?",
+      "faq11a": "Da, v napravah iPhone, iPad in Android. Odprite Vse borzne oznake, tapnite Panoga in izberite na primer Zdravstvo, nato Farmacija in biotehnologija. Deluje skupaj s filtrom tržne kapitalizacije. Stran podjetja prikazuje njegovo dejavnost. Tapnite jo, da vidite druga podjetja v tej dejavnosti."
     },
     "countMyShift": {
       "subtitle": "Sledilnik napitnin",

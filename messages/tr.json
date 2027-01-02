@@ -464,7 +464,7 @@
       "f2Title": "Fiyatlar gizli kalır",
       "f2Body": "Hisse fiyatları ve piyasa değerleri siz isteyene kadar gizlenir; böylece önce şirkete değer biçebilirsiniz. Bir tabloyu bütünüyle görmek için üzerine dokunun.",
       "f3Title": "Tüm şirketler ve çevrimdışı okuma",
-      "f3Body": "iPhone, iPad ve Android'de SEC listesindeki her şirketi adıyla veya hisse koduyla, piyasa değeri filtresiyle bulursunuz. Orada açtığınız her bildirim, kaldığınız yer ve yer imlerinizle birlikte çevrimdışı okuma için kaydedilir.",
+      "f3Body": "iPhone, iPad ve Android'de SEC listesindeki her şirketi adıyla veya hisse koduyla, piyasa değeri, sektör ve iş kolu filtreleriyle bulursunuz. Orada açtığınız her bildirim, kaldığınız yer ve yer imlerinizle birlikte çevrimdışı okuma için kaydedilir.",
       "notesEyebrow": "Vurgular, notlar ve kalem",
       "notesHeading": "Sayfa kenarında notlar.",
       "notesBody": "Dört renkte vurgulayın, istediğiniz metne veya sayfaya not yazın. Sayfaya parmağınızla veya Apple Pencil ile, Android'de ekran kalemiyle, Chrome'da fareyle çizin. Bir bildirimin tüm notları tek listededir: kopyalayın, dışa aktarın veya bir not dosyasını içe aktarın.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Ne olduğunu, şirketi ve bildirimi, cihazınızı ve uygulamanın veya uzantının sürümünü bana yazın.",
       "supportFooter": "Edgar Reader'ın ABD Menkul Kıymetler ve Borsa Komisyonu ile bir bağlantısı yoktur; bildirimler SEC EDGAR kaynağından gelir. Uygulamanın cihazınızda neleri tuttuğunu öğrenmek için <privacy>gizlilik politikasını</privacy> okuyun.",
       "faq01q": "Bir şirketi nasıl bulabilirim?",
-      "faq01a": "iPhone, iPad ve Android'de Şirketler sekmesini açın ve bir hisse kodu (MASS), şirket adının bir kısmını (908 Devices) veya bir CIK numarası yazın. Tüm hisse kodları, SEC listesindeki her şirketi A'dan Z'ye, ada veya hisse koduna göre, piyasa değeri filtresiyle gösterir. Liste cihazınızda tutulur ve haftada bir güncellenir. Bir şirketi Favoriler altında tutmak için yıldızlayın.",
+      "faq01a": "iPhone, iPad ve Android'de Şirketler sekmesini açın ve bir hisse kodu (MASS), şirket adının bir kısmını (908 Devices) veya bir CIK numarası yazın. Tüm hisse kodları, SEC listesindeki her şirketi A'dan Z'ye, ada veya hisse koduna göre, piyasa değeri ve sektör filtreleriyle gösterir. Liste cihazınızda tutulur ve haftada bir güncellenir. Bir şirketi Favoriler altında tutmak için yıldızlayın.",
       "faq02q": "Hangi bildirimler var?",
       "faq02a": "Yıllık sekmesi bir şirketin yıllık raporlarını gösterir: 10-K ya da yabancı şirketler için 20-F ve 40-F. Çeyreklik sekmesi 10-Q raporlarını, Tümü ise 8-K dahil tüm bildirimleri en yeniden en eskiye doğru gösterir. Aşağı kaydırdıkça daha eski bildirimler yüklenir. Chrome'da bildirimi sec.gov üzerinde kendiniz açarsınız; bildirim sayfalar halinde görünür.",
       "faq03q": "Sayfaları nasıl çevirir ve bildirim içinde nasıl gezinirim?",
@@ -579,7 +579,9 @@
       "faq09q": "Nasıl vurgulama yaparım, not alırım ve çizim yaparım?",
       "faq09a": "Bir metin seçin, ardından dört renkten birini veya Not'u seçin. Üst çubuktaki not düğmesiyle bulunduğunuz sayfaya not yazarsınız. Kalem düğmesiyle kalem veya fosforlu kalem kullanarak çizersiniz; silgi de vardır. İçindekiler › Notlar, bir bildirimde işaretlediğiniz her şeyi listeler. Orada bunları kopyalayabilir, bir dosyaya aktarabilir veya bir not dosyasını içe aktarabilirsiniz.",
       "faq10q": "Notlarım diğer cihazlarımda da var mı?",
-      "faq10a": "iPhone ile iPad arasında evet, ücretsiz olarak, kendi iCloud hesabınız üzerinden. Ayarlar'da, Notlar altında iCloud ile senkronize et seçeneğini açık bırakın. Android ve Chrome için isteğe bağlı bir abonelik olan Cihazlar arası senkronizasyon vardır: bunu Ayarlar'da, Chrome'da ise Edgar Reader düğmesine tıkladığınızda bulursunuz. Abonelik olmadan notlarınızı bir dosyaya aktarın ve bu dosyayı diğer cihazda içe aktarın."
+      "faq10a": "iPhone ile iPad arasında evet, ücretsiz olarak, kendi iCloud hesabınız üzerinden. Ayarlar'da, Notlar altında iCloud ile senkronize et seçeneğini açık bırakın. Android ve Chrome için isteğe bağlı bir abonelik olan Cihazlar arası senkronizasyon vardır: bunu Ayarlar'da, Chrome'da ise Edgar Reader düğmesine tıkladığınızda bulursunuz. Abonelik olmadan notlarınızı bir dosyaya aktarın ve bu dosyayı diğer cihazda içe aktarın.",
+      "faq11q": "Şirketleri sektöre veya iş koluna göre arayabilir miyim?",
+      "faq11a": "Evet, iPhone, iPad ve Android'de. Tüm hisse kodları listesini açın, Sektör'e dokunun ve örneğin Sağlık, ardından İlaç ve biyoteknoloji seçin. Piyasa değeri filtresiyle birlikte çalışır. Şirket sayfası, şirketin iş kolunu gösterir. Aynı iş kolundaki diğer şirketleri görmek için ona dokunun."
     },
     "countMyShift": {
       "subtitle": "Bahşiş Takibi",

@@ -464,7 +464,7 @@
       "f2Title": "Hinnat pysyvät piilossa",
       "f2Body": "Osakekurssit ja markkina-arvot ovat piilossa, kunnes päätät toisin, joten voit arvioida liiketoiminnan ensin itse. Napauta taulukkoa nähdäksesi sen kokonaan.",
       "f3Title": "Kaikki yhtiöt ja offline-lukeminen",
-      "f3Body": "iPhonella, iPadilla ja Androidilla löydät jokaisen SEC:n luettelon yhtiön nimellä tai osaketunnuksella, mukana markkina-arvosuodatin. Jokainen siellä avaamasi raportti tallentuu offline-lukemista varten lukukohtineen ja kirjanmerkkeineen.",
+      "f3Body": "iPhonella, iPadilla ja Androidilla löydät jokaisen SEC:n luettelon yhtiön nimellä tai osaketunnuksella ja voit suodattaa markkina-arvon, toimialan ja alatoimialan mukaan. Jokainen siellä avaamasi raportti tallentuu offline-lukemista varten lukukohtineen ja kirjanmerkkeineen.",
       "notesEyebrow": "Korostukset, muistiinpanot ja kynä",
       "notesHeading": "Muistiinpanot marginaalissa.",
       "notesBody": "Korosta neljällä värillä ja kirjoita muistiinpano mihin tahansa tekstikohtaan tai sivulle. Piirrä sivulle sormella tai Apple Pencilillä, Androidilla näyttökynällä tai Chromessa hiirellä. Raportin kaikki muistiinpanot ovat yhdessä luettelossa: kopioi tai vie ne tai tuo muistiinpanotiedosto.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Kerro minulle mitä tapahtui, mistä yrityksestä ja raportista on kyse, mikä laite sinulla on ja mikä sovelluksen tai laajennuksen versio.",
       "supportFooter": "Edgar Reader ei ole sidoksissa Yhdysvaltain arvopaperimarkkinaviranomaiseen (U.S. Securities and Exchange Commission); raportit tulevat SEC EDGAR -tietokannasta. Katso <privacy>tietosuojaselosteesta</privacy>, mitä sovellus säilyttää laitteellasi.",
       "faq01q": "Miten löydän yrityksen?",
-      "faq01a": "Avaa iPhonella, iPadilla tai Androidilla Yhtiöt-välilehti ja kirjoita osaketunnus (MASS), osa nimestä (908 Devices) tai CIK-numero. Kaikki osaketunnukset näyttää jokaisen SEC:n luettelon yhtiön aakkosjärjestyksessä nimen tai tunnuksen mukaan, mukana markkina-arvosuodatin. Luettelo säilyy laitteellasi ja päivittyy kerran viikossa. Merkitse yhtiö tähdellä lisätäksesi sen Suosikkeihin.",
+      "faq01a": "Avaa iPhonella, iPadilla tai Androidilla Yhtiöt-välilehti ja kirjoita osaketunnus (MASS), osa nimestä (908 Devices) tai CIK-numero. Kaikki osaketunnukset näyttää jokaisen SEC:n luettelon yhtiön aakkosjärjestyksessä nimen tai tunnuksen mukaan, mukana markkina-arvo- ja toimialasuodattimet. Luettelo säilyy laitteellasi ja päivittyy kerran viikossa. Merkitse yhtiö tähdellä lisätäksesi sen Suosikkeihin.",
       "faq02q": "Mitä raportteja sovelluksessa on?",
       "faq02a": "Vuosiraportit näyttää yrityksen vuosikertomukset: 10-K tai ulkomaisilla yrityksillä 20-F ja 40-F. Neljännesvuosi näyttää 10-Q-raportit, ja Kaikki näyttää jokaisen raportin, 8-K-raportit mukaan lukien, uusimmasta alkaen. Vanhemmat raportit latautuvat, kun vierität alaspäin. Chromessa avaat raportin itse osoitteessa sec.gov, ja se avautuu sivuina.",
       "faq03q": "Miten käännän sivuja ja liikun raportissa?",
@@ -579,7 +579,9 @@
       "faq09q": "Miten korostan, teen muistiinpanoja ja piirrän?",
       "faq09a": "Valitse tekstiä ja sitten jokin neljästä väristä tai Muistiinpano. Yläpalkin muistiinpanopainikkeella kirjoitat muistiinpanon sille sivulle, jolla olet. Kynäpainikkeella piirrät kynällä tai korostuskynällä, ja mukana on pyyhekumi. Sisällys › Muistiinpanot näyttää kaiken, mitä olet merkinnyt raporttiin. Siellä voit kopioida merkinnät, viedä ne tiedostoon tai tuoda muistiinpanotiedoston.",
       "faq10q": "Ovatko muistiinpanoni myös muilla laitteillani?",
-      "faq10a": "iPhonen ja iPadin välillä kyllä, maksutta, oman iCloudisi kautta. Pidä Asetusten Muistiinpanot-kohdassa Synkronoi iCloudin kautta -asetus päällä. Androidille ja Chromelle on Synkronointi laitteiden välillä -toiminto, valinnainen tilaus: löydät sen Asetuksista tai Chromessa Edgar Reader -painikkeesta. Ilman sitä voit viedä muistiinpanosi tiedostoon ja tuoda tiedoston toisella laitteella."
+      "faq10a": "iPhonen ja iPadin välillä kyllä, maksutta, oman iCloudisi kautta. Pidä Asetusten Muistiinpanot-kohdassa Synkronoi iCloudin kautta -asetus päällä. Androidille ja Chromelle on Synkronointi laitteiden välillä -toiminto, valinnainen tilaus: löydät sen Asetuksista tai Chromessa Edgar Reader -painikkeesta. Ilman sitä voit viedä muistiinpanosi tiedostoon ja tuoda tiedoston toisella laitteella.",
+      "faq11q": "Voinko etsiä yhtiöitä toimialan tai alatoimialan mukaan?",
+      "faq11a": "Kyllä, iPhonella, iPadilla ja Androidilla. Avaa Kaikki osaketunnukset, napauta Toimiala ja valitse esimerkiksi Terveydenhuolto ja sitten Lääkkeet ja biotekniikka. Toimii yhdessä markkina-arvosuodattimen kanssa. Yhtiön sivulla näkyy sen alatoimiala. Napauta sitä, niin näet muut saman alatoimialan yhtiöt."
     },
     "countMyShift": {
       "subtitle": "Tippien seuranta",

@@ -464,7 +464,7 @@
       "f2Title": "Les cours restent masqués",
       "f2Body": "Les cours de Bourse et les valeurs de marché restent cachés tant que vous ne choisissez pas de les afficher, pour évaluer l'entreprise en premier. Touchez un tableau pour l'ouvrir en entier.",
       "f3Title": "Toutes les entreprises, et lecture hors ligne",
-      "f3Body": "Sur iPhone, iPad et Android, vous trouvez toutes les entreprises de la liste de la SEC par nom ou par symbole, avec un filtre de capitalisation. Chaque dépôt que vous y ouvrez est enregistré pour une lecture hors ligne, avec votre page et vos signets.",
+      "f3Body": "Sur iPhone, iPad et Android, vous trouvez toutes les entreprises de la liste de la SEC par nom ou par symbole, avec des filtres par capitalisation, secteur et branche d'activité. Chaque dépôt que vous y ouvrez est enregistré pour une lecture hors ligne, avec votre page et vos signets.",
       "notesEyebrow": "Surlignage, notes et stylo",
       "notesHeading": "Des notes dans la marge.",
       "notesBody": "Surlignez en quatre couleurs et écrivez une note sur n'importe quel passage ou n'importe quelle page. Dessinez sur la page au doigt ou à l'Apple Pencil, au stylet sur Android, ou à la souris dans Chrome. Toutes les notes d'un dépôt sont dans une seule liste : copiez-les, exportez-les ou importez un fichier de notes.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Indiquez-moi ce qui s'est passé, l'entreprise et le dépôt concernés, votre appareil et la version de l'application ou de l'extension.",
       "supportFooter": "Edgar Reader n'est pas affilié à la U.S. Securities and Exchange Commission ; les dépôts proviennent de SEC EDGAR. Pour savoir ce que l'application conserve sur votre appareil, consultez la <privacy>politique de confidentialité</privacy>.",
       "faq01q": "Comment trouver une entreprise ?",
-      "faq01a": "Sur iPhone, iPad et Android, ouvrez l'onglet Sociétés et saisissez un symbole boursier (MASS), une partie d'un nom (908 Devices) ou un numéro CIK. Tous les symboles affiche toutes les entreprises de la liste de la SEC de A à Z, par nom ou par symbole, avec un filtre de capitalisation. La liste est conservée sur votre appareil et actualisée une fois par semaine. Ajoutez une étoile à une entreprise pour la garder dans vos Favoris.",
+      "faq01a": "Sur iPhone, iPad et Android, ouvrez l'onglet Sociétés et saisissez un symbole boursier (MASS), une partie d'un nom (908 Devices) ou un numéro CIK. Tous les symboles affiche toutes les entreprises de la liste de la SEC de A à Z, par nom ou par symbole, avec des filtres par capitalisation et par secteur. La liste est conservée sur votre appareil et actualisée une fois par semaine. Ajoutez une étoile à une entreprise pour la garder dans vos Favoris.",
       "faq02q": "Quels dépôts sont disponibles ?",
       "faq02a": "Annuels affiche les rapports annuels d'une entreprise : 10-K, ou 20-F et 40-F pour les sociétés étrangères. Trimestriels affiche les 10-Q, et Tous affiche l'ensemble des dépôts, 8-K compris, du plus récent au plus ancien. Les dépôts plus anciens se chargent à mesure que vous faites défiler la liste. Dans Chrome, vous ouvrez vous-même un dépôt sur sec.gov, et il s'affiche sous forme de pages.",
       "faq03q": "Comment tourner les pages et naviguer dans un document ?",
@@ -579,7 +579,9 @@
       "faq09q": "Comment surligner, prendre des notes et dessiner ?",
       "faq09a": "Sélectionnez du texte, puis choisissez l'une des quatre couleurs ou Note. Le bouton de note dans la barre du haut ajoute une note à la page où vous êtes. Le bouton stylo permet de dessiner au stylo ou au surligneur, et propose une gomme. Sommaire › Notes réunit tout ce que vous avez marqué dans un dépôt. Vous pouvez y copier vos notes, les exporter dans un fichier ou importer un fichier de notes.",
       "faq10q": "Mes notes sont-elles aussi sur mes autres appareils ?",
-      "faq10a": "Entre iPhone et iPad, oui, gratuitement, grâce à votre propre iCloud. Dans Réglages, sous Notes, laissez Synchroniser avec iCloud activé. Pour Android et Chrome, il y a Synchronisation entre appareils, un abonnement facultatif : vous le trouvez dans Réglages ou, dans Chrome, en cliquant sur le bouton Edgar Reader. Sans cet abonnement, exportez vos notes dans un fichier et importez ce fichier sur l'autre appareil."
+      "faq10a": "Entre iPhone et iPad, oui, gratuitement, grâce à votre propre iCloud. Dans Réglages, sous Notes, laissez Synchroniser avec iCloud activé. Pour Android et Chrome, il y a Synchronisation entre appareils, un abonnement facultatif : vous le trouvez dans Réglages ou, dans Chrome, en cliquant sur le bouton Edgar Reader. Sans cet abonnement, exportez vos notes dans un fichier et importez ce fichier sur l'autre appareil.",
+      "faq11q": "Puis-je chercher des entreprises par secteur ou par branche d'activité ?",
+      "faq11a": "Oui, sur iPhone, iPad et Android. Ouvrez Tous les symboles, touchez Secteur et choisissez par exemple Santé, puis Pharmacie et biotechnologie. Ce choix se combine avec le filtre de capitalisation. La page d'une entreprise indique sa branche d'activité. Touchez-la pour voir les autres entreprises de cette branche."
     },
     "countMyShift": {
       "subtitle": "Suivi des pourboires",

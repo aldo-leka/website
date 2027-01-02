@@ -464,7 +464,7 @@
       "f2Title": "Os preços ficam ocultos",
       "f2Body": "Preços de ações e valores de mercado ficam ocultos até você decidir revelar, para que você avalie o negócio primeiro. Toque em uma tabela para vê-la por inteiro.",
       "f3Title": "Todas as empresas, e leitura offline",
-      "f3Body": "No iPhone, iPad e Android, você encontra todas as empresas da lista da SEC por nome ou ticker, com filtro de valor de mercado. Cada relatório que você abre ali fica salvo para leitura offline, com sua página atual e seus marcadores.",
+      "f3Body": "No iPhone, iPad e Android, você encontra todas as empresas da lista da SEC por nome ou ticker, com filtros de valor de mercado, setor e segmento. Cada relatório que você abre ali fica salvo para leitura offline, com sua página atual e seus marcadores.",
       "notesEyebrow": "Destaques, notas e caneta",
       "notesHeading": "Notas na margem.",
       "notesBody": "Destaque em quatro cores e escreva uma nota em qualquer trecho ou página. Desenhe na página com o dedo ou o Apple Pencil, com uma caneta touch no Android ou com o mouse no Chrome. Todas as notas de um relatório ficam em uma só lista: copie-as, exporte-as ou importe um arquivo de notas.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Conte o que aconteceu, a empresa e o relatório, o seu dispositivo e a versão do aplicativo ou da extensão.",
       "supportFooter": "O Edgar Reader não é afiliado à U.S. Securities and Exchange Commission (SEC); os relatórios vêm do sistema SEC EDGAR. Para saber o que o aplicativo guarda no seu dispositivo, leia a <privacy>política de privacidade</privacy>.",
       "faq01q": "Como encontro uma empresa?",
-      "faq01a": "No iPhone, iPad e Android, abra a aba Empresas e digite um ticker (MASS), parte de um nome (908 Devices) ou um número CIK. Todos os tickers mostra todas as empresas da lista da SEC, de A a Z, por nome ou ticker, com filtro de valor de mercado. A lista fica no seu dispositivo e é atualizada uma vez por semana. Marque uma empresa com estrela para guardá-la em Favoritos.",
+      "faq01a": "No iPhone, iPad e Android, abra a aba Empresas e digite um ticker (MASS), parte de um nome (908 Devices) ou um número CIK. Todos os tickers mostra todas as empresas da lista da SEC, de A a Z, por nome ou ticker, com filtros de valor de mercado e setor. A lista fica no seu dispositivo e é atualizada uma vez por semana. Marque uma empresa com estrela para guardá-la em Favoritos.",
       "faq02q": "Quais relatórios estão disponíveis?",
       "faq02a": "Anuais mostra os relatórios anuais de uma empresa: 10-K, ou 20-F e 40-F para empresas estrangeiras. Trimestrais mostra os 10-Q, e Todos mostra todos os relatórios, incluindo 8-K, dos mais recentes aos mais antigos. Relatórios mais antigos carregam conforme você rola para baixo. No Chrome, você mesmo abre um relatório em sec.gov, e ele aparece em páginas.",
       "faq03q": "Como viro as páginas e navego pelo documento?",
@@ -579,7 +579,9 @@
       "faq09q": "Como destaco, faço notas e desenho?",
       "faq09a": "Selecione um texto e escolha uma das quatro cores ou Nota. O botão de nota na barra superior escreve uma nota na página em que você está. Com o botão da caneta, você desenha com uma caneta ou um marca-texto, e há também uma borracha. Sumário › Notas lista tudo o que você marcou em um relatório. Ali você pode copiar, exportar para um arquivo ou importar um arquivo de notas.",
       "faq10q": "Minhas notas também ficam nos meus outros dispositivos?",
-      "faq10a": "Entre o iPhone e o iPad, sim, de graça, pelo seu próprio iCloud. Em Configurações, em Notas, deixe Sincronizar com o iCloud ativado. Para Android e Chrome existe a Sincronização entre dispositivos, uma assinatura opcional: você a encontra em Configurações ou, no Chrome, clicando no botão do Edgar Reader. Sem ela, exporte suas notas para um arquivo e importe esse arquivo no outro dispositivo."
+      "faq10a": "Entre o iPhone e o iPad, sim, de graça, pelo seu próprio iCloud. Em Configurações, em Notas, deixe Sincronizar com o iCloud ativado. Para Android e Chrome existe a Sincronização entre dispositivos, uma assinatura opcional: você a encontra em Configurações ou, no Chrome, clicando no botão do Edgar Reader. Sem ela, exporte suas notas para um arquivo e importe esse arquivo no outro dispositivo.",
+      "faq11q": "Posso procurar empresas por setor ou segmento?",
+      "faq11a": "Sim, no iPhone, iPad e Android. Abra Todos os tickers, toque em Setor e escolha, por exemplo, Saúde e depois Farmacêuticas e biotecnologia. Funciona junto com o filtro de valor de mercado. A página de uma empresa mostra o segmento dela. Toque nele para ver as outras empresas desse segmento."
     },
     "countMyShift": {
       "subtitle": "Controle de Gorjetas",

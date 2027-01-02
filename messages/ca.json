@@ -464,7 +464,7 @@
       "f2Title": "Els preus es mantenen tapats",
       "f2Body": "Els preus de les accions i els valors de mercat queden amagats fins que tu decideixis, perquè puguis valorar el negoci primer. Toca una taula per veure-la sencera.",
       "f3Title": "Totes les empreses, i lectura sense connexió",
-      "f3Body": "A l'iPhone, l'iPad i Android trobes totes les empreses de la llista de la SEC per nom o per símbol, amb un filtre de capitalització. Cada informe que hi obres es desa per llegir-lo sense connexió, amb el teu punt de lectura i els punts de llibre.",
+      "f3Body": "A l'iPhone, l'iPad i Android trobes totes les empreses de la llista de la SEC per nom o per símbol, amb filtres de capitalització, sector i indústria. Cada informe que hi obres es desa per llegir-lo sense connexió, amb el teu punt de lectura i els punts de llibre.",
       "notesEyebrow": "Ressaltats, notes i bolígraf",
       "notesHeading": "Notes al marge.",
       "notesBody": "Ressalta en quatre colors i escriu una nota en qualsevol passatge o pàgina. Dibuixa a la pàgina amb el dit o l'Apple Pencil, amb un llapis òptic a Android o amb el ratolí a Chrome. Totes les notes d'un informe són en una sola llista: copia-les, exporta-les o importa un fitxer de notes.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Explica'm què ha passat, l'empresa i l'informe, el teu dispositiu i la versió de l'aplicació o de l'extensió.",
       "supportFooter": "Edgar Reader no té cap afiliació amb la U.S. Securities and Exchange Commission; els informes provenen de SEC EDGAR. Per saber què desa l'aplicació al teu dispositiu, llegeix la <privacy>política de privacitat</privacy>.",
       "faq01q": "Com trobo una empresa?",
-      "faq01a": "A l'iPhone, l'iPad i Android, obre la pestanya Empreses i escriu un símbol borsari (MASS), part d'un nom (908 Devices) o un número CIK. Tots els símbols mostra totes les empreses de la llista de la SEC, de la A a la Z, per nom o per símbol, amb un filtre de capitalització. La llista es desa al teu dispositiu i s'actualitza un cop per setmana. Marca una empresa amb una estrella per desar-la a Preferits.",
+      "faq01a": "A l'iPhone, l'iPad i Android, obre la pestanya Empreses i escriu un símbol borsari (MASS), part d'un nom (908 Devices) o un número CIK. Tots els símbols mostra totes les empreses de la llista de la SEC, de la A a la Z, per nom o per símbol, amb filtres de capitalització i sector. La llista es desa al teu dispositiu i s'actualitza un cop per setmana. Marca una empresa amb una estrella per desar-la a Preferits.",
       "faq02q": "Quins informes hi ha?",
       "faq02a": "Anuals mostra els informes anuals d'una empresa: 10-K, o 20-F i 40-F per a empreses estrangeres. Trimestrals mostra els 10-Q, i Tots mostra tots els informes, inclosos els 8-K, començant pels més recents. Els informes més antics es carreguen a mesura que baixes. A Chrome obres tu mateix un informe a sec.gov, i es mostra en pàgines.",
       "faq03q": "Com passo pàgina i em moc per l'informe?",
@@ -579,7 +579,9 @@
       "faq09q": "Com puc ressaltar, prendre notes i dibuixar?",
       "faq09a": "Selecciona text i tria un dels quatre colors o Nota. El botó de nota de la barra superior escriu una nota a la pàgina on ets. Amb el botó del bolígraf dibuixes amb un bolígraf o un retolador fluorescent, i també hi ha una goma. Índex › Notes recull tot el que has marcat en un informe. Allà ho pots copiar, exportar a un fitxer o importar un fitxer de notes.",
       "faq10q": "Les meves notes també són als meus altres dispositius?",
-      "faq10a": "Entre l'iPhone i l'iPad sí, gratis, amb el teu iCloud. A Configuració, a Notes, deixa activat Sincronitza amb iCloud. Per a Android i Chrome hi ha Sincronització entre dispositius, una subscripció opcional: la trobes a Configuració o, a Chrome, fent clic al botó d'Edgar Reader. Sense la subscripció, exporta les notes a un fitxer i importa aquest fitxer a l'altre dispositiu."
+      "faq10a": "Entre l'iPhone i l'iPad sí, gratis, amb el teu iCloud. A Configuració, a Notes, deixa activat Sincronitza amb iCloud. Per a Android i Chrome hi ha Sincronització entre dispositius, una subscripció opcional: la trobes a Configuració o, a Chrome, fent clic al botó d'Edgar Reader. Sense la subscripció, exporta les notes a un fitxer i importa aquest fitxer a l'altre dispositiu.",
+      "faq11q": "Puc cercar empreses per sector o indústria?",
+      "faq11a": "Sí, a l'iPhone, l'iPad i Android. Obre Tots els símbols, toca Sector i tria, per exemple, Salut i després Farmàcia i biotecnologia. Funciona juntament amb el filtre de capitalització. La pàgina de cada empresa en mostra la indústria. Toca-la per veure les altres empreses d'aquella indústria."
     },
     "countMyShift": {
       "subtitle": "Registre de propines",

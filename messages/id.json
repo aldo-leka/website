@@ -464,7 +464,7 @@
       "f2Title": "Harga tetap tertutup",
       "f2Body": "Harga saham dan nilai pasar disembunyikan hingga Anda memilih untuk membukanya, sehingga Anda bisa menilai bisnisnya terlebih dahulu. Ketuk tabel untuk melihatnya secara utuh.",
       "f3Title": "Semua perusahaan, dan baca luring",
-      "f3Body": "Di iPhone, iPad, dan Android, Anda bisa menemukan setiap perusahaan dalam daftar SEC menurut nama atau kode saham, dengan filter kapitalisasi pasar. Setiap laporan yang Anda buka di sana disimpan untuk dibaca luring, lengkap dengan posisi baca dan penanda halaman Anda.",
+      "f3Body": "Di iPhone, iPad, dan Android, Anda bisa menemukan setiap perusahaan dalam daftar SEC menurut nama atau kode saham, dengan filter kapitalisasi pasar, sektor, dan industri. Setiap laporan yang Anda buka di sana disimpan untuk dibaca luring, lengkap dengan posisi baca dan penanda halaman Anda.",
       "notesEyebrow": "Sorotan, catatan, dan pena",
       "notesHeading": "Catatan di margin.",
       "notesBody": "Sorot dengan empat warna dan tulis catatan di bagian teks atau halaman mana pun. Menggambar di halaman dengan jari atau Apple Pencil, dengan stilus di Android, atau dengan mouse di Chrome. Semua catatan sebuah laporan ada dalam satu daftar: salin, ekspor, atau impor file catatan.",
@@ -561,7 +561,7 @@
       "supportCardBody": "Beri tahu saya apa yang terjadi, nama perusahaan dan laporannya, perangkat Anda, serta versi aplikasi atau ekstensinya.",
       "supportFooter": "Edgar Reader tidak berafiliasi dengan U.S. Securities and Exchange Commission; laporan bersumber dari SEC EDGAR. Untuk melihat apa yang disimpan aplikasi di perangkat Anda, baca <privacy>kebijakan privasi</privacy>.",
       "faq01q": "Bagaimana cara mencari perusahaan?",
-      "faq01a": "Di iPhone, iPad, dan Android, buka tab Perusahaan lalu ketik kode saham (MASS), sebagian nama (908 Devices), atau nomor CIK. “Semua kode saham” menampilkan setiap perusahaan dalam daftar SEC dari A sampai Z, menurut nama atau kode saham, dengan filter kapitalisasi pasar. Daftar ini disimpan di perangkat Anda dan diperbarui seminggu sekali. Beri tanda bintang pada perusahaan untuk menyimpannya di Favorit.",
+      "faq01a": "Di iPhone, iPad, dan Android, buka tab Perusahaan lalu ketik kode saham (MASS), sebagian nama (908 Devices), atau nomor CIK. “Semua kode saham” menampilkan setiap perusahaan dalam daftar SEC dari A sampai Z, menurut nama atau kode saham, dengan filter kapitalisasi pasar dan sektor. Daftar ini disimpan di perangkat Anda dan diperbarui seminggu sekali. Beri tanda bintang pada perusahaan untuk menyimpannya di Favorit.",
       "faq02q": "Laporan apa saja yang tersedia?",
       "faq02a": "Tahunan menampilkan laporan tahunan perusahaan: 10-K, atau 20-F dan 40-F untuk perusahaan asing. Kuartalan menampilkan 10-Q, dan Semua menampilkan setiap laporan, termasuk 8-K, dari yang terbaru. Laporan yang lebih lama akan dimuat saat Anda menggulir ke bawah. Di Chrome, Anda sendiri yang membuka laporan di sec.gov, lalu laporan itu terbuka sebagai halaman.",
       "faq03q": "Bagaimana cara membalik halaman dan bernavigasi?",
@@ -579,7 +579,9 @@
       "faq09q": "Bagaimana cara menyorot, membuat catatan, dan menggambar?",
       "faq09a": "Pilih teks, lalu pilih salah satu dari empat warna atau Catatan. Tombol catatan di bilah atas dipakai untuk menulis catatan di halaman yang sedang Anda buka. Dengan tombol pena, Anda bisa menggambar memakai pena atau penyorot, dan ada penghapusnya. Daftar isi › Catatan berisi semua yang Anda tandai dalam sebuah laporan. Di sana Anda bisa menyalin, mengekspor ke file, atau mengimpor file catatan.",
       "faq10q": "Apakah catatan saya juga ada di perangkat lain?",
-      "faq10a": "Antara iPhone dan iPad, ya, gratis, lewat iCloud Anda sendiri. Di Pengaturan, di bawah Catatan, biarkan “Sinkronkan dengan iCloud” tetap aktif. Untuk Android dan Chrome ada “Sinkronisasi antarperangkat”, langganan opsional: Anda menemukannya di Pengaturan, atau di Chrome lewat tombol Edgar Reader. Tanpa langganan itu, ekspor catatan Anda ke file lalu impor file tersebut di perangkat lain."
+      "faq10a": "Antara iPhone dan iPad, ya, gratis, lewat iCloud Anda sendiri. Di Pengaturan, di bawah Catatan, biarkan “Sinkronkan dengan iCloud” tetap aktif. Untuk Android dan Chrome ada “Sinkronisasi antarperangkat”, langganan opsional: Anda menemukannya di Pengaturan, atau di Chrome lewat tombol Edgar Reader. Tanpa langganan itu, ekspor catatan Anda ke file lalu impor file tersebut di perangkat lain.",
+      "faq11q": "Bisakah saya mencari perusahaan menurut sektor atau industri?",
+      "faq11a": "Bisa, di iPhone, iPad, dan Android. Buka “Semua kode saham”, ketuk “Sektor”, lalu pilih misalnya “Kesehatan”, kemudian “Farmasi dan bioteknologi”. Bisa dipakai bersama filter kapitalisasi pasar. Halaman perusahaan menampilkan industrinya. Ketuk untuk melihat perusahaan lain dalam industri itu."
     },
     "countMyShift": {
       "subtitle": "Pelacak Tip",
