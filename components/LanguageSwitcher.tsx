@@ -13,6 +13,9 @@ import {
 
 function remember(locale: string) {
   document.cookie = `${LOCALE_COOKIE}=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  // Chrome stores a cookie in the background: on a busy device the next page was still asked for with the old one.
+  // Reading it back waits until it is stored.
+  void document.cookie;
 }
 
 export function LanguageSwitcher({
