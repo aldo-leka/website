@@ -11,6 +11,7 @@ import { getProjectStats } from "@/lib/project-stats-server";
 import { getListeningCard } from "@/lib/listening-server";
 import { apps } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
+import { languagePath } from "@/lib/language-pages";
 import { websiteIdentity } from "@/lib/site-identity";
 import { formatCount } from "@/lib/site-stats";
 
@@ -35,11 +36,14 @@ export default async function HomePage() {
   const armrestDownloads = downloadTotal(armrestStats);
   const quillDownloads = downloadTotal(quillStats);
   const edgarDownloads = downloadTotal(edgarStats);
+  const armrestPath = languagePath(locale, apps.armrest.path);
+  const quillPath = languagePath(locale, apps.quill.path);
+  const edgarPath = languagePath(locale, apps.edgarReader.path);
 
   const others = [
-    { key: "shift", name: apps.countMyShift.name, subtitle: t("apps.countMyShift.subtitle"), href: apps.countMyShift.path, icon: "/apps/count-my-shift/icon.png" },
-    { key: "rounds", name: apps.steadyRounds.name, subtitle: t("apps.steadyRounds.subtitle"), href: apps.steadyRounds.path, icon: "/apps/steady-rounds/icon.png" },
-    { key: "album", name: apps.jobAlbum.name, subtitle: t("apps.jobAlbum.subtitle"), href: apps.jobAlbum.path, icon: "/apps/jobalbum/icon.png" },
+    { key: "shift", name: apps.countMyShift.name, subtitle: t("apps.countMyShift.subtitle"), href: languagePath(locale, apps.countMyShift.path), icon: "/apps/count-my-shift/icon.png" },
+    { key: "rounds", name: apps.steadyRounds.name, subtitle: t("apps.steadyRounds.subtitle"), href: languagePath(locale, apps.steadyRounds.path), icon: "/apps/steady-rounds/icon.png" },
+    { key: "album", name: apps.jobAlbum.name, subtitle: t("apps.jobAlbum.subtitle"), href: languagePath(locale, apps.jobAlbum.path), icon: "/apps/jobalbum/icon.png" },
     { key: "lekasoft", name: apps.lekasoft.name, subtitle: t("home.lekasoftSubtitle"), href: apps.lekasoft.websiteUrl, icon: null },
     { key: "show", name: apps.nightShow.name, subtitle: t("apps.nightShow.subtitle"), href: apps.nightShow.path, icon: "/apps/night-show/icon.png" },
   ];
@@ -100,7 +104,7 @@ export default async function HomePage() {
             </span>
             <Link
               className="cork-card-art cork-art-phone"
-              href="/armrest"
+              href={armrestPath}
               tabIndex={-1}
               aria-hidden="true"
             >
@@ -116,7 +120,7 @@ export default async function HomePage() {
             </Link>
             <div className="cork-card-body">
               <h3>
-                <Link href="/armrest">Armrest</Link>
+                <Link href={armrestPath}>Armrest</Link>
               </h3>
               <p>{t("home.armrestDesc")}</p>
               <div className="cork-card-bottom">
@@ -125,12 +129,12 @@ export default async function HomePage() {
                     {linkLabel(t("common.appStore"))} <Arrow diagonal />
                   </a>
                 ) : (
-                  <Link className="text-link" href="/armrest">
+                  <Link className="text-link" href={armrestPath}>
                     {linkLabel(t("home.exploreApp"))} <Arrow diagonal />
                   </Link>
                 )}
                 {armrestDownloads ? (
-                  <Link className="app-count" href="/armrest#downloads">
+                  <Link className="app-count" href={`${armrestPath}#downloads`}>
                     {downloadsLabel(armrestDownloads)}
                   </Link>
                 ) : null}
@@ -195,7 +199,7 @@ export default async function HomePage() {
             )}
             <Link
               className="cork-card-art cork-art-icon"
-              href={apps.quill.path}
+              href={quillPath}
               tabIndex={-1}
               aria-hidden="true"
             >
@@ -209,7 +213,7 @@ export default async function HomePage() {
             </Link>
             <div className="cork-card-body">
               <h3>
-                <Link href={apps.quill.path}>Quill</Link>
+                <Link href={quillPath}>Quill</Link>
               </h3>
               <p>{t("home.quillDesc")}</p>
               <div className="cork-card-bottom">
@@ -218,12 +222,12 @@ export default async function HomePage() {
                     {linkLabel(t("common.appStore"))} <Arrow diagonal />
                   </a>
                 ) : (
-                  <Link className="text-link" href={apps.quill.path}>
+                  <Link className="text-link" href={quillPath}>
                     {linkLabel(t("home.seeQuill"))} <Arrow diagonal />
                   </Link>
                 )}
                 {quillDownloads ? (
-                  <Link className="app-count" href={`${apps.quill.path}#downloads`}>
+                  <Link className="app-count" href={`${quillPath}#downloads`}>
                     {downloadsLabel(quillDownloads)}
                   </Link>
                 ) : !apps.quill.storeUrl && !apps.quill.playUrl ? (
@@ -243,7 +247,7 @@ export default async function HomePage() {
             </span>
             <Link
               className="cork-card-art cork-art-phone"
-              href={apps.edgarReader.path}
+              href={edgarPath}
               tabIndex={-1}
               aria-hidden="true"
             >
@@ -259,7 +263,7 @@ export default async function HomePage() {
             </Link>
             <div className="cork-card-body">
               <h3>
-                <Link href={apps.edgarReader.path}>Edgar Reader</Link>
+                <Link href={edgarPath}>Edgar Reader</Link>
               </h3>
               <p>{t("home.edgarDesc")}</p>
               <div className="cork-card-bottom">
@@ -268,12 +272,12 @@ export default async function HomePage() {
                     {linkLabel(t("common.appStore"))} <Arrow diagonal />
                   </a>
                 ) : (
-                  <Link className="text-link" href={apps.edgarReader.path}>
+                  <Link className="text-link" href={edgarPath}>
                     {linkLabel(t("home.seeApp"))} <Arrow diagonal />
                   </Link>
                 )}
                 {edgarDownloads ? (
-                  <Link className="app-count" href={`${apps.edgarReader.path}#downloads`}>
+                  <Link className="app-count" href={`${edgarPath}#downloads`}>
                     {downloadsLabel(edgarDownloads)}
                   </Link>
                 ) : null}

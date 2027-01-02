@@ -2073,6 +2073,20 @@ svg {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+/* The menu as links (components/LanguageSwitcher.tsx), on screen only without JavaScript. */
+.lang-links {
+  display: none;
+}
+@media (scripting: none) {
+  .lang-switcher:has(+ .lang-links) {
+    display: none;
+  }
+  .lang-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+}
 .footer-bottom {
   flex-wrap: wrap;
   gap: 12px;

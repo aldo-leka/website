@@ -5,6 +5,9 @@ const nextConfig = {
     "/*": ["./messages/*.json"],
   },
   poweredByHeader: false,
+  // Title, canonical and language links are in the <head> for everybody. By default Next.js sends them later, in the
+  // body, to browsers and to Googlebot, and Google only counts language links it finds in the <head>.
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       {

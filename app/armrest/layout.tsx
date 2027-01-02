@@ -4,10 +4,10 @@ import { appNavLabels } from "@/lib/i18n-helpers";
 import { getI18n } from "@/lib/i18n-server";
 
 export default async function ArmrestLayout({ children }: { children: React.ReactNode }) {
-  const { t } = await getI18n();
+  const { locale, t } = await getI18n();
   return (
     <>
-      <AppNavigation app="armrest" labels={appNavLabels(t, apps.armrest.name)} />
+      <AppNavigation app="armrest" locale={locale} labels={appNavLabels(t, apps.armrest.name)} />
       {children}
     </>
   );

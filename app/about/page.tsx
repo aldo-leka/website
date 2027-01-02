@@ -7,6 +7,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { getActivity } from "@/lib/activity-server";
 import { contactEmail } from "@/lib/apps";
 import { getI18n, localizedPageMetadata } from "@/lib/i18n-server";
+import { languagePath } from "@/lib/language-pages";
 import { githubUrl, profileIdentity } from "@/lib/site-identity";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export async function generateMetadata() {
 }
 
 export default async function AboutPage() {
-  const [{ intl, t }, activity] = await Promise.all([getI18n(), getActivity()]);
+  const [{ intl, locale, t }, activity] = await Promise.all([getI18n(), getActivity()]);
   return (
     <div className="reading-page cork-reading-page wrap">
       <StructuredData data={profileIdentity} />
@@ -32,7 +33,7 @@ export default async function AboutPage() {
           <p>{t("about.p2")}</p>
           <p>
             {renderRich(t("about.p3"), {
-              quill: (c) => <Link href="/quill">{c}</Link>,
+              quill: (c) => <Link href={languagePath(locale, "/quill")}>{c}</Link>,
             })}
           </p>
           <p>{t("about.p4")}</p>
