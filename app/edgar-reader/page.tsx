@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AppStats } from "@/components/AppStats";
 import { Film } from "@/components/Film";
-import { Arrow, FeatureIcon } from "@/components/Marks";
+import { Arrow, Asterisk, FeatureIcon } from "@/components/Marks";
 import { Phone } from "@/components/Phone";
 import { renderRich } from "@/components/RichText";
 import { StoreLink } from "@/components/StoreLink";
@@ -89,7 +89,7 @@ export default async function EdgarReaderPage() {
           </div>
           <div>
             <Film />
-            <FeatureIcon type="pencil" />
+            <FeatureIcon type="routines" />
             <div>
               <h3>{t("apps.edgarReader.f3Title")}</h3>
               <p>{t("apps.edgarReader.f3Body")}</p>
@@ -101,6 +101,26 @@ export default async function EdgarReaderPage() {
           <Phone app="edgarReaderTable" compact />
         </div>
         <p className="fine-print">{t("apps.edgarReader.featuresFine")}</p>
+      </section>
+      <section className="plus-section peach">
+        <Film />
+        <div>
+          <p className="eyebrow">{t("apps.edgarReader.notesEyebrow")}</p>
+          <h2>{t("apps.edgarReader.notesHeading")}</h2>
+          <p>{t("apps.edgarReader.notesBody")}</p>
+          <p className="fine-print">
+            {renderRich(t("apps.edgarReader.notesFine"), {
+              terms: (c) => <Link href="/edgar-reader/terms">{c}</Link>,
+            })}
+          </p>
+        </div>
+        <div className="plus-doodle" aria-hidden="true">
+          <Asterisk />
+          <span className="handwritten">
+            {renderRich(t("apps.edgarReader.notesNote"))}
+          </span>
+          <Image src="/apps/edgar-reader/icon.png" alt="" width={110} height={110} />
+        </div>
       </section>
       <AppStats
         stats={stats}

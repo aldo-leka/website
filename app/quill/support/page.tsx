@@ -14,7 +14,7 @@ export async function generateMetadata() {
 
 export default async function QuillSupportPage() {
   const { t } = await getI18n();
-  const questions = faqItems(t, "apps.quill", 8);
+  const questions = faqItems(t, "apps.quill", 9);
   return (
     <div className="reading-page wrap">
       <p className="eyebrow">{t("apps.quill.supportEyebrow")}</p>
