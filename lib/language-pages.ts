@@ -11,6 +11,9 @@ export const LANGUAGE_PAGES: readonly string[] = [
   "/jobalbum",
 ];
 
+/** How middleware.ts tells next.config.mjs which page to show for an address with a language in it. */
+export const LANGUAGE_PAGE_HEADER = "x-aldoleka-language-page";
+
 // Google takes a language, a script (zh-Hans) and a country, but no region of the world: es-419 is refused.
 // https://developers.google.com/search/docs/specialty/international/localized-versions
 const HREFLANG: Partial<Record<Locale, string>> = { "es-419": "es-MX" };

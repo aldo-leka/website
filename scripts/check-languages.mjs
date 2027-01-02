@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { request } from "node:http";
 
 // Ask every app page in every language, as Google's crawler does, and compare what the pages, their language links and the
 // sitemap say about each other. Run against a production server: npm run test:languages -- http://127.0.0.1:4173
@@ -135,7 +136,9 @@ await each(pages.map((page) => `/${page}`), async (path) => {
     [`/pt-br${path}`, `/pt-BR${path}`, "pt-BR"], [`/zh-TW${path}`, `/zh-Hant${path}`, "zh-Hant"], [`/nb${path}`, `/no${path}`, "no"]]) {
     const response = await get(from);
     assert.equal(response.status, 308, `${from} redirects`);
-    assert.equal(new URL(response.headers.get("location"), base).href, new URL(to, base).href, `${from} goes to ${to}`);
+    // Next.js calls 127.0.0.1 localhost in an address it makes itself. Anywhere else localhost would be a fault.
+    const goal = new URL(response.headers.get("location"), base).href;
+    assert.equal(base.startsWith("http://127.0.0.1") ? goal.replace("//localhost", "//127.0.0.1") : goal, new URL(to, base).href, `${from} goes to ${to}`);
     assert.match(response.headers.get("set-cookie"), new RegExp(`^aldoleka_locale=${cookie};`), `${from} is remembered`);
     assert.match(response.headers.get("cache-control"), /no-store/, `${from} is not kept`);
   }
@@ -144,6 +147,14 @@ await each(pages.map((page) => `/${page}`), async (path) => {
 });
 await each(["/ja", "/en", "/ja/nothing", "/en/nothing", "/ja/about", "/ja/stats", "/ja/night-show"], async (path) => {
   assert.equal((await get(path)).status, 404, "does not exist");
+});
+
+// 6. Behind the proxy, as the live server gets its visitors: the redirect names the public address.
+if (base.startsWith("http://127.0.0.1")) await new Promise((done, failed) => {
+  request(`${base}/en/quill?a=1`, { headers: { Host: "aldoleka.com", "X-Forwarded-Proto": "https" } }, (response) => {
+    if (response.headers.location !== `${origin}/quill?a=1`) problems.push(`/en/quill behind the proxy goes to ${response.headers.location}`);
+    response.resume().on("end", done);
+  }).on("error", failed).end();
 });
 
 if (problems.length) {
